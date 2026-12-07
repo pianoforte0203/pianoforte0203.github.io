@@ -94,7 +94,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1796404284">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1796640801">
 
 
 
@@ -135,7 +135,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1796404284"></script>
+<script defer src="/assets/js/katex.js?v=1796640801"></script>
 
 
 
@@ -146,7 +146,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1796404284" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1796640801" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -652,7 +652,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1796404284">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1796640801">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -710,6 +710,626 @@
 
 
 
+<article id="post-computer-science-fast-fourier-transform" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/computer-science/fast-fourier-transform.html" class="flip-title">
+        Fast Fourier Transform
+      </a>
+    </h1>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-12-17T00:00:00+09:00">17 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__reading-time">
+        <span aria-hidden="true">·</span>
+        <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT18M" title="1118 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  18 min
+</time>
+
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
+</ul>
+
+<h2 data-excerpt-heading="introduction">Introduction</h2>
+
+<p>The <strong>discrete Fourier transform(DFT)</strong> changes a sequence from coefficient form to value form at roots of unity.
+The <strong>fast Fourier transform(FFT)</strong> is an algorithm which computes the DFT in $O(N\log N)$ time.</p>
+
+</div>
+
+    
+    
+      
+      
+        <div class="post-preview__visualizer">
+
+<div id="fft-demo" class="fftv-root">
+  <style>
+    #fft-demo { width: 100%; max-width: 860px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #fft-demo * { box-sizing: border-box; }
+    #fft-demo .fftv-stack { display: grid; gap: 0; }
+    #fft-demo .fftv-svg-wrap { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #fft-demo .fftv-svg-wrap svg { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
+    #fft-demo .fftv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #f8fafc; line-height: 1.65; }
+    #fft-demo .fftv-status p { margin: 0; }
+    #fft-demo code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
+    #fft-demo .fftv-toolbar { display: grid; gap: 0.55rem; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #fft-demo .fftv-input-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; }
+    #fft-demo .fftv-input-grid input { width: 100%; min-height: 2rem; border: 1px solid #b9c5d6; border-radius: 6px; background: #fff; color: #1f2937; padding: 0 0.45rem; font: inherit; font-size: 0.85rem; text-align: center; outline: none; appearance: textfield; }
+    #fft-demo .fftv-input-grid input:focus { border-color: #64748b; box-shadow: 0 0 0 3px rgba(100,116,139,0.18); }
+    #fft-demo .fftv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    #fft-demo .fftv-actions button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
+    #fft-demo .fftv-actions button:hover { background: #e6edf5; }
+    #fft-demo .fftv-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #fft-demo .fftv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
+    #fft-demo .fftv-info { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
+    #fft-demo .fftv-line { overflow-wrap: anywhere; }
+    #fft-demo .fftv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; font-size: 0.9em; line-height: 1.55; }
+    #fft-demo .fftv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
+    #fft-demo .fftv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
+    #fft-demo .fftv-swatch-active { background: #dbeafe; border-color: #2563eb; }
+    #fft-demo .fftv-swatch-output { background: #fef3c7; border-color: #d97706; }
+    #fft-demo .fftv-swatch-muted { background: #f8fafc; border-color: #94a3b8; }
+    #fft-demo .fftv-link { fill: none; stroke: #94a3b8; stroke-width: 1.5; opacity: 0.35; }
+    #fft-demo .fftv-link-active { fill: none; stroke: #2563eb; stroke-width: 2.2; opacity: 0.72; }
+    #fft-demo .fftv-link-output { fill: none; stroke: #d97706; stroke-width: 2.2; opacity: 0.72; }
+    #fft-demo .fftv-node rect { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 6; ry: 6; }
+    #fft-demo .fftv-node-active rect { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.1; }
+    #fft-demo .fftv-node-output rect { fill: #fef3c7; stroke: #d97706; stroke-width: 2.1; }
+    #fft-demo .fftv-node-future rect { fill: #ffffff; stroke: #cbd5e1; stroke-dasharray: 4 3; }
+    #fft-demo .fftv-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 12px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #fft-demo .fftv-node-future text { fill: #94a3b8; }
+    #fft-demo .fftv-label { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    #fft-demo .fftv-index { fill: #64748b; font-family: Helvetica, Arial, sans-serif; font-size: 11px; text-anchor: end; dominant-baseline: central; }
+    @media (max-width: 640px) {
+      #fft-demo .fftv-input-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #fft-demo .fftv-actions button { flex: 1 1 8.5rem; }
+    }
+  </style>
+
+  <div class="fftv-stack">
+    <div class="fftv-toolbar">
+      <div class="fftv-input-grid" data-role="inputs"></div>
+      <div class="fftv-actions">
+        <button type="button" data-role="apply">Apply</button>
+        <button type="button" data-role="prev">Prev</button>
+        <button type="button" data-role="next">Step</button>
+        <button type="button" data-role="run">Run</button>
+        <button type="button" data-role="reset">Reset</button>
+        <span class="fftv-counter">Step <span data-role="counter"></span></span>
+      </div>
+    </div>
+    <div class="fftv-svg-wrap" data-role="svg"></div>
+    <div class="fftv-status" data-role="status"></div>
+    <div class="fftv-info">
+      <div class="fftv-line">
+<strong>Block length:</strong> <span data-role="length"></span>
+</div>
+      <div class="fftv-line">
+<strong>Twiddle factors:</strong> <span data-role="twiddle"></span>
+</div>
+    </div>
+    <div class="fftv-legend">
+      <div class="fftv-legend-item">
+<span class="fftv-swatch fftv-swatch-active"></span> Values read by the current permutation or butterfly stage</div>
+      <div class="fftv-legend-item">
+<span class="fftv-swatch fftv-swatch-output"></span> Values written by the current stage</div>
+      <div class="fftv-legend-item">
+<span class="fftv-swatch fftv-swatch-muted"></span> Values not yet computed at the current step</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("fft-demo");
+      if (!root) return;
+
+      function byRole(name) {
+        return root.querySelector('[data-role="' + name + '"]');
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function html(s) {
+        return "<p>" + esc(s).replace(/`([^`]+)`/g, "<code>$1</code>") + "</p>";
+      }
+
+      function c(re, im) {
+        return { re: re, im: im || 0 };
+      }
+
+      function add(a, b) {
+        return c(a.re + b.re, a.im + b.im);
+      }
+
+      function sub(a, b) {
+        return c(a.re - b.re, a.im - b.im);
+      }
+
+      function mul(a, b) {
+        return c(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+      }
+
+      function rootOfUnity(len, j) {
+        var ang = 2 * Math.PI * j / len;
+        return c(Math.cos(ang), Math.sin(ang));
+      }
+
+      function copyVec(v) {
+        return v.map(function (x) { return c(x.re, x.im); });
+      }
+
+      function bitReverse(x, bits) {
+        var y = 0;
+        for (var i = 0; i < bits; i++) {
+          y = (y << 1) | (x & 1);
+          x >>= 1;
+        }
+        return y;
+      }
+
+      function round(x) {
+        if (Math.abs(x) < 1e-9) x = 0;
+        var r = Math.round(x);
+        if (Math.abs(x - r) < 1e-9) return String(r);
+        return (Math.round(x * 100) / 100).toFixed(2);
+      }
+
+      function formatComplex(z) {
+        var reZero = Math.abs(z.re) < 1e-9;
+        var imZero = Math.abs(z.im) < 1e-9;
+        if (reZero && imZero) return "0";
+        if (imZero) return round(z.re);
+        var imAbs = Math.abs(z.im);
+        var imText = Math.abs(imAbs - 1) < 1e-9 ? "i" : round(imAbs) + "i";
+        if (reZero) return (z.im < 0 ? "-" : "") + imText;
+        return round(z.re) + (z.im < 0 ? "-" : "+") + imText;
+      }
+
+      function makeStates(values) {
+        var n = 8;
+        var bits = 3;
+        var initial = values.map(function (x) { return c(x, 0); });
+        var rev = new Array(n);
+        for (var i = 0; i < n; i++) rev[bitReverse(i, bits)] = initial[i];
+
+        var states = [
+          {
+            title: "Initial coefficients",
+            desc: "The input is the coefficient vector before any permutation.",
+            len: "-",
+            twiddle: "-",
+            columns: [{ label: "a", values: initial }],
+            active: [],
+            output: [],
+            links: []
+          },
+          {
+            title: "Bit-reversal permutation",
+            desc: "Move each index to the position obtained by reversing its binary representation.",
+            len: "-",
+            twiddle: "-",
+            columns: [{ label: "a", values: initial }, { label: "rev", values: rev }],
+            active: Array.from({ length: n }, function (_, i) { return "0-" + i; }),
+            output: Array.from({ length: n }, function (_, i) { return "1-" + bitReverse(i, bits); }),
+            links: Array.from({ length: n }, function (_, i) {
+              return { fromCol: 0, fromRow: i, toCol: 1, toRow: bitReverse(i, bits), kind: "active" };
+            })
+          }
+        ];
+
+        var cur = copyVec(rev);
+        var labels = ["a", "rev"];
+        var columns = [{ label: "a", values: initial }, { label: "rev", values: rev }];
+
+        for (var len = 2; len <= n; len <<= 1) {
+          var next = copyVec(cur);
+          var half = len >> 1;
+          var inCol = columns.length - 1;
+          var outCol = columns.length;
+          var links = [];
+          var active = [];
+          var output = [];
+          var twiddles = [];
+
+          for (var s = 0; s < n; s += len) {
+            for (var j = 0; j < half; j++) {
+              var top = s + j;
+              var bottom = s + j + half;
+              var w = rootOfUnity(len, j);
+              var u = cur[top];
+              var v = mul(cur[bottom], w);
+              next[top] = add(u, v);
+              next[bottom] = sub(u, v);
+              active.push(inCol + "-" + top, inCol + "-" + bottom);
+              output.push(outCol + "-" + top, outCol + "-" + bottom);
+              links.push({ fromCol: inCol, fromRow: top, toCol: outCol, toRow: top, kind: "output" });
+              links.push({ fromCol: inCol, fromRow: bottom, toCol: outCol, toRow: top, kind: "active" });
+              links.push({ fromCol: inCol, fromRow: top, toCol: outCol, toRow: bottom, kind: "active" });
+              links.push({ fromCol: inCol, fromRow: bottom, toCol: outCol, toRow: bottom, kind: "output" });
+              twiddles.push("w_" + len + "^" + j);
+            }
+          }
+
+          cur = next;
+          labels.push("len " + len);
+          columns.push({ label: len === n ? "DFT" : "len " + len, values: copyVec(cur) });
+          states.push({
+            title: "Butterflies of length " + len,
+            desc: "For each block, apply `(u,v) -> (u + wv, u - wv)` with the proper root of unity.",
+            len: String(len),
+            twiddle: twiddles.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(", "),
+            columns: columns.map(function (col) { return { label: col.label, values: copyVec(col.values) }; }),
+            active: active,
+            output: output,
+            links: links
+          });
+        }
+
+        var allColumns = states[states.length - 1].columns.map(function (col) {
+          return { label: col.label, values: copyVec(col.values) };
+        });
+        states.forEach(function (state) {
+          state.visibleMax = state.columns.length - 1;
+          state.columns = allColumns;
+        });
+        return states;
+      }
+
+      var svgNS = "http://www.w3.org/2000/svg";
+      var defaults = [3, 1, 4, 1, 5, 9, 2, 6];
+      var states = makeStates(defaults);
+      var index = 0;
+      var timer = null;
+
+      function svgEl(name, attrs) {
+        var el = document.createElementNS(svgNS, name);
+        Object.keys(attrs || {}).forEach(function (k) {
+          el.setAttribute(k, attrs[k]);
+        });
+        return el;
+      }
+
+      function has(arr, x) {
+        return arr.indexOf(x) !== -1;
+      }
+
+      function nodeClass(col, row, maxCol, state) {
+        var key = col + "-" + row;
+        if (col > maxCol) return "fftv-node fftv-node-future";
+        if (has(state.output, key)) return "fftv-node fftv-node-output";
+        if (has(state.active, key)) return "fftv-node fftv-node-active";
+        return "fftv-node";
+      }
+
+      function draw(state) {
+        var target = byRole("svg");
+        target.innerHTML = "";
+        var svg = svgEl("svg", { viewBox: "0 0 900 390", role: "img", "aria-label": "FFT butterfly stages" });
+        var cols = state.columns;
+        var maxCol = state.visibleMax;
+        var x0 = 78;
+        var dx = 190;
+        var y0 = 62;
+        var dy = 39;
+        var boxW = 84;
+        var boxH = 26;
+
+        for (var r = 0; r < 8; r++) {
+          var idx = svgEl("text", { x: 28, y: y0 + r * dy, class: "fftv-index" });
+          idx.textContent = String(r);
+          svg.appendChild(idx);
+        }
+
+        for (var cidx = 0; cidx < cols.length; cidx++) {
+          var label = svgEl("text", { x: x0 + cidx * dx, y: 24, class: "fftv-label" });
+          label.textContent = cols[cidx].label;
+          svg.appendChild(label);
+        }
+
+        state.links.forEach(function (e) {
+          var x1 = x0 + e.fromCol * dx + boxW / 2;
+          var y1 = y0 + e.fromRow * dy;
+          var x2 = x0 + e.toCol * dx - boxW / 2;
+          var y2 = y0 + e.toRow * dy;
+          var mid = (x1 + x2) / 2;
+          var path = svgEl("path", {
+            d: "M " + x1 + " " + y1 + " C " + mid + " " + y1 + ", " + mid + " " + y2 + ", " + x2 + " " + y2,
+            class: e.kind === "output" ? "fftv-link-output" : "fftv-link-active"
+          });
+          svg.appendChild(path);
+        });
+
+        cols.forEach(function (col, cidx) {
+          for (var r = 0; r < 8; r++) {
+            var x = x0 + cidx * dx;
+            var y = y0 + r * dy;
+            var g = svgEl("g", { class: nodeClass(cidx, r, maxCol, state) });
+            g.appendChild(svgEl("rect", { x: x - boxW / 2, y: y - boxH / 2, width: boxW, height: boxH }));
+            var t = svgEl("text", { x: x, y: y });
+            t.textContent = cidx <= maxCol ? formatComplex(col.values[r]) : "";
+            g.appendChild(t);
+            svg.appendChild(g);
+          }
+        });
+
+        target.appendChild(svg);
+      }
+
+      function readValues() {
+        return Array.from(root.querySelectorAll('[data-role^="input-"]')).map(function (input) {
+          var x = Number(input.value);
+          return Number.isFinite(x) ? x : 0;
+        });
+      }
+
+      function makeInputs() {
+        var box = byRole("inputs");
+        box.innerHTML = "";
+        defaults.forEach(function (v, i) {
+          var input = document.createElement("input");
+          input.type = "number";
+          input.step = "1";
+          input.min = "-99";
+          input.max = "99";
+          input.value = String(v);
+          input.setAttribute("aria-label", "Coefficient a" + i);
+          input.title = "a" + i;
+          input.setAttribute("data-role", "input-" + i);
+          box.appendChild(input);
+        });
+      }
+
+      function render() {
+        var state = states[index];
+        byRole("counter").textContent = index + " / " + (states.length - 1);
+        byRole("status").innerHTML = html("Step " + index + ": " + state.title + ". " + state.desc);
+        byRole("length").innerHTML = "<code>" + esc(state.len) + "</code>";
+        byRole("twiddle").innerHTML = "<code>" + esc(state.twiddle) + "</code>";
+        byRole("prev").disabled = index === 0;
+        byRole("next").disabled = index === states.length - 1;
+        byRole("run").textContent = timer ? "Pause" : "Run";
+        draw(state);
+      }
+
+      function recompute() {
+        stopRun();
+        states = makeStates(readValues());
+        index = 0;
+        render();
+      }
+
+      function reset() {
+        var inputs = root.querySelectorAll('[data-role^="input-"]');
+        defaults.forEach(function (v, i) { inputs[i].value = String(v); });
+        recompute();
+      }
+
+      function stopRun() {
+        if (timer) clearInterval(timer);
+        timer = null;
+        var button = byRole("run");
+        if (button) button.textContent = "Run";
+      }
+
+      function stepForward() {
+        if (index >= states.length - 1) {
+          stopRun();
+          return false;
+        }
+        index += 1;
+        render();
+        if (index >= states.length - 1) stopRun();
+        return true;
+      }
+
+      function toggleRun() {
+        if (timer) {
+          stopRun();
+          return;
+        }
+        if (index >= states.length - 1) {
+          index = 0;
+          render();
+        }
+        timer = setInterval(stepForward, 720);
+        byRole("run").textContent = "Pause";
+      }
+
+      function start() {
+        if (root.dataset.initialized === "true") return;
+        root.dataset.initialized = "true";
+        makeInputs();
+        byRole("apply").addEventListener("click", recompute);
+        byRole("prev").addEventListener("click", function () {
+          stopRun();
+          if (index > 0) {
+            index -= 1;
+            render();
+          }
+        });
+        byRole("next").addEventListener("click", function () {
+          stopRun();
+          stepForward();
+        });
+        byRole("run").addEventListener("click", toggleRun);
+        byRole("reset").addEventListener("click", reset);
+        render();
+      }
+
+      start();
+    })();
+  </script>
+</div>
+
+</div>
+      
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/computer-science/fast-fourier-transform.html" class="heading flip-title ellipsis" title="Fast Fourier Transform">Fast Fourier Transform</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-viscous-fluids-and-the-navier-stokes-equation" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/viscous-fluids-and-the-navier-stokes-equation.html" class="flip-title">
+        Viscous Fluids and the Navier–Stokes Equation
+      </a>
+    </h1>
+    
+      <p class="post-classification">Fluid Mechanics 2.1</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-12-15T00:00:00+09:00">15 Dec 2025</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__reading-time">
+        <span aria-hidden="true">·</span>
+        <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT23M" title="1401 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  23 min
+</time>
+
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#viscous-stress-tensor" data-excerpt-toc-id="markdown-toc-viscous-stress-tensor">Viscous stress tensor</a></li>
+</ul>
+
+<h2 data-excerpt-heading="viscous-stress-tensor">Viscous stress tensor</h2>
+
+<p>Let’s now study the effect of energy dissipation, occurring during the motion of a fluid, on that motion itself.
+This process is the result of the thermodynamic irreversibility of the motion, which is due to internal friction(viscosity) and thermal conduction.
+Here, we will study the effect of viscosity on the motion of a fluid.
+<a href="/physics/ideal-fluids-and-the-equation-of-continuity.html#momentum">Remind</a>
+that the equation of motion can be written as:</p>
+
+<p>\[
+\pdv{(\rho \b{v})}{t} + \div \b{\Pi} = \b{f}
+\]</p>
+
+<p>where $\b{\Pi}$ is the momentum flux density tensor:</p>
+
+<p>\[
+\b{\Pi} = p \b{I} + \rho \b{v} \otimes \b{v}
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/physics/viscous-fluids-and-the-navier-stokes-equation.html" class="heading flip-title ellipsis" title="Viscous Fluids and the Navier–Stokes Equation">Viscous Fluids and the Navier–Stokes Equation</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
 <article id="post-computer-science-boj23205" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
@@ -739,7 +1359,7 @@
 
 
 
-<time class="readtime" datetime="PT6M" title="381 words">
+<time class="readtime" datetime="PT6M" title="393 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   6 min
 </time>
@@ -843,7 +1463,7 @@ Define the set of all vectors consistent with the training results by</p>
 
 
 
-<time class="readtime" datetime="PT11M" title="668 words">
+<time class="readtime" datetime="PT11M" title="680 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   11 min
 </time>
@@ -937,9 +1557,9 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
 
 
 
-<time class="readtime" datetime="PT30M" title="1814 words">
+<time class="readtime" datetime="PT29M" title="1769 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  30 min
+  29 min
 </time>
 
       </span>
@@ -1021,9 +1641,9 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
 
 
 
-<time class="readtime" datetime="PT4M" title="277 words">
+<time class="readtime" datetime="PT5M" title="308 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  4 min
+  5 min
 </time>
 
       </span>
@@ -1051,12 +1671,6 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
     <div class="post-preview__excerpt">
 <ul hidden>
   <li><a href="#antiderivatives" data-excerpt-toc-id="markdown-toc-antiderivatives">Antiderivatives</a></li>
-  <li>
-<a href="#indefinite-integrals" data-excerpt-toc-id="markdown-toc-indefinite-integrals">Indefinite Integrals</a>    <ul>
-      <li><a href="#properties" data-excerpt-toc-id="markdown-toc-properties">Properties</a></li>
-      <li><a href="#examples" data-excerpt-toc-id="markdown-toc-examples">Examples</a></li>
-    </ul>
-  </li>
 </ul>
 
 <h2 data-excerpt-heading="antiderivatives">Antiderivatives</h2>
@@ -1412,9 +2026,9 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
 
 
 
-<time class="readtime" datetime="PT9M" title="541 words">
+<time class="readtime" datetime="PT4M" title="248 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  9 min
+  4 min
 </time>
 
       </span>
@@ -1505,9 +2119,9 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
 
 
 
-<time class="readtime" datetime="PT10M" title="605 words">
+<time class="readtime" datetime="PT3M" title="204 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  10 min
+  3 min
 </time>
 
       </span>
@@ -1650,182 +2264,6 @@ It does not support efficient updates, but it can answer many static queries ver
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/computer-science/sparse-table.html" class="heading flip-title ellipsis" title="Sparse Table">Sparse Table</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-monotonic-functions-and-the-first-derivative-test" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" class="flip-title">
-        Monotonic Functions and the First Derivative Test
-      </a>
-    </h1>
-    
-      <p class="post-classification">Calculus 3.7</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-28T00:00:00+09:00">28 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT5M" title="304 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#monotonicity-and-the-first-derivative" data-excerpt-toc-id="markdown-toc-monotonicity-and-the-first-derivative">Monotonicity and the First Derivative</a></li>
-</ul>
-
-<h2 data-excerpt-heading="monotonicity-and-the-first-derivative">Monotonicity and the First Derivative</h2>
-
-<p>As another corollary to the Mean Value Theorem, we can show that the functions with positive derivatives are increasing and those with negative derivatives are decreasing.
-Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" class="heading flip-title ellipsis" title="Monotonic Functions and the First Derivative Test">Monotonic Functions and the First Derivative Test</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-computer-science-strongly-connected-components" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/computer-science/strongly-connected-components.html" class="flip-title">
-        Strongly Connected Components
-      </a>
-    </h1>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-28T00:00:00+09:00">28 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT33M" title="1983 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  33 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
-</ul>
-
-<h2 data-excerpt-heading="introduction">Introduction</h2>
-
-<p>In the theory of directed graphs, a graph is said to be <strong>strongly connected</strong> if there is a path from each vertex in the graph to every other vertex.
-The <strong>strongly connected components(SCC)</strong> of a directed graph are the maximal partitions of the graph such that each partitioned subgraph is strongly connected.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/strongly-connected-components.html" class="heading flip-title ellipsis" title="Strongly Connected Components">Strongly Connected Components</a>
 </p>
     </footer>
   
@@ -2030,19 +2468,19 @@ The <strong>strongly connected components(SCC)</strong> of a directed graph are 
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1796404284" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1796404284" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1796640801" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1796640801" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
 <script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1796404284" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1796640801" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1796404284" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1796404284" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1796640801" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1796404284" defer></script>
+  <script src="/assets/js/post-search.js?v=1796640801" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1796640801" defer></script>
 
 
 <script type="module">
