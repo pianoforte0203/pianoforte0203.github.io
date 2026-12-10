@@ -1,5 +1,351 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-07T19:53:21+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>noting down my thoughts and experiences
-</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Limit of the Sequence</title><link href="http://localhost:4000/mathematics/limit-of-the-sequence.html" rel="alternate" type="text/html" title="Limit of the Sequence" /><published>2026-12-07T00:00:00+09:00</published><updated>2026-12-07T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/limit-of-the-sequence</id><content type="html" xml:base="http://localhost:4000/mathematics/limit-of-the-sequence.html">&lt;!--more--&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-10T23:35:54+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>noting down my thoughts and experiences
+</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Convergence Tests for Series</title><link href="http://localhost:4000/mathematics/convergence-tests-for-series.html" rel="alternate" type="text/html" title="Convergence Tests for Series" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/convergence-tests-for-series</id><content type="html" xml:base="http://localhost:4000/mathematics/convergence-tests-for-series.html">&lt;!--more--&gt;
+&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-integral-test&quot; id=&quot;markdown-toc-the-integral-test&quot;&gt;The Integral Test&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#the-p-series&quot; id=&quot;markdown-toc-the-p-series&quot;&gt;The $p$-Series&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#remainder-estimates&quot; id=&quot;markdown-toc-remainder-estimates&quot;&gt;Remainder Estimates&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#comparison-tests&quot; id=&quot;markdown-toc-comparison-tests&quot;&gt;Comparison Tests&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#direct-comparison-test&quot; id=&quot;markdown-toc-direct-comparison-test&quot;&gt;Direct Comparison Test&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#limit-comparison-test&quot; id=&quot;markdown-toc-limit-comparison-test&quot;&gt;Limit Comparison Test&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#absolute-convergence-ratio-and-root-tests&quot; id=&quot;markdown-toc-absolute-convergence-ratio-and-root-tests&quot;&gt;Absolute Convergence, Ratio, and Root Tests&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#ratio-test&quot; id=&quot;markdown-toc-ratio-test&quot;&gt;Ratio Test&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#root-test&quot; id=&quot;markdown-toc-root-test&quot;&gt;Root Test&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#alternating-series-and-conditional-convergence&quot; id=&quot;markdown-toc-alternating-series-and-conditional-convergence&quot;&gt;Alternating Series and Conditional Convergence&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#alternating-series-test&quot; id=&quot;markdown-toc-alternating-series-test&quot;&gt;Alternating Series Test&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#alternating-series-estimation-theorem&quot; id=&quot;markdown-toc-alternating-series-estimation-theorem&quot;&gt;Alternating Series Estimation Theorem&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#the-alternating-harmonic-series&quot; id=&quot;markdown-toc-the-alternating-harmonic-series&quot;&gt;The Alternating Harmonic Series&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#rearrangements&quot; id=&quot;markdown-toc-rearrangements&quot;&gt;Rearrangements&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Throughout, write $S_N=\sum_{n=1}^{N}a_n$ and, when $S_N\to S$, write $R_N=S-S_N=\sum_{n=N+1}^{\infty}a_n$ for the &lt;strong&gt;remainder&lt;/strong&gt;. The hypotheses of each test need only hold from some index onward, since removing finitely many terms preserves convergence.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-integral-test&quot;&gt;The Integral Test&lt;/h2&gt;
+
+&lt;p&gt;Let $f$ be continuous, nonnegative, and nonincreasing on $[m,\infty)$, where $m$ is a positive integer. Suppose that $a_n=f(n)$ for all $n\ge m$. Then $\sum a_n$ and $\int_m^\infty f(x)\,\dd{x}$ either both converge or both diverge.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+For $n\ge m$ and $x\in[n,n+1]$, we have $f(n+1)\le f(x)\le f(n)$. Integrating over each interval and summing gives&lt;/p&gt;
+
+&lt;p&gt;\[
+\int_m^{N+1}f(x)\,\dd{x}
+\le \sum_{n=m}^{N}a_n
+\le a_m+\int_m^N f(x)\,\dd{x}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Both the partial sums and the integrals increase with $N$. The inequalities show that either one is bounded above exactly when the other is bounded above.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h3 id=&quot;the-p-series&quot;&gt;The $p$-Series&lt;/h3&gt;
+
+&lt;p&gt;By the &lt;a href=&quot;/mathematics/improper-integrals.html#power-integrals&quot;&gt;power integral criterion&lt;/a&gt;, for real $p$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=1}^{\infty}\frac{1}{n^p}\text{ converges}
+\quad\Longleftrightarrow\quad p&amp;gt;1.
+\]&lt;/p&gt;
+
+&lt;p&gt;For $p&amp;gt;0$, apply the integral test to $f(x)=x^{-p}$. For $p\le0$, the terms fail to tend to zero. At $p=1$, the same integral bounds give the rate of divergence of the harmonic series. With $H_N=\sum_{n=1}^N 1/n$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\ln(N+1)\le H_N\le 1+\ln N,
+\qquad
+\lim_{N\to\infty}\frac{H_N}{\ln N}=1.
+\]&lt;/p&gt;
+
+&lt;h3 id=&quot;remainder-estimates&quot;&gt;Remainder Estimates&lt;/h3&gt;
+
+&lt;p&gt;Suppose the series in the integral test converges. For $N\ge m$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\int_{N+1}^{\infty}f(x)\,\dd{x}
+\le R_N
+\le \int_N^{\infty}f(x)\,\dd{x}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Indeed, for $n&amp;gt;N$, the integral over $[n,n+1]$ is at most $a_n$, and the integral over $[n-1,n]$ is at least $a_n$. Summing gives the two bounds. In particular, the remainder for a $p$-series with $p&amp;gt;1$ satisfies&lt;/p&gt;
+
+&lt;p&gt;\[
+\frac{(N+1)^{1-p}}{p-1}\le R_N\le\frac{N^{1-p}}{p-1}.
+\]&lt;/p&gt;
+
+&lt;p&gt;To make the error at most $\varepsilon$, it suffices to take $N\ge\big((p-1)\varepsilon\big)^{-1/(p-1)}$.&lt;/p&gt;
+
+&lt;h2 id=&quot;comparison-tests&quot;&gt;Comparison Tests&lt;/h2&gt;
+
+&lt;h3 id=&quot;direct-comparison-test&quot;&gt;Direct Comparison Test&lt;/h3&gt;
+
+&lt;p&gt;Suppose $0\le a_n\le b_n$ for all sufficiently large $n$. If $\sum b_n$ converges, then $\sum a_n$ converges. Equivalently, if $\sum a_n$ diverges, then $\sum b_n$ diverges.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+Starting at an index where the inequalities hold, the partial sums of $\sum a_n$ increase and are bounded above by the corresponding partial sums of $\sum b_n$.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;If both series converge, the same comparison on each tail gives $0\le R_N(a)\le R_N(b)$ once $N$ is sufficiently large.&lt;/p&gt;
+
+&lt;h3 id=&quot;limit-comparison-test&quot;&gt;Limit Comparison Test&lt;/h3&gt;
+
+&lt;p&gt;Suppose $a_n\ge0$ and $b_n&amp;gt;0$ for all sufficiently large $n$, and let $L=\lim_{n\to\infty}a_n/b_n$. Then&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;If $0&amp;lt;L&amp;lt;\infty$, the two series either both converge or both diverge.&lt;/li&gt;
+  &lt;li&gt;If $L=0$ and $\sum b_n$ converges, then $\sum a_n$ converges.&lt;/li&gt;
+  &lt;li&gt;If $L=+\infty$ and $\sum b_n$ diverges, then $\sum a_n$ diverges.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+In the first case, $\frac{L}{2}b_n\le a_n\le \frac{3L}{2}b_n$ for all sufficiently large $n$. Apply direct comparison in both directions. If $L=0$, eventually $a_n\le b_n$. If $L=+\infty$, eventually $b_n\le a_n$.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h2 id=&quot;absolute-convergence-ratio-and-root-tests&quot;&gt;Absolute Convergence, Ratio, and Root Tests&lt;/h2&gt;
+
+&lt;p&gt;By the &lt;a href=&quot;/mathematics/infinite-series.html#absolute-and-conditional-convergence&quot;&gt;absolute convergence test&lt;/a&gt;, convergence of $\sum\abs{a_n}$ implies convergence of $\sum a_n$. Direct and limit comparison can therefore be applied to $\abs{a_n}$. The following tests compare the magnitudes to a &lt;a href=&quot;/mathematics/infinite-series.html#geometric-series&quot;&gt;geometric series&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3 id=&quot;ratio-test&quot;&gt;Ratio Test&lt;/h3&gt;
+
+&lt;p&gt;Suppose $a_n\ne0$ for all sufficiently large $n$ and the limit&lt;/p&gt;
+
+&lt;p&gt;\[
+L=\lim_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}}
+\]&lt;/p&gt;
+
+&lt;p&gt;exists in $[0,\infty]$. If $L&amp;lt;1$, then $\sum a_n$ converges absolutely. If $L&amp;gt;1$, then it diverges. The test is inconclusive when $L=1$.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+If $L&amp;lt;1$, choose $L&amp;lt;q&amp;lt;1$ and $m$ such that $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge m$. Iterating yields $\abs{a_{m+k}}\le\abs{a_m}q^k$ for every $k\ge0$, and direct comparison gives absolute convergence. If $L&amp;gt;1$, choose $1&amp;lt;q&amp;lt;L$ and $m$ such that $\abs{a_{n+1}}\ge q\abs{a_n}$ for $n\ge m$. Then $\abs{a_{m+k}}\ge\abs{a_m}q^k$, so the terms fail to tend to zero.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;If $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge N+1$ and $0\le q&amp;lt;1$, the geometric bound also gives $\abs{R_N}\le\abs{a_{N+1}}/(1-q)$.&lt;/p&gt;
+
+&lt;h3 id=&quot;root-test&quot;&gt;Root Test&lt;/h3&gt;
+
+&lt;p&gt;Suppose the limit&lt;/p&gt;
+
+&lt;p&gt;\[
+L=\lim_{n\to\infty}\sqrt[n]{\abs{a_n}}
+\]&lt;/p&gt;
+
+&lt;p&gt;exists in $[0,\infty]$. If $L&amp;lt;1$, then $\sum a_n$ converges absolutely. If $L&amp;gt;1$, then it diverges. The test is inconclusive when $L=1$.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+If $L&amp;lt;1$, choose $L&amp;lt;q&amp;lt;1$. Then $\abs{a_n}\le q^n$ for all sufficiently large $n$, giving absolute convergence by direct comparison. If $L&amp;gt;1$, choose $1&amp;lt;q&amp;lt;L$. Then $\abs{a_n}\ge q^n$ for all sufficiently large $n$, so the terms fail to tend to zero.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;For the $p$-series, the ratio $(1+1/n)^{-p}$ and the root $n^{-p/n}$ both tend to $1$ for every fixed $p$. Thus the same test value occurs for both convergent and divergent series.&lt;/p&gt;
+
+&lt;h2 id=&quot;alternating-series-and-conditional-convergence&quot;&gt;Alternating Series and Conditional Convergence&lt;/h2&gt;
+
+&lt;h3 id=&quot;alternating-series-test&quot;&gt;Alternating Series Test&lt;/h3&gt;
+
+&lt;p&gt;An &lt;strong&gt;alternating series&lt;/strong&gt; has the form $\sum_{n=1}^{\infty}(-1)^{n-1}b_n$ or its negative, where $b_n\ge0$. If $b_n$ is eventually nonincreasing and $b_n\to0$, then the series converges.&lt;/p&gt;
+
+&lt;details&gt;
+  &lt;summary&gt; Proof &lt;/summary&gt;
+
+  &lt;p&gt;For $\sum (-1)^{n-1}b_n$, assume the terms decrease from the start by discarding a finite prefix if necessary and changing the overall sign if needed. Set $S_0=0$. For $k\ge0$,&lt;/p&gt;
+
+  &lt;p&gt;\[
+S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0,
+\qquad
+S_{2k+3}-S_{2k+1}=-b_{2k+2}+b_{2k+3}\le0.
+\]&lt;/p&gt;
+
+  &lt;p&gt;Also $S_{2k+1}-S_{2k}=b_{2k+1}\ge0$. Thus the even partial sums increase and the odd partial sums decrease, with every even partial sum at most every odd partial sum. Both subsequences have limits. Since $b_{2k+1}\to0$, their limits coincide.&lt;/p&gt;
+
+&lt;/details&gt;
+
+&lt;h3 id=&quot;alternating-series-estimation-theorem&quot;&gt;Alternating Series Estimation Theorem&lt;/h3&gt;
+
+&lt;p&gt;Once the magnitudes are nonincreasing, the sum $S$ lies between adjacent partial sums $S_N$ and $S_{N+1}$. Hence the error has magnitude at most that of the first omitted term. For $a_n=(-1)^{n-1}b_n$,&lt;/p&gt;
+
+&lt;p&gt;\[
+0\le(-1)^N R_N\le b_{N+1}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Equivalently, the remainder is zero or has the same sign as $a_{N+1}$. Thus it suffices to take $b_{N+1}\le\varepsilon$ to make the error at most $\varepsilon$.&lt;/p&gt;
+
+&lt;h3 id=&quot;the-alternating-harmonic-series&quot;&gt;The Alternating Harmonic Series&lt;/h3&gt;
+
+&lt;p&gt;For the alternating $p$-series $\sum_{n=1}^{\infty}(-1)^{n-1}/n^p$, the alternating series test gives convergence for $p&amp;gt;0$, and the nth-term test gives divergence for $p\le0$. Taking absolute values gives the $p$-series, so convergence is absolute for $p&amp;gt;1$ and conditional for $0&amp;lt;p\le1$.&lt;/p&gt;
+
+&lt;p&gt;At $p=1$ we obtain the &lt;strong&gt;alternating harmonic series&lt;/strong&gt;. Its sum follows by integrating the finite geometric sum on $[0,1]$.&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=1}^{N}\frac{(-1)^{n-1}}{n}
+=\int_0^1\frac{1-(-x)^N}{1+x}\,\dd{x}
+=\ln2-(-1)^N\int_0^1\frac{x^N}{1+x}\,\dd{x}.
+\]&lt;/p&gt;
+
+&lt;p&gt;The last integral is at most $1/(N+1)$, so the sum is $\ln2$.&lt;/p&gt;
+
+&lt;h3 id=&quot;rearrangements&quot;&gt;Rearrangements&lt;/h3&gt;
+
+&lt;p&gt;A &lt;strong&gt;rearrangement&lt;/strong&gt; of $\sum_{n=1}^{\infty}a_n$ is a series $\sum_{n=1}^{\infty}a_{\pi(n)}$, where $\pi$ is a bijection of $\mathbb{N}$.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Rearrangement theorem for absolutely convergent series.&lt;/strong&gt; Every rearrangement of an absolutely convergent series converges absolutely to the same sum.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+Given $\varepsilon&amp;gt;0$, choose $m$ with $\sum_{n&amp;gt;m}\abs{a_n}&amp;lt;\varepsilon/2$. For sufficiently large $N$, the rearranged partial sum $T_N$ contains every one of $a_1,\dots,a_m$. Both $\abs{T_N-S_m}$ and $\abs{S-S_m}$ are then at most $\sum_{n&amp;gt;m}\abs{a_n}$, so $\abs{T_N-S}&amp;lt;\varepsilon$. The same argument applied to $\sum\abs{a_n}$ proves absolute convergence of the rearrangement.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;strong&gt;Riemann rearrangement theorem.&lt;/strong&gt; A conditionally convergent series can be rearranged to converge to any prescribed real number, to diverge to either infinity, or to oscillate.&lt;/p&gt;
+
+&lt;details&gt;
+  &lt;summary&gt; Proof &lt;/summary&gt;
+
+  &lt;p&gt;Set $a_n^+=\max(a_n,0)$ and $a_n^-=\max(-a_n,0)$. The partial sums of $\sum a_n^+$ and $\sum a_n^-$ both tend to $+\infty$, since&lt;/p&gt;
+
+  &lt;p&gt;\[
+\sum_{n=1}^{N}a_n^{\pm}
+=\frac{1}{2}\left(\sum_{n=1}^{N}\abs{a_n}\pm S_N\right).
+\]&lt;/p&gt;
+
+  &lt;p&gt;To obtain a sum $s\in\mathbb{R}$, take the unused positive terms in their original order until the partial sum exceeds $s$, then take the unused negative terms in their original order until it falls below $s$. Repeat. Every crossing is possible. After the first pair of blocks, each subsequent pair uses at least one term of each sign, so every nonzero term eventually appears. Insert the next zero term, if any, after each pair. The distance from $s$ at each crossing is at most the magnitude of the last term used, which tends to zero. Between crossings the partial sums are monotone, so they also tend to $s$.&lt;/p&gt;
+
+  &lt;p&gt;To obtain $+\infty$, at stage $k$ take at least one unused positive term and enough further positive terms to reach a partial sum greater than $k$, then take the next unused negative term. The partial sums at the ends of the stages tend to $+\infty$, since the negative terms tend to zero. Between these endpoints the positive terms increase the partial sum. Reversing signs gives $-\infty$. Alternately crossing $k$ and $-k$ at stage $k$, using positive and negative terms respectively, gives a divergent rearrangement with unbounded oscillation.&lt;/p&gt;
+
+&lt;/details&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Infinite Series</title><link href="http://localhost:4000/mathematics/infinite-series.html" rel="alternate" type="text/html" title="Infinite Series" /><published>2026-12-08T00:00:00+09:00</published><updated>2026-12-08T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/infinite-series</id><content type="html" xml:base="http://localhost:4000/mathematics/infinite-series.html">&lt;!--more--&gt;
+&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#infinite-series-and-partial-sums&quot; id=&quot;markdown-toc-infinite-series-and-partial-sums&quot;&gt;Infinite Series and Partial Sums&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#geometric-series&quot; id=&quot;markdown-toc-geometric-series&quot;&gt;Geometric Series&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#telescoping-series&quot; id=&quot;markdown-toc-telescoping-series&quot;&gt;Telescoping Series&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-nth-term-test-for-divergence&quot; id=&quot;markdown-toc-the-nth-term-test-for-divergence&quot;&gt;The nth-Term Test for Divergence&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#algebra-of-series&quot; id=&quot;markdown-toc-algebra-of-series&quot;&gt;Algebra of Series&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#absolute-and-conditional-convergence&quot; id=&quot;markdown-toc-absolute-and-conditional-convergence&quot;&gt;Absolute and Conditional Convergence&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;infinite-series-and-partial-sums&quot;&gt;Infinite Series and Partial Sums&lt;/h2&gt;
+
+&lt;p&gt;Let $(a_n)_{n\ge m}$ be a real sequence. The expression $\sum_{n=m}^{\infty}a_n$ is called an &lt;strong&gt;infinite series&lt;/strong&gt;, and the sequence&lt;/p&gt;
+
+&lt;p&gt;\[
+S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
+\]&lt;/p&gt;
+
+&lt;p&gt;is its sequence of &lt;strong&gt;partial sums&lt;/strong&gt;. The series &lt;strong&gt;converges&lt;/strong&gt; if $(S_N)$ has a finite limit $S$, in which case&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=m}^{\infty}a_n=\lim_{N\to\infty} S_N=S.
+\]&lt;/p&gt;
+
+&lt;p&gt;Otherwise, the series &lt;strong&gt;diverges&lt;/strong&gt;. If $a_n\ge0$ for all $n\ge m$, then $S_{N+1}-S_N=a_{N+1}\ge0$. By the &lt;a href=&quot;/mathematics/limit-of-the-sequence.html#monotone-sequence-theorem&quot;&gt;monotone sequence theorem&lt;/a&gt;, such a series converges exactly when its partial sums are bounded above.&lt;/p&gt;
+
+&lt;h2 id=&quot;geometric-series&quot;&gt;Geometric Series&lt;/h2&gt;
+
+&lt;p&gt;Let $a,r\in\mathbb{R}$. In the &lt;strong&gt;geometric series&lt;/strong&gt; $\sum_{n=0}^{\infty}ar^n$, each term after the first is obtained by multiplying the preceding term by $r$. Subtracting $rS_N$ from $S_N$ gives $(1-r)S_N=a-ar^{N+1}$. For $r\ne1$,&lt;/p&gt;
+
+&lt;p&gt;\[
+S_N=\sum_{n=0}^{N}ar^n=\frac{a(1-r^{N+1})}{1-r}.
+\]&lt;/p&gt;
+
+&lt;p&gt;For $r=1$, we have $S_N=(N+1)a$. If $\abs{r}&amp;lt;1$, then $r^{N+1}\to0$, hence&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r},
+\qquad
+\sum_{n=N+1}^{\infty}ar^n=\frac{ar^{N+1}}{1-r}.
+\]&lt;/p&gt;
+
+&lt;p&gt;If $a\ne0$ and $\abs{r}\ge1$, the terms do not tend to zero, so the series diverges by the &lt;a href=&quot;#the-nth-term-test-for-divergence&quot;&gt;test below&lt;/a&gt;. For $a=0$, every partial sum is zero.&lt;/p&gt;
+
+&lt;p&gt;For a repeating decimal $0.\overline{d_1\cdots d_k}$, let $B$ be the integer represented by its repeating block of $k$ digits. Then&lt;/p&gt;
+
+&lt;p&gt;\[
+0.\overline{d_1\cdots d_k}
+=\sum_{j=1}^{\infty}B\,10^{-kj}=\frac{B}{10^k-1}.
+\]&lt;/p&gt;
+
+&lt;h2 id=&quot;telescoping-series&quot;&gt;Telescoping Series&lt;/h2&gt;
+
+&lt;p&gt;A series &lt;strong&gt;telescopes&lt;/strong&gt; if its partial sums reduce by cancellation. In particular, if $a_n=b_n-b_{n+1}$, then&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=m}^{N}(b_n-b_{n+1})=b_m-b_{N+1}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Thus the series converges exactly when $b_n$ has a finite limit $B$, and its sum is $b_m-B$. For instance,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=1}^{N}\frac{1}{n(n+1)}
+=\sum_{n=1}^{N}\left(\frac{1}{n}-\frac{1}{n+1}\right)
+=1-\frac{1}{N+1}\longrightarrow 1.
+\]&lt;/p&gt;
+
+&lt;h2 id=&quot;the-nth-term-test-for-divergence&quot;&gt;The nth-Term Test for Divergence&lt;/h2&gt;
+
+&lt;p&gt;If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+Let $S=\lim_{n\to\infty}S_n$. Since $S_{n-1}\to S$ as well,&lt;/p&gt;
+
+&lt;p&gt;\[
+\lim_{n\to\infty}a_n
+=\lim_{n\to\infty}(S_n-S_{n-1})=S-S=0.
+\]&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;Equivalently, if $a_n$ fails to tend to $0$, then $\sum a_n$ diverges. The converse fails for the &lt;strong&gt;harmonic series&lt;/strong&gt; $\sum_{n=1}^{\infty}1/n$. For $j\ge0$, the block $2^j&amp;lt;n\le 2^{j+1}$ contains $2^j$ terms, each at least $2^{-j-1}$. Hence&lt;/p&gt;
+
+&lt;p&gt;\[
+S_{2^m}=1+\sum_{j=0}^{m-1}\sum_{n=2^j+1}^{2^{j+1}}\frac{1}{n}
+\ge 1+\frac{m}{2}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Therefore $S_N\to+\infty$ although $1/n\to0$.&lt;/p&gt;
+
+&lt;h2 id=&quot;algebra-of-series&quot;&gt;Algebra of Series&lt;/h2&gt;
+
+&lt;p&gt;If $\sum_{n=m}^{\infty}a_n=A$ and $\sum_{n=m}^{\infty}b_n=B$, then for $\alpha,\beta\in\mathbb{R}$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=m}^{\infty}(\alpha a_n+\beta b_n)=\alpha A+\beta B.
+\]&lt;/p&gt;
+
+&lt;p&gt;This follows by applying the limit laws to the finite partial sums. In particular, multiplying a divergent series by a nonzero scalar or adding a convergent series to a divergent series gives a divergent series. Otherwise, the inverse operation would give a convergent series.&lt;/p&gt;
+
+&lt;p&gt;Removing, adding, or changing finitely many terms preserves convergence, since beyond those terms the partial sums differ by a constant. For any $k&amp;gt;m$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=k}^{\infty}a_n
+=\sum_{n=m}^{\infty}a_n-\sum_{n=m}^{k-1}a_n
+\]&lt;/p&gt;
+
+&lt;p&gt;whenever the series converges. Changing the starting index while keeping the same ordered terms also preserves the sum. For every integer $h$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=m}^{\infty}a_n=\sum_{j=m+h}^{\infty}a_{j-h}
+\]&lt;/p&gt;
+
+&lt;p&gt;whenever either side converges.&lt;/p&gt;
+
+&lt;h2 id=&quot;absolute-and-conditional-convergence&quot;&gt;Absolute and Conditional Convergence&lt;/h2&gt;
+
+&lt;p&gt;A series $\sum a_n$ &lt;strong&gt;converges absolutely&lt;/strong&gt; if $\sum\abs{a_n}$ converges. It &lt;strong&gt;converges conditionally&lt;/strong&gt; if $\sum a_n$ converges and $\sum\abs{a_n}$ diverges.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Absolute convergence implies convergence.&lt;/strong&gt; To see this, write&lt;/p&gt;
+
+&lt;p&gt;\[
+a_n^+=\max(a_n,0),\qquad a_n^-=\max(-a_n,0),
+\qquad a_n=a_n^+-a_n^-,\qquad \abs{a_n}=a_n^++a_n^-.
+\]&lt;/p&gt;
+
+&lt;p&gt;The partial sums of $\sum a_n^+$ and $\sum a_n^-$ increase and are bounded above by the sum of $\sum\abs{a_n}$. Thus both series converge, and so does their difference $\sum a_n$.&lt;/p&gt;
+
+&lt;p&gt;The &lt;a href=&quot;/mathematics/convergence-tests-for-series.html#the-alternating-harmonic-series&quot;&gt;alternating harmonic series&lt;/a&gt; converges conditionally, since taking absolute values gives the harmonic series.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Limit of the Sequence</title><link href="http://localhost:4000/mathematics/limit-of-the-sequence.html" rel="alternate" type="text/html" title="Limit of the Sequence" /><published>2026-12-07T00:00:00+09:00</published><updated>2026-12-07T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/limit-of-the-sequence</id><content type="html" xml:base="http://localhost:4000/mathematics/limit-of-the-sequence.html">&lt;!--more--&gt;
 &lt;ul id=&quot;markdown-toc&quot;&gt;
   &lt;li&gt;&lt;a href=&quot;#sequences-and-their-limits&quot; id=&quot;markdown-toc-sequences-and-their-limits&quot;&gt;Sequences and Their Limits&lt;/a&gt;    &lt;ul&gt;
       &lt;li&gt;&lt;a href=&quot;#convergence-and-divergence&quot; id=&quot;markdown-toc-convergence-and-divergence&quot;&gt;Convergence and Divergence&lt;/a&gt;&lt;/li&gt;
@@ -420,1722 +766,1266 @@ s\ln x,\quad x^\alpha,\quad x\ln a,\quad x\ln x,\quad x^\beta,\quad e^x.
 &lt;p&gt;The second term tends to $\ln2$. The inverse cotangent, cosecant, hyperbolic cotangent, and hyperbolic cosecant are obtained for large positive $x$ by evaluating their respective inverse tangent, sine, hyperbolic tangent, and hyperbolic sine at $1/x$. Each of these four inverse functions vanishes at zero and has derivative $1$ there, giving the rate $1/x$.&lt;/p&gt;
 
 &lt;p&gt;For the periodic functions with poles, a comparison with a positive continuous scale on the full tail fails even when the poles themselves are excluded from the common domain. Near any sufficiently large pole the scale stays bounded, while the magnitude of the trigonometric function is unbounded.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Improper Integrals</title><link href="http://localhost:4000/mathematics/improper-integrals.html" rel="alternate" type="text/html" title="Improper Integrals" /><published>2026-12-05T00:00:00+09:00</published><updated>2026-12-05T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/improper-integrals</id><content type="html" xml:base="http://localhost:4000/mathematics/improper-integrals.html">&lt;!--more--&gt;
-* this unordered seed list will be replaced by the toc
-{:toc}
+&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#infinite-intervals&quot; id=&quot;markdown-toc-infinite-intervals&quot;&gt;Infinite Intervals&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#singularities-at-finite-points&quot; id=&quot;markdown-toc-singularities-at-finite-points&quot;&gt;Singularities at Finite Points&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#convergence-tests&quot; id=&quot;markdown-toc-convergence-tests&quot;&gt;Convergence Tests&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#power-integrals&quot; id=&quot;markdown-toc-power-integrals&quot;&gt;Power Integrals&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#direct-comparison-test&quot; id=&quot;markdown-toc-direct-comparison-test&quot;&gt;Direct Comparison Test&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#limit-comparison-test&quot; id=&quot;markdown-toc-limit-comparison-test&quot;&gt;Limit Comparison Test&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#absolute-and-conditional-convergence&quot; id=&quot;markdown-toc-absolute-and-conditional-convergence&quot;&gt;Absolute and Conditional Convergence&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 
-## Infinite Intervals
+&lt;h2 id=&quot;infinite-intervals&quot;&gt;Infinite Intervals&lt;/h2&gt;
 
-Let $f$ be Riemann integrable on every bounded subinterval of $[a,\infty)$. Define the **improper integral** by
+&lt;p&gt;Let $f$ be Riemann integrable on every bounded subinterval of $[a,\infty)$. Define the &lt;strong&gt;improper integral&lt;/strong&gt; by&lt;/p&gt;
 
-\\[
-\int\_a^\infty f(x)\dd{x}
-=\lim\_{R\to\infty}\int\_a^R f(x)\dd{x},
-\\]
+&lt;p&gt;\[
+\int_a^\infty f(x)\dd{x}
+=\lim_{R\to\infty}\int_a^R f(x)\dd{x},
+\]&lt;/p&gt;
 
-provided the limit exists and is finite. In this case the integral **converges**. Otherwise it **diverges**. For an interval unbounded to the left, use
+&lt;p&gt;provided the limit exists and is finite. In this case the integral &lt;strong&gt;converges&lt;/strong&gt;. Otherwise it &lt;strong&gt;diverges&lt;/strong&gt;. For an interval unbounded to the left, use&lt;/p&gt;
 
-\\[
-\int\_{-\infty}^b f(x)\dd{x}
-=\lim\_{L\to-\infty}\int\_L^b f(x)\dd{x}.
-\\]
+&lt;p&gt;\[
+\int_{-\infty}^b f(x)\dd{x}
+=\lim_{L\to-\infty}\int_L^b f(x)\dd{x}.
+\]&lt;/p&gt;
 
-If $f$ is Riemann integrable on every bounded interval of $\mathbb{R}$, choose any $c\in\mathbb{R}$ and define
+&lt;p&gt;If $f$ is Riemann integrable on every bounded interval of $\mathbb{R}$, choose any $c\in\mathbb{R}$ and define&lt;/p&gt;
 
-\\[
-\int\_{-\infty}^\infty f(x)\dd{x}
-=\int\_{-\infty}^c f(x)\dd{x}+\int\_c^\infty f(x)\dd{x}
-\\]
+&lt;p&gt;\[
+\int_{-\infty}^\infty f(x)\dd{x}
+=\int_{-\infty}^c f(x)\dd{x}+\int_c^\infty f(x)\dd{x}
+\]&lt;/p&gt;
 
-when both integrals on the right converge separately. Changing $c$ transfers a finite integral from one term to the other by additivity, so the sum is independent of $c$.
+&lt;p&gt;when both integrals on the right converge separately. Changing $c$ transfers a finite integral from one term to the other by additivity, so the sum is independent of $c$.&lt;/p&gt;
 
-## Singularities at Finite Points
+&lt;h2 id=&quot;singularities-at-finite-points&quot;&gt;Singularities at Finite Points&lt;/h2&gt;
 
-Suppose $f$ is Riemann integrable on every closed subinterval that avoids a singular endpoint. For a singularity at $a$ or $b$, respectively, define
+&lt;p&gt;Suppose $f$ is Riemann integrable on every closed subinterval that avoids a singular endpoint. For a singularity at $a$ or $b$, respectively, define&lt;/p&gt;
 
-\\[
-\int\_a^b f(x)\dd{x}
-=\lim\_{s\to a^+}\int\_s^b f(x)\dd{x},
-\\]
+&lt;p&gt;\[
+\int_a^b f(x)\dd{x}
+=\lim_{s\to a^+}\int_s^b f(x)\dd{x},
+\]&lt;/p&gt;
 
-\\[
-\int\_a^b f(x)\dd{x}
-=\lim\_{t\to b^-}\int\_a^t f(x)\dd{x}.
-\\]
+&lt;p&gt;\[
+\int_a^b f(x)\dd{x}
+=\lim_{t\to b^-}\int_a^t f(x)\dd{x}.
+\]&lt;/p&gt;
 
-Each formula assumes the other endpoint is regular. Convergence again means that the corresponding limit exists as a real number.
+&lt;p&gt;Each formula assumes the other endpoint is regular. Convergence again means that the corresponding limit exists as a real number.&lt;/p&gt;
 
-If $c\in(a,b)$ is a singular point, split the integral at $c$ and take the limits independently:
+&lt;p&gt;If $c\in(a,b)$ is a singular point, split the integral at $c$ and take the limits independently:&lt;/p&gt;
 
-\\[
-\int\_a^b f(x)\dd{x}
-=\lim\_{s\to c^-}\int\_a^s f(x)\dd{x}
-+\lim\_{t\to c^+}\int\_t^b f(x)\dd{x}.
-\\]
+&lt;p&gt;\[
+\int_a^b f(x)\dd{x}
+=\lim_{s\to c^-}\int_a^s f(x)\dd{x}
++\lim_{t\to c^+}\int_t^b f(x)\dd{x}.
+\]&lt;/p&gt;
 
-The integral converges when both limits are finite. With finitely many singularities or more than one improper endpoint, divide the interval into pieces with at most one improper endpoint each and require convergence on every piece.
+&lt;p&gt;The integral converges when both limits are finite. With finitely many singularities or more than one improper endpoint, divide the interval into pieces with at most one improper endpoint each and require convergence on every piece.&lt;/p&gt;
 
-## Convergence Tests
+&lt;h2 id=&quot;convergence-tests&quot;&gt;Convergence Tests&lt;/h2&gt;
 
-### Power Integrals
+&lt;h3 id=&quot;power-integrals&quot;&gt;Power Integrals&lt;/h3&gt;
 
-For $p\ne1$, the power rule gives
+&lt;p&gt;For $p\ne1$, the power rule gives&lt;/p&gt;
 
-\\[
-\int\_1^R x^{-p}\dd{x}=\frac{R^{1-p}-1}{1-p},
+&lt;p&gt;\[
+\int_1^R x^{-p}\dd{x}=\frac{R^{1-p}-1}{1-p},
 \qquad
-\int\_\varepsilon^1 x^{-p}\dd{x}=\frac{1-\varepsilon^{1-p}}{1-p}.
-\\]
+\int_\varepsilon^1 x^{-p}\dd{x}=\frac{1-\varepsilon^{1-p}}{1-p}.
+\]&lt;/p&gt;
 
-For $p=1$ the corresponding expressions are $\ln R$ and $-\ln\varepsilon$, both of which diverge at their improper endpoints. Thus
+&lt;p&gt;For $p=1$ the corresponding expressions are $\ln R$ and $-\ln\varepsilon$, both of which diverge at their improper endpoints. Thus&lt;/p&gt;
 
-\\[
-\int\_1^\infty x^{-p}\dd{x}=\frac{1}{p-1}\quad(p&gt;1),
+&lt;p&gt;\[
+\int_1^\infty x^{-p}\dd{x}=\frac{1}{p-1}\quad(p&amp;gt;1),
 \qquad
-\int\_0^1 x^{-p}\dd{x}=\frac{1}{1-p}\quad(p&lt;1).
-\\]
+\int_0^1 x^{-p}\dd{x}=\frac{1}{1-p}\quad(p&amp;lt;1).
+\]&lt;/p&gt;
 
-The inequalities $p&gt;1$ and $p&lt;1$ are necessary and sufficient for convergence of the respective integrals.
+&lt;p&gt;The inequalities $p&amp;gt;1$ and $p&amp;lt;1$ are necessary and sufficient for convergence of the respective integrals.&lt;/p&gt;
 
-### Direct Comparison Test
+&lt;h3 id=&quot;direct-comparison-test&quot;&gt;Direct Comparison Test&lt;/h3&gt;
 
-Let $f$ and $g$ be Riemann integrable on every bounded subinterval of $[a,\infty)$, and suppose $0\le f(x)\le g(x)$ for all $x\ge A$ with $A\ge a$.
+&lt;p&gt;Let $f$ and $g$ be Riemann integrable on every bounded subinterval of $[a,\infty)$, and suppose $0\le f(x)\le g(x)$ for all $x\ge A$ with $A\ge a$.&lt;/p&gt;
 
-* If $\int\_a^\infty g(x)\dd{x}$ converges, then $\int\_a^\infty f(x)\dd{x}$ converges.
-* If $\int\_a^\infty f(x)\dd{x}$ diverges, then $\int\_a^\infty g(x)\dd{x}$ diverges.
+&lt;ul&gt;
+  &lt;li&gt;If $\int_a^\infty g(x)\dd{x}$ converges, then $\int_a^\infty f(x)\dd{x}$ converges.&lt;/li&gt;
+  &lt;li&gt;If $\int_a^\infty f(x)\dd{x}$ diverges, then $\int_a^\infty g(x)\dd{x}$ diverges.&lt;/li&gt;
+&lt;/ul&gt;
 
-_Proof._
-The integral over $[a,A]$ is finite. For $R&gt;A$,
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+The integral over $[a,A]$ is finite. For $R&amp;gt;A$,&lt;/p&gt;
 
-\\[
-0\le\int\_A^R f(x)\dd{x}\le\int\_A^R g(x)\dd{x}.
-\\]
+&lt;p&gt;\[
+0\le\int_A^R f(x)\dd{x}\le\int_A^R g(x)\dd{x}.
+\]&lt;/p&gt;
 
-If the integral of $g$ converges, the integrals of $f$ over $[A,R]$ are bounded above and nondecreasing in $R$, so they have a finite limit. The divergence statement is the contrapositive. For a finite improper endpoint, the same argument applies to truncations approaching that endpoint.
+&lt;p&gt;If the integral of $g$ converges, the integrals of $f$ over $[A,R]$ are bounded above and nondecreasing in $R$, so they have a finite limit. The divergence statement is the contrapositive. For a finite improper endpoint, the same argument applies to truncations approaching that endpoint.&lt;/p&gt;
 
-### Limit Comparison Test
+&lt;h3 id=&quot;limit-comparison-test&quot;&gt;Limit Comparison Test&lt;/h3&gt;
 
-Suppose $f$ and $g$ are nonnegative near the improper endpoint, with $g&gt;0$ there. At $+\infty$, if
+&lt;p&gt;Suppose $f$ and $g$ are nonnegative near the improper endpoint, with $g&amp;gt;0$ there. At $+\infty$, if&lt;/p&gt;
 
-\\[
-\lim\_{x\to\infty}\frac{f(x)}{g(x)}=L,\qquad 0&lt;L&lt;\infty,
-\\]
+&lt;p&gt;\[
+\lim_{x\to\infty}\frac{f(x)}{g(x)}=L,\qquad 0&amp;lt;L&amp;lt;\infty,
+\]&lt;/p&gt;
 
-then their improper integrals converge or diverge together.
+&lt;p&gt;then their improper integrals converge or diverge together.&lt;/p&gt;
 
-_Proof._
-For all sufficiently large $x$,
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+For all sufficiently large $x$,&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \frac{L}{2}g(x)\le f(x)\le\frac{3L}{2}g(x),
-\\]
+\]&lt;/p&gt;
 
-so direct comparison applies in both directions. The same proof works with a one-sided limit at a finite singularity. When $L=0$, convergence of the integral of $g$ implies convergence of that of $f$. When $L=+\infty$, divergence of the integral of $g$ implies divergence of that of $f$. In these two cases use $f\le g$ or $f\ge g$, respectively, sufficiently close to the endpoint.
+&lt;p&gt;so direct comparison applies in both directions. The same proof works with a one-sided limit at a finite singularity. When $L=0$, convergence of the integral of $g$ implies convergence of that of $f$. When $L=+\infty$, divergence of the integral of $g$ implies divergence of that of $f$. In these two cases use $f\le g$ or $f\ge g$, respectively, sufficiently close to the endpoint.&lt;/p&gt;
 
-### Absolute and Conditional Convergence
+&lt;h3 id=&quot;absolute-and-conditional-convergence&quot;&gt;Absolute and Conditional Convergence&lt;/h3&gt;
 
-An improper integral of $f$ **converges absolutely** if the corresponding integral of $\abs{f}$ converges. Both $f\_+=\max(f,0)$ and $f\_-=\max(-f,0)$ are bounded above by $\abs{f}$. By direct comparison their integrals converge, and hence so does the integral of $f=f\_+-f\_-$.
+&lt;p&gt;An improper integral of $f$ &lt;strong&gt;converges absolutely&lt;/strong&gt; if the corresponding integral of $\abs{f}$ converges. Both $f_+=\max(f,0)$ and $f_-=\max(-f,0)$ are bounded above by $\abs{f}$. By direct comparison their integrals converge, and hence so does the integral of $f=f_+-f_-$.&lt;/p&gt;
 
-An integral **converges conditionally** if it converges and the integral of $\abs{f}$ diverges. To see how this occurs, take $q(x)=\sin x$ or $q(x)=\cos(2x)$, and let $Q$ be a bounded antiderivative of $q$. By [integration by parts](/mathematics/integration-by-substitution.html#integration-by-parts),
+&lt;p&gt;An integral &lt;strong&gt;converges conditionally&lt;/strong&gt; if it converges and the integral of $\abs{f}$ diverges. To see how this occurs, take $q(x)=\sin x$ or $q(x)=\cos(2x)$, and let $Q$ be a bounded antiderivative of $q$. By &lt;a href=&quot;/mathematics/integration-by-substitution.html#integration-by-parts&quot;&gt;integration by parts&lt;/a&gt;,&lt;/p&gt;
 
-\\[
-\int\_1^R\frac{q(x)}{x}\dd{x}
-=\left[\frac{Q(x)}{x}\right]\_1^R+\int\_1^R\frac{Q(x)}{x^2}\dd{x}.
-\\]
+&lt;p&gt;\[
+\int_1^R\frac{q(x)}{x}\dd{x}
+=\left[\frac{Q(x)}{x}\right]_1^R+\int_1^R\frac{Q(x)}{x^2}\dd{x}.
+\]&lt;/p&gt;
 
-The boundary term has a limit, and the last integral converges absolutely by comparison with a constant multiple of $x^{-2}$. Thus both choices of $q$ give convergent integrals. On the other hand, since $\abs{\sin x}\ge\sin^2 x$,
+&lt;p&gt;The boundary term has a limit, and the last integral converges absolutely by comparison with a constant multiple of $x^{-2}$. Thus both choices of $q$ give convergent integrals. On the other hand, since $\abs{\sin x}\ge\sin^2 x$,&lt;/p&gt;
 
-\\[
-\int\_1^R\frac{\abs{\sin x}}{x}\dd{x}
-\ge \frac12\ln R-\frac12\int\_1^R\frac{\cos(2x)}{x}\dd{x}.
-\\]
+&lt;p&gt;\[
+\int_1^R\frac{\abs{\sin x}}{x}\dd{x}
+\ge \frac12\ln R-\frac12\int_1^R\frac{\cos(2x)}{x}\dd{x}.
+\]&lt;/p&gt;
 
-The right-hand side tends to $+\infty$. Therefore $\int\_1^\infty(\sin x)/x\dd{x}$ converges conditionally.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions</title><link href="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" rel="alternate" type="text/html" title="Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions" /><published>2026-12-04T00:00:00+09:00</published><updated>2026-12-04T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions</id><content type="html" xml:base="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html">* this unordered seed list will be replaced by the toc
-{:toc}
+&lt;p&gt;The right-hand side tends to $+\infty$. Therefore $\int_1^\infty(\sin x)/x\dd{x}$ converges conditionally.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions</title><link href="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" rel="alternate" type="text/html" title="Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions" /><published>2026-12-04T00:00:00+09:00</published><updated>2026-12-04T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions</id><content type="html" xml:base="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#trigonometric-functions&quot; id=&quot;markdown-toc-trigonometric-functions&quot;&gt;Trigonometric Functions&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#inverse-trigonometric-functions&quot; id=&quot;markdown-toc-inverse-trigonometric-functions&quot;&gt;Inverse Trigonometric Functions&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#branches-and-derivatives&quot; id=&quot;markdown-toc-branches-and-derivatives&quot;&gt;Branches and Derivatives&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#integrating-inverse-trigonometric-functions&quot; id=&quot;markdown-toc-integrating-inverse-trigonometric-functions&quot;&gt;Integrating Inverse Trigonometric Functions&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#antiderivatives-given-by-inverse-trigonometric-functions&quot; id=&quot;markdown-toc-antiderivatives-given-by-inverse-trigonometric-functions&quot;&gt;Antiderivatives Given by Inverse Trigonometric Functions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#hyperbolic-functions&quot; id=&quot;markdown-toc-hyperbolic-functions&quot;&gt;Hyperbolic Functions&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#definitions-and-identities&quot; id=&quot;markdown-toc-definitions-and-identities&quot;&gt;Definitions and Identities&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#derivatives-and-antiderivatives&quot; id=&quot;markdown-toc-derivatives-and-antiderivatives&quot;&gt;Derivatives and Antiderivatives&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#inverse-hyperbolic-functions&quot; id=&quot;markdown-toc-inverse-hyperbolic-functions&quot;&gt;Inverse Hyperbolic Functions&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#logarithmic-forms-and-derivatives&quot; id=&quot;markdown-toc-logarithmic-forms-and-derivatives&quot;&gt;Logarithmic Forms and Derivatives&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#integrating-inverse-hyperbolic-functions&quot; id=&quot;markdown-toc-integrating-inverse-hyperbolic-functions&quot;&gt;Integrating Inverse Hyperbolic Functions&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#antiderivatives-given-by-inverse-hyperbolic-functions&quot; id=&quot;markdown-toc-antiderivatives-given-by-inverse-hyperbolic-functions&quot;&gt;Antiderivatives Given by Inverse Hyperbolic Functions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 
-## Trigonometric Functions
+&lt;h2 id=&quot;trigonometric-functions&quot;&gt;Trigonometric Functions&lt;/h2&gt;
 
-Each derivative is taken in the interior of the function&apos;s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand&apos;s domain.
+&lt;p&gt;Each derivative is taken in the interior of the function’s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand’s domain.&lt;/p&gt;
 
 &lt;!--more--&gt;
 
-| $F(x)$ | $F^\prime(x)$ | $\dps\int F(x)\dd{x}$ |
-|:--:|:--:|:--:|
-| $\sin x$ | $\cos x$ | $-\cos x+C$ |
-| $\cos x$ | $-\sin x$ | $\sin x+C$ |
-| $\tan x$ | $\sec^2 x$ | $-\ln\abs{\cos x}+C$ |
-| $\cot x$ | $-\csc^2 x$ | $\ln\abs{\sin x}+C$ |
-| $\sec x$ | $\sec x\tan x$ | $\ln\abs{\sec x+\tan x}+C$ |
-| $\csc x$ | $-\csc x\cot x$ | $\ln\abs{\csc x-\cot x}+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F^\prime(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$\dps\int F(x)\dd{x}$&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sin x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cos x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\cos x+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cos x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\sin x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sin x+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tan x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sec^2 x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\ln\abs{\cos x}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cot x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\csc^2 x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\abs{\sin x}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sec x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sec x\tan x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\abs{\sec x+\tan x}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\csc x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\csc x\cot x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\abs{\csc x-\cot x}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-The last four antiderivatives follow from the [logarithmic derivative](/mathematics/logarithmic-and-exponential-functions.html#differentiation-and-integration).
+&lt;p&gt;The last four antiderivatives follow from the &lt;a href=&quot;/mathematics/logarithmic-and-exponential-functions.html#differentiation-and-integration&quot;&gt;logarithmic derivative&lt;/a&gt;.&lt;/p&gt;
 
-## Inverse Trigonometric Functions
+&lt;h2 id=&quot;inverse-trigonometric-functions&quot;&gt;Inverse Trigonometric Functions&lt;/h2&gt;
 
-To define the inverses, restrict each trigonometric function to a one-to-one branch.
+&lt;p&gt;To define the inverses, restrict each trigonometric function to a one-to-one branch.&lt;/p&gt;
 
-### Branches and Derivatives
+&lt;h3 id=&quot;branches-and-derivatives&quot;&gt;Branches and Derivatives&lt;/h3&gt;
 
-The range in the table is the chosen branch of the original function. Each derivative is taken in the interior of the inverse domain.
+&lt;p&gt;The range in the table is the chosen branch of the original function. Each derivative is taken in the interior of the inverse domain.&lt;/p&gt;
 
-| Inverse $F(x)$ | Domain | Range | $F^\prime(x)$ |
-|:--:|:--:|:--:|:--:|
-| $\sin^{-1}x$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ | $\dfrac{1}{\sqrt{1-x^2}}$ |
-| $\cos^{-1}x$ | $[-1,1]$ | $[0,\pi]$ | $-\dfrac{1}{\sqrt{1-x^2}}$ |
-| $\tan^{-1}x$ | $\mathbb{R}$ | $(-\pi/2,\pi/2)$ | $\dfrac{1}{1+x^2}$ |
-| $\cot^{-1}x$ | $\mathbb{R}$ | $(0,\pi)$ | $-\dfrac{1}{1+x^2}$ |
-| $\sec^{-1}x$ | $\abs{x}\ge1$ | $[0,\pi/2)\cup(\pi/2,\pi]$ | $\dfrac{1}{\abs{x}\sqrt{x^2-1}}$ |
-| $\csc^{-1}x$ | $\abs{x}\ge1$ | $[-\pi/2,0)\cup(0,\pi/2]$ | $-\dfrac{1}{\abs{x}\sqrt{x^2-1}}$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Inverse $F(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Domain&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Range&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F^\prime(x)$&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sin^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[-1,1]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[-\pi/2,\pi/2]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{1-x^2}}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cos^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[-1,1]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[0,\pi]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac{1}{\sqrt{1-x^2}}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tan^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\mathbb{R}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$(-\pi/2,\pi/2)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{1+x^2}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cot^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\mathbb{R}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$(0,\pi)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac{1}{1+x^2}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sec^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}\ge1$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[0,\pi/2)\cup(\pi/2,\pi]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\abs{x}\sqrt{x^2-1}}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\csc^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}\ge1$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[-\pi/2,0)\cup(0,\pi/2]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac{1}{\abs{x}\sqrt{x^2-1}}$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-Apply the [derivative rule for inverse functions](/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions) on the interior of each branch. For $y=\sin^{-1}x$, we have $\sin y=x$ and $\cos y&gt;0$ there, so
+&lt;p&gt;Apply the &lt;a href=&quot;/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions&quot;&gt;derivative rule for inverse functions&lt;/a&gt; on the interior of each branch. For $y=\sin^{-1}x$, we have $\sin y=x$ and $\cos y&amp;gt;0$ there, so&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{y}{x}=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}.
-\\]
+\]&lt;/p&gt;
 
-For $y=\sec^{-1}x$, the chosen branch gives $\sec y$ and $\tan y$ the same sign wherever $\abs{x}&gt;1$. Thus $\sec y\tan y=\abs{x}\sqrt{x^2-1}$, which accounts for the absolute value in the derivative.
+&lt;p&gt;For $y=\sec^{-1}x$, the chosen branch gives $\sec y$ and $\tan y$ the same sign wherever $\abs{x}&amp;gt;1$. Thus $\sec y\tan y=\abs{x}\sqrt{x^2-1}$, which accounts for the absolute value in the derivative.&lt;/p&gt;
 
-### Integrating Inverse Trigonometric Functions
+&lt;h3 id=&quot;integrating-inverse-trigonometric-functions&quot;&gt;Integrating Inverse Trigonometric Functions&lt;/h3&gt;
 
-By [integration by parts](/mathematics/integration-by-substitution.html#integration-by-parts), taking $u=F(x)$ and $\d v=\d x$ gives
+&lt;p&gt;By &lt;a href=&quot;/mathematics/integration-by-substitution.html#integration-by-parts&quot;&gt;integration by parts&lt;/a&gt;, taking $u=F(x)$ and $\d v=\d x$ gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \int F(x)\dd{x}=xF(x)-\int xF^\prime(x)\dd{x}.
-\\]
+\]&lt;/p&gt;
 
-For $F(x)=\sin^{-1}x$, the remaining integral is $\int x/\sqrt{1-x^2}\dd{x}=-\sqrt{1-x^2}+C$. For the inverse secant and cosecant, the relevant identity is
+&lt;p&gt;For $F(x)=\sin^{-1}x$, the remaining integral is $\int x/\sqrt{1-x^2}\dd{x}=-\sqrt{1-x^2}+C$. For the inverse secant and cosecant, the relevant identity is&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)
 =\frac{x}{\abs{x}\sqrt{x^2-1}}
-\qquad(\abs{x}&gt;1).
-\\]
+\qquad(\abs{x}&amp;gt;1).
+\]&lt;/p&gt;
 
-| $F(x)$ | $\dps\int F(x)\dd{x}$ |
-|:--:|:--:|
-| $\sin^{-1}x$ | $x\sin^{-1}x+\sqrt{1-x^2}+C$ |
-| $\cos^{-1}x$ | $x\cos^{-1}x-\sqrt{1-x^2}+C$ |
-| $\tan^{-1}x$ | $x\tan^{-1}x-\dfrac12\ln(1+x^2)+C$ |
-| $\cot^{-1}x$ | $x\cot^{-1}x+\dfrac12\ln(1+x^2)+C$ |
-| $\sec^{-1}x$ | $x\sec^{-1}x-\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)+C$ |
-| $\csc^{-1}x$ | $x\csc^{-1}x+\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$\dps\int F(x)\dd{x}$&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sin^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\sin^{-1}x+\sqrt{1-x^2}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cos^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\cos^{-1}x-\sqrt{1-x^2}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tan^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\tan^{-1}x-\dfrac12\ln(1+x^2)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cot^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\cot^{-1}x+\dfrac12\ln(1+x^2)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sec^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\sec^{-1}x-\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\csc^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\csc^{-1}x+\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-### Antiderivatives Given by Inverse Trigonometric Functions
+&lt;h3 id=&quot;antiderivatives-given-by-inverse-trigonometric-functions&quot;&gt;Antiderivatives Given by Inverse Trigonometric Functions&lt;/h3&gt;
 
-Reversing the derivative formulas gives $\int F^\prime(x)\dd{x}=F(x)+C$. With $a&gt;0$, substitution gives the following scaled forms. Either entry in the last column is an antiderivative of the same integrand.
+&lt;p&gt;Reversing the derivative formulas gives $\int F^\prime(x)\dd{x}=F(x)+C$. With $a&amp;gt;0$, substitution gives the following scaled forms. Either entry in the last column is an antiderivative of the same integrand.&lt;/p&gt;
 
-| Integrand | Interval condition | Antiderivatives |
-|:--:|:--:|:--:|
-| $\dfrac{1}{\sqrt{a^2-x^2}}$ | $\abs{x}&lt;a$ | $\sin^{-1}(x/a)+C$ or $-\cos^{-1}(x/a)+C$ |
-| $\dfrac{1}{a^2+x^2}$ | $x\in\mathbb R$ | $\dfrac1a\tan^{-1}(x/a)+C$ or $-\dfrac1a\cot^{-1}(x/a)+C$ |
-| $\dfrac{1}{\abs{x}\sqrt{x^2-a^2}}$ | $\abs{x}&gt;a$ | $\dfrac1a\sec^{-1}(x/a)+C$ or $-\dfrac1a\csc^{-1}(x/a)+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Integrand&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Interval condition&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Antiderivatives&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{a^2-x^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}&amp;lt;a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sin^{-1}(x/a)+C$ or $-\cos^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{a^2+x^2}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\in\mathbb R$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac1a\tan^{-1}(x/a)+C$ or $-\dfrac1a\cot^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\abs{x}\sqrt{x^2-a^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}&amp;gt;a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac1a\sec^{-1}(x/a)+C$ or $-\dfrac1a\csc^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-If the last integrand has $x$ in place of $\abs{x}$, an antiderivative is $\sec^{-1}(\abs{x}/a)/a+C$.
+&lt;p&gt;If the last integrand has $x$ in place of $\abs{x}$, an antiderivative is $\sec^{-1}(\abs{x}/a)/a+C$.&lt;/p&gt;
 
-## Hyperbolic Functions
+&lt;h2 id=&quot;hyperbolic-functions&quot;&gt;Hyperbolic Functions&lt;/h2&gt;
 
-### Definitions and Identities
+&lt;h3 id=&quot;definitions-and-identities&quot;&gt;Definitions and Identities&lt;/h3&gt;
 
-Define the **hyperbolic sine** and **hyperbolic cosine** by
+&lt;p&gt;Define the &lt;strong&gt;hyperbolic sine&lt;/strong&gt; and &lt;strong&gt;hyperbolic cosine&lt;/strong&gt; by&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \sinh x=\frac{e^x-e^{-x}}{2},\qquad
 \cosh x=\frac{e^x+e^{-x}}{2}.
-\\]
+\]&lt;/p&gt;
 
-The other hyperbolic functions are given by
+&lt;p&gt;The other hyperbolic functions are given by&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \tanh x=\frac{\sinh x}{\cosh x},\qquad
 \sech x=\frac{1}{\cosh x},
-\\]
+\]&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \coth x=\frac{\cosh x}{\sinh x},\qquad
 \csch x=\frac{1}{\sinh x}\qquad(x\ne0).
-\\]
+\]&lt;/p&gt;
 
-From the exponential definitions,
+&lt;p&gt;From the exponential definitions,&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \cosh^2 x-\sinh^2 x=1,\qquad
 1-\tanh^2 x=\sech^2 x.
-\\]
+\]&lt;/p&gt;
 
-In particular, $(\cosh t,\sinh t)$ parametrizes the right branch of the unit hyperbola. The exponential law also gives
+&lt;p&gt;In particular, $(\cosh t,\sinh t)$ parametrizes the right branch of the unit hyperbola. The exponential law also gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \sinh(x+y)=\sinh x\cosh y+\cosh x\sinh y,
-\\]
+\]&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \cosh(x+y)=\cosh x\cosh y+\sinh x\sinh y.
-\\]
+\]&lt;/p&gt;
 
-### Derivatives and Antiderivatives
+&lt;h3 id=&quot;derivatives-and-antiderivatives&quot;&gt;Derivatives and Antiderivatives&lt;/h3&gt;
 
-Differentiating the exponential definitions gives $(\sinh x)^\prime=\cosh x$ and $(\cosh x)^\prime=\sinh x$. The quotient and reciprocal rules give the remaining derivatives.
+&lt;p&gt;Differentiating the exponential definitions gives $(\sinh x)^\prime=\cosh x$ and $(\cosh x)^\prime=\sinh x$. The quotient and reciprocal rules give the remaining derivatives.&lt;/p&gt;
 
-| $F(x)$ | $F^\prime(x)$ | $\displaystyle\int F(x)\dd{x}$ |
-|:--:|:--:|:--:|
-| $\sinh x$ | $\cosh x$ | $\cosh x+C$ |
-| $\cosh x$ | $\sinh x$ | $\sinh x+C$ |
-| $\tanh x$ | $\sech^2 x$ | $\ln(\cosh x)+C$ |
-| $\coth x$ | $-\csch^2 x$ | $\ln\abs{\sinh x}+C$ |
-| $\sech x$ | $-\sech x\tanh x$ | $\tan^{-1}(\sinh x)+C$ |
-| $\csch x$ | $-\csch x\coth x$ | $\ln\abs{\tanh(x/2)}+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F^\prime(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$\displaystyle\int F(x)\dd{x}$&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cosh x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cosh x+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cosh x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh x+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tanh x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sech^2 x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln(\cosh x)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\coth x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\csch^2 x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\abs{\sinh x}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sech x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\sech x\tanh x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tan^{-1}(\sinh x)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\csch x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\csch x\coth x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\abs{\tanh(x/2)}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-The antiderivatives hold on each interval where the integrand is defined. For the last two, use $1+\sinh^2 x=\cosh^2 x$ and $\tanh(x/2)=\coth x-\csch x$ for $x\ne0$, respectively.
+&lt;p&gt;The antiderivatives hold on each interval where the integrand is defined. For the last two, use $1+\sinh^2 x=\cosh^2 x$ and $\tanh(x/2)=\coth x-\csch x$ for $x\ne0$, respectively.&lt;/p&gt;
 
-## Inverse Hyperbolic Functions
+&lt;h2 id=&quot;inverse-hyperbolic-functions&quot;&gt;Inverse Hyperbolic Functions&lt;/h2&gt;
 
-### Logarithmic Forms and Derivatives
+&lt;h3 id=&quot;logarithmic-forms-and-derivatives&quot;&gt;Logarithmic Forms and Derivatives&lt;/h3&gt;
 
-Restrict $\cosh$ and $\sech$ to $[0,\infty)$ before taking their inverses. The other four functions are one-to-one on their full domains. For each inverse $y=F(x)$, solving for $e^y$ gives the logarithmic form in the table. The derivatives hold in the interior of each inverse domain.
+&lt;p&gt;Restrict $\cosh$ and $\sech$ to $[0,\infty)$ before taking their inverses. The other four functions are one-to-one on their full domains. For each inverse $y=F(x)$, solving for $e^y$ gives the logarithmic form in the table. The derivatives hold in the interior of each inverse domain.&lt;/p&gt;
 
-| Inverse $F(x)$ | Domain | Logarithmic form | $F^\prime(x)$ |
-|:--:|:--:|:--:|:--:|
-| $\sinh^{-1}x$ | $\mathbb{R}$ | $\ln(x+\sqrt{x^2+1})$ | $\dfrac{1}{\sqrt{1+x^2}}$ |
-| $\cosh^{-1}x$ | $[1,\infty)$ | $\ln(x+\sqrt{x^2-1})$ | $\dfrac{1}{\sqrt{x^2-1}}$ |
-| $\tanh^{-1}x$ | $(-1,1)$ | $\dfrac12\ln\left(\dfrac{1+x}{1-x}\right)$ | $\dfrac{1}{1-x^2}$ |
-| $\coth^{-1}x$ | $\abs{x}&gt;1$ | $\dfrac12\ln\left(\dfrac{x+1}{x-1}\right)$ | $\dfrac{1}{1-x^2}$ |
-| $\sech^{-1}x$ | $(0,1]$ | $\ln\left(\dfrac{1+\sqrt{1-x^2}}{x}\right)$ | $-\dfrac{1}{x\sqrt{1-x^2}}$ |
-| $\csch^{-1}x$ | $x\ne0$ | $\ln\left(\dfrac1x+\sqrt{1+x^{-2}}\right)$ | $-\dfrac{1}{\abs{x}\sqrt{1+x^2}}$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Inverse $F(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Domain&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Logarithmic form&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F^\prime(x)$&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\mathbb{R}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln(x+\sqrt{x^2+1})$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{1+x^2}}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cosh^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$[1,\infty)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln(x+\sqrt{x^2-1})$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{x^2-1}}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tanh^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$(-1,1)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac12\ln\left(\dfrac{1+x}{1-x}\right)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{1-x^2}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\coth^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}&amp;gt;1$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac12\ln\left(\dfrac{x+1}{x-1}\right)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{1-x^2}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sech^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$(0,1]$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\left(\dfrac{1+\sqrt{1-x^2}}{x}\right)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac{1}{x\sqrt{1-x^2}}$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\csch^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\ne0$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\left(\dfrac1x+\sqrt{1+x^{-2}}\right)$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac{1}{\abs{x}\sqrt{1+x^2}}$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-For $y=\sinh^{-1}x$, the equation $e^{2y}-2xe^y-1=0$ gives $e^y=x+\sqrt{x^2+1}$, the positive root. The inverse derivative is $1/\cosh y=1/\sqrt{1+x^2}$. For $\cosh^{-1}$, the nonnegative branch requires $e^y\ge1$. The reciprocal functions can be inverted by first replacing the argument with $1/x$.
+&lt;p&gt;For $y=\sinh^{-1}x$, the equation $e^{2y}-2xe^y-1=0$ gives $e^y=x+\sqrt{x^2+1}$, the positive root. The inverse derivative is $1/\cosh y=1/\sqrt{1+x^2}$. For $\cosh^{-1}$, the nonnegative branch requires $e^y\ge1$. The reciprocal functions can be inverted by first replacing the argument with $1/x$.&lt;/p&gt;
 
-### Integrating Inverse Hyperbolic Functions
+&lt;h3 id=&quot;integrating-inverse-hyperbolic-functions&quot;&gt;Integrating Inverse Hyperbolic Functions&lt;/h3&gt;
 
-Use the same integration by parts formula. In particular, for $F(x)=\csch^{-1}x$,
+&lt;p&gt;Use the same integration by parts formula. In particular, for $F(x)=\csch^{-1}x$,&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 xF^\prime(x)=-\frac{x}{\abs{x}\sqrt{1+x^2}}
 =-\odv{}{x}\sinh^{-1}(\abs{x})
 \qquad(x\ne0).
-\\]
+\]&lt;/p&gt;
 
-| $F(x)$ | $\dps\int F(x)\dd{x}$ |
-|:--:|:--:|
-| $\sinh^{-1}x$ | $x\sinh^{-1}x-\sqrt{1+x^2}+C$ |
-| $\cosh^{-1}x$ | $x\cosh^{-1}x-\sqrt{x^2-1}+C$ |
-| $\tanh^{-1}x$ | $x\tanh^{-1}x+\dfrac12\ln(1-x^2)+C$ |
-| $\coth^{-1}x$ | $x\coth^{-1}x+\dfrac12\ln(x^2-1)+C$ |
-| $\sech^{-1}x$ | $x\sech^{-1}x+\sin^{-1}x+C$ |
-| $\csch^{-1}x$ | $x\csch^{-1}x+\sinh^{-1}(\abs{x})+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$F(x)$&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;$\dps\int F(x)\dd{x}$&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\sinh^{-1}x-\sqrt{1+x^2}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cosh^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\cosh^{-1}x-\sqrt{x^2-1}+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\tanh^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\tanh^{-1}x+\dfrac12\ln(1-x^2)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\coth^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\coth^{-1}x+\dfrac12\ln(x^2-1)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sech^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\sech^{-1}x+\sin^{-1}x+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\csch^{-1}x$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\csch^{-1}x+\sinh^{-1}(\abs{x})+C$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-### Antiderivatives Given by Inverse Hyperbolic Functions
+&lt;h3 id=&quot;antiderivatives-given-by-inverse-hyperbolic-functions&quot;&gt;Antiderivatives Given by Inverse Hyperbolic Functions&lt;/h3&gt;
 
-For $a&gt;0$, reversing the derivative formulas and using substitution gives
+&lt;p&gt;For $a&amp;gt;0$, reversing the derivative formulas and using substitution gives&lt;/p&gt;
 
-| Integrand | Interval condition | Antiderivative |
-|:--:|:--:|:--:|
-| $\dfrac{1}{\sqrt{x^2+a^2}}$ | $x\in\mathbb R$ | $\sinh^{-1}(x/a)+C$ |
-| $\dfrac{1}{\sqrt{x^2-a^2}}$ | $x&gt;a$ | $\cosh^{-1}(x/a)+C$ |
-| $\dfrac{1}{\sqrt{x^2-a^2}}$ | $x&lt;-a$ | $-\cosh^{-1}(-x/a)+C$ |
-| $\dfrac{1}{a^2-x^2}$ | $\abs{x}&lt;a$ | $\dfrac1a\tanh^{-1}(x/a)+C$ |
-| $\dfrac{1}{a^2-x^2}$ | $\abs{x}&gt;a$ | $\dfrac1a\coth^{-1}(x/a)+C$ |
-| $\dfrac{1}{x\sqrt{a^2-x^2}}$ | $0&lt;x&lt;a$ | $-\dfrac1a\sech^{-1}(x/a)+C$ |
-| $\dfrac{1}{\abs{x}\sqrt{x^2+a^2}}$ | $x\ne0$ | $-\dfrac1a\csch^{-1}(x/a)+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Integrand&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Interval condition&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Antiderivative&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{x^2+a^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\in\mathbb R$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{x^2-a^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x&amp;gt;a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\cosh^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\sqrt{x^2-a^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x&amp;lt;-a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\cosh^{-1}(-x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{a^2-x^2}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}&amp;lt;a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac1a\tanh^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{a^2-x^2}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{x}&amp;gt;a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac1a\coth^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{x\sqrt{a^2-x^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$0&amp;lt;x&amp;lt;a$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac1a\sech^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{1}{\abs{x}\sqrt{x^2+a^2}}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$x\ne0$&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;$-\dfrac1a\csch^{-1}(x/a)+C$&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
 
-On both intervals $\abs{x}&gt;a$, the antiderivative of $1/\sqrt{x^2-a^2}$ can also be written as $\ln\abs{x+\sqrt{x^2-a^2}}+C$.
-For $x\ne\pm a$, the two formulas for $1/(a^2-x^2)$ reduce to $\dfrac{1}{2a}\ln\abs{\dfrac{a+x}{a-x}}+C$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Trigonometric Functions Trigonometric Functions Each derivative is taken in the interior of the function’s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand’s domain.</summary></entry><entry><title type="html">Logarithmic and Exponential Functions</title><link href="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html" rel="alternate" type="text/html" title="Logarithmic and Exponential Functions" /><published>2026-12-03T00:00:00+09:00</published><updated>2026-12-03T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/logarithmic-and-exponential-functions</id><content type="html" xml:base="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html">* this unordered seed list will be replaced by the toc
-{:toc}
+&lt;p&gt;On both intervals $\abs{x}&amp;gt;a$, the antiderivative of $1/\sqrt{x^2-a^2}$ can also be written as $\ln\abs{x+\sqrt{x^2-a^2}}+C$.
+For $x\ne\pm a$, the two formulas for $1/(a^2-x^2)$ reduce to $\dfrac{1}{2a}\ln\abs{\dfrac{a+x}{a-x}}+C$.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Trigonometric Functions Inverse Trigonometric Functions Branches and Derivatives Integrating Inverse Trigonometric Functions Antiderivatives Given by Inverse Trigonometric Functions Hyperbolic Functions Definitions and Identities Derivatives and Antiderivatives Inverse Hyperbolic Functions Logarithmic Forms and Derivatives Integrating Inverse Hyperbolic Functions Antiderivatives Given by Inverse Hyperbolic Functions Trigonometric Functions Each derivative is taken in the interior of the function’s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand’s domain.</summary></entry><entry><title type="html">Logarithmic and Exponential Functions</title><link href="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html" rel="alternate" type="text/html" title="Logarithmic and Exponential Functions" /><published>2026-12-03T00:00:00+09:00</published><updated>2026-12-03T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/logarithmic-and-exponential-functions</id><content type="html" xml:base="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#natural-logarithms&quot; id=&quot;markdown-toc-natural-logarithms&quot;&gt;Natural Logarithms&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#integral-definition&quot; id=&quot;markdown-toc-integral-definition&quot;&gt;Integral Definition&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#algebraic-properties-and-range&quot; id=&quot;markdown-toc-algebraic-properties-and-range&quot;&gt;Algebraic Properties and Range&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#differentiation-and-integration&quot; id=&quot;markdown-toc-differentiation-and-integration&quot;&gt;Differentiation and Integration&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#logarithmic-differentiation&quot; id=&quot;markdown-toc-logarithmic-differentiation&quot;&gt;Logarithmic Differentiation&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-natural-exponential-function&quot; id=&quot;markdown-toc-the-natural-exponential-function&quot;&gt;The Natural Exponential Function&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#the-constant-e&quot; id=&quot;markdown-toc-the-constant-e&quot;&gt;The Constant $e$&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#definition-and-laws&quot; id=&quot;markdown-toc-definition-and-laws&quot;&gt;Definition and Laws&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#agreement-with-real-powers&quot; id=&quot;markdown-toc-agreement-with-real-powers&quot;&gt;Agreement with Real Powers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#differentiation-and-integration-1&quot; id=&quot;markdown-toc-differentiation-and-integration-1&quot;&gt;Differentiation and Integration&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#general-bases-and-real-powers&quot; id=&quot;markdown-toc-general-bases-and-real-powers&quot;&gt;General Bases and Real Powers&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#exponentials-and-logarithms-to-base-a&quot; id=&quot;markdown-toc-exponentials-and-logarithms-to-base-a&quot;&gt;Exponentials and Logarithms to Base $a$&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#the-general-power-rule&quot; id=&quot;markdown-toc-the-general-power-rule&quot;&gt;The General Power Rule&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#limit-formulas&quot; id=&quot;markdown-toc-limit-formulas&quot;&gt;Limit Formulas&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 
-## Natural Logarithms
+&lt;h2 id=&quot;natural-logarithms&quot;&gt;Natural Logarithms&lt;/h2&gt;
 
-### Integral Definition
+&lt;h3 id=&quot;integral-definition&quot;&gt;Integral Definition&lt;/h3&gt;
 
-For $x&gt;0$, define the **natural logarithm** by
+&lt;p&gt;For $x&amp;gt;0$, define the &lt;strong&gt;natural logarithm&lt;/strong&gt; by&lt;/p&gt;
 
-\\[
-\ln x=\int\_1^x \frac{\dd{t}}{t}.
-\\]
+&lt;p&gt;\[
+\ln x=\int_1^x \frac{\dd{t}}{t}.
+\]&lt;/p&gt;
 
-By [Part 1 of the Fundamental Theorem of Calculus](/mathematics/the-fundamental-theorem-of-calculus.html#part-1), $(\ln x)^\prime=1/x$. Thus $\ln$ is strictly increasing on $(0,\infty)$, and $\ln 1=0$.
+&lt;p&gt;By &lt;a href=&quot;/mathematics/the-fundamental-theorem-of-calculus.html#part-1&quot;&gt;Part 1 of the Fundamental Theorem of Calculus&lt;/a&gt;, $(\ln x)^\prime=1/x$. Thus $\ln$ is strictly increasing on $(0,\infty)$, and $\ln 1=0$.&lt;/p&gt;
 
 &lt;!--more--&gt;
 
-### Algebraic Properties and Range
+&lt;h3 id=&quot;algebraic-properties-and-range&quot;&gt;Algebraic Properties and Range&lt;/h3&gt;
 
-Let $a,b&gt;0$. Substituting $t=au$ gives
+&lt;p&gt;Let $a,b&amp;gt;0$. Substituting $t=au$ gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \ln(ab)-\ln a
-=\int\_a^{ab}\frac{\dd{t}}{t}
-=\int\_1^b\frac{\dd{u}}{u}
+=\int_a^{ab}\frac{\dd{t}}{t}
+=\int_1^b\frac{\dd{u}}{u}
 =\ln b.
-\\]
+\]&lt;/p&gt;
 
-The reciprocal and quotient laws follow from the product law.
+&lt;p&gt;The reciprocal and quotient laws follow from the product law.&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \ln(1/a)=-\ln a,\qquad
 \ln(a/b)=\ln a-\ln b.
-\\]
+\]&lt;/p&gt;
 
-Repeated multiplication gives $\ln(a^n)=n\ln a$ for integers $n$. For rational $r=p/q$, with $q&gt;0$, applying this identity to $(a^r)^q=a^p$ gives $\ln(a^r)=r\ln a$.
+&lt;p&gt;Repeated multiplication gives $\ln(a^n)=n\ln a$ for integers $n$. For rational $r=p/q$, with $q&amp;gt;0$, applying this identity to $(a^r)^q=a^p$ gives $\ln(a^r)=r\ln a$.&lt;/p&gt;
 
-Since $\ln(2^n)=n\ln 2$ and $\ln(2^{-n})=-n\ln 2$, monotonicity gives
+&lt;p&gt;Since $\ln(2^n)=n\ln 2$ and $\ln(2^{-n})=-n\ln 2$, monotonicity gives&lt;/p&gt;
 
-\\[
-\lim\_{x\to\infty}\ln x=+\infty,\qquad
-\lim\_{x\to0^+}\ln x=-\infty.
-\\]
+&lt;p&gt;\[
+\lim_{x\to\infty}\ln x=+\infty,\qquad
+\lim_{x\to0^+}\ln x=-\infty.
+\]&lt;/p&gt;
 
-Thus $\ln:(0,\infty)\to\mathbb{R}$ is a bijection by continuity.
+&lt;p&gt;Thus $\ln:(0,\infty)\to\mathbb{R}$ is a bijection by continuity.&lt;/p&gt;
 
-### Differentiation and Integration
+&lt;h3 id=&quot;differentiation-and-integration&quot;&gt;Differentiation and Integration&lt;/h3&gt;
 
-If $u=u(x)$ is differentiable and nonzero on an interval, the chain rule applied to $\ln u$ or $\ln(-u)$ gives
+&lt;p&gt;If $u=u(x)$ is differentiable and nonzero on an interval, the chain rule applied to $\ln u$ or $\ln(-u)$ gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}\ln\abs{u}=\frac{u^\prime}{u},
 \qquad
 \int\frac{u^\prime(x)}{u(x)}\dd{x}=\ln\abs{u(x)}+C.
-\\]
+\]&lt;/p&gt;
 
-In particular, $\int \dd{x}/x=\ln\abs{x}+C$ on any interval that excludes $0$.
+&lt;p&gt;In particular, $\int \dd{x}/x=\ln\abs{x}+C$ on any interval that excludes $0$.&lt;/p&gt;
 
-### Logarithmic Differentiation
+&lt;h3 id=&quot;logarithmic-differentiation&quot;&gt;Logarithmic Differentiation&lt;/h3&gt;
 
-For a differentiable function $y=y(x)$ with $y\ne0$, we have
+&lt;p&gt;For a differentiable function $y=y(x)$ with $y\ne0$, we have&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{y}{x}=y\odv{}{x}\ln\abs{y}.
-\\]
+\]&lt;/p&gt;
 
-In **logarithmic differentiation**, we simplify $\ln\abs{y}$ using the logarithm laws before taking its derivative.
+&lt;p&gt;In &lt;strong&gt;logarithmic differentiation&lt;/strong&gt;, we simplify $\ln\abs{y}$ using the logarithm laws before taking its derivative.&lt;/p&gt;
 
-## The Natural Exponential Function
+&lt;h2 id=&quot;the-natural-exponential-function&quot;&gt;The Natural Exponential Function&lt;/h2&gt;
 
-### The Constant $e$
+&lt;h3 id=&quot;the-constant-e&quot;&gt;The Constant $e$&lt;/h3&gt;
 
-The **natural base** $e$ is the positive real number satisfying
+&lt;p&gt;The &lt;strong&gt;natural base&lt;/strong&gt; $e$ is the positive real number satisfying&lt;/p&gt;
 
-\\[
-\ln e=\int\_1^e\frac{\dd{t}}{t}=1.
-\\]
+&lt;p&gt;\[
+\ln e=\int_1^e\frac{\dd{t}}{t}=1.
+\]&lt;/p&gt;
 
-Such a number exists because $\ln$ has range $\mathbb{R}$, and it is unique because $\ln$ is strictly increasing. Since $\ln 1=0$, we also have $e&gt;1$.
+&lt;p&gt;Such a number exists because $\ln$ has range $\mathbb{R}$, and it is unique because $\ln$ is strictly increasing. Since $\ln 1=0$, we also have $e&amp;gt;1$.&lt;/p&gt;
 
-### Definition and Laws
+&lt;h3 id=&quot;definition-and-laws&quot;&gt;Definition and Laws&lt;/h3&gt;
 
-Define the **natural exponential function** $\exp:\mathbb{R}\to(0,\infty)$ as the inverse of $\ln$. Its inverse identities are
+&lt;p&gt;Define the &lt;strong&gt;natural exponential function&lt;/strong&gt; $\exp:\mathbb{R}\to(0,\infty)$ as the inverse of $\ln$. Its inverse identities are&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \ln(\exp x)=x\quad(x\in\mathbb{R}),\qquad
-\exp(\ln x)=x\quad(x&gt;0).
-\\]
+\exp(\ln x)=x\quad(x&amp;gt;0).
+\]&lt;/p&gt;
 
-The product law gives $\ln(\exp x\cdot\exp y)=x+y$. Applying $\exp$ and using $\ln 1=0$ yields
+&lt;p&gt;The product law gives $\ln(\exp x\cdot\exp y)=x+y$. Applying $\exp$ and using $\ln 1=0$ yields&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \exp(x+y)=\exp x\cdot\exp y,
 \qquad
 \exp 0=1,
 \qquad
 \exp(-x)=\frac{1}{\exp x}.
-\\]
+\]&lt;/p&gt;
 
-### Agreement with Real Powers
+&lt;h3 id=&quot;agreement-with-real-powers&quot;&gt;Agreement with Real Powers&lt;/h3&gt;
 
-For rational $r=m/n$, where $m,n\in\mathbb{Z}$ and $n&gt;0$, the power $e^r$ is the positive $n$th root of $e^m$. Since $(e^r)^n=e^m$,
+&lt;p&gt;For rational $r=m/n$, where $m,n\in\mathbb{Z}$ and $n&amp;gt;0$, the power $e^r$ is the positive $n$th root of $e^m$. Since $(e^r)^n=e^m$,&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 n\ln(e^r)=m\ln e=m.
-\\]
+\]&lt;/p&gt;
 
-Thus $\ln(e^r)=r$ and $e^r=\exp(r)$ for every rational $r$.
+&lt;p&gt;Thus $\ln(e^r)=r$ and $e^r=\exp(r)$ for every rational $r$.&lt;/p&gt;
 
-To extend the rational powers to a real exponent $x$, let $(r\_n)$ be any sequence of rationals tending to $x$. By [continuity of the inverse](/mathematics/inverse-functions-and-their-derivatives.html#monotonicity-and-continuity),
+&lt;p&gt;To extend the rational powers to a real exponent $x$, let $(r_n)$ be any sequence of rationals tending to $x$. By &lt;a href=&quot;/mathematics/inverse-functions-and-their-derivatives.html#monotonicity-and-continuity&quot;&gt;continuity of the inverse&lt;/a&gt;,&lt;/p&gt;
 
-\\[
-\lim\_{n\to\infty}e^{r\_n}
-=\lim\_{n\to\infty}\exp(r\_n)=\exp(x).
-\\]
+&lt;p&gt;\[
+\lim_{n\to\infty}e^{r_n}
+=\lim_{n\to\infty}\exp(r_n)=\exp(x).
+\]&lt;/p&gt;
 
-The limit is independent of the rational sequence, so it defines the real power $e^x$. Every continuous extension of the rational powers must take this value at $x$, by density of $\mathbb{Q}$. Therefore
+&lt;p&gt;The limit is independent of the rational sequence, so it defines the real power $e^x$. Every continuous extension of the rational powers must take this value at $x$, by density of $\mathbb{Q}$. Therefore&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \exp(x)=e^x\qquad(x\in\mathbb{R}).
-\\]
+\]&lt;/p&gt;
 
-### Differentiation and Integration
+&lt;h3 id=&quot;differentiation-and-integration-1&quot;&gt;Differentiation and Integration&lt;/h3&gt;
 
-By the [derivative formula for inverse functions](/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions), the derivative of $\exp$ at $x$ is the reciprocal of the derivative of $\ln$ at $e^x$. Thus
+&lt;p&gt;By the &lt;a href=&quot;/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions&quot;&gt;derivative formula for inverse functions&lt;/a&gt;, the derivative of $\exp$ at $x$ is the reciprocal of the derivative of $\ln$ at $e^x$. Thus&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}e^x=\frac{1}{1/e^x}=e^x.
-\\]
+\]&lt;/p&gt;
 
-For a differentiable function $u=u(x)$, the chain rule now gives
+&lt;p&gt;For a differentiable function $u=u(x)$, the chain rule now gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}e^u=e^u u^\prime,\qquad
 \int e^{u(x)}u^\prime(x)\dd{x}=e^{u(x)}+C.
-\\]
+\]&lt;/p&gt;
 
-## General Bases and Real Powers
+&lt;h2 id=&quot;general-bases-and-real-powers&quot;&gt;General Bases and Real Powers&lt;/h2&gt;
 
-### Exponentials and Logarithms to Base $a$
+&lt;h3 id=&quot;exponentials-and-logarithms-to-base-a&quot;&gt;Exponentials and Logarithms to Base $a$&lt;/h3&gt;
 
-For any $a&gt;0$, the rational power law gives $a^r=e^{r\ln a}$ for rational $r$. Since the right-hand side is continuous in the exponent, the same rational limit construction gives
+&lt;p&gt;For any $a&amp;gt;0$, the rational power law gives $a^r=e^{r\ln a}$ for rational $r$. Since the right-hand side is continuous in the exponent, the same rational limit construction gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 a^x=e^{x\ln a}\qquad(x\in\mathbb{R}).
-\\]
+\]&lt;/p&gt;
 
-The exponential law and this definition give $a^{x+y}=a^xa^y$ and $(a^x)^y=a^{xy}$ for real $x,y$.
+&lt;p&gt;The exponential law and this definition give $a^{x+y}=a^xa^y$ and $(a^x)^y=a^{xy}$ for real $x,y$.&lt;/p&gt;
 
-For $a\ne1$, the function $x\mapsto a^x$ is a bijection from $\mathbb{R}$ to $(0,\infty)$. It is increasing for $a&gt;1$ and decreasing for $0&lt;a&lt;1$. Its inverse is the **logarithm to base $a$**, given by
+&lt;p&gt;For $a\ne1$, the function $x\mapsto a^x$ is a bijection from $\mathbb{R}$ to $(0,\infty)$. It is increasing for $a&amp;gt;1$ and decreasing for $0&amp;lt;a&amp;lt;1$. Its inverse is the &lt;strong&gt;logarithm to base $a$&lt;/strong&gt;, given by&lt;/p&gt;
 
-\\[
-\log\_a x=\frac{\ln x}{\ln a}
-\qquad(x&gt;0).
-\\]
+&lt;p&gt;\[
+\log_a x=\frac{\ln x}{\ln a}
+\qquad(x&amp;gt;0).
+\]&lt;/p&gt;
 
-Differentiating gives
+&lt;p&gt;Differentiating gives&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}a^x=a^x\ln a,\qquad
-\odv{}{x}\log\_a x=\frac{1}{x\ln a}.
-\\]
+\odv{}{x}\log_a x=\frac{1}{x\ln a}.
+\]&lt;/p&gt;
 
-For $a\ne1$, $\int a^x\dd{x}=a^x/\ln a+C$. For another base $b&gt;0$ with $b\ne1$, dividing $\ln x$ and $\ln a$ by $\ln b$ gives the change of base formula $\log\_a x=\log\_b x/\log\_b a$.
+&lt;p&gt;For $a\ne1$, $\int a^x\dd{x}=a^x/\ln a+C$. For another base $b&amp;gt;0$ with $b\ne1$, dividing $\ln x$ and $\ln a$ by $\ln b$ gives the change of base formula $\log_a x=\log_b x/\log_b a$.&lt;/p&gt;
 
-### The General Power Rule
+&lt;h3 id=&quot;the-general-power-rule&quot;&gt;The General Power Rule&lt;/h3&gt;
 
-Since $x^r=e^{r\ln x}$ for $x&gt;0$ and $r\in\mathbb{R}$,
+&lt;p&gt;Since $x^r=e^{r\ln x}$ for $x&amp;gt;0$ and $r\in\mathbb{R}$,&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}x^r=e^{r\ln x}\frac{r}{x}=rx^{r-1}.
-\\]
+\]&lt;/p&gt;
 
-Consequently, $\int x^r\dd{x}=x^{r+1}/(r+1)+C$ for $x&gt;0$ and $r\ne-1$.
-If the exponent also varies, then for differentiable $u=u(x)&gt;0$ and $v=v(x)$,
+&lt;p&gt;Consequently, $\int x^r\dd{x}=x^{r+1}/(r+1)+C$ for $x&amp;gt;0$ and $r\ne-1$.
+If the exponent also varies, then for differentiable $u=u(x)&amp;gt;0$ and $v=v(x)$,&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 \odv{}{x}\bigl(u^v\bigr)
 =u^v\left(v^\prime\ln u+v\,\frac{u^\prime}{u}\right).
-\\]
+\]&lt;/p&gt;
 
-This follows by differentiating $e^{v\ln u}$.
+&lt;p&gt;This follows by differentiating $e^{v\ln u}$.&lt;/p&gt;
 
-### Limit Formulas
+&lt;h3 id=&quot;limit-formulas&quot;&gt;Limit Formulas&lt;/h3&gt;
 
-Since the derivative of $\ln$ at $1$ is $1$,
+&lt;p&gt;Since the derivative of $\ln$ at $1$ is $1$,&lt;/p&gt;
 
-\\[
-\lim\_{h\to0}\frac{\ln(1+h)}{h}=1.
-\\]
+&lt;p&gt;\[
+\lim_{h\to0}\frac{\ln(1+h)}{h}=1.
+\]&lt;/p&gt;
 
-For fixed $x\in\mathbb{R}$ and sufficiently small nonzero $h$, write $(1+xh)^{1/h}=\exp\bigl(\ln(1+xh)/h\bigr)$. The exponent tends to $x$ by the preceding limit when $x\ne0$, and equals $0$ when $x=0$. By continuity of $\exp$,
+&lt;p&gt;For fixed $x\in\mathbb{R}$ and sufficiently small nonzero $h$, write $(1+xh)^{1/h}=\exp\bigl(\ln(1+xh)/h\bigr)$. The exponent tends to $x$ by the preceding limit when $x\ne0$, and equals $0$ when $x=0$. By continuity of $\exp$,&lt;/p&gt;
 
-\\[
-\lim\_{h\to0}(1+xh)^{1/h}=e^x.
-\\]
+&lt;p&gt;\[
+\lim_{h\to0}(1+xh)^{1/h}=e^x.
+\]&lt;/p&gt;
 
-Taking $h=1/n$ gives $\lim\_{n\to\infty}(1+x/n)^n=e^x$. In particular, setting $x=1$ gives the two limit forms of $e$.
+&lt;p&gt;Taking $h=1/n$ gives $\lim_{n\to\infty}(1+x/n)^n=e^x$. In particular, setting $x=1$ gives the two limit forms of $e$.&lt;/p&gt;
 
-\\[
-e=\lim\_{h\to0}(1+h)^{1/h}
-=\lim\_{n\to\infty}\left(1+\frac1n\right)^n.
-\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Natural Logarithms Integral Definition Natural Logarithms Integral Definition For $x&amp;gt;0$, define the natural logarithm by \[ \ln x=\int_1^x \frac{\dd{t}}{t}. \] By Part 1 of the Fundamental Theorem of Calculus, $(\ln x)^\prime=1/x$. Thus $\ln$ is strictly increasing on $(0,\infty)$, and $\ln 1=0$.</summary></entry><entry><title type="html">Volumes, Arc Length, and Centroids</title><link href="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html" rel="alternate" type="text/html" title="Volumes, Arc Length, and Centroids" /><published>2026-12-02T00:00:00+09:00</published><updated>2026-12-02T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/volumes-arc-length-and-centroids</id><content type="html" xml:base="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html">* this unordered seed list will be replaced by the toc
-{:toc}
+&lt;p&gt;\[
+e=\lim_{h\to0}(1+h)^{1/h}
+=\lim_{n\to\infty}\left(1+\frac1n\right)^n.
+\]&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Natural Logarithms Integral Definition Natural Logarithms Integral Definition For $x&amp;gt;0$, define the natural logarithm by \[ \ln x=\int_1^x \frac{\dd{t}}{t}. \] By Part 1 of the Fundamental Theorem of Calculus, $(\ln x)^\prime=1/x$. Thus $\ln$ is strictly increasing on $(0,\infty)$, and $\ln 1=0$.</summary></entry><entry><title type="html">Volumes, Arc Length, and Centroids</title><link href="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html" rel="alternate" type="text/html" title="Volumes, Arc Length, and Centroids" /><published>2026-12-02T00:00:00+09:00</published><updated>2026-12-02T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/volumes-arc-length-and-centroids</id><content type="html" xml:base="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#volumes&quot; id=&quot;markdown-toc-volumes&quot;&gt;Volumes&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#cross-sections&quot; id=&quot;markdown-toc-cross-sections&quot;&gt;Cross Sections&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#disks-and-washers&quot; id=&quot;markdown-toc-disks-and-washers&quot;&gt;Disks and Washers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#cylindrical-shells&quot; id=&quot;markdown-toc-cylindrical-shells&quot;&gt;Cylindrical Shells&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#arc-length&quot; id=&quot;markdown-toc-arc-length&quot;&gt;Arc Length&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#length-of-a-plane-curve&quot; id=&quot;markdown-toc-length-of-a-plane-curve&quot;&gt;Length of a Plane Curve&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#surfaces-of-revolution&quot; id=&quot;markdown-toc-surfaces-of-revolution&quot;&gt;Surfaces of Revolution&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#centroids-and-centers-of-mass&quot; id=&quot;markdown-toc-centroids-and-centers-of-mass&quot;&gt;Centroids and Centers of Mass&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#mass-and-first-moments&quot; id=&quot;markdown-toc-mass-and-first-moments&quot;&gt;Mass and First Moments&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#plane-regions-and-arcs&quot; id=&quot;markdown-toc-plane-regions-and-arcs&quot;&gt;Plane Regions and Arcs&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#pappuss-theorems&quot; id=&quot;markdown-toc-pappuss-theorems&quot;&gt;Pappus’s Theorems&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 
-## Volumes
+&lt;h2 id=&quot;volumes&quot;&gt;Volumes&lt;/h2&gt;
 
-### Cross Sections
+&lt;h3 id=&quot;cross-sections&quot;&gt;Cross Sections&lt;/h3&gt;
 
-Let a solid lie between the planes $x=a$ and $x=b$, and let $A(x)$ be the area of its cross section perpendicular to the $x$-axis. If $A$ is Riemann integrable, the volume by slicing is
+&lt;p&gt;Let a solid lie between the planes $x=a$ and $x=b$, and let $A(x)$ be the area of its cross section perpendicular to the $x$-axis. If $A$ is Riemann integrable, the volume by slicing is&lt;/p&gt;
 
-\\[
-V=\lim\_{\norm{P}\to0}\sum\_{i=1}^n A(\xi\_i)\Delta x\_i
-=\int\_a^b A(x)\dd{x}.
-\\]
+&lt;p&gt;\[
+V=\lim_{\norm{P}\to0}\sum_{i=1}^n A(\xi_i)\Delta x_i
+=\int_a^b A(x)\dd{x}.
+\]&lt;/p&gt;
 
-Each summand is the volume of a prism with the sampled cross section as its base and thickness $\Delta x\_i$.
+&lt;p&gt;Each summand is the volume of a prism with the sampled cross section as its base and thickness $\Delta x_i$.&lt;/p&gt;
 
 &lt;!--more--&gt;
 
-### Disks and Washers
+&lt;h3 id=&quot;disks-and-washers&quot;&gt;Disks and Washers&lt;/h3&gt;
 
-Let $D$ be the region between continuous graphs $y=g(x)$ and $y=f(x)$ on $[a,b]$, where $g\le f$. Revolve $D$ about $y=c$. For each $x$, the distances from $c$ to the points of $[g(x),f(x)]$ fill the interval $[r(x),R(x)]$, where
+&lt;p&gt;Let $D$ be the region between continuous graphs $y=g(x)$ and $y=f(x)$ on $[a,b]$, where $g\le f$. Revolve $D$ about $y=c$. For each $x$, the distances from $c$ to the points of $[g(x),f(x)]$ fill the interval $[r(x),R(x)]$, where&lt;/p&gt;
 
-\\[
+&lt;p&gt;\[
 R(x)=\max\bigl(\abs{f(x)-c},\abs{g(x)-c}\bigr),
 \qquad
 r(x)=\max\bigl(g(x)-c,c-f(x),0\bigr).
-\\]
+\]&lt;/p&gt;
 
-The cross section is an annulus, with a disk when $r(x)=0$. Hence
+&lt;p&gt;The cross section is an annulus, with a disk when $r(x)=0$. Hence&lt;/p&gt;
 
-\\[
-V=\pi\int\_a^b \bigl(R(x)^2-r(x)^2\bigr)\dd{x}.
-\\]
+&lt;p&gt;\[
+V=\pi\int_a^b \bigl(R(x)^2-r(x)^2\bigr)\dd{x}.
+\]&lt;/p&gt;
 
-For rotation about a vertical line, the same formula uses horizontal cross sections and integration with respect to $y$.
+&lt;p&gt;For rotation about a vertical line, the same formula uses horizontal cross sections and integration with respect to $y$.&lt;/p&gt;
 
-### Cylindrical Shells
+&lt;h3 id=&quot;cylindrical-shells&quot;&gt;Cylindrical Shells&lt;/h3&gt;
 
-Now revolve $D$ about $x=c$, with $c\le a$ or $c\ge b$. The shell at $x$ has radius $r(x)=\abs{x-c}$ and height $h(x)=f(x)-g(x)$. Its contribution per unit radial thickness is $2\pi r(x)h(x)$, so
+&lt;p&gt;Now revolve $D$ about $x=c$, with $c\le a$ or $c\ge b$. The shell at $x$ has radius $r(x)=\abs{x-c}$ and height $h(x)=f(x)-g(x)$. Its contribution per unit radial thickness is $2\pi r(x)h(x)$, so&lt;/p&gt;
 
-\\[
-V=2\pi\int\_a^b \abs{x-c}\bigl(f(x)-g(x)\bigr)\dd{x}.
-\\]
+&lt;p&gt;\[
+V=2\pi\int_a^b \abs{x-c}\bigl(f(x)-g(x)\bigr)\dd{x}.
+\]&lt;/p&gt;
 
-Indeed, a shell of constant height $h$ with inner and outer radii $r\_-$ and $r\_+$ has volume
+&lt;p&gt;Indeed, a shell of constant height $h$ with inner and outer radii $r_-$ and $r_+$ has volume&lt;/p&gt;
 
-\\[
-\pi(r\_+^2-r\_-^2)h
-=2\pi\frac{r\_++r\_-}{2}\,h(r\_+-r\_-).
-\\]
+&lt;p&gt;\[
+\pi(r_+^2-r_-^2)h
+=2\pi\frac{r_++r_-}{2}\,h(r_+-r_-).
+\]&lt;/p&gt;
 
-On each subinterval $I\_i$, the shell heights $\max(0,\inf\_{I\_i} f-\sup\_{I\_i} g)$ and $\sup\_{I\_i} f-\inf\_{I\_i} g$ give lower and upper volume bounds for the rotated strip. Their difference tends to zero uniformly by uniform continuity. With $r\_+-r\_-=\Delta x\_i$, both shell sums converge to the stated integral.
+&lt;p&gt;On each subinterval $I_i$, the shell heights $\max(0,\inf_{I_i} f-\sup_{I_i} g)$ and $\sup_{I_i} f-\inf_{I_i} g$ give lower and upper volume bounds for the rotated strip. Their difference tends to zero uniformly by uniform continuity. With $r_+-r_-=\Delta x_i$, both shell sums converge to the stated integral.&lt;/p&gt;
 
-## Arc Length
+&lt;h2 id=&quot;arc-length&quot;&gt;Arc Length&lt;/h2&gt;
 
-### Length of a Plane Curve
+&lt;h3 id=&quot;length-of-a-plane-curve&quot;&gt;Length of a Plane Curve&lt;/h3&gt;
 
-Let $\gamma:[a,b]\to\mathbb{R}^2$ be continuously differentiable. For a partition $P=(t\_0,\ldots,t\_n)$, the length of its inscribed polygonal path is $L(P)$. The **arc length** $L$ is
+&lt;p&gt;Let $\gamma:[a,b]\to\mathbb{R}^2$ be continuously differentiable. For a partition $P=(t_0,\ldots,t_n)$, the length of its inscribed polygonal path is $L(P)$. The &lt;strong&gt;arc length&lt;/strong&gt; $L$ is&lt;/p&gt;
 
-\\[
-L=\sup\_P L(P),
+&lt;p&gt;\[
+L=\sup_P L(P),
 \qquad
-L(P)=\sum\_{i=1}^n \norm{\gamma(t\_i)-\gamma(t\_{i-1})}.
-\\]
+L(P)=\sum_{i=1}^n \norm{\gamma(t_i)-\gamma(t_{i-1})}.
+\]&lt;/p&gt;
 
-Then
+&lt;p&gt;Then&lt;/p&gt;
 
-\\[
-L=\int\_a^b \norm{\gamma^\prime(t)}\dd{t}.
-\\]
+&lt;p&gt;\[
+L=\int_a^b \norm{\gamma^\prime(t)}\dd{t}.
+\]&lt;/p&gt;
 
-&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+&lt;details&gt;
+  &lt;summary&gt; Proof &lt;/summary&gt;
 
-For any $\varepsilon&gt;0$, uniform continuity gives $\norm{\gamma^\prime(t)-\gamma^\prime(\xi\_i)}\le\varepsilon$ on each subinterval with tag $\xi\_i$, provided the mesh is sufficiently small. Applying the Fundamental Theorem of Calculus to each coordinate and using the triangle inequality gives
+  &lt;p&gt;For any $\varepsilon&amp;gt;0$, uniform continuity gives $\norm{\gamma^\prime(t)-\gamma^\prime(\xi_i)}\le\varepsilon$ on each subinterval with tag $\xi_i$, provided the mesh is sufficiently small. Applying the Fundamental Theorem of Calculus to each coordinate and using the triangle inequality gives&lt;/p&gt;
 
-\\[
-\abs{\norm{\gamma(t\_i)-\gamma(t\_{i-1})}
--\norm{\gamma^\prime(\xi\_i)}\Delta t\_i}
-\le\varepsilon\Delta t\_i.
-\\]
+  &lt;p&gt;\[
+\abs{\norm{\gamma(t_i)-\gamma(t_{i-1})}
+-\norm{\gamma^\prime(\xi_i)}\Delta t_i}
+\le\varepsilon\Delta t_i.
+\]&lt;/p&gt;
 
-Thus $L(P)$ differs from the Riemann sum for $\norm{\gamma^\prime}$ by at most $\varepsilon(b-a)$. Refining a partition increases $L(P)$ or leaves it unchanged. Since every partition has refinements of arbitrarily small mesh, the limit of $L(P)$ as $\norm{P}\to0$ equals its supremum.
+  &lt;p&gt;Thus $L(P)$ differs from the Riemann sum for $\norm{\gamma^\prime}$ by at most $\varepsilon(b-a)$. Refining a partition increases $L(P)$ or leaves it unchanged. Since every partition has refinements of arbitrarily small mesh, the limit of $L(P)$ as $\norm{P}\to0$ equals its supremum.&lt;/p&gt;
 
 &lt;/details&gt;
 
-The **arc length function** $s(t)$ measures length from $\gamma(a)$ to the point with parameter $t$. The corresponding differential is
-
-\\[
-s(t)=\int\_a^t \norm{\gamma^\prime(u)}\dd{u},
-\qquad
-\d s=\norm{\gamma^\prime(t)}\,\d t.
-\\]
-
-For the graph $y=f(x)$, we take $\gamma(x)=(x,f(x))$ and obtain
-
-\\[
-\d s=\sqrt{1+[f^\prime(x)]^2}\,\d x,
-\qquad
-L=\int\_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}.
-\\]
-
-### Surfaces of Revolution
-
-Let a simple smooth arc $\gamma$ lie on one side of a line in its plane. If $r(t)$ is the distance from $\gamma(t)$ to that line, rotating the arc about the line gives a surface of area
-
-\\[
-S=2\pi\int\_\gamma r\dd{s}
-=2\pi\int\_a^b r(t)\norm{\gamma^\prime(t)}\dd{t}.
-\\]
-
-Rotating an inscribed chord of length $\ell\_i=\norm{\gamma(t\_i)-\gamma(t\_{i-1})}$ gives a frustum, with lateral area $\pi\bigl(r(t\_{i-1})+r(t\_i)\bigr)\ell\_i$. The same expression holds in the limiting cases of a cylinder or a planar annulus. The chord estimate above and continuity of $r$ give the integral as the mesh tends to zero.
-
-For a graph $y=f(x)$, the radius is $\abs{f(x)-c}$ about $y=c$ and $\abs{x-c}$ about $x=c$.
-
-## Centroids and Centers of Mass
-
-### Mass and First Moments
-
-Suppose that positive masses $m\_i$ are placed at points $(x\_i,y\_i)$ in the plane. Their total mass and **first moments** about the coordinate axes are
-
-\\[
-M=\sum\_i m\_i,\qquad
-M\_x=\sum\_i y\_i m\_i,\qquad
-M\_y=\sum\_i x\_i m\_i.
-\\]
-
-The **center of mass** is $(\bar x,\bar y)$, where
-
-\\[
-\bar x=\frac{M\_y}{M},\qquad
-\bar y=\frac{M\_x}{M}.
-\\]
-
-Indeed, the first moment about $x=c$ is $M\_y-cM$, which vanishes exactly when $c=\bar x$. The moment about $y=c$ is treated similarly.
-
-For a continuous distribution of positive mass, replace the sums by integrals with respect to mass.
-
-\\[
-M=\int\dd{m},\qquad M\_x=\int y\dd{m},\qquad M\_y=\int x\dd{m}.
-\\]
-
-Here $\int h\dd{m}$ is the limit of sums $\sum\_i h(p\_i)\Delta m\_i$ as the largest piece diameter tends to zero, where $\Delta m\_i$ is the mass of the piece sampled at $p\_i$. On an interval $[a,b]$ of the $x$-axis with linear density $\delta(x)$ and positive total mass,
-
-\\[
-\bar x=
-\frac{\int\_a^b x\delta(x)\dd{x}}{\int\_a^b \delta(x)\dd{x}}.
-\\]
-
-### Plane Regions and Arcs
-
-For a plane region $D$ of area $A&gt;0$ with area density $\delta$, we write $\d m=\delta\,\d A$. With positive constant density, the common factor cancels from the ratios for $\bar x$ and $\bar y$. The resulting point is the **centroid** of $D$.
-
-\\[
-(\bar x,\bar y)=\frac{1}{A}\int\_D (x,y)\dd{A}.
-\\]
-
-For a region between $g(x)$ and $f(x)$ as above, suppose the density $\delta(x)$ is continuous and depends only on $x$. A vertical strip has mass per unit width $\delta(x)(f(x)-g(x))$ and mean height $(f(x)+g(x))/2$. Hence
-
-\\[
-M=\int\_a^b \delta(x)(f(x)-g(x))\dd{x}.
-\\]
-
-\\[
-M\_y=\int\_a^b x\delta(x)(f(x)-g(x))\dd{x},
-\qquad
-M\_x=\frac12\int\_a^b \delta(x)\bigl(f(x)^2-g(x)^2\bigr)\dd{x}.
-\\]
-
-For an arc with linear density $\delta$, use $\d m=\delta\,\d s$. In particular, its centroid is
-
-\\[
-(\bar x,\bar y)=\frac{1}{L}\int\_\gamma (x,y)\dd{s}.
-\\]
-
-If a distribution is invariant under reflection across a line, the signed distances of reflected points cancel in its first moment about that line. Its center of mass therefore lies on the line.
-
-### Pappus&apos;s Theorems
-
-Let $D$ be a plane region of area $A$ and $\gamma$ a simple smooth arc of length $L$. Suppose each lies on one side of its axis of revolution in the same plane. Let $d\_D$ and $d\_\gamma$ be the distances from the respective centroids to the axes. A full revolution gives
-
-\\[
-V=2\pi d\_D A,\qquad S=2\pi d\_\gamma L.
-\\]
-
-_Proof._
-In each case choose coordinates with the axis of revolution as the $y$-axis and the generating set in $x\ge0$. If $h(x)$ is the total length of the vertical section of $D$, then integrating by strips gives $\int xh(x)\dd{x}=\int\_D x\dd{A}$, with the integral in $x$ taken over the range of $D$. The shell and surface area formulas now give
-
-\\[
-V=2\pi\int\_D x\dd{A}=2\pi A d\_D,\qquad
-S=2\pi\int\_\gamma x\dd{s}=2\pi L d\_\gamma.
-\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Volumes Cross Sections Volumes Cross Sections Let a solid lie between the planes $x=a$ and $x=b$, and let $A(x)$ be the area of its cross section perpendicular to the $x$-axis. If $A$ is Riemann integrable, the volume by slicing is \[ V=\lim_{\norm{P}\to0}\sum_{i=1}^n A(\xi_i)\Delta x_i =\int_a^b A(x)\dd{x}. \] Each summand is the volume of a prism with the sampled cross section as its base and thickness $\Delta x_i$.</summary></entry><entry><title type="html">Integration by Substitution &amp;amp; Integration by Parts</title><link href="http://localhost:4000/mathematics/integration-by-substitution.html" rel="alternate" type="text/html" title="Integration by Substitution &amp;amp; Integration by Parts" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/integration-by-substitution</id><content type="html" xml:base="http://localhost:4000/mathematics/integration-by-substitution.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## The Substitution Rule
-
-Let $g:I\to J$ be differentiable on an open interval $I$, and let $f$ be continuous on an open interval $J$.
-If $F^\prime=f$ on $J$, the [chain rule](/mathematics/the-chain-rule-univariate.html) gives
-
-\\[
-\odv{}{x}F(g(x))=f(g(x))g^\prime(x).
-\\]
-
-&lt;!--more--&gt;
-
-Thus the **substitution rule** for indefinite integrals is
-
-\\[
-\int f(g(x))g^\prime(x)\dd{x}=F(g(x))+C.
-\\]
-
-Writing $u=g(x)$ and $\d u=g^\prime(x)\,\d x$ turns the integral into $\int f(u)\dd{u}$.
-After finding $F(u)$, we substitute $u=g(x)$ to express the antiderivative in terms of $x$.
-
-## Substitution in Definite Integrals
-
-Let $g$ have a continuous derivative on $[a,b]$ and let $f$ be continuous on an open interval containing $g([a,b])$.
-Then
-
-\\[
-\int\_a^b f(g(x))g^\prime(x)\dd{x}
-=\int\_{g(a)}^{g(b)} f(u)\dd{u}.
-\\]
-
-_Proof._
-Take an antiderivative $F$ of $f$. By the chain rule and [Part 2 of the Fundamental Theorem of Calculus](/mathematics/the-fundamental-theorem-of-calculus.html#part-2),
-
-\\[
-\int\_a^b f(g(x))g^\prime(x)\dd{x}
-=\left[F(g(x))\right]\_a^b=F(g(b))-F(g(a)).
-\\]
-
-The last difference is $\int\_{g(a)}^{g(b)} f(u)\dd{u}$ by the same theorem and the convention for reversed limits.
-
-## Integration by Parts
-
-Let $u$ and $v$ have continuous derivatives on $[a,b]$. The product rule gives
-
-\\[
-(uv)^\prime=u^\prime v+uv^\prime.
-\\]
-
-Integrating both sides and applying the Fundamental Theorem of Calculus gives the **integration by parts** formula
-
-\\[
-\int\_a^b u(x)v^\prime(x)\dd{x}
-=\left[u(x)v(x)\right]\_a^b-\int\_a^b v(x)u^\prime(x)\dd{x}.
-\\]
-
-For indefinite integrals, the same identity gives
-
-\\[
-\int u\,\d v=uv-\int v\,\d u.
-\\]
-
-Here we choose $u$ to differentiate and $\d v$ to integrate. The method is useful when the integral of $v\,\d u$ is simpler than the original integral.
-In particular, taking $u=F(x)$ and $\d v=\d x$ gives
-
-\\[
-\int F(x)\dd{x}=xF(x)-\int xF^\prime(x)\dd{x}.
-\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">The Substitution Rule The Substitution Rule Let $g:I\to J$ be differentiable on an open interval $I$, and let $f$ be continuous on an open interval $J$. If $F^\prime=f$ on $J$, the chain rule gives \[ \odv{}{x}F(g(x))=f(g(x))g^\prime(x). \]</summary></entry><entry><title type="html">The Fundamental Theorem of Calculus</title><link href="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html" rel="alternate" type="text/html" title="The Fundamental Theorem of Calculus" /><published>2026-11-30T00:00:00+09:00</published><updated>2026-11-30T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus</id><content type="html" xml:base="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## Mean Value Theorem for Definite Integrals
-
-Let $f$ be integrable on $[a,b]$, where $a&lt;b$.
-Its **average value** on this interval is:
-
-\\[
-\frac1{b-a}\int\_a^b f(x)\dd{x}
-\\]
-
-If $f$ is continuous, there exists $c\in[a,b]$ such that:
-
-\\[
-f(c)=\frac1{b-a}\int\_a^b f(x)\dd{x}
-\\]
-
-&lt;!--more--&gt;
-
-This is the **Mean Value Theorem for Definite Integrals**.
-
-_Proof._
-By the Extreme Value Theorem, $m=\min\_{[a,b]}f$ and $M=\max\_{[a,b]}f$ exist.
-The [integral comparison properties](/mathematics/riemann-sums-and-definite-integrals.html#properties-of-definite-integrals) give:
-
-\\[
-m\le\frac1{b-a}\int\_a^b f(x)\dd{x}\le M
-\\]
-
-The Intermediate Value Theorem guarantees that $f$ attains this average value.
-
-## Fundamental Theorem of Calculus
-
-The following two statements are collectively known as the **Fundamental Theorem of Calculus(FTC)**,
-which are the basis for the relationship between differentiation and integration.
-
-### Part 1
-
-Suppose that $f$ is continuous on $[a,b]$.
-Define:
-
-\\[
-F(x)=\int\_a^x f(t)\dd{t}
-\qquad(a\le x\le b)
-\\]
-
-Then $F$ is continuous on $[a,b]$, differentiable on $(a,b)$, and:
-
-\\[
-\odv{F}{x}=\odv{}{x}\int\_a^x f(t)\dd{t}=f(x)
-\\]
-
-At $a$ and $b$, derivatives are taken from the right and left, respectively.
-In particular, every continuous function has an antiderivative.
-
-_Proof._
-Choose $M\ge0$ such that $\abs{f(t)}\le M$ on $[a,b]$.
-For $x,y\in[a,b]$:
-
-\\[
-\abs{F(y)-F(x)}
-=\abs{\int\_x^y f(t)\dd{t}}
-\le M\abs{y-x}
-\\]
-
-Thus $F$ is continuous.
-For an interior point $x$ and sufficiently small $h\ne0$, let $I\_h$ be the closed interval with endpoints $x$ and $x+h$.
-Then:
-
-\\[
-\begin{align\*}
-\abs{\frac{F(x+h)-F(x)}h-f(x)}
-&amp;=\abs{\frac1h\int\_x^{x+h}(f(t)-f(x))\dd{t}} \nl
-&amp;\le\sup\_{t\in I\_h}\abs{f(t)-f(x)}
-\longrightarrow0.
-\end{align\*}
-\\]
-
-This holds for either sign of $h$ by continuity at $x$.
-The same argument gives the one-sided derivatives at the endpoints.
-
-More generally, for a Riemann integrable $f$, the function $F$ is continuous and satisfies $F^\prime(x)=f(x)$ at every interior point where $f$ is continuous.
-Boundedness gives the first estimate, and continuity at $x$ gives the second limit.
-
-### Part 2
-
-Suppose that $f$ is continuous on $[a,b]$.
-Let $F$ be any antiderivative of $f$ on $(a,b)$, continuous on $[a,b]$.
-Then:
-
-\\[
-\int\_a^b f(x)\dd{x}
-=\left[F(x)\right]\_a^b
-=F(b)-F(a)
-\\]
-
-Here the square-bracket notation means evaluation at the upper limit minus evaluation at the lower limit.
-The arbitrary constant in $F$ cancels.
-
-_Proof._
-By Part 1:
-
-\\[
-G(x)=\int\_a^x f(t)\dd{t}
-\\]
-
-is also an antiderivative of $f$.
-The [corollary of the Mean Value Theorem](/mathematics/the-mean-value-theorem.html#corollary) gives $F(x)=G(x)+C$ for some constant $C$.
-Since $G(a)=0$:
-
-\\[
-\begin{align\*}
-F(b)-F(a)
-&amp;=(G(b)+C)-(G(a)+C) \nl
-&amp;=G(b) \nl
-&amp;=\int\_a^b f(t)\dd{t}.
-\end{align\*}
-\\]
-
----
-
-The evaluation formula also holds when $f$ is merely Riemann integrable, provided that $F$ is continuous on $[a,b]$ and $F^\prime=f$ on $(a,b)$.
-Indeed, the Mean Value Theorem gives, for every partition:
-
-\\[
-F(b)-F(a)
-=\sum\_{k=1}^n F^\prime(c\_k)\Delta x\_k
-=\sum\_{k=1}^n f(c\_k)\Delta x\_k
-\longrightarrow\int\_a^b f(x)\dd{x}
-\\]
-
-as the mesh tends to zero, where $c\_k\in(x\_{k-1},x\_k)$ and $\Delta x\_k=x\_k-x\_{k-1}$.
-
-## Variable Limits of Integration
-
-Let $f$ be continuous on an interval $I$, and let $u$ and $v$ be differentiable functions with values in $I$.
-Fix $a\in I$ and put $F(x)=\int\_a^x f(t)\dd{t}$.
-Then:
-
-\\[
-\int\_{u(x)}^{v(x)}f(t)\dd{t}=F(v(x))-F(u(x))
-\\]
-
-Part 1 and the [chain rule](/mathematics/the-chain-rule-univariate.html) give:
-
-\\[
-\odv{}{x}\int\_{u(x)}^{v(x)}f(t)\dd{t}
-=f(v(x))\odv{v}{x}-f(u(x))\odv{u}{x}
-\\]
-
-The formula also holds when the limits cross, by the convention for reversed limits of integration.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Mean Value Theorem for Definite Integrals Mean Value Theorem for Definite Integrals Let $f$ be integrable on $[a,b]$, where $a&amp;lt;b$. Its average value on this interval is: \[ \frac1{b-a}\int_a^b f(x)\dd{x} \] If $f$ is continuous, there exists $c\in[a,b]$ such that: \[ f(c)=\frac1{b-a}\int_a^b f(x)\dd{x} \]</summary></entry><entry><title type="html">PS: Fast Walsh–Hadamard Transform</title><link href="http://localhost:4000/computer-science/ps-fwht.html" rel="alternate" type="text/html" title="PS: Fast Walsh–Hadamard Transform" /><published>2026-11-29T00:00:00+09:00</published><updated>2026-11-29T00:00:00+09:00</updated><id>http://localhost:4000/computer-science/ps-fwht</id><content type="html" xml:base="http://localhost:4000/computer-science/ps-fwht.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## [[BOJ 13758] RNG 2](https://www.acmicpc.net/problem/13758)
-
-### Task
-
-For given integers $1\le N\le20000$ and $1\le K\le50000$, compute:
-
-\\[
-\card{\Set{(x\_1,\ldots,x\_N)\in[0:K]^N\mid
-x\_1\oplus\cdots\oplus x\_N\ne0}}
-\pmod{30011}
-\\]
-
-&lt;!--more--&gt;
-
-### Solution
-
-Put $b=\lceil\log\_2(K+1)\rceil$, $B=2^b$, $V\_b=[0:B-1]$, and $P=30011$.
-Define:
-
-\\[
-a(x)=
-\begin{cases}
-1 &amp;; 0\le x\le K \nl
-0 &amp;; K&lt;x&lt;B
-\end{cases}
-\\]
-
-Let $c\_n(z)$ count length-$n$ arrays whose XOR is $z$.
-Appending one element gives an XOR convolution:
-
-\\[
-c\_{n+1}(z)=\sum\_{x\oplus y=z}c\_n(x)a(y),
-\qquad c\_1=a
-\\]
-
-Thus $c\_N=a^{\ast\_\oplus N}$, the $N$-fold XOR convolution of $a$.
-Write $\mathcal{H}\_b$ for the unnormalized Walsh transform and $\widehat a=\mathcal{H}\_ba$.
-Convolution becomes pointwise multiplication, so:
-
-\\[
-(\mathcal{H}\_bc\_N)(s)=\widehat a(s)^N
-\\]
-
-Only $c\_N(0)$ is needed.
-The zero-coordinate row of the inverse transform is constant, giving:
-
-\\[
-c\_N(0)=B^{-1}\sum\_{s\in V\_b}\widehat a(s)^N
-\pmod P
-\\]
-
-The inverse $B^{-1}$ exists because $B$ is a power of two and $P$ is odd.
-Subtracting the zero-XOR arrays from all arrays gives:
-
-\\[
-\boxed{(K+1)^N-B^{-1}\sum\_{s\in V\_b}\widehat a(s)^N}
-\pmod P
-\\]
-
-Compute $\widehat a$ by one FWHT and each power by binary exponentiation.
-A complete inverse transform is unnecessary.
-All transform and exponentiation arithmetic is modulo $P$.
-
-### Complexity
-
-The FWHT takes $O(B\log B)$ time and the $B$ exponentiations take $O(B\log N)$ time.
-Thus:
-
-\\[
-O\left(B(\log B+\log N)\right)\text{ time},
-\qquad O(B)\text{ memory}
-\\]
-
-## [[BOJ 14878] 부분 수열 XOR합](https://www.acmicpc.net/problem/14878)
-
-### Task
-
-An array $a\_0,\ldots,a\_{N-1}$ is given, where $N\le10^5$ and $1\le a\_i&lt;2^{16}$.
-For $k\in[0:2^{16}-1]$, let:
-
-\\[
-C(k)=\card{\Set{(l,r)\mid
-0\le l&lt;r\le N,\quad
-\bigoplus\_{i=l}^{r-1}a\_i=k}}
-\\]
-
-Find $k\_\ast=\min\argmax\_k C(k)$ and output $(k\_\ast,C(k\_\ast))$.
-
-### Solution
-
-Put $b=16$, $V\_b=[0:2^b-1]$, and define the prefix XORs and their frequency function by:
-
-\\[
-p\_0=0,\qquad p\_{i+1}=p\_i\oplus a\_i,\qquad
-f(x)=\card{\Set{i\in[0:N]\mid p\_i=x}}
-\\]
-
-Since $\bigoplus\_{i=l}^{r-1}a\_i=p\_l\oplus p\_r$, consider:
-
-\\[
-\begin{align\*}
-R(k)&amp;=(f\ast\_\oplus f)(k) \nl
-&amp;=\sum\_{x\in V\_b}f(x)f(x\oplus k) \nl
-&amp;=\card{\Set{(l,r)\in[0:N]^2\mid p\_l\oplus p\_r=k}}.
-\end{align\*}
-\\]
-
-This counts ordered pairs of prefix positions.
-The $N+1$ diagonal pairs contribute only to $R(0)$.
-Every remaining pair occurs in both orders, and exactly one order has $l&lt;r$.
-Thus:
-
-\\[
-C(k)=
-\begin{cases}
-\dfrac{R(0)-(N+1)}2 &amp;; k=0 \nl
-\dfrac{R(k)}2 &amp;; k\ne0
-\end{cases}
-\\]
-
-Compute all $R(k)$ by:
-
-\\[
-R=\mathcal{H}\_b^{-1}\left((\mathcal{H}\_bf)^2\right)
-\\]
-
-Then scan $k$ in increasing order, replacing the answer only when the frequency strictly increases.
-As a check:
-
-\\[
-\sum\_{k\in V\_b}C(k)=\binom{N+1}{2}
-\\]
-
-All calculations can be done with signed 64-bit integers.
-Indeed, $\abs{(\mathcal{H}\_bf)(s)}\le N+1$, and every intermediate value in the unnormalized inverse is bounded by $2^b(N+1)^2&lt;2^{63}$.
-
-### Complexity
-
-Computing the prefix frequencies takes $O(N)$ time.
-The two transforms and final scan take $O(b2^b)$ time, so the total is:
-
-\\[
-O(N+b2^b)\text{ time},\qquad O(2^b)\text{ memory}
-\\]
-
-The prefix XORs can be processed without storing the array.
-
-## [[BOJ 21066] Game on a Tree](https://www.acmicpc.net/problem/21066)
-
-### Task
-
-There are $M$ players, $C\le20$ colors, and a tree $T=(V,E)$ with $N$ vertices.
-Color $c$ has an integer value $p\_c\in[0:10^9]$.
-A deck is a mask $d\in V\_C=(\mathbb{F}\_2)^C$, with score:
-
-\\[
-g(d)=
-\begin{cases}
-0 &amp;; d=0 \nl
-\gcd\Set{p\_c\mid d\_c=1} &amp;; d\ne0
-\end{cases}
-\\]
-
-Each vertex $v$ has a color $c\_v$.
-In round $r$, two distinct vertices $u\_r,v\_r$ are chosen.
-Every player toggles every color encountered on the path between them, including both endpoints.
-The player for that round receives the sum of all deck scores.
-Then one vertex is recolored.
-
-Given the initial decks and all rounds, compute the $M$ scores modulo $P=10^9+7$.
-Here $N,M\le10^5$.
-
-### Solution
-
-Let $d\_j$ be player $j$&apos;s initial deck and define:
-
-\\[
-f(x)=\card{\Set{j\in[0:M-1]\mid d\_j=x}}
-\\]
-
-For a round, the common change to every deck is:
-
-\\[
-q\_r=\bigoplus\_{v\in P\_T(u\_r,v\_r)}2^{c\_v}
-\\]
-
-where $P\_T(u,v)$ is the vertex set of the unique path.
-Thus, after the path operation in round $r$:
-
-\\[
-\tau\_0=0,\qquad \tau\_r=\tau\_{r-1}\oplus q\_r,\qquad
-d\_j^{(r)}=d\_j\oplus\tau\_r
-\\]
-
-The total score depends only on $\tau\_r$.
-For every $\tau\in V\_C$, put:
-
-\\[
-\begin{align\*}
-A(\tau)&amp;=\sum\_{j=0}^{M-1}g(d\_j\oplus\tau) \nl
-&amp;=\sum\_{x\in V\_C}f(x)g(x\oplus\tau) \nl
-&amp;=(f\ast\_\oplus g)(\tau).
-\end{align\*}
-\\]
-
-Therefore all possible total scores can be precomputed at once:
-
-\\[
-A=\mathcal{H}\_C^{-1}
-\left((\mathcal{H}\_Cf)\cdot(\mathcal{H}\_Cg)\right)
-\pmod P
-\\]
-
-To compute $g$, choose any set bit $c$ of a nonzero mask $d$:
-
-\\[
-g(d)=\gcd\left(g(d\oplus2^c),p\_c\right),\qquad g(0)=0
-\\]
-
-The gcds are computed over the integers; their residues are used in the transform.
-
----
-
-It remains to maintain the path XORs under vertex recoloring.
-Root the tree at $o$ and write:
-
-\\[
-R(v)=\bigoplus\_{w\in P\_T(o,v)}2^{c\_w}
-\\]
-
-For $a=\operatorname{LCA}(u,v)$, the common root path cancels twice, giving:
-
-\\[
-q(u,v)=R(u)\oplus R(v)\oplus2^{c\_a}
-\\]
-
-Suppose vertex $w$ changes from color $c$ to color $c^\prime$.
-Put $\Delta=2^c\oplus2^{c^\prime}$.
-Then $R(v)$ changes by XOR with $\Delta$ exactly when $v$ belongs to the subtree of $w$.
-
-An [Euler tour](/computer-science/euler-tour-technique.html) maps this subtree to
-$[\operatorname{tin}(w):\operatorname{tout}(w)]$.
-Let $R\_0(v)$ be the initial root-path XOR.
-Maintain the changes in a [Fenwick tree](/computer-science/fenwick-tree.html) over XOR differences:
-
-\\[
-\begin{align\*}
-D(\operatorname{tin}(w))&amp;\gets
-D(\operatorname{tin}(w))\oplus\Delta, \nl
-D(\operatorname{tout}(w)+1)&amp;\gets
-D(\operatorname{tout}(w)+1)\oplus\Delta, \nl
-R(v)&amp;=R\_0(v)\oplus
-\bigoplus\_{t\le\operatorname{tin}(v)}D(t).
-\end{align\*}
-\\]
-
-The second update is omitted if its index exceeds $N$.
-Precompute binary-lifting ancestors for LCA queries.
-For each round, compute $q\_r$, update $\tau\_r$, and return $A(\tau\_r)$.
-Apply the vertex recoloring afterward, so that it affects subsequent rounds.
-
-### Complexity
-
-Let $L$ be the total number of cards in the initial decks and
-$W=\max(2,p\_0,\ldots,p\_{C-1})$.
-Building $f$ takes $O(L+M)$ time.
-The gcd recurrence takes $O(2^C\log W)$ time, and the transforms take $O(C2^C)$ time.
-
-LCA preprocessing takes $O(N\log N)$ time.
-Each round uses $O(\log N)$ time for the path query and recoloring.
-Thus:
-
-\\[
-O\left(L+(N+M)\log N+2^C(C+\log W)\right)\text{ time},
-\qquad
-O(2^C+N\log N)\text{ memory}
-\\]
-
-## [[BOJ 18536] Tritwise Mex](https://www.acmicpc.net/problem/18536)
-
-### Task
-
-Put $\mu(a,b)=\min(\mathbb{N}\_0\setminus\\{a,b\\})$.
-For $x,y\in[0:3^k-1]$ with ternary digits $x\_t,y\_t$, define:
-
-\\[
-\mu\_k(x,y)=\sum\_{t=0}^{k-1}\mu(x\_t,y\_t)3^t
-\\]
-
-Two arrays $A,B\in[0:10^3]^{3^k}$ are given, where $1\le k\le12$.
-Compute:
-
-\\[
-C\_z=\sum\_{\mu\_k(x,y)=z}A\_xB\_y
-\qquad(0\le z&lt;3^k)
-\\]
-
-### Solution
-
-This is a related digitwise convolution.
-The mex operation is not associative, so the XOR convolution theorem does not apply directly.
-Instead, factor its one-digit bilinear map.
-
-The one-digit operation table is:
-
-\\[
-\left(\mu(a,b)\right)\_{a,b=0}^2=
-\begin{pmatrix}
-1&amp;2&amp;1 \nl
-2&amp;0&amp;0 \nl
-1&amp;0&amp;0
-\end{pmatrix}
-\\]
-
-Let $\star\_k$ denote convolution under $\mu\_k$.
-Split the arrays according to the highest ternary digit:
-
-\\[
-A\_i=(A\_{i3^{k-1}+t})\_{0\le t&lt;3^{k-1}},
-\qquad
-B\_i=(B\_{i3^{k-1}+t})\_{0\le t&lt;3^{k-1}}
-\qquad(i=0,1,2)
-\\]
-
-Write $\star=\star\_{k-1}$.
-The three output blocks satisfy:
-
-\\[
-\begin{align\*}
-C\_0&amp;=A\_1\star B\_1+A\_1\star B\_2+A\_2\star B\_1+A\_2\star B\_2, \nl
-C\_1&amp;=A\_0\star B\_0+A\_0\star B\_2+A\_2\star B\_0, \nl
-C\_2&amp;=A\_0\star B\_1+A\_1\star B\_0.
-\end{align\*}
-\\]
-
-Direct recursion would make nine recursive calls.
-By bilinearity, only four are needed:
-
-\\[
-\begin{align\*}
-U&amp;=(A\_1+A\_2)\star(B\_1+B\_2), \nl
-V&amp;=(A\_0+A\_1+A\_2)\star(B\_0+B\_1+B\_2), \nl
-W&amp;=A\_0\star B\_1,\qquad Z=A\_1\star B\_0.
-\end{align\*}
-\\]
-
-Then:
-
-\\[
-C\_0=U,\qquad C\_1=V-U-W-Z,\qquad C\_2=W+Z
-\\]
-
-Indeed, $V$ contains all nine block products, while $U$ and $W+Z$ contain exactly the products for outputs $0$ and $2$.
-The recursion ends at $k=0$, where $\star\_0$ is scalar multiplication.
-
-Thus we replace the Hadamard factorization for one XOR bit by a four-product factorization for one mex digit, and apply it recursively to all digits.
-
-### Complexity
-
-The running time satisfies:
-
-\\[
-T(k)=4T(k-1)+O(3^k)=O(4^k)
-\\]
-
-Evaluating the four recursive calls sequentially and releasing temporary arrays gives:
-
-\\[
-S(k)=S(k-1)+O(3^k)=O(3^k)
-\\]
-
-memory.
-In particular, the method avoids enumerating all $9^k$ pairs of indices.
-Signed 64-bit integers suffice since every recursive input sum is at most $10^3\cdot3^k$, and every output or partial sum is bounded by:
-
-\\[
-\left(\sum\_xA\_x\right)\left(\sum\_yB\_y\right)
-\le10^6\cdot9^{12}&lt;2^{63}
-\\]
-
-## [[BOJ 34176] 이 대회에 원이 등장할 수 없는 이유는?](https://www.acmicpc.net/problem/34176)
-
-### Task
-
-Let $V=(\mathbb{F}\_2)^N$, where $N\le20$, and let $f:V\to\mathbb{F}\_2$ be given by its truth table.
-For a coordinate permutation $\sigma$, write $P\_\sigma$ for its permutation matrix, with:
-
-\\[
-(P\_\sigma x)\_i=x\_{\sigma(i)},\qquad
-g\_{\sigma,v}(x)=P\_\sigma x+v
-\\]
-
-All vector and matrix operations in this section are over $\mathbb{F}\_2$.
-The affine symmetries form a group:
-
-\\[
-G\_f=\Set{(P\_\sigma,v)\mid f(P\_\sigma x+v)=f(x)\text{ for all }x\in V}
-\\]
-
-There is a generating list $(P\_{\sigma^1},v\_1),\ldots,(P\_{\sigma^M},v\_M)$ of $G\_f$, where $M\le20$.
-Only the permutations $\sigma^i$ remain known.
-For each of $Q\le1000$ queries $(k,\pi)$, compute:
-
-\\[
-\card{\Set{v\in V\mid f\circ g\_{\pi,v}^{\,k}=f}}
-\pmod{998244353},
-\qquad 0\le k\le10^{18}
-\\]
-
-### Solution
-
-First, project the symmetry group onto its permutation part:
-
-\\[
-B=\Set{A\mid \exists u,\ (A,u)\in G\_f}
-=\langle P\_{\sigma^1},\ldots,P\_{\sigma^M}\rangle
-\\]
-
-The equality follows because projection is a group homomorphism and the given affine maps generate all of $G\_f$.
-Build a Schreier–Sims stabilizer chain for $B$.
-This permits membership tests without enumerating the group.
-
-For a query, put $\Pi=P\_\pi$.
-Repeated composition gives:
-
-\\[
-g\_{\pi,v}^{\,k}(x)=Ax+Lv,\qquad
-A=\Pi^k,\qquad L=\sum\_{j=0}^{k-1}\Pi^j
-\\]
-
-For $k=0$, use $A=I$ and $L=0$.
-If $A\notin B$, the answer is zero.
-We may therefore assume that $A\in B$, so at least one shift $u$ satisfies $(A,u)\in G\_f$.
-
----
-
-Put $F(x)=(-1)^{f(x)}$ and compute its integer Walsh transform $\widehat F=\mathcal{H}\_NF$.
-A change of variables in the transform gives:
-
-\\[
-F(Ax+u)=F(x)\text{ for all }x
-\iff
-\widehat F(A^{\mathsf T}s)=(-1)^{\langle s,u\rangle}\widehat F(s)
-\text{ for all }s
-\\]
-
-Let:
-
-\\[
-\mathcal{S}=\Set{s\in V\mid\widehat F(s)\ne0},\qquad
-W=\operatorname{span}\_{\mathbb{F}\_2}\mathcal{S}
-\\]
-
-In particular, the translation symmetries are exactly:
-
-\\[
-K=\Set{u\in V\mid F(x+u)=F(x)\text{ for all }x}
-=W^\perp
-\\]
-
-Choose a basis $s\_1,\ldots,s\_r$ of $W$ consisting of masks from $\mathcal{S}$.
-Retain these original support masks when selecting the basis.
-For $A\in B$, existence of a valid shift guarantees:
-
-\\[
-\widehat F(A^{\mathsf T}s\_i)
-=(-1)^{\beta\_i(A)}\widehat F(s\_i),
-\qquad \beta\_i(A)\in\mathbb{F}\_2
-\\]
-
-Thus $\beta\_i(A)$ is determined by whether the two nonzero coefficients have the same or opposite signs.
-Moreover:
-
-\\[
-(A,u)\in G\_f
-\iff
-\langle s\_i,u\rangle=\beta\_i(A)
-\quad(1\le i\le r)
-\\]
-
-_Proof._
-Fix one valid shift $u\_0$ for $A$.
-The basis equations hold for $u$ precisely when $u+u\_0\in W^\perp=K$.
-Translation by $u+u\_0$ preserves $F$, so:
-
-\\[
-F(Ax+u)=F(Ax+u\_0)=F(x)
-\\]
-
-The converse follows from the Fourier identity above.
-
----
-
-Substitute $u=Lv$.
-The query becomes a linear system with at most $N$ equations:
-
-\\[
-\langle L^{\mathsf T}s\_i,v\rangle=\beta\_i(A)
-\qquad(1\le i\le r)
-\\]
-
-Let $D$ have rows $(L^{\mathsf T}s\_i)^{\mathsf T}$, and let
-$\beta=(\beta\_i(A))\_{i=1}^r$.
-Gaussian elimination over $\mathbb{F}\_2$ gives:
-
-\\[
-\text{answer}=
-\begin{cases}
-0 &amp;; \operatorname{rank}[D\mid\beta]&gt;\operatorname{rank}D \nl
-2^{N-\operatorname{rank}D} &amp;; \text{otherwise}
-\end{cases}
-\pmod{998244353}
-\\]
-
-Only the selected Fourier coefficients are needed for each query.
-The other coefficients need not be inspected again.
-
-We can also compute $A$ and $L$ without iterating $k$ times.
-On a cycle of $\pi$ of length $d$, write $k=qd+t$, where $0\le t&lt;d$.
-If $\Pi\_d$ is the permutation matrix restricted to this cycle and $J\_d$ is the all-ones matrix, then:
-
-\\[
-A\big|\_d=\Pi\_d^t,\qquad
-L\big|\_d=(q\bmod2)J\_d+\sum\_{j=0}^{t-1}\Pi\_d^j
-\\]
-
-Indeed, every complete cycle contributes $\sum\_{j=0}^{d-1}\Pi\_d^j=J\_d$, and two identical contributions cancel over $\mathbb{F}\_2$.
-For $k=0$, $D=0$ and $\beta=0$, giving $2^N$ as required.
-
-### Complexity
-
-The integer FWHT and support-basis selection take $O(N2^N)$ time.
-Using [Knuth&apos;s deterministic Schreier–Sims variant](https://arxiv.org/abs/math/9201304), group preprocessing takes
-$O(N^5+MN^2)$ time and $O(N^3)$ memory.
-A membership test takes $O(N^2)$ time.
-
-Since $N\le20$, a binary row fits in one machine word.
-Cycle decomposition, construction of the query equations, and elimination take $O(N^2)$ word operations per query.
-Thus:
-
-\\[
-O\left(N2^N+N^5+(M+Q)N^2\right)\text{ time},
-\qquad O(2^N+N^3)\text{ memory}
-\\]
-
-The Fourier coefficients must be kept as exact integers so that their zeros and signs remain available.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="computer-science" /><category term="problem-solving" /><summary type="html">[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers $1\le N\le20000$ and $1\le K\le50000$, compute: \[ \card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid x_1\oplus\cdots\oplus x_N\ne0}} \pmod{30011} \]</summary></entry><entry><title type="html">Sum over Subsets(SOS) DP</title><link href="http://localhost:4000/computer-science/sos-dp.html" rel="alternate" type="text/html" title="Sum over Subsets(SOS) DP" /><published>2026-11-28T00:00:00+09:00</published><updated>2026-11-28T00:00:00+09:00</updated><id>http://localhost:4000/computer-science/sos-dp</id><content type="html" xml:base="http://localhost:4000/computer-science/sos-dp.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#introduction&quot; id=&quot;markdown-toc-introduction&quot;&gt;Introduction&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#explanation&quot; id=&quot;markdown-toc-explanation&quot;&gt;Explanation&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#direct-enumeration&quot; id=&quot;markdown-toc-direct-enumeration&quot;&gt;Direct Enumeration&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#submask-enumeration&quot; id=&quot;markdown-toc-submask-enumeration&quot;&gt;Submask Enumeration&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#sos-dp&quot; id=&quot;markdown-toc-sos-dp&quot;&gt;SOS DP&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#proof-of-correctness&quot; id=&quot;markdown-toc-proof-of-correctness&quot;&gt;Proof of Correctness&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#complexity&quot; id=&quot;markdown-toc-complexity&quot;&gt;Complexity&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#code&quot; id=&quot;markdown-toc-code&quot;&gt;Code&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#applications&quot; id=&quot;markdown-toc-applications&quot;&gt;Applications&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
-
-&lt;p&gt;&lt;strong&gt;Sum over Subsets(SOS) DP&lt;/strong&gt; computes an aggregate over every subset of every set.
-Let $n\in\mathbb{N}_0$, $U=[0:n-1]$, and let $(M,\oplus,e)$ be a commutative monoid.
-For a given function $f:\mathcal{P}(U)\to M$, compute:&lt;/p&gt;
+&lt;p&gt;The &lt;strong&gt;arc length function&lt;/strong&gt; $s(t)$ measures length from $\gamma(a)$ to the point with parameter $t$. The corresponding differential is&lt;/p&gt;
 
 &lt;p&gt;\[
-F(S)=\bigoplus_{T\subseteq S}f(T)
-\qquad(S\subseteq U)
+s(t)=\int_a^t \norm{\gamma^\prime(u)}\dd{u},
+\qquad
+\d s=\norm{\gamma^\prime(t)}\,\d t.
+\]&lt;/p&gt;
+
+&lt;p&gt;For the graph $y=f(x)$, we take $\gamma(x)=(x,f(x))$ and obtain&lt;/p&gt;
+
+&lt;p&gt;\[
+\d s=\sqrt{1+[f^\prime(x)]^2}\,\d x,
+\qquad
+L=\int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}.
+\]&lt;/p&gt;
+
+&lt;h3 id=&quot;surfaces-of-revolution&quot;&gt;Surfaces of Revolution&lt;/h3&gt;
+
+&lt;p&gt;Let a simple smooth arc $\gamma$ lie on one side of a line in its plane. If $r(t)$ is the distance from $\gamma(t)$ to that line, rotating the arc about the line gives a surface of area&lt;/p&gt;
+
+&lt;p&gt;\[
+S=2\pi\int_\gamma r\dd{s}
+=2\pi\int_a^b r(t)\norm{\gamma^\prime(t)}\dd{t}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Rotating an inscribed chord of length $\ell_i=\norm{\gamma(t_i)-\gamma(t_{i-1})}$ gives a frustum, with lateral area $\pi\bigl(r(t_{i-1})+r(t_i)\bigr)\ell_i$. The same expression holds in the limiting cases of a cylinder or a planar annulus. The chord estimate above and continuity of $r$ give the integral as the mesh tends to zero.&lt;/p&gt;
+
+&lt;p&gt;For a graph $y=f(x)$, the radius is $\abs{f(x)-c}$ about $y=c$ and $\abs{x-c}$ about $x=c$.&lt;/p&gt;
+
+&lt;h2 id=&quot;centroids-and-centers-of-mass&quot;&gt;Centroids and Centers of Mass&lt;/h2&gt;
+
+&lt;h3 id=&quot;mass-and-first-moments&quot;&gt;Mass and First Moments&lt;/h3&gt;
+
+&lt;p&gt;Suppose that positive masses $m_i$ are placed at points $(x_i,y_i)$ in the plane. Their total mass and &lt;strong&gt;first moments&lt;/strong&gt; about the coordinate axes are&lt;/p&gt;
+
+&lt;p&gt;\[
+M=\sum_i m_i,\qquad
+M_x=\sum_i y_i m_i,\qquad
+M_y=\sum_i x_i m_i.
+\]&lt;/p&gt;
+
+&lt;p&gt;The &lt;strong&gt;center of mass&lt;/strong&gt; is $(\bar x,\bar y)$, where&lt;/p&gt;
+
+&lt;p&gt;\[
+\bar x=\frac{M_y}{M},\qquad
+\bar y=\frac{M_x}{M}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Indeed, the first moment about $x=c$ is $M_y-cM$, which vanishes exactly when $c=\bar x$. The moment about $y=c$ is treated similarly.&lt;/p&gt;
+
+&lt;p&gt;For a continuous distribution of positive mass, replace the sums by integrals with respect to mass.&lt;/p&gt;
+
+&lt;p&gt;\[
+M=\int\dd{m},\qquad M_x=\int y\dd{m},\qquad M_y=\int x\dd{m}.
+\]&lt;/p&gt;
+
+&lt;p&gt;Here $\int h\dd{m}$ is the limit of sums $\sum_i h(p_i)\Delta m_i$ as the largest piece diameter tends to zero, where $\Delta m_i$ is the mass of the piece sampled at $p_i$. On an interval $[a,b]$ of the $x$-axis with linear density $\delta(x)$ and positive total mass,&lt;/p&gt;
+
+&lt;p&gt;\[
+\bar x=
+\frac{\int_a^b x\delta(x)\dd{x}}{\int_a^b \delta(x)\dd{x}}.
+\]&lt;/p&gt;
+
+&lt;h3 id=&quot;plane-regions-and-arcs&quot;&gt;Plane Regions and Arcs&lt;/h3&gt;
+
+&lt;p&gt;For a plane region $D$ of area $A&amp;gt;0$ with area density $\delta$, we write $\d m=\delta\,\d A$. With positive constant density, the common factor cancels from the ratios for $\bar x$ and $\bar y$. The resulting point is the &lt;strong&gt;centroid&lt;/strong&gt; of $D$.&lt;/p&gt;
+
+&lt;p&gt;\[
+(\bar x,\bar y)=\frac{1}{A}\int_D (x,y)\dd{A}.
+\]&lt;/p&gt;
+
+&lt;p&gt;For a region between $g(x)$ and $f(x)$ as above, suppose the density $\delta(x)$ is continuous and depends only on $x$. A vertical strip has mass per unit width $\delta(x)(f(x)-g(x))$ and mean height $(f(x)+g(x))/2$. Hence&lt;/p&gt;
+
+&lt;p&gt;\[
+M=\int_a^b \delta(x)(f(x)-g(x))\dd{x}.
+\]&lt;/p&gt;
+
+&lt;p&gt;\[
+M_y=\int_a^b x\delta(x)(f(x)-g(x))\dd{x},
+\qquad
+M_x=\frac12\int_a^b \delta(x)\bigl(f(x)^2-g(x)^2\bigr)\dd{x}.
+\]&lt;/p&gt;
+
+&lt;p&gt;For an arc with linear density $\delta$, use $\d m=\delta\,\d s$. In particular, its centroid is&lt;/p&gt;
+
+&lt;p&gt;\[
+(\bar x,\bar y)=\frac{1}{L}\int_\gamma (x,y)\dd{s}.
+\]&lt;/p&gt;
+
+&lt;p&gt;If a distribution is invariant under reflection across a line, the signed distances of reflected points cancel in its first moment about that line. Its center of mass therefore lies on the line.&lt;/p&gt;
+
+&lt;h3 id=&quot;pappuss-theorems&quot;&gt;Pappus’s Theorems&lt;/h3&gt;
+
+&lt;p&gt;Let $D$ be a plane region of area $A$ and $\gamma$ a simple smooth arc of length $L$. Suppose each lies on one side of its axis of revolution in the same plane. Let $d_D$ and $d_\gamma$ be the distances from the respective centroids to the axes. A full revolution gives&lt;/p&gt;
+
+&lt;p&gt;\[
+V=2\pi d_D A,\qquad S=2\pi d_\gamma L.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+In each case choose coordinates with the axis of revolution as the $y$-axis and the generating set in $x\ge0$. If $h(x)$ is the total length of the vertical section of $D$, then integrating by strips gives $\int xh(x)\dd{x}=\int_D x\dd{A}$, with the integral in $x$ taken over the range of $D$. The shell and surface area formulas now give&lt;/p&gt;
+
+&lt;p&gt;\[
+V=2\pi\int_D x\dd{A}=2\pi A d_D,\qquad
+S=2\pi\int_\gamma x\dd{s}=2\pi L d_\gamma.
+\]&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Volumes Cross Sections Volumes Cross Sections Let a solid lie between the planes $x=a$ and $x=b$, and let $A(x)$ be the area of its cross section perpendicular to the $x$-axis. If $A$ is Riemann integrable, the volume by slicing is \[ V=\lim_{\norm{P}\to0}\sum_{i=1}^n A(\xi_i)\Delta x_i =\int_a^b A(x)\dd{x}. \] Each summand is the volume of a prism with the sampled cross section as its base and thickness $\Delta x_i$.</summary></entry><entry><title type="html">Integration by Substitution &amp;amp; Integration by Parts</title><link href="http://localhost:4000/mathematics/integration-by-substitution.html" rel="alternate" type="text/html" title="Integration by Substitution &amp;amp; Integration by Parts" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/integration-by-substitution</id><content type="html" xml:base="http://localhost:4000/mathematics/integration-by-substitution.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-substitution-rule&quot; id=&quot;markdown-toc-the-substitution-rule&quot;&gt;The Substitution Rule&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#substitution-in-definite-integrals&quot; id=&quot;markdown-toc-substitution-in-definite-integrals&quot;&gt;Substitution in Definite Integrals&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#integration-by-parts&quot; id=&quot;markdown-toc-integration-by-parts&quot;&gt;Integration by Parts&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;the-substitution-rule&quot;&gt;The Substitution Rule&lt;/h2&gt;
+
+&lt;p&gt;Let $g:I\to J$ be differentiable on an open interval $I$, and let $f$ be continuous on an open interval $J$.
+If $F^\prime=f$ on $J$, the &lt;a href=&quot;/mathematics/the-chain-rule-univariate.html&quot;&gt;chain rule&lt;/a&gt; gives&lt;/p&gt;
+
+&lt;p&gt;\[
+\odv{}{x}F(g(x))=f(g(x))g^\prime(x).
 \]&lt;/p&gt;
 
 &lt;!--more--&gt;
 
-&lt;p&gt;For ordinary sums, $\oplus$ is addition.
-The same construction applies to minimum, maximum, gcd, or any other commutative monoid.
-In additive notation, this is the &lt;strong&gt;subset zeta transform&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Thus the &lt;strong&gt;substitution rule&lt;/strong&gt; for indefinite integrals is&lt;/p&gt;
 
-&lt;h2 id=&quot;explanation&quot;&gt;Explanation&lt;/h2&gt;
+&lt;p&gt;\[
+\int f(g(x))g^\prime(x)\dd{x}=F(g(x))+C.
+\]&lt;/p&gt;
 
-&lt;h3 id=&quot;direct-enumeration&quot;&gt;Direct Enumeration&lt;/h3&gt;
+&lt;p&gt;Writing $u=g(x)$ and $\d u=g^\prime(x)\,\d x$ turns the integral into $\int f(u)\dd{u}$.
+After finding $F(u)$, we substitute $u=g(x)$ to express the antiderivative in terms of $x$.&lt;/p&gt;
 
-&lt;p&gt;Represent subsets of $U$ by $n$-bit masks.
+&lt;h2 id=&quot;substitution-in-definite-integrals&quot;&gt;Substitution in Definite Integrals&lt;/h2&gt;
+
+&lt;p&gt;Let $g$ have a continuous derivative on $[a,b]$ and let $f$ be continuous on an open interval containing $g([a,b])$.
+Then&lt;/p&gt;
+
+&lt;p&gt;\[
+\int_a^b f(g(x))g^\prime(x)\dd{x}
+=\int_{g(a)}^{g(b)} f(u)\dd{u}.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+Take an antiderivative $F$ of $f$. By the chain rule and &lt;a href=&quot;/mathematics/the-fundamental-theorem-of-calculus.html#part-2&quot;&gt;Part 2 of the Fundamental Theorem of Calculus&lt;/a&gt;,&lt;/p&gt;
+
+&lt;p&gt;\[
+\int_a^b f(g(x))g^\prime(x)\dd{x}
+=\left[F(g(x))\right]_a^b=F(g(b))-F(g(a)).
+\]&lt;/p&gt;
+
+&lt;p&gt;The last difference is $\int_{g(a)}^{g(b)} f(u)\dd{u}$ by the same theorem and the convention for reversed limits.&lt;/p&gt;
+
+&lt;h2 id=&quot;integration-by-parts&quot;&gt;Integration by Parts&lt;/h2&gt;
+
+&lt;p&gt;Let $u$ and $v$ have continuous derivatives on $[a,b]$. The product rule gives&lt;/p&gt;
+
+&lt;p&gt;\[
+(uv)^\prime=u^\prime v+uv^\prime.
+\]&lt;/p&gt;
+
+&lt;p&gt;Integrating both sides and applying the Fundamental Theorem of Calculus gives the &lt;strong&gt;integration by parts&lt;/strong&gt; formula&lt;/p&gt;
+
+&lt;p&gt;\[
+\int_a^b u(x)v^\prime(x)\dd{x}
+=\left[u(x)v(x)\right]_a^b-\int_a^b v(x)u^\prime(x)\dd{x}.
+\]&lt;/p&gt;
+
+&lt;p&gt;For indefinite integrals, the same identity gives&lt;/p&gt;
+
+&lt;p&gt;\[
+\int u\,\d v=uv-\int v\,\d u.
+\]&lt;/p&gt;
+
+&lt;p&gt;Here we choose $u$ to differentiate and $\d v$ to integrate. The method is useful when the integral of $v\,\d u$ is simpler than the original integral.
+In particular, taking $u=F(x)$ and $\d v=\d x$ gives&lt;/p&gt;
+
+&lt;p&gt;\[
+\int F(x)\dd{x}=xF(x)-\int xF^\prime(x)\dd{x}.
+\]&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">The Substitution Rule The Substitution Rule Let $g:I\to J$ be differentiable on an open interval $I$, and let $f$ be continuous on an open interval $J$. If $F^\prime=f$ on $J$, the chain rule gives \[ \odv{}{x}F(g(x))=f(g(x))g^\prime(x). \]</summary></entry><entry><title type="html">The Fundamental Theorem of Calculus</title><link href="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html" rel="alternate" type="text/html" title="The Fundamental Theorem of Calculus" /><published>2026-11-30T00:00:00+09:00</published><updated>2026-11-30T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus</id><content type="html" xml:base="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#mean-value-theorem-for-definite-integrals&quot; id=&quot;markdown-toc-mean-value-theorem-for-definite-integrals&quot;&gt;Mean Value Theorem for Definite Integrals&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#fundamental-theorem-of-calculus&quot; id=&quot;markdown-toc-fundamental-theorem-of-calculus&quot;&gt;Fundamental Theorem of Calculus&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#part-1&quot; id=&quot;markdown-toc-part-1&quot;&gt;Part 1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#part-2&quot; id=&quot;markdown-toc-part-2&quot;&gt;Part 2&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#variable-limits-of-integration&quot; id=&quot;markdown-toc-variable-limits-of-integration&quot;&gt;Variable Limits of Integration&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;mean-value-theorem-for-definite-integrals&quot;&gt;Mean Value Theorem for Definite Integrals&lt;/h2&gt;
+
+&lt;p&gt;Let $f$ be integrable on $[a,b]$, where $a&amp;lt;b$.
+Its &lt;strong&gt;average value&lt;/strong&gt; on this interval is:&lt;/p&gt;
+
+&lt;p&gt;\[
+\frac1{b-a}\int_a^b f(x)\dd{x}
+\]&lt;/p&gt;
+
+&lt;p&gt;If $f$ is continuous, there exists $c\in[a,b]$ such that:&lt;/p&gt;
+
+&lt;p&gt;\[
+f(c)=\frac1{b-a}\int_a^b f(x)\dd{x}
+\]&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;This is the &lt;strong&gt;Mean Value Theorem for Definite Integrals&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+By the Extreme Value Theorem, $m=\min_{[a,b]}f$ and $M=\max_{[a,b]}f$ exist.
+The &lt;a href=&quot;/mathematics/riemann-sums-and-definite-integrals.html#properties-of-definite-integrals&quot;&gt;integral comparison properties&lt;/a&gt; give:&lt;/p&gt;
+
+&lt;p&gt;\[
+m\le\frac1{b-a}\int_a^b f(x)\dd{x}\le M
+\]&lt;/p&gt;
+
+&lt;p&gt;The Intermediate Value Theorem guarantees that $f$ attains this average value.&lt;/p&gt;
+
+&lt;h2 id=&quot;fundamental-theorem-of-calculus&quot;&gt;Fundamental Theorem of Calculus&lt;/h2&gt;
+
+&lt;p&gt;The following two statements are collectively known as the &lt;strong&gt;Fundamental Theorem of Calculus(FTC)&lt;/strong&gt;,
+which are the basis for the relationship between differentiation and integration.&lt;/p&gt;
+
+&lt;h3 id=&quot;part-1&quot;&gt;Part 1&lt;/h3&gt;
+
+&lt;p&gt;Suppose that $f$ is continuous on $[a,b]$.
+Define:&lt;/p&gt;
+
+&lt;p&gt;\[
+F(x)=\int_a^x f(t)\dd{t}
+\qquad(a\le x\le b)
+\]&lt;/p&gt;
+
+&lt;p&gt;Then $F$ is continuous on $[a,b]$, differentiable on $(a,b)$, and:&lt;/p&gt;
+
+&lt;p&gt;\[
+\odv{F}{x}=\odv{}{x}\int_a^x f(t)\dd{t}=f(x)
+\]&lt;/p&gt;
+
+&lt;p&gt;At $a$ and $b$, derivatives are taken from the right and left, respectively.
+In particular, every continuous function has an antiderivative.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+Choose $M\ge0$ such that $\abs{f(t)}\le M$ on $[a,b]$.
+For $x,y\in[a,b]$:&lt;/p&gt;
+
+&lt;p&gt;\[
+\abs{F(y)-F(x)}
+=\abs{\int_x^y f(t)\dd{t}}
+\le M\abs{y-x}
+\]&lt;/p&gt;
+
+&lt;p&gt;Thus $F$ is continuous.
+For an interior point $x$ and sufficiently small $h\ne0$, let $I_h$ be the closed interval with endpoints $x$ and $x+h$.
 Then:&lt;/p&gt;
 
 &lt;p&gt;\[
-T\subseteq S\iff (T\mathbin{\&amp;amp;}S)=T
-\]&lt;/p&gt;
-
-&lt;p&gt;For every $S$, inspect every possible $T$ and merge $f(T)$ when $T\subseteq S$.
-There are $2^n$ choices for each mask, so this takes:&lt;/p&gt;
-
-&lt;p&gt;\[
-2^n\cdot2^n=4^n
-\]&lt;/p&gt;
-
-&lt;p&gt;subset tests, giving $O(4^n)$ time under constant-time mask operations and merges.&lt;/p&gt;
-
-&lt;h3 id=&quot;submask-enumeration&quot;&gt;Submask Enumeration&lt;/h3&gt;
-
-&lt;p&gt;We can avoid testing masks outside $S$.
-Starting from $T=S$, enumerate only its submasks by:&lt;/p&gt;
-
-&lt;p&gt;\[
-T\gets(T-1)\mathbin{\&amp;amp;}S
-\]&lt;/p&gt;
-
-&lt;p&gt;This clears the lowest set bit of $T$ and sets every lower bit permitted by $S$.
-It produces the next smaller submask.
-Process $T=0$ once and stop before applying the transition again.&lt;/p&gt;
-
-&lt;div class=&quot;language-cpp highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;int&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;++&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;F&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;int&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-        &lt;span class=&quot;n&quot;&gt;F&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;merge&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;F&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]);&lt;/span&gt;
-        &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;break&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
-    &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
-&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;For a set of size $k$, there are $2^k$ submasks.
-Thus the total number of merges is:&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{S\subseteq U}2^{\card{S}}
-=\sum_{k=0}^n\binom nk2^k
-=3^n
-\]&lt;/p&gt;
-
-&lt;p&gt;Equivalently, every element is outside $S$, in $S\setminus T$, or in $T$.
-This gives $O(3^n)$ time.&lt;/p&gt;
-
-&lt;h3 id=&quot;sos-dp&quot;&gt;SOS DP&lt;/h3&gt;
-
-&lt;p&gt;The same partial aggregates occur in many different sets.
-We can reuse them by freeing one bit at a time.
-Put:&lt;/p&gt;
-
-&lt;p&gt;\[
-B_i=[0:i-1],\qquad
-F_i(S)=
-\bigoplus_{\substack{T\subseteq S\nl
-T\setminus B_i=S\setminus B_i}}f(T)
-\qquad(0\le i\le n)
-\]&lt;/p&gt;
-
-&lt;p&gt;Bits in $B_i$ may be omitted from $T$; all other bits must agree with $S$.
-Therefore:&lt;/p&gt;
-
-&lt;p&gt;\[
-F_0(S)=f(S),\qquad F_n(S)=F(S)
-\]&lt;/p&gt;
-
-&lt;p&gt;For the next bit $i$, the recurrence is:&lt;/p&gt;
-
-&lt;p&gt;\[
-F_{i+1}(S)=
-\begin{cases}
-F_i(S) &amp;amp;; i\notin S \nl
-F_i(S)\oplus F_i(S\setminus\{i\}) &amp;amp;; i\in S
-\end{cases}
-\]&lt;/p&gt;
-
-&lt;p&gt;The second case partitions the contributing subsets according to whether they contain $i$.
-For example:&lt;/p&gt;
-
-&lt;p&gt;\[
-F_2(\{0,1,2\})
-=f(\{0,1,2\})\oplus f(\{1,2\})
-\oplus f(\{0,2\})\oplus f(\{2\})
-\]&lt;/p&gt;
-
-&lt;p&gt;We can perform each stage in place.
-The source $S\setminus\{i\}$ does not contain $i$, so its value is unchanged during stage $i$.
-The bit loop must enclose the mask loop.&lt;/p&gt;
-
-&lt;h2 id=&quot;proof-of-correctness&quot;&gt;Proof of Correctness&lt;/h2&gt;
-
-&lt;p&gt;We prove that stage $i$ stores the displayed definition of $F_i$.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-For $i=0$, $B_0=\emptyset$.
-The condition $T\setminus B_0=S\setminus B_0$ forces $T=S$, so initialization with $f(S)$ is correct.&lt;/p&gt;
-
-&lt;p&gt;Assume the invariant holds for $i$.
-If $i\notin S$, no contributing subset can contain $i$, and freeing this bit changes nothing.
-If $i\in S$, partition the subsets contributing to $F_{i+1}(S)$ into:&lt;/p&gt;
-
-&lt;p&gt;\[
 \begin{align*}
-\mathcal{A}&amp;amp;=\Set{T\subseteq S\mid
-T\setminus B_i=S\setminus B_i}, \nl
-\mathcal{B}&amp;amp;=\Set{T\subseteq S\setminus\{i\}\mid
-T\setminus B_i=(S\setminus\{i\})\setminus B_i}.
+\abs{\frac{F(x+h)-F(x)}h-f(x)}
+&amp;amp;=\abs{\frac1h\int_x^{x+h}(f(t)-f(x))\dd{t}} \nl
+&amp;amp;\le\sup_{t\in I_h}\abs{f(t)-f(x)}
+\longrightarrow0.
 \end{align*}
 \]&lt;/p&gt;
 
-&lt;p&gt;Every member of $\mathcal{A}$ contains $i$, and no member of $\mathcal{B}$ does.
-Their disjoint union is exactly the required family.
-By the induction hypothesis, their aggregates are $F_i(S)$ and $F_i(S\setminus\{i\})$.
-Associativity and commutativity give the recurrence.&lt;/p&gt;
+&lt;p&gt;This holds for either sign of $h$ by continuity at $x$.
+The same argument gives the one-sided derivatives at the endpoints.&lt;/p&gt;
 
-&lt;p&gt;At $i=n$, $B_n=U$, so every $T\subseteq S$ is included.
-Thus the final array stores $F(S)$ for every $S$.&lt;/p&gt;
+&lt;p&gt;More generally, for a Riemann integrable $f$, the function $F$ is continuous and satisfies $F^\prime(x)=f(x)$ at every interior point where $f$ is continuous.
+Boundedness gives the first estimate, and continuity at $x$ gives the second limit.&lt;/p&gt;
 
-&lt;h2 id=&quot;complexity&quot;&gt;Complexity&lt;/h2&gt;
+&lt;h3 id=&quot;part-2&quot;&gt;Part 2&lt;/h3&gt;
 
-&lt;p&gt;Assume one merge takes $O(1)$ time.
-For each of the $n$ bits, exactly $2^{n-1}$ masks contain it.
-Thus, for $n\ge1$, the algorithm performs:&lt;/p&gt;
+&lt;p&gt;Suppose that $f$ is continuous on $[a,b]$.
+Let $F$ be any antiderivative of $f$ on $(a,b)$, continuous on $[a,b]$.
+Then:&lt;/p&gt;
 
 &lt;p&gt;\[
-n2^{n-1}=O(n2^n)
+\int_a^b f(x)\dd{x}
+=\left[F(x)\right]_a^b
+=F(b)-F(a)
 \]&lt;/p&gt;
 
-&lt;p&gt;merges and uses $O(2^n)$ memory.
-For $n=0$, the result is simply $f(\emptyset)$.
-The three approaches therefore take:&lt;/p&gt;
+&lt;p&gt;Here the square-bracket notation means evaluation at the upper limit minus evaluation at the lower limit.
+The arbitrary constant in $F$ cancels.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
+By Part 1:&lt;/p&gt;
 
 &lt;p&gt;\[
-O(4^n)\quad\longrightarrow\quad O(3^n)
-\quad\longrightarrow\quad O(n2^n)
+G(x)=\int_a^x f(t)\dd{t}
 \]&lt;/p&gt;
 
-&lt;p&gt;time, respectively.&lt;/p&gt;
-
-&lt;h2 id=&quot;code&quot;&gt;Code&lt;/h2&gt;
-
-&lt;p&gt;Assume $0\le n&amp;lt;31$ and that &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;a&lt;/code&gt; stores $f(S)$ for all masks $S$.&lt;/p&gt;
-
-&lt;div class=&quot;language-cpp highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;template&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;k&quot;&gt;class&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;class&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;Merge&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;&amp;gt;&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;vector&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;sos_dp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;vector&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;kt&quot;&gt;int&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Merge&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;merge&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;assert&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;31&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
-    &lt;span class=&quot;kt&quot;&gt;int&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;N&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;assert&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;size&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;size_t&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;N&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
-
-    &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;int&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;bit&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;bit&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;bit&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;++&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-        &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;int&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;N&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;++&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-            &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;bit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-                &lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;merge&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;s&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;^&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;bit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)]);&lt;/span&gt;
-            &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
-        &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
-    &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
-&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;For ordinary sums:&lt;/p&gt;
-
-&lt;div class=&quot;language-cpp highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;n&quot;&gt;vector&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;long&lt;/span&gt; &lt;span class=&quot;kt&quot;&gt;long&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;F&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;sos_dp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;[](&lt;/span&gt;&lt;span class=&quot;kt&quot;&gt;long&lt;/span&gt; &lt;span class=&quot;kt&quot;&gt;long&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;kt&quot;&gt;long&lt;/span&gt; &lt;span class=&quot;kt&quot;&gt;long&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;x&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
-&lt;span class=&quot;p&quot;&gt;});&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;The input values and all intermediate aggregates must fit the chosen type.&lt;/p&gt;
-
-&lt;h2 id=&quot;applications&quot;&gt;Applications&lt;/h2&gt;
-
-&lt;p&gt;Superset aggregation follows by complementing the masks.
-For $g(T)=f(U\setminus T)$:&lt;/p&gt;
+&lt;p&gt;is also an antiderivative of $f$.
+The &lt;a href=&quot;/mathematics/the-mean-value-theorem.html#corollary&quot;&gt;corollary of the Mean Value Theorem&lt;/a&gt; gives $F(x)=G(x)+C$ for some constant $C$.
+Since $G(a)=0$:&lt;/p&gt;
 
 &lt;p&gt;\[
-\bigoplus_{T\supseteq S}f(T)
-=\bigoplus_{R\subseteq U\setminus S}g(R)
+\begin{align*}
+F(b)-F(a)
+&amp;amp;=(G(b)+C)-(G(a)+C) \nl
+&amp;amp;=G(b) \nl
+&amp;amp;=\int_a^b f(t)\dd{t}.
+\end{align*}
 \]&lt;/p&gt;
 
-&lt;p&gt;If $(M,+,0)$ is an abelian group, the transform is invertible:&lt;/p&gt;
+&lt;hr /&gt;
+
+&lt;p&gt;The evaluation formula also holds when $f$ is merely Riemann integrable, provided that $F$ is continuous on $[a,b]$ and $F^\prime=f$ on $(a,b)$.
+Indeed, the Mean Value Theorem gives, for every partition:&lt;/p&gt;
 
 &lt;p&gt;\[
-f(S)=\sum_{T\subseteq S}(-1)^{\card{S\setminus T}}F(T)
+F(b)-F(a)
+=\sum_{k=1}^n F^\prime(c_k)\Delta x_k
+=\sum_{k=1}^n f(c_k)\Delta x_k
+\longrightarrow\int_a^b f(x)\dd{x}
 \]&lt;/p&gt;
 
-&lt;p&gt;The inverse is computed by replacing addition with subtraction at each bit stage.
-This transform and inversion are used in &lt;a href=&quot;https://arxiv.org/abs/cs/0611101&quot;&gt;fast subset-convolution algorithms&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;as the mesh tends to zero, where $c_k\in(x_{k-1},x_k)$ and $\Delta x_k=x_k-x_{k-1}$.&lt;/p&gt;
 
-&lt;ul&gt;
-  &lt;li&gt;Counting input masks contained in a query mask&lt;/li&gt;
-  &lt;li&gt;Minimum, maximum, or gcd over all submasks&lt;/li&gt;
-  &lt;li&gt;Superset queries by complementation&lt;/li&gt;
-  &lt;li&gt;Bitwise OR convolution over a ring, using zeta transforms and inversion&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="computer-science" /><category term="algorithms" /><summary type="html">Introduction Introduction Sum over Subsets(SOS) DP computes an aggregate over every subset of every set. Let $n\in\mathbb{N}_0$, $U=[0:n-1]$, and let $(M,\oplus,e)$ be a commutative monoid. For a given function $f:\mathcal{P}(U)\to M$, compute: \[ F(S)=\bigoplus_{T\subseteq S}f(T) \qquad(S\subseteq U) \]</summary></entry></feed>
+&lt;h2 id=&quot;variable-limits-of-integration&quot;&gt;Variable Limits of Integration&lt;/h2&gt;
+
+&lt;p&gt;Let $f$ be continuous on an interval $I$, and let $u$ and $v$ be differentiable functions with values in $I$.
+Fix $a\in I$ and put $F(x)=\int_a^x f(t)\dd{t}$.
+Then:&lt;/p&gt;
+
+&lt;p&gt;\[
+\int_{u(x)}^{v(x)}f(t)\dd{t}=F(v(x))-F(u(x))
+\]&lt;/p&gt;
+
+&lt;p&gt;Part 1 and the &lt;a href=&quot;/mathematics/the-chain-rule-univariate.html&quot;&gt;chain rule&lt;/a&gt; give:&lt;/p&gt;
+
+&lt;p&gt;\[
+\odv{}{x}\int_{u(x)}^{v(x)}f(t)\dd{t}
+=f(v(x))\odv{v}{x}-f(u(x))\odv{u}{x}
+\]&lt;/p&gt;
+
+&lt;p&gt;The formula also holds when the limits cross, by the convention for reversed limits of integration.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Mean Value Theorem for Definite Integrals Mean Value Theorem for Definite Integrals Let $f$ be integrable on $[a,b]$, where $a&amp;lt;b$. Its average value on this interval is: \[ \frac1{b-a}\int_a^b f(x)\dd{x} \] If $f$ is continuous, there exists $c\in[a,b]$ such that: \[ f(c)=\frac1{b-a}\int_a^b f(x)\dd{x} \]</summary></entry></feed>
