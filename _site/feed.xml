@@ -1,5 +1,737 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-10T23:40:29+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>noting down my thoughts and experiences
-</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Convergence Tests for Series</title><link href="http://localhost:4000/mathematics/convergence-tests-for-series.html" rel="alternate" type="text/html" title="Convergence Tests for Series" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/convergence-tests-for-series</id><content type="html" xml:base="http://localhost:4000/mathematics/convergence-tests-for-series.html">&lt;!--more--&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-14T03:37:56+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>noting down my thoughts and experiences
+</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Polar Coordinates</title><link href="http://localhost:4000/mathematics/polar-coordinates.html" rel="alternate" type="text/html" title="Polar Coordinates" /><published>2026-12-14T00:00:00+09:00</published><updated>2026-12-14T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/polar-coordinates</id><content type="html" xml:base="http://localhost:4000/mathematics/polar-coordinates.html">&lt;!--more--&gt;
+* this unordered seed list will be replaced by the toc
+{:toc}
+
+## Polar Coordinates
+
+Fix an origin $O$, called the **pole**, and the positive $x$-axis as the **polar axis**. The polar pair $(r,\theta)$ represents the point
+
+\\[
+\Phi(r,\theta)=r(\cos\theta,\sin\theta).
+\\]
+
+Here $\theta$ is measured in radians counterclockwise from the polar axis. For $r&lt;0$, the point lies a distance $\abs{r}$ from $O$ on the opposite ray. For $r\ne0$, all pairs representing the same point are
+
+\\[
+(r,\theta+2k\pi),\qquad (-r,\theta+(2k+1)\pi),\qquad k\in\mathbb{Z}.
+\\]
+
+Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requires reversing the direction of the ray. The pairs $(0,\theta)$ all represent $O$.
+
+The conversion formulas are
+
+\\[
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad r^2=x^2+y^2.
+\\]
+
+For $(x,y)\ne(0,0)$, choosing $r=\sqrt{x^2+y^2}$ fixes $\theta$ modulo $2\pi$ by $(\cos\theta,\sin\theta)=(x/r,y/r)$. The ratio $\tan\theta=y/x$ when $x\ne0$ gives the angle modulo $\pi$, with the quadrant determined by the signs of $x$ and $y$.
+
+A fixed positive radius gives a circle centered at the pole. A fixed angle gives a ray when $r\ge0$ and a line when $r\in\mathbb{R}$. More generally, $r\cos(\theta-\alpha)=d$ is the line $x\cos\alpha+y\sin\alpha=d$, with normal direction $(\cos\alpha,\sin\alpha)$.
+
+## Polar Graphs
+
+The graph of a polar equation consists of the points $\Phi(r,\theta)$ represented by its solutions. In particular, $r=f(\theta)$ gives the parametrization $\gamma(\theta)=\Phi(f(\theta),\theta)$. To sketch the graph, locate the zeros of $f$, follow the sign and magnitude of $r$ between the zeros, and determine the interval on which each arc is traced once.
+
+### Symmetry
+
+Reflection about the line through the pole at angle $\alpha$ sends $(r,\theta)$ to $(r,2\alpha-\theta)$. Rotation by $\pi$ about the pole sends it to $(r,\theta+\pi)$. These follow from the corresponding transformations of the direction $(\cos\theta,\sin\theta)$.
+
+| Symmetry | Equivalent representations of the transformed point |
+| :---: | :---: |
+| About the polar axis | $(r,-\theta)$ or $(-r,\pi-\theta)$ |
+| About the $y$-axis | $(r,\pi-\theta)$ or $(-r,-\theta)$ |
+| About the pole | $(r,\theta+\pi)$ or $(-r,\theta)$ |
+{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
+
+A symmetry holds if each transformed point has a representation satisfying the equation and its domain. Invariance under any one of its substitutions therefore suffices. If a substitution fails, another representation of the transformed point may still satisfy the equation.
+
+### Tangents
+
+Write $r=f(\theta)$ and $r^{\prime}=\odv{r}{\theta}$. Differentiating the two Cartesian coordinates and using the [parametric slope formula](/mathematics/parametric-curves.html#tangents-and-second-derivatives) gives
+
+\\[
+\odv{y}{x}
+=\frac{r^{\prime}\sin\theta+r\cos\theta}
+{r^{\prime}\cos\theta-r\sin\theta}
+\\]
+
+when the denominator is nonzero. A zero numerator with nonzero denominator gives a horizontal tangent. A zero denominator with nonzero numerator gives a vertical tangent.
+
+At $\theta=\theta\_0$ with $r(\theta\_0)=0$, the secant line from $O$ to a nearby point with $r(\theta)\ne0$ makes angle $\theta$ modulo $\pi$. Thus a branch approaching the pole at $\theta\_0$ has the tangent line through $O$ at angle $\theta\_0$, even if $r^{\prime}(\theta\_0)=0$.
+
+### Limaçons
+
+The curves $r=a+b\cos\theta$ with $a,b&gt;0$ are **limaçons**. Changing the sign of the cosine term or replacing it by a sine term rotates the graph. If $a&lt;b$, the negative-radius interval gives an inner loop. On a ray at angle $\varphi$ through that loop, the inner radius is $b\cos\varphi-a$ and the outer radius is $a+b\cos\varphi$. If $a=b$, the loop collapses to a cusp at the pole and the graph is a **cardioid**.
+
+For $a&gt;b$, the radius is positive throughout a turn. The curve has a dimple for $b&lt;a&lt;2b$ and is convex for $a\ge2b$. To see the threshold, write $e\_r=(\cos\theta,\sin\theta)$ and $e\_\theta=(-\sin\theta,\cos\theta)$. Then
+
+\\[
+\gamma^{\prime}=r^{\prime}e\_r+r e\_\theta,\qquad
+\gamma^{\prime\prime}=(r^{\prime\prime}-r)e\_r+2r^{\prime}e\_\theta.
+\\]
+
+If $\psi$ is a continuous tangent angle, differentiating $\gamma^{\prime}=\norm{\gamma^{\prime}}(\cos\psi,\sin\psi)$ gives $\det(\gamma^{\prime},\gamma^{\prime\prime})=\norm{\gamma^{\prime}}^2\psi^{\prime}$. Here
+
+\\[
+\det(\gamma^{\prime},\gamma^{\prime\prime})
+=r^2+2(r^{\prime})^2-r r^{\prime\prime}
+=a^2+2b^2+3ab\cos\theta.
+\\]
+
+Its minimum is $(a-b)(a-2b)$, attained at $\theta=\pi$ on the side closest to the pole. A negative minimum gives a locally inward bend there. Since the $e\_\theta$ component of $\gamma^{\prime}$ is positive, the angle from $e\_r$ to $\gamma^{\prime}$ stays in $(0,\pi)$ and is periodic. Thus $\psi$ increases by $2\pi$ over one traversal. If $\psi$ is nondecreasing, every tangent supports the curve, since the signed distance to that tangent first increases and then decreases back to zero.
+
+## Area in Polar Coordinates
+
+Let $R$ be continuous and nonnegative on $[\alpha,\beta]$, where $0\le\beta-\alpha\le2\pi$. The region swept by $0\le r\le R(\theta)$ has area
+
+\\[
+A=\frac12\int\_\alpha^\beta R(\theta)^2\,\dd{\theta}.
+\\]
+
+_Proof._
+On a subinterval of angular width $\Delta\theta\_i$, let $m\_i$ and $M\_i$ be the minimum and maximum of $R$. The portion of the region between its two rays lies between circular sectors of areas $\frac12m\_i^2\Delta\theta\_i$ and $\frac12M\_i^2\Delta\theta\_i$. The sectors from different subintervals have disjoint interiors. Summing gives lower and upper Darboux sums for $R^2/2$, which converge to the same integral as the mesh tends to zero.
+
+---
+
+If $0\le R\_{\mathrm{in}}(\theta)\le R\_{\mathrm{out}}(\theta)$, subtract the two regions from the pole to obtain
+
+\\[
+A=\frac12\int\_\alpha^\beta
+\bigl(R\_{\mathrm{out}}(\theta)^2-R\_{\mathrm{in}}(\theta)^2\bigr)\,\dd{\theta}.
+\\]
+
+Both radii must be measured on the same ray. For a branch with negative $r$, replace $(r,\theta)$ by $(-r,\theta+\pi)$ before comparing it with another branch. Split the domain where the radial bounds change, and count each part of the region once.
+
+### Intersections
+
+For $r=f(\theta)$ and $r=g(\theta)$, a point away from the pole is common to both graphs exactly when, for some $\theta$ in the first domain, one of the equations
+
+\\[
+f(\theta)=g(\theta+2k\pi),\qquad
+f(\theta)=-g(\theta+(2k+1)\pi)
+\\]
+
+holds with $f(\theta)\ne0$ for an integer $k$ and an allowed argument of $g$. This is the equivalence of polar pairs applied to the two graphs. The pole belongs to both whenever each radial function has a zero, possibly at different angles.
+
+## Arc Length
+
+If $r=f(\theta)$ is $C^1$ on $[\alpha,\beta]$, the length of the parametrized path is
+
+\\[
+L=\int\_\alpha^\beta \sqrt{r^2+\left(\odv{r}{\theta}\right)^2}\,\dd{\theta}.
+\\]
+
+Indeed, $\gamma^{\prime}=r^{\prime}e\_r+r e\_\theta$, where $e\_r$ and $e\_\theta$ are orthonormal. Thus $\norm{\gamma^{\prime}}^2=(r^{\prime})^2+r^2$, and the [parametric arc length theorem](/mathematics/parametric-curves.html#arc-length) gives the formula. If the curve is traced more than once, the integral counts each traversal.
+
+## Rose Curves and a Cardioid
+
+### Petal Count and Area of a Rose
+
+Consider $r=a\cos(n\theta)$, where $a&gt;0$ and $n\in\mathbb{N}$. Between successive zeros of $r$, the curve traces one petal. Its midpoint in parameter is $\theta=k\pi/n$, where $r=(-1)^k a$. The physical direction of its tip is
+
+\\[
+\frac{k\pi}{n}+k\pi\pmod{2\pi}.
+\\]
+
+For even $n$, adding $\pi$ to the directions with odd $k$ permutes the odd multiples of $\pi/n$, so all $2n$ petals are distinct. For odd $n$, $\gamma(\theta+\pi)=\gamma(\theta)$, and the $n$ positive-radius intervals already trace all the distinct petals. Their interiors are disjoint since each petal occupies an angular interval of width $\pi/n$ about its tip direction.
+
+Each petal has area
+
+\\[
+A\_{\mathrm{petal}}=\frac{a^2}{2}
+\int\_{-\pi/(2n)}^{\pi/(2n)}\cos^2(n\theta)\,\dd{\theta}
+=\frac{\pi a^2}{4n}.
+\\]
+
+Thus the total area is $\pi a^2/2$ for even $n$ and $\pi a^2/4$ for odd $n$. For odd $n$, integrating the squared radius over $[0,2\pi]$ would count each petal twice.
+
+### A Cardioid and a Circle
+
+Let $r=a(1-\cos\theta)$ with $a&gt;0$. The cardioid is symmetric about the polar axis and has a cusp at the pole. As $\theta\to0$, $r\sim a\theta^2/2$, and the two branches approach $O$ from opposite sides of the positive $x$-axis with that ray as their common tangent direction.
+
+The circle $r=a\cos\theta$ has Cartesian equation $(x-a/2)^2+y^2=(a/2)^2$. Away from the pole its points have positive-radius representatives for $-\pi/2&lt;\theta&lt;\pi/2$. Within this interval the intersections are at $\theta=\pm\pi/3$, where the radii agree. The pole is also common to both curves. The cardioid reaches it at $\theta=0$, and the circle at $\theta=\pm\pi/2$.
+
+On $0\le\theta\le\pi/3$, the cardioid bounds the common region. On $\pi/3\le\theta\le\pi/2$, the circle does. By symmetry their overlap has area
+
+\\[
+A\_{\cap}=a^2\left(
+\int\_0^{\pi/3}(1-\cos\theta)^2\,\dd{\theta}
++\int\_{\pi/3}^{\pi/2}\cos^2\theta\,\dd{\theta}\right)
+=a^2\left(\frac{7\pi}{12}-\sqrt3\right).
+\\]
+
+The cardioid is traced once over $[0,2\pi]$. Since
+$(1-\cos\theta)^2+\sin^2\theta=4\sin^2(\theta/2)$, its length is
+
+\\[
+L=2a\int\_0^{2\pi}\sin(\theta/2)\,\dd{\theta}=8a.
+\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Parametric Curves</title><link href="http://localhost:4000/mathematics/parametric-curves.html" rel="alternate" type="text/html" title="Parametric Curves" /><published>2026-12-13T00:00:00+09:00</published><updated>2026-12-13T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/parametric-curves</id><content type="html" xml:base="http://localhost:4000/mathematics/parametric-curves.html">&lt;!--more--&gt;
+* this unordered seed list will be replaced by the toc
+{:toc}
+
+## Parametrizations of Plane Curves
+
+Let $I$ be an interval. A **parametrized plane curve** is a continuous map
+
+\\[
+\gamma:I\to\mathbb{R}^2,\qquad \gamma(t)=(x(t),y(t)).
+\\]
+
+The variable $t$ is the **parameter**, and $x=x(t)$ and $y=y(t)$ are the **parametric equations**. The image $\gamma(I)$ is the **trace** of the curve. Increasing $t$ gives an orientation and an order in which the points are visited. On $I=[a,b]$, the initial and terminal points are $\gamma(a)$ and $\gamma(b)$.
+
+The graph of $y=f(x)$ has the parametrization $\gamma(t)=(t,f(t))$. More generally, a strictly monotone bijection $\phi:J\to I$ gives a **reparametrization** $\gamma\circ\phi$ with the same trace. An increasing $\phi$ preserves the orientation, and a decreasing $\phi$ reverses it.
+
+### Eliminating the Parameter
+
+To recover a Cartesian description, eliminate $t$ from the coordinate equations and retain the restrictions imposed by $I$. Conversely, introducing a parameter can turn an implicit equation into explicit formulas for both coordinates.
+
+For instance, take $t$ to be the slope of a line through $(-1,0)$ on the unit circle. Substitution of $y=t(x+1)$ into $x^2+y^2=1$ gives
+
+\\[
+(x+1)\bigl(x-1+t^2(x+1)\bigr)=0.
+\\]
+
+The second intersection yields a rational parametrization
+
+\\[
+x(t)=\frac{1-t^2}{1+t^2},\qquad y(t)=\frac{2t}{1+t^2},
+\qquad t\in\mathbb{R}.
+\\]
+
+Every point of the circle except $(-1,0)$ occurs, since its slope from $(-1,0)$ is $t=y/(x+1)$. The omitted point is approached as $\abs{t}\to\infty$. The Cartesian equation alone loses this domain restriction.
+
+## Tangents and Second Derivatives
+
+A $C^1$ parametrization is **regular** wherever $\gamma^{\prime}(t)\ne(0,0)$. At a regular point $\gamma(t\_0)$, the tangent line is
+
+\\[
+\gamma(t\_0)+\lambda\gamma^{\prime}(t\_0),\qquad\lambda\in\mathbb{R}.
+\\]
+
+Indeed, the secant directions are given by $(\gamma(t)-\gamma(t\_0))/(t-t\_0)$, which tends to the nonzero vector $\gamma^{\prime}(t\_0)$. The tangent is horizontal if $y^{\prime}(t\_0)=0$ and vertical if $x^{\prime}(t\_0)=0$. At a self-intersection, each parameter value gives the tangent of its own branch.
+
+If $x^{\prime}(t\_0)\ne0$, then $x$ has a [differentiable local inverse](/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions), and the curve is locally the graph of $y\circ x^{-1}$. The chain rule gives
+
+\\[
+\left.\odv{y}{x}\right|\_{t=t\_0}
+=\frac{y^{\prime}(t\_0)}{x^{\prime}(t\_0)}.
+\\]
+
+If $x$ and $y$ are twice differentiable near $t\_0$, the same rule applied to the slope, followed by the quotient rule, gives
+
+\\[
+\frac{\d^2 y}{\d x^2}
+=\frac{1}{x^{\prime}(t)}\odv{}{t}\left(\frac{y^{\prime}(t)}{x^{\prime}(t)}\right)
+=\frac{x^{\prime}(t)y^{\prime\prime}(t)-y^{\prime}(t)x^{\prime\prime}(t)}
+{\bigl(x^{\prime}(t)\bigr)^3}.
+\\]
+
+At a point with $\gamma^{\prime}(t\_0)=(0,0)$, a tangent can still exist. If the first nonzero derivative of a smooth parametrization at $t\_0$ has order $k\ge2$, [Taylor&apos;s formula](/mathematics/taylor-series.html#the-lagrange-remainder) gives
+
+\\[
+\gamma(t\_0+h)-\gamma(t\_0)=\frac{h^k}{k!}\gamma^{(k)}(t\_0)+o(h^k).
+\\]
+
+Thus $\gamma^{(k)}(t\_0)$ gives the tangent direction.
+
+## Areas from Parametric Equations
+
+Suppose $\gamma(t)=(x(t),y(t))$ is $C^1$ on $[a,b]$ and $x$ is strictly increasing. Then $y(t)=f(x(t))$ for a continuous $f$ on $[x(a),x(b)]$. Substitution gives the signed area
+
+\\[
+\int\_{x(a)}^{x(b)} f(u)\,\dd{u}
+=\int\_a^b y(t)x^{\prime}(t)\,\dd{t}.
+\\]
+
+For either direction of strict monotonicity, the area between the graph and the $x$-axis is $\int\_a^b \abs{y(t)x^{\prime}(t)}\,\dd{t}$. Interchanging $x$ and $y$ gives the corresponding formula for a graph over the $y$-axis.
+
+For a simple closed boundary given by an upper and a lower graph over the same $x$-interval, take a piecewise $C^1$ parametrization that goes once counterclockwise. The lower graph is traversed toward increasing $x$, and the upper graph toward decreasing $x$. Vertical end segments contribute zero. Subtracting the two graph integrals gives
+
+\\[
+A=-\int\_a^b y(t)x^{\prime}(t)\,\dd{t}
+=\frac12\int\_a^b\bigl(x(t)y^{\prime}(t)-y(t)x^{\prime}(t)\bigr)\,\dd{t}.
+\\]
+
+The second equality follows by integrating $(xy)^{\prime}$ around the closed curve.
+
+## Arc Length and Surfaces of Revolution
+
+### Arc Length
+
+Let $\gamma$ be $C^1$ on $[a,b]$. For a partition $P=(t\_0,\ldots,t\_n)$, write $\Delta t\_i=t\_i-t\_{i-1}$ and $\ell\_i=\norm{\gamma(t\_i)-\gamma(t\_{i-1})}$. The length of the parametrized path is
+
+\\[
+L=\sup\_P\sum\_{i=1}^{n}\ell\_i
+=\int\_a^b v(t)\,\dd{t},
+\qquad v(t)=\sqrt{x^{\prime}(t)^2+y^{\prime}(t)^2}.
+\\]
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+
+Applying the mean value theorem to each coordinate gives $\ell\_i/\Delta t\_i=\norm{(x^{\prime}(\xi\_i),y^{\prime}(\eta\_i))}$ for some $\xi\_i,\eta\_i\in[t\_{i-1},t\_i]$. Given $\varepsilon&gt;0$, uniform continuity of the two derivatives and the reverse triangle inequality give
+
+\\[
+\abs{\ell\_i-v(\tau\_i)\Delta t\_i}\le\varepsilon\Delta t\_i
+\\]
+
+for any tag $\tau\_i\in[t\_{i-1},t\_i]$ once the mesh is small enough. Thus the polygonal lengths tend to the Riemann integral of $v$. Refining a partition can only increase the polygonal length, and every partition has refinements of arbitrarily small mesh. Hence this limit equals the supremum.
+
+&lt;/details&gt;
+
+The **arc length function** measured from $a$ is $s(t)=\int\_a^t v(u)\,\dd{u}$, so $\d s=v(t)\,\d t$. For a graph $\gamma(t)=(t,f(t))$, this reduces to $\d s=\sqrt{1+f^{\prime}(t)^2}\,\d t$. A strictly monotone reparametrization preserves length because it carries partitions to partitions. If the path retraces an arc, the integral counts each traversal.
+
+For a uniform arc of positive length, [the centroid formula](/mathematics/volumes-arc-length-and-centroids.html#plane-regions-and-arcs) gives $(\bar x,\bar y)=L^{-1}\int\_a^b (x(t),y(t))v(t)\,\dd{t}$.
+
+### Surface Area of Revolution
+
+Suppose a $C^1$ curve is traced once without self-intersections, allowing a common initial and terminal point. Let it lie on one side of a line in its plane and write $r(t)$ for its distance to that line. The surface obtained by rotating the curve about the line has area
+
+\\[
+S=2\pi\int\_a^b r(t)v(t)\,\dd{t}.
+\\]
+
+In particular, the radii of revolution about the $x$- and $y$-axes are $\abs{y(t)}$ and $\abs{x(t)}$, respectively.
+
+_Proof._
+Rotating the chord of length $\ell\_i$ gives a frustum with lateral area $\pi\bigl(r(t\_{i-1})+r(t\_i)\bigr)\ell\_i$. This formula also gives the area of a cylinder or planar annulus when the chord is parallel or perpendicular to the axis. As the mesh tends to zero, the average of the endpoint radii approaches $r(\tau\_i)$ uniformly, and the arc length estimate gives $\ell\_i=v(\tau\_i)\Delta t\_i+o(\Delta t\_i)$ uniformly. The sum of frustum areas therefore tends to the stated Riemann integral.
+
+## One Arch of the Cycloid
+
+Let a circle of radius $r&gt;0$ roll to the right along the $x$-axis, starting with a marked point at the origin. After a clockwise rotation through $t$ radians, rolling without slipping puts the center at $(rt,r)$. The radius vector to the marked point is $(-r\sin t,-r\cos t)$. Thus the **cycloid** has the parametrization
+
+\\[
+x(t)=r(t-\sin t),\qquad y(t)=r(1-\cos t).
+\\]
+
+For one arch, $0\le t\le2\pi$. In the interior $x^{\prime}(t)&gt;0$ and the slope is $\sin t/(1-\cos t)=\cot(t/2)$. Both derivatives vanish at $t=0$, but the expansion
+
+\\[
+\gamma(t)=\left(\frac{r}{6}t^3+O(t^5),\frac{r}{2}t^2+O(t^4)\right)
+\\]
+
+shows a vertical tangent there. In the full cycloid the two branches at the cusp approach the same vertical ray from opposite sides. The endpoints of each arch are related by a horizontal translation of $2\pi r$.
+
+The identity $(1-\cos t)^2+\sin^2 t=4\sin^2(t/2)$ gives $v(t)=2r\sin(t/2)$ on the arch. Since $x^{\prime}(t)=y(t)$, its length and the area under it are
+
+\\[
+L=2r\int\_0^{2\pi}\sin(t/2)\,\dd{t}=8r,\qquad
+A=r^2\int\_0^{2\pi}(1-\cos t)^2\,\dd{t}=3\pi r^2.
+\\]
+
+### Brachistochrone and Tautochrone
+
+Take $y$ to measure depth downward. Under constant gravity $g$, conservation of energy gives a speed of $\sqrt{2g(y-y\_0)}$ for a bead released from rest at depth $y\_0$. Its travel time is $\int \dd{s}/\sqrt{2g(y-y\_0)}$.
+
+For the **tautochrone** property, measure arc length $s$ from the bottom $t=\pi$ back along this half-arch. Then
+
+\\[
+s=4r\cos(t/2),\qquad 2r-y=\frac{s^2}{8r}.
+\\]
+
+If released at distance $s\_0&gt;0$ from the bottom, the bead takes time
+
+\\[
+T=\sqrt{\frac{4r}{g}}\int\_0^{s\_0}\frac{\dd{s}}{\sqrt{s\_0^2-s^2}}
+=\pi\sqrt{\frac{r}{g}}
+\\]
+
+to reach the bottom, independently of $s\_0$.
+
+Taking $s\_0=4r$ gives the travel time from the origin. This half-arch is also a **brachistochrone**. It minimizes travel time among piecewise $C^1$ paths from $(0,0)$ to $(\pi r,2r)$ that stay at positive depth after departure.
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+
+Let $D$ be the maximum depth of a competing path and set $w(y)=\sqrt{1/y-1/D}$. Up to the first point of depth $D$, Cauchy–Schwarz gives
+
+\\[
+\frac{\sqrt{x^{\prime}(t)^2+y^{\prime}(t)^2}}{\sqrt{y(t)}}
+\ge \frac{x^{\prime}(t)}{\sqrt D}+w(y(t))y^{\prime}(t).
+\\]
+
+On the rest of the path the left side is at least $x^{\prime}(t)/\sqrt D$. Integrating the horizontal term gives $\pi r/\sqrt D$. The depth term integrates to $\int\_0^D w(y)\,\dd{y}=\pi\sqrt D/2$ by the substitution $y=D\sin^2\theta$. The integral at depth zero is understood as an improper limit. Thus
+
+\\[
+\sqrt{2g}\,T\ge\frac{\pi r}{\sqrt D}+\frac{\pi\sqrt D}{2}
+\ge\pi\sqrt{2r}.
+\\]
+
+The last inequality is the arithmetic–geometric mean inequality. The cycloid attains this lower bound.
+
+&lt;/details&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Defining the Natural Numbers; Peano’s Axioms</title><link href="http://localhost:4000/mathematics/defining-the-natural-numbers.html" rel="alternate" type="text/html" title="Defining the Natural Numbers; Peano’s Axioms" /><published>2026-12-12T00:00:00+09:00</published><updated>2026-12-12T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/defining-the-natural-numbers</id><content type="html" xml:base="http://localhost:4000/mathematics/defining-the-natural-numbers.html">* this unordered seed list will be replaced by the toc
+{:toc}
+
+## Introduction
+
+The natural numbers abstract the process of counting. To describe them axiomatically, we begin with a first number and an operation that assigns a successor to each number.
+
+&lt;!--more--&gt;
+
+&gt; **“God made the integers, all else is the work of man.”** — [Leopold Kronecker](https://old.maa.org/press/periodicals/convergence/quotations/kronecker-leopold-1823-1891)
+{:.lead}
+
+## Peano&apos;s Axioms
+
+A **Peano system** is a triple $(N,1,S)$ consisting of a set $N$, a distinguished element $1\in N$, and a successor map $S\colon N\to N$ satisfying the following axioms.
+
+1. $1\notin S(N)$.
+2. $S$ is injective. Thus $S(m)=S(n)$ implies $m=n$.
+3. If $A\subseteq N$, $1\in A$, and $S(A)\subseteq A$, then $A=N$.
+
+The third axiom is the **principle of mathematical induction**. Given a property $P(n)$, apply it to the set of $n\in N$ satisfying $P(n)$. It suffices to prove $P(1)$ and to show that $P(n)$ implies $P(S(n))$ for each $n\in N$.
+
+In particular, apply induction to $A=\\{1\\}\cup S(N)$. The set contains $1$ and is closed under $S$, so every element other than $1$ has a predecessor. That predecessor is unique by injectivity.
+
+## Recursion
+
+Let $x\_1\in X$ and $g\colon N\times X\to X$. There is a unique map $f\colon N\to X$ satisfying
+
+\\[
+f(1)=x\_1,\qquad f(S(n))=g(n,f(n))\quad(n\in N).
+\\]
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+
+Let $G$ be the intersection of all subsets of $N\times X$ containing $(1,x\_1)$ and closed under $(n,x)\mapsto(S(n),g(n,x))$. Then $G$ has both properties. Every pair in $G$ is either $(1,x\_1)$ or obtained by applying this map to a pair in $G$. Indeed, the set of these pairs is itself closed under the map and contains $(1,x\_1)$, so it equals $G$ by minimality.
+
+The only pair in $G$ with first coordinate $1$ is $(1,x\_1)$, since $1\notin S(N)$. If $(n,x)$ is the unique pair with first coordinate $n$, then by injectivity of $S$ the unique pair with first coordinate $S(n)$ is $(S(n),g(n,x))$. By induction, $G$ is the graph of a function on all of $N$. Two functions satisfying the recursion agree at $1$ and at each successor whenever they agree at its predecessor, so they coincide by induction.
+
+&lt;/details&gt;
+
+## Existence and Uniqueness
+
+In set theory, take $0=\varnothing$ and define $S(x)=x\cup\\{x\\}$. By the axiom of infinity there is a set containing $0$ and closed under $S$. The intersection of its subsets with those two properties is the least such subset, denoted by $\omega$.
+
+Every successor is nonempty. Moreover, if $S(x)=S(y)$ and $x\ne y$, then $x\in y$ and $y\in x$, contrary to foundation. Hence $S$ is injective. Take $1=S(0)$ and $N=\omega\setminus\\{0\\}$. Then $S$ maps $N$ into $N$, and $1\notin S(N)$. If $A\subseteq N$ contains $1$ and is closed under $S$, then $A\cup\\{0\\}$ contains $0$ and is closed under $S$. By the minimality of $\omega$, $A=N$.
+
+Any two Peano systems $(N,1,S)$ and $(N^{\prime},1^{\prime},S^{\prime})$ are **uniquely isomorphic**. Recursion gives a unique $f\colon N\to N^{\prime}$ satisfying
+
+\\[
+f(1)=1^{\prime},\qquad f(S(n))=S^{\prime}(f(n)).
+\\]
+
+The analogous map from $N^{\prime}$ to $N$ is its inverse, since each composition fixes the first element and commutes with the successor, as does the identity map. We write $\mathbb{N}$ for the system beginning at $1$ and $\mathbb{N}\_0$ when $0$ is included.
+
+## Arithmetic and Order
+
+For fixed $m\in\mathbb{N}$, recursion defines addition and then multiplication by
+
+\\[
+m+1=S(m),\qquad m+S(n)=S(m+n),
+\\]
+
+\\[
+m\cdot1=m,\qquad m\cdot S(n)=m\cdot n+m.
+\\]
+
+Define $m&lt;n$ if $n=m+k$ for some $k\in\mathbb{N}$, and $m\le n$ if $m&lt;n$ or $m=n$. In particular, $m&lt;S(m)$.
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof that this is a strict total order &lt;/summary&gt;
+
+Induction on $k$ in the addition recursion gives $1+k=S(k)$ and $S(m)+k=S(m+k)$. Induction on the last summand gives associativity of addition, so $&lt;$ is transitive. Also $m+k\ne m$ for all $m,k\in\mathbb{N}$. For $m=1$ this is $S(k)\ne1$, and the induction step follows from $S(m)+k=S(m+k)$ and injectivity of $S$. Thus $&lt;$ is irreflexive.
+
+For fixed $m$, compare $m$ with $n$ by induction on $n$. At $n=1$, either $m=1$ or $m=S(k)=1+k$ for some $k$. At the induction step, if $m\le n$, then $m&lt;S(n)$. If $m&gt;n$, write $m=n+k$. For $k=1$, this gives $m=S(n)$. Otherwise, $k=S(j)$ for some $j$, so $m=S(n+j)=S(n)+j&gt;S(n)$. This proves comparability.
+
+&lt;/details&gt;
+
+### Well-Ordering and Strong Induction
+
+Every nonempty subset $A\subseteq\mathbb{N}$ has a least element. To see this, suppose $A$ has none. Then $1\notin A$. If $A$ has no element at most $n$, it cannot contain $S(n)$ either, since every number less than $S(n)$ is at most $n$. Indeed, if $S(n)=m+k$, then either $k=1$ and $m=n$, or $k=S(j)$ and injectivity gives $n=m+j$. Thus induction would give $A=\varnothing$.
+
+The **principle of strong induction** follows. If for every $n\in\mathbb{N}$ the truth of $P(m)$ for all $m&lt;n$ implies $P(n)$, then $P$ holds on $\mathbb{N}$. Otherwise, the least counterexample would satisfy the hypothesis and hence could not be a counterexample.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Introduction Introduction The natural numbers abstract the process of counting. To describe them axiomatically, we begin with a first number and an operation that assigns a successor to each number.</summary></entry><entry><title type="html">Taylor Series</title><link href="http://localhost:4000/mathematics/taylor-series.html" rel="alternate" type="text/html" title="Taylor Series" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/taylor-series</id><content type="html" xml:base="http://localhost:4000/mathematics/taylor-series.html">&lt;!--more--&gt;
+* this unordered seed list will be replaced by the toc
+{:toc}
+
+## Taylor Polynomials and Taylor Series
+
+Suppose $f$ has derivatives through order $n$ at $a$. The polynomial of degree at most $n$ whose derivatives agree with those of $f$ through order $n$ at $a$ is
+
+\\[
+T\_n(x)=\sum\_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k,
+\qquad f^{(0)}=f.
+\\]
+
+Indeed, the $k$th derivative of $\sum\_{j=0}^{n}c\_j(x-a)^j$ at $a$ is $k!\,c\_k$. Thus $T\_n$ is uniquely determined and is called the **Taylor polynomial of order $n$**. In particular, $T\_1$ is the linearization and $T\_2$ is the quadratic approximation.
+
+If $f$ is infinitely differentiable near $a$, its **Taylor series** at $a$ is
+
+\\[
+\sum\_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n.
+\\]
+
+At $a=0$, it is called the **Maclaurin series**. By [uniqueness of power series coefficients](/mathematics/power-series.html#uniqueness-of-the-coefficients), any power series that represents $f$ near $a$ is its Taylor series at $a$.
+
+## Taylor&apos;s Theorem and Convergence
+
+### The Lagrange Remainder
+
+Suppose $f^{(k)}$ is continuous on the closed interval between $a$ and $x\ne a$ for $0\le k\le n$, and $f^{(n+1)}$ exists on its interior. Then for some $\xi$ strictly between $a$ and $x$,
+
+\\[
+f(x)=T\_n(x)+R\_n(x),
+\qquad
+R\_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.
+\\]
+
+For $n=0$ this is the mean value theorem.
+
+_Proof._
+Put $C=(f(x)-T\_n(x))/(x-a)^{n+1}$ and define $G(t)=f(t)-T\_n(t)-C(t-a)^{n+1}$. Then $G(a)=G(x)=0$ and $G^{(k)}(a)=0$ for $1\le k\le n$. Applying Rolle&apos;s theorem successively to $G,G^{\prime},\dots,G^{(n)}$ gives $G^{(n+1)}(\xi)=0$ at some interior point $\xi$. Hence $(n+1)!\,C=f^{(n+1)}(\xi)$.
+
+---
+
+### Error Bounds and Representation
+
+If $\abs{f^{(n+1)}(t)}\le M\_{n+1}$ between $a$ and $x$, then
+
+\\[
+\abs{f(x)-T\_n(x)}\le\frac{M\_{n+1}}{(n+1)!}\abs{x-a}^{n+1}.
+\\]
+
+The Taylor series represents $f$ at $x$ exactly when $R\_n(x)\to0$. In particular, if the bound holds on $\abs{t-a}\le r$ and $M\_{n+1}r^{n+1}/(n+1)!\to0$, the Taylor polynomials converge to $f$ uniformly there.
+
+An infinitely differentiable function can have a convergent Taylor series with a different sum. For $f(0)=0$ and $f(x)=e^{-1/x^2}$ when $x\ne0$, each derivative away from zero has the form $P(1/x)e^{-1/x^2}$ for a polynomial $P$. Each such expression divided by $x$ still tends to $0$ at $0$, so induction on the difference quotient gives $f^{(n)}(0)=0$ for every $n$. Its Maclaurin series is identically zero, while $f(x)&gt;0$ for $x\ne0$.
+
+## Standard Maclaurin Expansions
+
+### Exponential and Trigonometric Functions
+
+The derivatives of $e^x$ are bounded by $e^{\abs{x}}$ between $0$ and $x$, and all derivatives of $\sin x$ and $\cos x$ have magnitude at most $1$. For fixed $x$, $\abs{x}^{n+1}/(n+1)!\to0$. Evaluating the derivatives at $0$ gives, for all $x\in\mathbb{R}$,
+
+\\[
+e^x=\sum\_{n=0}^{\infty}\frac{x^n}{n!},
+\qquad
+\cos x=\sum\_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!},
+\qquad
+\sin x=\sum\_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}.
+\\]
+
+The exponential series also converges absolutely for complex arguments and defines $e^z$ for $z\in\mathbb{C}$. At $z=ix$, its even and odd parts give $e^{ix}=\cos x+i\sin x$.
+
+### Geometric, Logarithmic, and Arctangent Series
+
+For $\abs{x}&lt;1$, the geometric series gives $(1-x)^{-1}=\sum\_{n=0}^{\infty}x^n$. By substituting $-x$ or $-x^2$ and integrating from $0$ to $x$, we obtain
+
+\\[
+\ln(1+x)=\sum\_{n=1}^{\infty}\frac{(-1)^{n-1} x^n}{n},
+\qquad
+\arctan x=\sum\_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1}.
+\\]
+
+The logarithm series converges at $x=1$ and diverges at $x=-1$. The arctangent series converges at both endpoints. [Abel&apos;s theorem](/mathematics/power-series.html#uniform-convergence-and-endpoints) gives the values $\ln2$ and $\arctan(\pm1)=\pm\pi/4$ at the respective endpoints. In particular,
+
+\\[
+\frac{\pi}{4}=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\cdots.
+\\]
+
+### The Binomial Series
+
+For $\alpha\in\mathbb{R}$, define $\binom{\alpha}{0}=1$ and
+
+\\[
+\binom{\alpha}{n}=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}
+\qquad(n\ge1).
+\\]
+
+Then
+
+\\[
+(1+x)^\alpha=\sum\_{n=0}^{\infty}\binom{\alpha}{n}x^n
+\qquad(\abs{x}&lt;1).
+\\]
+
+_Proof._
+If $\alpha\in\mathbb{N}\_0$, the series terminates and gives the binomial polynomial. Otherwise the ratio test gives radius $1$. Let $B$ be the sum and write $c\_n=\binom{\alpha}{n}$. The recurrence $(n+1)c\_{n+1}=(\alpha-n)c\_n$ gives $(1+x)B^{\prime}(x)=\alpha B(x)$. Thus $\left((1+x)^{-\alpha}B(x)\right)^{\prime}=0$, and $B(0)=1$ yields the identity.
+
+---
+
+For $\alpha\notin\mathbb{N}\_0$, the series converges absolutely at both endpoints if $\alpha&gt;0$, conditionally only at $x=1$ if $-1&lt;\alpha&lt;0$, and diverges at both endpoints if $\alpha\le-1$. At any convergent endpoint, Abel&apos;s theorem gives the corresponding one-sided limit of $(1+x)^\alpha$.
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+
+For large $n$, $\abs{c\_n/c\_{n-1}}=1-(\alpha+1)/n$. Taking logarithms and using $\ln(1-u)=-u+O(u^2)$ gives
+
+\\[
+\ln\abs{c\_n}=-(\alpha+1)\sum\_{k=1}^n\frac{1}{k}+O(1)
+=-(\alpha+1)\ln n+O(1).
+\\]
+
+Thus $\abs{c\_n}$ lies between positive constant multiples of $n^{-(\alpha+1)}$. If $\alpha&gt;0$, the $p$-series test gives absolute convergence at both endpoints. If $-1&lt;\alpha&lt;0$, the magnitudes decrease to zero and the signs of $c\_n$ eventually alternate. At $x=1$ the alternating series test applies. At $x=-1$ the terms eventually have constant sign, and comparison gives divergence. If $\alpha\le-1$, the terms fail to tend to zero at either endpoint.
+
+&lt;/details&gt;
+
+With $\alpha=-1/2$ and $x$ replaced by $-x^2$, the binomial series expands $(1-x^2)^{-1/2}$. Integration gives
+
+\\[
+\arcsin x=\sum\_{n=0}^{\infty}
+\frac{\binom{2n}{n}}{4^n(2n+1)}x^{2n+1}.
+\\]
+
+The coefficient bound above with $\alpha=-1/2$ gives absolute convergence at $x=\pm1$. By Abel&apos;s theorem the identity holds on $[-1,1]$.
+
+## Applications
+
+### Indeterminate Forms
+
+Suppose $f(x)=A(x-a)^m+o((x-a)^m)$ and $g(x)=B(x-a)^n+o((x-a)^n)$ as $x\to a$, with $A,B\ne0$. Factoring out the first nonzero powers gives
+
+\\[
+\lim\_{x\to a}(x-a)^{n-m}\frac{f(x)}{g(x)}=\frac{A}{B}.
+\\]
+
+The Taylor remainder justifies truncating each expansion at its first nonzero coefficient. For instance, $\ln(1+x)-\sin x=-x^2/2+O(x^3)$, so $\lim\_{x\to0}(\ln(1+x)-\sin x)/x^2=-1/2$.
+
+### Non-elementary Integrals
+
+Substituting $-x^2$ into the exponential series and integrating term by term gives
+
+\\[
+\int\_0^b e^{-x^2}\,\dd{x}
+=\sum\_{n=0}^{\infty}\frac{(-1)^n b^{2n+1}}{(2n+1)n!}.
+\\]
+
+For $0\le b\le1$, the magnitudes decrease to zero. The [alternating series estimate](/mathematics/convergence-tests-for-series.html#alternating-series-estimation-theorem) bounds the error after the term of index $N$ by $b^{2N+3}/((2N+3)(N+1)!)$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Power Series</title><link href="http://localhost:4000/mathematics/power-series.html" rel="alternate" type="text/html" title="Power Series" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/power-series</id><content type="html" xml:base="http://localhost:4000/mathematics/power-series.html">&lt;!--more--&gt;
+* this unordered seed list will be replaced by the toc
+{:toc}
+
+## Radius and Interval of Convergence
+
+Let $a\in\mathbb{R}$ and let $(c\_n)\_{n\ge0}$ be a sequence of real coefficients. A **power series centered at $a$** is a series of the form
+
+\\[
+\sum\_{n=0}^{\infty}c\_n(x-a)^n=c\_0+c\_1(x-a)+c\_2(x-a)^2+\cdots.
+\\]
+
+The series always converges at $x=a$, where its sum is $c\_0$. If it converges at $x\_0\ne a$, then its terms at $x\_0$ are bounded. Choose $M$ such that $\abs{c\_n(x\_0-a)^n}\le M$ for all $n$. For $\abs{x-a}&lt;\abs{x\_0-a}$,
+
+\\[
+\abs{c\_n(x-a)^n}\le M\left(\frac{\abs{x-a}}{\abs{x\_0-a}}\right)^n.
+\\]
+
+Thus convergence at $x\_0$ implies absolute convergence at every point closer to $a$.
+
+The **radius of convergence** is
+
+\\[
+R=\sup\left\\{\,\abs{x-a}:\sum\_{n=0}^{\infty}c\_n(x-a)^n\text{ converges}\,\right\\}.
+\\]
+
+The series converges absolutely for $\abs{x-a}&lt;R$ and diverges for $\abs{x-a}&gt;R$. Hence when $R=0$, it converges only at $a$, and when $R=\infty$, it converges absolutely on $\mathbb{R}$. If $0&lt;R&lt;\infty$, the endpoints $a-R$ and $a+R$ must be tested separately. The set of all points of convergence is the **interval of convergence**.
+
+### Finding the Radius
+
+The [root test](/mathematics/convergence-tests-for-series.html#root-test) gives the **Cauchy–Hadamard formula**
+
+\\[
+\frac{1}{R}=\limsup\_{n\to\infty}\sqrt[n]{\abs{c\_n}},
+\qquad \frac{1}{0}=\infty,\qquad \frac{1}{\infty}=0.
+\\]
+
+Indeed, for $x\ne a$, write $L=\abs{x-a}\limsup\sqrt[n]{\abs{c\_n}}$. If $L&lt;1$, any $q$ with $L&lt;q&lt;1$ gives $\abs{c\_n(x-a)^n}\le q^n$ eventually. If $L&gt;1$, choosing $1&lt;q&lt;L$ gives $\abs{c\_n(x-a)^n}&gt;q^n$ for infinitely many $n$, hence the terms fail to tend to zero.
+
+If $c\_n\ne0$ eventually and $\lim\_{n\to\infty}\abs{c\_{n+1}/c\_n}$ exists in $[0,\infty]$, the [ratio test](/mathematics/convergence-tests-for-series.html#ratio-test) also gives
+
+\\[
+\frac{1}{R}=\lim\_{n\to\infty}\abs{\frac{c\_{n+1}}{c\_n}}.
+\\]
+
+For $\sum\_{n=1}^{\infty}x^n/n$, the ratio gives $R=1$. At $x=-1$ the series is conditionally convergent, while at $x=1$ it is the divergent harmonic series. Thus its interval of convergence is $[-1,1)$.
+
+### Uniform Convergence and Endpoints
+
+Let $f$ be the sum of the series, and let $S\_N$ be its $N$th partial sum. On every closed interval $[a-r,a+r]$ with $0&lt;r&lt;R$,
+
+\\[
+\sup\_{\abs{x-a}\le r}\abs{f(x)-S\_N(x)}
+\le\sum\_{n=N+1}^{\infty}\abs{c\_n}r^n\longrightarrow0.
+\\]
+
+This is **uniform convergence** on $[a-r,a+r]$. Since the partial sums are continuous, their uniform limit is continuous there, so $f$ is continuous throughout $(a-R,a+R)$.
+
+**Abel&apos;s theorem.** If $0&lt;R&lt;\infty$ and the series converges at an endpoint $b=a\pm R$, then $\lim\_{x\to b} f(x)=f(b)$ from inside the interval.
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+
+Write $x=a+t(b-a)$ with $0\le t\le1$, and put $d\_n=c\_n(b-a)^n$. Given $\varepsilon&gt;0$, choose $N$ such that $\abs{D\_k}&lt;\varepsilon$ for $k\ge N$, where $D\_k=\sum\_{n=N}^{k}d\_n$. Summation by parts gives
+
+\\[
+\sum\_{n=N}^{M}d\_n t^n
+=D\_M t^M+\sum\_{k=N}^{M-1} D\_k(t^k-t^{k+1}).
+\\]
+
+The absolute value is bounded by $\varepsilon t^N\le\varepsilon$ for every $t\in[0,1]$ and $M\ge N$. Thus convergence is uniform up to $t=1$, and continuity there gives the result.
+
+&lt;/details&gt;
+
+## Algebra of Power Series
+
+Write $h=x-a$ and suppose $f(a+h)=\sum\_{n=0}^{\infty}c\_n h^n$ and $g(a+h)=\sum\_{n=0}^{\infty}d\_n h^n$. Within both radii, addition and scalar multiplication act coefficientwise. Multiplication gives the **Cauchy product**
+
+\\[
+f(a+h)g(a+h)=
+\sum\_{n=0}^{\infty}\left(\sum\_{k=0}^{n}c\_k d\_{n-k}\right)h^n.
+\\]
+
+The double series converges absolutely, since its sum of absolute values is $(\sum\_{k\ge0}\abs{c\_k h^k})(\sum\_{j\ge0}\abs{d\_j h^j})$. Hence the terms can be grouped by $k+j=n$. A substitution is also valid wherever the substituted argument lies in the interval of convergence. In particular, if $m\ge1$ is an integer, then
+
+\\[
+f(a+\lambda h^m)=\sum\_{n=0}^{\infty}c\_n\lambda^n h^{mn}
+\qquad (\abs{\lambda h^m}&lt;R).
+\\]
+
+### Division
+
+If $d\_0\ne0$ and both series have positive radius, the quotient has a power series near $a$. Equating coefficients in $g(f/g)=f$ determines the coefficients $(q\_n)$.
+
+\\[
+q\_0=\frac{c\_0}{d\_0},
+\qquad q\_n=\frac{1}{d\_0}\left(c\_n-\sum\_{k=1}^{n}d\_k q\_{n-k}\right)
+\qquad(n\ge1).
+\\]
+
+For convergence, put $E(h)=(g(a+h)-d\_0)/d\_0$. Choose $r&gt;0$ inside both radii with $\rho=\sum\_{n=1}^{\infty}\abs{d\_n/d\_0}r^n&lt;1$. Such $r$ exists because the sum tends to $0$ as $r\to0^+$. Then
+
+\\[
+\frac{1}{g(a+h)}=\frac{1}{d\_0}\sum\_{j=0}^{\infty}(-E(h))^j
+\qquad (\abs{h}\le r).
+\\]
+
+The sum of the absolute values of the expanded terms in $E(h)^j$ is at most $\rho^j$. Hence the geometric sum can be collected in powers of $h$, and multiplication by $f(a+h)$ gives the asserted quotient series.
+
+## Differentiation and Integration
+
+For $\abs{x-a}&lt;R$, where $R&gt;0$, power series can be differentiated and integrated term by term.
+
+\\[
+f^{\prime}(x)=\sum\_{n=1}^{\infty}n c\_n(x-a)^{n-1},
+\qquad
+\int\_a^x f(t)\,\dd{t}=\sum\_{n=0}^{\infty}\frac{c\_n}{n+1}(x-a)^{n+1}.
+\\]
+
+Both new series have the same radius $R$, as multiplication of $c\_n$ by $n$ or $1/(n+1)$ leaves the limsup of its $n$th root unchanged. The extra factor $(x-a)^{-1}$ or $(x-a)$ for $x\ne a$ also leaves convergence unchanged. The endpoints must be checked again for each new series.
+
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
+
+On $[a-r,a+r]\subset(a-R,a+R)$, uniform convergence implies
+
+\\[
+\abs{\int\_a^x(f(t)-S\_N(t))\,\dd{t}}
+\le r\sup\_{\abs{t-a}\le r}\abs{f(t)-S\_N(t)}\longrightarrow0.
+\\]
+
+This proves termwise integration. Let $g$ be the sum of the derivative series. This series has radius $R$, so it can be integrated term by term and is continuous on $(a-R,a+R)$. Hence $\int\_a^x g(t)\,\dd{t}=f(x)-c\_0$. The fundamental theorem of calculus gives $f^{\prime}(x)=g(x)$.
+
+&lt;/details&gt;
+
+### Uniqueness of the Coefficients
+
+Repeated differentiation and evaluation at $x=a$ give
+
+\\[
+f^{(n)}(a)=n!\,c\_n\qquad(n\ge0).
+\\]
+
+Thus a function represented by a power series near $a$ has a unique such expansion about $a$. Its coefficients are determined by its derivatives at $a$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Convergence Tests for Series</title><link href="http://localhost:4000/mathematics/convergence-tests-for-series.html" rel="alternate" type="text/html" title="Convergence Tests for Series" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/convergence-tests-for-series</id><content type="html" xml:base="http://localhost:4000/mathematics/convergence-tests-for-series.html">&lt;!--more--&gt;
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -713,812 +1445,4 @@ The boundary term has a limit, and the last integral converges absolutely by com
 \ge \frac12\ln R-\frac12\int\_1^R\frac{\cos(2x)}{x}\dd{x}.
 \\]
 
-The right-hand side tends to $+\infty$. Therefore $\int\_1^\infty(\sin x)/x\dd{x}$ converges conditionally.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry><entry><title type="html">Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions</title><link href="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" rel="alternate" type="text/html" title="Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions" /><published>2026-12-04T00:00:00+09:00</published><updated>2026-12-04T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions</id><content type="html" xml:base="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## Trigonometric Functions
-
-Each derivative is taken in the interior of the function&apos;s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand&apos;s domain.
-
-&lt;!--more--&gt;
-
-| $F(x)$ | $F^\prime(x)$ | $\dps\int F(x)\dd{x}$ |
-|:--:|:--:|:--:|
-| $\sin x$ | $\cos x$ | $-\cos x+C$ |
-| $\cos x$ | $-\sin x$ | $\sin x+C$ |
-| $\tan x$ | $\sec^2 x$ | $-\ln\abs{\cos x}+C$ |
-| $\cot x$ | $-\csc^2 x$ | $\ln\abs{\sin x}+C$ |
-| $\sec x$ | $\sec x\tan x$ | $\ln\abs{\sec x+\tan x}+C$ |
-| $\csc x$ | $-\csc x\cot x$ | $\ln\abs{\csc x-\cot x}+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-The last four antiderivatives follow from the [logarithmic derivative](/mathematics/logarithmic-and-exponential-functions.html#differentiation-and-integration).
-
-## Inverse Trigonometric Functions
-
-To define the inverses, restrict each trigonometric function to a one-to-one branch.
-
-### Branches and Derivatives
-
-The range in the table is the chosen branch of the original function. Each derivative is taken in the interior of the inverse domain.
-
-| Inverse $F(x)$ | Domain | Range | $F^\prime(x)$ |
-|:--:|:--:|:--:|:--:|
-| $\sin^{-1}x$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ | $\dfrac{1}{\sqrt{1-x^2}}$ |
-| $\cos^{-1}x$ | $[-1,1]$ | $[0,\pi]$ | $-\dfrac{1}{\sqrt{1-x^2}}$ |
-| $\tan^{-1}x$ | $\mathbb{R}$ | $(-\pi/2,\pi/2)$ | $\dfrac{1}{1+x^2}$ |
-| $\cot^{-1}x$ | $\mathbb{R}$ | $(0,\pi)$ | $-\dfrac{1}{1+x^2}$ |
-| $\sec^{-1}x$ | $\abs{x}\ge1$ | $[0,\pi/2)\cup(\pi/2,\pi]$ | $\dfrac{1}{\abs{x}\sqrt{x^2-1}}$ |
-| $\csc^{-1}x$ | $\abs{x}\ge1$ | $[-\pi/2,0)\cup(0,\pi/2]$ | $-\dfrac{1}{\abs{x}\sqrt{x^2-1}}$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-Apply the [derivative rule for inverse functions](/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions) on the interior of each branch. For $y=\sin^{-1}x$, we have $\sin y=x$ and $\cos y&gt;0$ there, so
-
-\\[
-\odv{y}{x}=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}.
-\\]
-
-For $y=\sec^{-1}x$, the chosen branch gives $\sec y$ and $\tan y$ the same sign wherever $\abs{x}&gt;1$. Thus $\sec y\tan y=\abs{x}\sqrt{x^2-1}$, which accounts for the absolute value in the derivative.
-
-### Integrating Inverse Trigonometric Functions
-
-By [integration by parts](/mathematics/integration-by-substitution.html#integration-by-parts), taking $u=F(x)$ and $\d v=\d x$ gives
-
-\\[
-\int F(x)\dd{x}=xF(x)-\int xF^\prime(x)\dd{x}.
-\\]
-
-For $F(x)=\sin^{-1}x$, the remaining integral is $\int x/\sqrt{1-x^2}\dd{x}=-\sqrt{1-x^2}+C$. For the inverse secant and cosecant, the relevant identity is
-
-\\[
-\odv{}{x}\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)
-=\frac{x}{\abs{x}\sqrt{x^2-1}}
-\qquad(\abs{x}&gt;1).
-\\]
-
-| $F(x)$ | $\dps\int F(x)\dd{x}$ |
-|:--:|:--:|
-| $\sin^{-1}x$ | $x\sin^{-1}x+\sqrt{1-x^2}+C$ |
-| $\cos^{-1}x$ | $x\cos^{-1}x-\sqrt{1-x^2}+C$ |
-| $\tan^{-1}x$ | $x\tan^{-1}x-\dfrac12\ln(1+x^2)+C$ |
-| $\cot^{-1}x$ | $x\cot^{-1}x+\dfrac12\ln(1+x^2)+C$ |
-| $\sec^{-1}x$ | $x\sec^{-1}x-\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)+C$ |
-| $\csc^{-1}x$ | $x\csc^{-1}x+\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-### Antiderivatives Given by Inverse Trigonometric Functions
-
-Reversing the derivative formulas gives $\int F^\prime(x)\dd{x}=F(x)+C$. With $a&gt;0$, substitution gives the following scaled forms. Either entry in the last column is an antiderivative of the same integrand.
-
-| Integrand | Interval condition | Antiderivatives |
-|:--:|:--:|:--:|
-| $\dfrac{1}{\sqrt{a^2-x^2}}$ | $\abs{x}&lt;a$ | $\sin^{-1}(x/a)+C$ or $-\cos^{-1}(x/a)+C$ |
-| $\dfrac{1}{a^2+x^2}$ | $x\in\mathbb R$ | $\dfrac1a\tan^{-1}(x/a)+C$ or $-\dfrac1a\cot^{-1}(x/a)+C$ |
-| $\dfrac{1}{\abs{x}\sqrt{x^2-a^2}}$ | $\abs{x}&gt;a$ | $\dfrac1a\sec^{-1}(x/a)+C$ or $-\dfrac1a\csc^{-1}(x/a)+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-If the last integrand has $x$ in place of $\abs{x}$, an antiderivative is $\sec^{-1}(\abs{x}/a)/a+C$.
-
-## Hyperbolic Functions
-
-### Definitions and Identities
-
-Define the **hyperbolic sine** and **hyperbolic cosine** by
-
-\\[
-\sinh x=\frac{e^x-e^{-x}}{2},\qquad
-\cosh x=\frac{e^x+e^{-x}}{2}.
-\\]
-
-The other hyperbolic functions are given by
-
-\\[
-\tanh x=\frac{\sinh x}{\cosh x},\qquad
-\sech x=\frac{1}{\cosh x},
-\\]
-
-\\[
-\coth x=\frac{\cosh x}{\sinh x},\qquad
-\csch x=\frac{1}{\sinh x}\qquad(x\ne0).
-\\]
-
-From the exponential definitions,
-
-\\[
-\cosh^2 x-\sinh^2 x=1,\qquad
-1-\tanh^2 x=\sech^2 x.
-\\]
-
-In particular, $(\cosh t,\sinh t)$ parametrizes the right branch of the unit hyperbola. The exponential law also gives
-
-\\[
-\sinh(x+y)=\sinh x\cosh y+\cosh x\sinh y,
-\\]
-
-\\[
-\cosh(x+y)=\cosh x\cosh y+\sinh x\sinh y.
-\\]
-
-### Derivatives and Antiderivatives
-
-Differentiating the exponential definitions gives $(\sinh x)^\prime=\cosh x$ and $(\cosh x)^\prime=\sinh x$. The quotient and reciprocal rules give the remaining derivatives.
-
-| $F(x)$ | $F^\prime(x)$ | $\displaystyle\int F(x)\dd{x}$ |
-|:--:|:--:|:--:|
-| $\sinh x$ | $\cosh x$ | $\cosh x+C$ |
-| $\cosh x$ | $\sinh x$ | $\sinh x+C$ |
-| $\tanh x$ | $\sech^2 x$ | $\ln(\cosh x)+C$ |
-| $\coth x$ | $-\csch^2 x$ | $\ln\abs{\sinh x}+C$ |
-| $\sech x$ | $-\sech x\tanh x$ | $\tan^{-1}(\sinh x)+C$ |
-| $\csch x$ | $-\csch x\coth x$ | $\ln\abs{\tanh(x/2)}+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-The antiderivatives hold on each interval where the integrand is defined. For the last two, use $1+\sinh^2 x=\cosh^2 x$ and $\tanh(x/2)=\coth x-\csch x$ for $x\ne0$, respectively.
-
-## Inverse Hyperbolic Functions
-
-### Logarithmic Forms and Derivatives
-
-Restrict $\cosh$ and $\sech$ to $[0,\infty)$ before taking their inverses. The other four functions are one-to-one on their full domains. For each inverse $y=F(x)$, solving for $e^y$ gives the logarithmic form in the table. The derivatives hold in the interior of each inverse domain.
-
-| Inverse $F(x)$ | Domain | Logarithmic form | $F^\prime(x)$ |
-|:--:|:--:|:--:|:--:|
-| $\sinh^{-1}x$ | $\mathbb{R}$ | $\ln(x+\sqrt{x^2+1})$ | $\dfrac{1}{\sqrt{1+x^2}}$ |
-| $\cosh^{-1}x$ | $[1,\infty)$ | $\ln(x+\sqrt{x^2-1})$ | $\dfrac{1}{\sqrt{x^2-1}}$ |
-| $\tanh^{-1}x$ | $(-1,1)$ | $\dfrac12\ln\left(\dfrac{1+x}{1-x}\right)$ | $\dfrac{1}{1-x^2}$ |
-| $\coth^{-1}x$ | $\abs{x}&gt;1$ | $\dfrac12\ln\left(\dfrac{x+1}{x-1}\right)$ | $\dfrac{1}{1-x^2}$ |
-| $\sech^{-1}x$ | $(0,1]$ | $\ln\left(\dfrac{1+\sqrt{1-x^2}}{x}\right)$ | $-\dfrac{1}{x\sqrt{1-x^2}}$ |
-| $\csch^{-1}x$ | $x\ne0$ | $\ln\left(\dfrac1x+\sqrt{1+x^{-2}}\right)$ | $-\dfrac{1}{\abs{x}\sqrt{1+x^2}}$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-For $y=\sinh^{-1}x$, the equation $e^{2y}-2xe^y-1=0$ gives $e^y=x+\sqrt{x^2+1}$, the positive root. The inverse derivative is $1/\cosh y=1/\sqrt{1+x^2}$. For $\cosh^{-1}$, the nonnegative branch requires $e^y\ge1$. The reciprocal functions can be inverted by first replacing the argument with $1/x$.
-
-### Integrating Inverse Hyperbolic Functions
-
-Use the same integration by parts formula. In particular, for $F(x)=\csch^{-1}x$,
-
-\\[
-xF^\prime(x)=-\frac{x}{\abs{x}\sqrt{1+x^2}}
-=-\odv{}{x}\sinh^{-1}(\abs{x})
-\qquad(x\ne0).
-\\]
-
-| $F(x)$ | $\dps\int F(x)\dd{x}$ |
-|:--:|:--:|
-| $\sinh^{-1}x$ | $x\sinh^{-1}x-\sqrt{1+x^2}+C$ |
-| $\cosh^{-1}x$ | $x\cosh^{-1}x-\sqrt{x^2-1}+C$ |
-| $\tanh^{-1}x$ | $x\tanh^{-1}x+\dfrac12\ln(1-x^2)+C$ |
-| $\coth^{-1}x$ | $x\coth^{-1}x+\dfrac12\ln(x^2-1)+C$ |
-| $\sech^{-1}x$ | $x\sech^{-1}x+\sin^{-1}x+C$ |
-| $\csch^{-1}x$ | $x\csch^{-1}x+\sinh^{-1}(\abs{x})+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-### Antiderivatives Given by Inverse Hyperbolic Functions
-
-For $a&gt;0$, reversing the derivative formulas and using substitution gives
-
-| Integrand | Interval condition | Antiderivative |
-|:--:|:--:|:--:|
-| $\dfrac{1}{\sqrt{x^2+a^2}}$ | $x\in\mathbb R$ | $\sinh^{-1}(x/a)+C$ |
-| $\dfrac{1}{\sqrt{x^2-a^2}}$ | $x&gt;a$ | $\cosh^{-1}(x/a)+C$ |
-| $\dfrac{1}{\sqrt{x^2-a^2}}$ | $x&lt;-a$ | $-\cosh^{-1}(-x/a)+C$ |
-| $\dfrac{1}{a^2-x^2}$ | $\abs{x}&lt;a$ | $\dfrac1a\tanh^{-1}(x/a)+C$ |
-| $\dfrac{1}{a^2-x^2}$ | $\abs{x}&gt;a$ | $\dfrac1a\coth^{-1}(x/a)+C$ |
-| $\dfrac{1}{x\sqrt{a^2-x^2}}$ | $0&lt;x&lt;a$ | $-\dfrac1a\sech^{-1}(x/a)+C$ |
-| $\dfrac{1}{\abs{x}\sqrt{x^2+a^2}}$ | $x\ne0$ | $-\dfrac1a\csch^{-1}(x/a)+C$ |
-{:.centered .scroll-table style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;}
-
-On both intervals $\abs{x}&gt;a$, the antiderivative of $1/\sqrt{x^2-a^2}$ can also be written as $\ln\abs{x+\sqrt{x^2-a^2}}+C$.
-For $x\ne\pm a$, the two formulas for $1/(a^2-x^2)$ reduce to $\dfrac{1}{2a}\ln\abs{\dfrac{a+x}{a-x}}+C$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Trigonometric Functions Trigonometric Functions Each derivative is taken in the interior of the function’s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand’s domain.</summary></entry><entry><title type="html">Logarithmic and Exponential Functions</title><link href="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html" rel="alternate" type="text/html" title="Logarithmic and Exponential Functions" /><published>2026-12-03T00:00:00+09:00</published><updated>2026-12-03T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/logarithmic-and-exponential-functions</id><content type="html" xml:base="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## Natural Logarithms
-
-### Integral Definition
-
-For $x&gt;0$, define the **natural logarithm** by
-
-\\[
-\ln x=\int\_1^x \frac{\dd{t}}{t}.
-\\]
-
-By [Part 1 of the Fundamental Theorem of Calculus](/mathematics/the-fundamental-theorem-of-calculus.html#part-1), $(\ln x)^\prime=1/x$. Thus $\ln$ is strictly increasing on $(0,\infty)$, and $\ln 1=0$.
-
-&lt;!--more--&gt;
-
-### Algebraic Properties and Range
-
-Let $a,b&gt;0$. Substituting $t=au$ gives
-
-\\[
-\ln(ab)-\ln a
-=\int\_a^{ab}\frac{\dd{t}}{t}
-=\int\_1^b\frac{\dd{u}}{u}
-=\ln b.
-\\]
-
-The reciprocal and quotient laws follow from the product law.
-
-\\[
-\ln(1/a)=-\ln a,\qquad
-\ln(a/b)=\ln a-\ln b.
-\\]
-
-Repeated multiplication gives $\ln(a^n)=n\ln a$ for integers $n$. For rational $r=p/q$, with $q&gt;0$, applying this identity to $(a^r)^q=a^p$ gives $\ln(a^r)=r\ln a$.
-
-Since $\ln(2^n)=n\ln 2$ and $\ln(2^{-n})=-n\ln 2$, monotonicity gives
-
-\\[
-\lim\_{x\to\infty}\ln x=+\infty,\qquad
-\lim\_{x\to0^+}\ln x=-\infty.
-\\]
-
-Thus $\ln:(0,\infty)\to\mathbb{R}$ is a bijection by continuity.
-
-### Differentiation and Integration
-
-If $u=u(x)$ is differentiable and nonzero on an interval, the chain rule applied to $\ln u$ or $\ln(-u)$ gives
-
-\\[
-\odv{}{x}\ln\abs{u}=\frac{u^\prime}{u},
-\qquad
-\int\frac{u^\prime(x)}{u(x)}\dd{x}=\ln\abs{u(x)}+C.
-\\]
-
-In particular, $\int \dd{x}/x=\ln\abs{x}+C$ on any interval that excludes $0$.
-
-### Logarithmic Differentiation
-
-For a differentiable function $y=y(x)$ with $y\ne0$, we have
-
-\\[
-\odv{y}{x}=y\odv{}{x}\ln\abs{y}.
-\\]
-
-In **logarithmic differentiation**, we simplify $\ln\abs{y}$ using the logarithm laws before taking its derivative.
-
-## The Natural Exponential Function
-
-### The Constant $e$
-
-The **natural base** $e$ is the positive real number satisfying
-
-\\[
-\ln e=\int\_1^e\frac{\dd{t}}{t}=1.
-\\]
-
-Such a number exists because $\ln$ has range $\mathbb{R}$, and it is unique because $\ln$ is strictly increasing. Since $\ln 1=0$, we also have $e&gt;1$.
-
-### Definition and Laws
-
-Define the **natural exponential function** $\exp:\mathbb{R}\to(0,\infty)$ as the inverse of $\ln$. Its inverse identities are
-
-\\[
-\ln(\exp x)=x\quad(x\in\mathbb{R}),\qquad
-\exp(\ln x)=x\quad(x&gt;0).
-\\]
-
-The product law gives $\ln(\exp x\cdot\exp y)=x+y$. Applying $\exp$ and using $\ln 1=0$ yields
-
-\\[
-\exp(x+y)=\exp x\cdot\exp y,
-\qquad
-\exp 0=1,
-\qquad
-\exp(-x)=\frac{1}{\exp x}.
-\\]
-
-### Agreement with Real Powers
-
-For rational $r=m/n$, where $m,n\in\mathbb{Z}$ and $n&gt;0$, the power $e^r$ is the positive $n$th root of $e^m$. Since $(e^r)^n=e^m$,
-
-\\[
-n\ln(e^r)=m\ln e=m.
-\\]
-
-Thus $\ln(e^r)=r$ and $e^r=\exp(r)$ for every rational $r$.
-
-To extend the rational powers to a real exponent $x$, let $(r\_n)$ be any sequence of rationals tending to $x$. By [continuity of the inverse](/mathematics/inverse-functions-and-their-derivatives.html#monotonicity-and-continuity),
-
-\\[
-\lim\_{n\to\infty}e^{r\_n}
-=\lim\_{n\to\infty}\exp(r\_n)=\exp(x).
-\\]
-
-The limit is independent of the rational sequence, so it defines the real power $e^x$. Every continuous extension of the rational powers must take this value at $x$, by density of $\mathbb{Q}$. Therefore
-
-\\[
-\exp(x)=e^x\qquad(x\in\mathbb{R}).
-\\]
-
-### Differentiation and Integration
-
-By the [derivative formula for inverse functions](/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions), the derivative of $\exp$ at $x$ is the reciprocal of the derivative of $\ln$ at $e^x$. Thus
-
-\\[
-\odv{}{x}e^x=\frac{1}{1/e^x}=e^x.
-\\]
-
-For a differentiable function $u=u(x)$, the chain rule now gives
-
-\\[
-\odv{}{x}e^u=e^u u^\prime,\qquad
-\int e^{u(x)}u^\prime(x)\dd{x}=e^{u(x)}+C.
-\\]
-
-## General Bases and Real Powers
-
-### Exponentials and Logarithms to Base $a$
-
-For any $a&gt;0$, the rational power law gives $a^r=e^{r\ln a}$ for rational $r$. Since the right-hand side is continuous in the exponent, the same rational limit construction gives
-
-\\[
-a^x=e^{x\ln a}\qquad(x\in\mathbb{R}).
-\\]
-
-The exponential law and this definition give $a^{x+y}=a^xa^y$ and $(a^x)^y=a^{xy}$ for real $x,y$.
-
-For $a\ne1$, the function $x\mapsto a^x$ is a bijection from $\mathbb{R}$ to $(0,\infty)$. It is increasing for $a&gt;1$ and decreasing for $0&lt;a&lt;1$. Its inverse is the **logarithm to base $a$**, given by
-
-\\[
-\log\_a x=\frac{\ln x}{\ln a}
-\qquad(x&gt;0).
-\\]
-
-Differentiating gives
-
-\\[
-\odv{}{x}a^x=a^x\ln a,\qquad
-\odv{}{x}\log\_a x=\frac{1}{x\ln a}.
-\\]
-
-For $a\ne1$, $\int a^x\dd{x}=a^x/\ln a+C$. For another base $b&gt;0$ with $b\ne1$, dividing $\ln x$ and $\ln a$ by $\ln b$ gives the change of base formula $\log\_a x=\log\_b x/\log\_b a$.
-
-### The General Power Rule
-
-Since $x^r=e^{r\ln x}$ for $x&gt;0$ and $r\in\mathbb{R}$,
-
-\\[
-\odv{}{x}x^r=e^{r\ln x}\frac{r}{x}=rx^{r-1}.
-\\]
-
-Consequently, $\int x^r\dd{x}=x^{r+1}/(r+1)+C$ for $x&gt;0$ and $r\ne-1$.
-If the exponent also varies, then for differentiable $u=u(x)&gt;0$ and $v=v(x)$,
-
-\\[
-\odv{}{x}\bigl(u^v\bigr)
-=u^v\left(v^\prime\ln u+v\,\frac{u^\prime}{u}\right).
-\\]
-
-This follows by differentiating $e^{v\ln u}$.
-
-### Limit Formulas
-
-Since the derivative of $\ln$ at $1$ is $1$,
-
-\\[
-\lim\_{h\to0}\frac{\ln(1+h)}{h}=1.
-\\]
-
-For fixed $x\in\mathbb{R}$ and sufficiently small nonzero $h$, write $(1+xh)^{1/h}=\exp\bigl(\ln(1+xh)/h\bigr)$. The exponent tends to $x$ by the preceding limit when $x\ne0$, and equals $0$ when $x=0$. By continuity of $\exp$,
-
-\\[
-\lim\_{h\to0}(1+xh)^{1/h}=e^x.
-\\]
-
-Taking $h=1/n$ gives $\lim\_{n\to\infty}(1+x/n)^n=e^x$. In particular, setting $x=1$ gives the two limit forms of $e$.
-
-\\[
-e=\lim\_{h\to0}(1+h)^{1/h}
-=\lim\_{n\to\infty}\left(1+\frac1n\right)^n.
-\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Natural Logarithms Integral Definition Natural Logarithms Integral Definition For $x&amp;gt;0$, define the natural logarithm by \[ \ln x=\int_1^x \frac{\dd{t}}{t}. \] By Part 1 of the Fundamental Theorem of Calculus, $(\ln x)^\prime=1/x$. Thus $\ln$ is strictly increasing on $(0,\infty)$, and $\ln 1=0$.</summary></entry><entry><title type="html">Volumes, Arc Length, and Centroids</title><link href="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html" rel="alternate" type="text/html" title="Volumes, Arc Length, and Centroids" /><published>2026-12-02T00:00:00+09:00</published><updated>2026-12-02T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/volumes-arc-length-and-centroids</id><content type="html" xml:base="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## Volumes
-
-### Cross Sections
-
-Let a solid lie between the planes $x=a$ and $x=b$, and let $A(x)$ be the area of its cross section perpendicular to the $x$-axis. If $A$ is Riemann integrable, the volume by slicing is
-
-\\[
-V=\lim\_{\norm{P}\to0}\sum\_{i=1}^n A(\xi\_i)\Delta x\_i
-=\int\_a^b A(x)\dd{x}.
-\\]
-
-Each summand is the volume of a prism with the sampled cross section as its base and thickness $\Delta x\_i$.
-
-&lt;!--more--&gt;
-
-### Disks and Washers
-
-Let $D$ be the region between continuous graphs $y=g(x)$ and $y=f(x)$ on $[a,b]$, where $g\le f$. Revolve $D$ about $y=c$. For each $x$, the distances from $c$ to the points of $[g(x),f(x)]$ fill the interval $[r(x),R(x)]$, where
-
-\\[
-R(x)=\max\bigl(\abs{f(x)-c},\abs{g(x)-c}\bigr),
-\qquad
-r(x)=\max\bigl(g(x)-c,c-f(x),0\bigr).
-\\]
-
-The cross section is an annulus, with a disk when $r(x)=0$. Hence
-
-\\[
-V=\pi\int\_a^b \bigl(R(x)^2-r(x)^2\bigr)\dd{x}.
-\\]
-
-For rotation about a vertical line, the same formula uses horizontal cross sections and integration with respect to $y$.
-
-### Cylindrical Shells
-
-Now revolve $D$ about $x=c$, with $c\le a$ or $c\ge b$. The shell at $x$ has radius $r(x)=\abs{x-c}$ and height $h(x)=f(x)-g(x)$. Its contribution per unit radial thickness is $2\pi r(x)h(x)$, so
-
-\\[
-V=2\pi\int\_a^b \abs{x-c}\bigl(f(x)-g(x)\bigr)\dd{x}.
-\\]
-
-Indeed, a shell of constant height $h$ with inner and outer radii $r\_-$ and $r\_+$ has volume
-
-\\[
-\pi(r\_+^2-r\_-^2)h
-=2\pi\frac{r\_++r\_-}{2}\,h(r\_+-r\_-).
-\\]
-
-On each subinterval $I\_i$, the shell heights $\max(0,\inf\_{I\_i} f-\sup\_{I\_i} g)$ and $\sup\_{I\_i} f-\inf\_{I\_i} g$ give lower and upper volume bounds for the rotated strip. Their difference tends to zero uniformly by uniform continuity. With $r\_+-r\_-=\Delta x\_i$, both shell sums converge to the stated integral.
-
-## Arc Length
-
-### Length of a Plane Curve
-
-Let $\gamma:[a,b]\to\mathbb{R}^2$ be continuously differentiable. For a partition $P=(t\_0,\ldots,t\_n)$, the length of its inscribed polygonal path is $L(P)$. The **arc length** $L$ is
-
-\\[
-L=\sup\_P L(P),
-\qquad
-L(P)=\sum\_{i=1}^n \norm{\gamma(t\_i)-\gamma(t\_{i-1})}.
-\\]
-
-Then
-
-\\[
-L=\int\_a^b \norm{\gamma^\prime(t)}\dd{t}.
-\\]
-
-&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Proof &lt;/summary&gt;
-
-For any $\varepsilon&gt;0$, uniform continuity gives $\norm{\gamma^\prime(t)-\gamma^\prime(\xi\_i)}\le\varepsilon$ on each subinterval with tag $\xi\_i$, provided the mesh is sufficiently small. Applying the Fundamental Theorem of Calculus to each coordinate and using the triangle inequality gives
-
-\\[
-\abs{\norm{\gamma(t\_i)-\gamma(t\_{i-1})}
--\norm{\gamma^\prime(\xi\_i)}\Delta t\_i}
-\le\varepsilon\Delta t\_i.
-\\]
-
-Thus $L(P)$ differs from the Riemann sum for $\norm{\gamma^\prime}$ by at most $\varepsilon(b-a)$. Refining a partition increases $L(P)$ or leaves it unchanged. Since every partition has refinements of arbitrarily small mesh, the limit of $L(P)$ as $\norm{P}\to0$ equals its supremum.
-
-&lt;/details&gt;
-
-The **arc length function** $s(t)$ measures length from $\gamma(a)$ to the point with parameter $t$. The corresponding differential is
-
-\\[
-s(t)=\int\_a^t \norm{\gamma^\prime(u)}\dd{u},
-\qquad
-\d s=\norm{\gamma^\prime(t)}\,\d t.
-\\]
-
-For the graph $y=f(x)$, we take $\gamma(x)=(x,f(x))$ and obtain
-
-\\[
-\d s=\sqrt{1+[f^\prime(x)]^2}\,\d x,
-\qquad
-L=\int\_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}.
-\\]
-
-### Surfaces of Revolution
-
-Let a simple smooth arc $\gamma$ lie on one side of a line in its plane. If $r(t)$ is the distance from $\gamma(t)$ to that line, rotating the arc about the line gives a surface of area
-
-\\[
-S=2\pi\int\_\gamma r\dd{s}
-=2\pi\int\_a^b r(t)\norm{\gamma^\prime(t)}\dd{t}.
-\\]
-
-Rotating an inscribed chord of length $\ell\_i=\norm{\gamma(t\_i)-\gamma(t\_{i-1})}$ gives a frustum, with lateral area $\pi\bigl(r(t\_{i-1})+r(t\_i)\bigr)\ell\_i$. The same expression holds in the limiting cases of a cylinder or a planar annulus. The chord estimate above and continuity of $r$ give the integral as the mesh tends to zero.
-
-For a graph $y=f(x)$, the radius is $\abs{f(x)-c}$ about $y=c$ and $\abs{x-c}$ about $x=c$.
-
-## Centroids and Centers of Mass
-
-### Mass and First Moments
-
-Suppose that positive masses $m\_i$ are placed at points $(x\_i,y\_i)$ in the plane. Their total mass and **first moments** about the coordinate axes are
-
-\\[
-M=\sum\_i m\_i,\qquad
-M\_x=\sum\_i y\_i m\_i,\qquad
-M\_y=\sum\_i x\_i m\_i.
-\\]
-
-The **center of mass** is $(\bar x,\bar y)$, where
-
-\\[
-\bar x=\frac{M\_y}{M},\qquad
-\bar y=\frac{M\_x}{M}.
-\\]
-
-Indeed, the first moment about $x=c$ is $M\_y-cM$, which vanishes exactly when $c=\bar x$. The moment about $y=c$ is treated similarly.
-
-For a continuous distribution of positive mass, replace the sums by integrals with respect to mass.
-
-\\[
-M=\int\dd{m},\qquad M\_x=\int y\dd{m},\qquad M\_y=\int x\dd{m}.
-\\]
-
-Here $\int h\dd{m}$ is the limit of sums $\sum\_i h(p\_i)\Delta m\_i$ as the largest piece diameter tends to zero, where $\Delta m\_i$ is the mass of the piece sampled at $p\_i$. On an interval $[a,b]$ of the $x$-axis with linear density $\delta(x)$ and positive total mass,
-
-\\[
-\bar x=
-\frac{\int\_a^b x\delta(x)\dd{x}}{\int\_a^b \delta(x)\dd{x}}.
-\\]
-
-### Plane Regions and Arcs
-
-For a plane region $D$ of area $A&gt;0$ with area density $\delta$, we write $\d m=\delta\,\d A$. With positive constant density, the common factor cancels from the ratios for $\bar x$ and $\bar y$. The resulting point is the **centroid** of $D$.
-
-\\[
-(\bar x,\bar y)=\frac{1}{A}\int\_D (x,y)\dd{A}.
-\\]
-
-For a region between $g(x)$ and $f(x)$ as above, suppose the density $\delta(x)$ is continuous and depends only on $x$. A vertical strip has mass per unit width $\delta(x)(f(x)-g(x))$ and mean height $(f(x)+g(x))/2$. Hence
-
-\\[
-M=\int\_a^b \delta(x)(f(x)-g(x))\dd{x}.
-\\]
-
-\\[
-M\_y=\int\_a^b x\delta(x)(f(x)-g(x))\dd{x},
-\qquad
-M\_x=\frac12\int\_a^b \delta(x)\bigl(f(x)^2-g(x)^2\bigr)\dd{x}.
-\\]
-
-For an arc with linear density $\delta$, use $\d m=\delta\,\d s$. In particular, its centroid is
-
-\\[
-(\bar x,\bar y)=\frac{1}{L}\int\_\gamma (x,y)\dd{s}.
-\\]
-
-If a distribution is invariant under reflection across a line, the signed distances of reflected points cancel in its first moment about that line. Its center of mass therefore lies on the line.
-
-### Pappus&apos;s Theorems
-
-Let $D$ be a plane region of area $A$ and $\gamma$ a simple smooth arc of length $L$. Suppose each lies on one side of its axis of revolution in the same plane. Let $d\_D$ and $d\_\gamma$ be the distances from the respective centroids to the axes. A full revolution gives
-
-\\[
-V=2\pi d\_D A,\qquad S=2\pi d\_\gamma L.
-\\]
-
-_Proof._
-In each case choose coordinates with the axis of revolution as the $y$-axis and the generating set in $x\ge0$. If $h(x)$ is the total length of the vertical section of $D$, then integrating by strips gives $\int xh(x)\dd{x}=\int\_D x\dd{A}$, with the integral in $x$ taken over the range of $D$. The shell and surface area formulas now give
-
-\\[
-V=2\pi\int\_D x\dd{A}=2\pi A d\_D,\qquad
-S=2\pi\int\_\gamma x\dd{s}=2\pi L d\_\gamma.
-\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Volumes Cross Sections Volumes Cross Sections Let a solid lie between the planes $x=a$ and $x=b$, and let $A(x)$ be the area of its cross section perpendicular to the $x$-axis. If $A$ is Riemann integrable, the volume by slicing is \[ V=\lim_{\norm{P}\to0}\sum_{i=1}^n A(\xi_i)\Delta x_i =\int_a^b A(x)\dd{x}. \] Each summand is the volume of a prism with the sampled cross section as its base and thickness $\Delta x_i$.</summary></entry><entry><title type="html">Integration by Substitution &amp;amp; Integration by Parts</title><link href="http://localhost:4000/mathematics/integration-by-substitution.html" rel="alternate" type="text/html" title="Integration by Substitution &amp;amp; Integration by Parts" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/integration-by-substitution</id><content type="html" xml:base="http://localhost:4000/mathematics/integration-by-substitution.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## The Substitution Rule
-
-Let $g:I\to J$ be differentiable on an open interval $I$, and let $f$ be continuous on an open interval $J$.
-If $F^\prime=f$ on $J$, the [chain rule](/mathematics/the-chain-rule-univariate.html) gives
-
-\\[
-\odv{}{x}F(g(x))=f(g(x))g^\prime(x).
-\\]
-
-&lt;!--more--&gt;
-
-Thus the **substitution rule** for indefinite integrals is
-
-\\[
-\int f(g(x))g^\prime(x)\dd{x}=F(g(x))+C.
-\\]
-
-Writing $u=g(x)$ and $\d u=g^\prime(x)\,\d x$ turns the integral into $\int f(u)\dd{u}$.
-After finding $F(u)$, we substitute $u=g(x)$ to express the antiderivative in terms of $x$.
-
-## Substitution in Definite Integrals
-
-Let $g$ have a continuous derivative on $[a,b]$ and let $f$ be continuous on an open interval containing $g([a,b])$.
-Then
-
-\\[
-\int\_a^b f(g(x))g^\prime(x)\dd{x}
-=\int\_{g(a)}^{g(b)} f(u)\dd{u}.
-\\]
-
-_Proof._
-Take an antiderivative $F$ of $f$. By the chain rule and [Part 2 of the Fundamental Theorem of Calculus](/mathematics/the-fundamental-theorem-of-calculus.html#part-2),
-
-\\[
-\int\_a^b f(g(x))g^\prime(x)\dd{x}
-=\left[F(g(x))\right]\_a^b=F(g(b))-F(g(a)).
-\\]
-
-The last difference is $\int\_{g(a)}^{g(b)} f(u)\dd{u}$ by the same theorem and the convention for reversed limits.
-
-## Integration by Parts
-
-Let $u$ and $v$ have continuous derivatives on $[a,b]$. The product rule gives
-
-\\[
-(uv)^\prime=u^\prime v+uv^\prime.
-\\]
-
-Integrating both sides and applying the Fundamental Theorem of Calculus gives the **integration by parts** formula
-
-\\[
-\int\_a^b u(x)v^\prime(x)\dd{x}
-=\left[u(x)v(x)\right]\_a^b-\int\_a^b v(x)u^\prime(x)\dd{x}.
-\\]
-
-For indefinite integrals, the same identity gives
-
-\\[
-\int u\,\d v=uv-\int v\,\d u.
-\\]
-
-Here we choose $u$ to differentiate and $\d v$ to integrate. The method is useful when the integral of $v\,\d u$ is simpler than the original integral.
-In particular, taking $u=F(x)$ and $\d v=\d x$ gives
-
-\\[
-\int F(x)\dd{x}=xF(x)-\int xF^\prime(x)\dd{x}.
-\\]</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">The Substitution Rule The Substitution Rule Let $g:I\to J$ be differentiable on an open interval $I$, and let $f$ be continuous on an open interval $J$. If $F^\prime=f$ on $J$, the chain rule gives \[ \odv{}{x}F(g(x))=f(g(x))g^\prime(x). \]</summary></entry><entry><title type="html">The Fundamental Theorem of Calculus</title><link href="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html" rel="alternate" type="text/html" title="The Fundamental Theorem of Calculus" /><published>2026-11-30T00:00:00+09:00</published><updated>2026-11-30T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus</id><content type="html" xml:base="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html">* this unordered seed list will be replaced by the toc
-{:toc}
-
-## Mean Value Theorem for Definite Integrals
-
-Let $f$ be integrable on $[a,b]$, where $a&lt;b$.
-Its **average value** on this interval is:
-
-\\[
-\frac1{b-a}\int\_a^b f(x)\dd{x}
-\\]
-
-If $f$ is continuous, there exists $c\in[a,b]$ such that:
-
-\\[
-f(c)=\frac1{b-a}\int\_a^b f(x)\dd{x}
-\\]
-
-&lt;!--more--&gt;
-
-This is the **Mean Value Theorem for Definite Integrals**.
-
-_Proof._
-By the Extreme Value Theorem, $m=\min\_{[a,b]}f$ and $M=\max\_{[a,b]}f$ exist.
-The [integral comparison properties](/mathematics/riemann-sums-and-definite-integrals.html#properties-of-definite-integrals) give:
-
-\\[
-m\le\frac1{b-a}\int\_a^b f(x)\dd{x}\le M
-\\]
-
-The Intermediate Value Theorem guarantees that $f$ attains this average value.
-
-## Fundamental Theorem of Calculus
-
-The following two statements are collectively known as the **Fundamental Theorem of Calculus(FTC)**,
-which are the basis for the relationship between differentiation and integration.
-
-### Part 1
-
-Suppose that $f$ is continuous on $[a,b]$.
-Define:
-
-\\[
-F(x)=\int\_a^x f(t)\dd{t}
-\qquad(a\le x\le b)
-\\]
-
-Then $F$ is continuous on $[a,b]$, differentiable on $(a,b)$, and:
-
-\\[
-\odv{F}{x}=\odv{}{x}\int\_a^x f(t)\dd{t}=f(x)
-\\]
-
-At $a$ and $b$, derivatives are taken from the right and left, respectively.
-In particular, every continuous function has an antiderivative.
-
-_Proof._
-Choose $M\ge0$ such that $\abs{f(t)}\le M$ on $[a,b]$.
-For $x,y\in[a,b]$:
-
-\\[
-\abs{F(y)-F(x)}
-=\abs{\int\_x^y f(t)\dd{t}}
-\le M\abs{y-x}
-\\]
-
-Thus $F$ is continuous.
-For an interior point $x$ and sufficiently small $h\ne0$, let $I\_h$ be the closed interval with endpoints $x$ and $x+h$.
-Then:
-
-\\[
-\begin{align\*}
-\abs{\frac{F(x+h)-F(x)}h-f(x)}
-&amp;=\abs{\frac1h\int\_x^{x+h}(f(t)-f(x))\dd{t}} \nl
-&amp;\le\sup\_{t\in I\_h}\abs{f(t)-f(x)}
-\longrightarrow0.
-\end{align\*}
-\\]
-
-This holds for either sign of $h$ by continuity at $x$.
-The same argument gives the one-sided derivatives at the endpoints.
-
-More generally, for a Riemann integrable $f$, the function $F$ is continuous and satisfies $F^\prime(x)=f(x)$ at every interior point where $f$ is continuous.
-Boundedness gives the first estimate, and continuity at $x$ gives the second limit.
-
-### Part 2
-
-Suppose that $f$ is continuous on $[a,b]$.
-Let $F$ be any antiderivative of $f$ on $(a,b)$, continuous on $[a,b]$.
-Then:
-
-\\[
-\int\_a^b f(x)\dd{x}
-=\left[F(x)\right]\_a^b
-=F(b)-F(a)
-\\]
-
-Here the square-bracket notation means evaluation at the upper limit minus evaluation at the lower limit.
-The arbitrary constant in $F$ cancels.
-
-_Proof._
-By Part 1:
-
-\\[
-G(x)=\int\_a^x f(t)\dd{t}
-\\]
-
-is also an antiderivative of $f$.
-The [corollary of the Mean Value Theorem](/mathematics/the-mean-value-theorem.html#corollary) gives $F(x)=G(x)+C$ for some constant $C$.
-Since $G(a)=0$:
-
-\\[
-\begin{align\*}
-F(b)-F(a)
-&amp;=(G(b)+C)-(G(a)+C) \nl
-&amp;=G(b) \nl
-&amp;=\int\_a^b f(t)\dd{t}.
-\end{align\*}
-\\]
-
----
-
-The evaluation formula also holds when $f$ is merely Riemann integrable, provided that $F$ is continuous on $[a,b]$ and $F^\prime=f$ on $(a,b)$.
-Indeed, the Mean Value Theorem gives, for every partition:
-
-\\[
-F(b)-F(a)
-=\sum\_{k=1}^n F^\prime(c\_k)\Delta x\_k
-=\sum\_{k=1}^n f(c\_k)\Delta x\_k
-\longrightarrow\int\_a^b f(x)\dd{x}
-\\]
-
-as the mesh tends to zero, where $c\_k\in(x\_{k-1},x\_k)$ and $\Delta x\_k=x\_k-x\_{k-1}$.
-
-## Variable Limits of Integration
-
-Let $f$ be continuous on an interval $I$, and let $u$ and $v$ be differentiable functions with values in $I$.
-Fix $a\in I$ and put $F(x)=\int\_a^x f(t)\dd{t}$.
-Then:
-
-\\[
-\int\_{u(x)}^{v(x)}f(t)\dd{t}=F(v(x))-F(u(x))
-\\]
-
-Part 1 and the [chain rule](/mathematics/the-chain-rule-univariate.html) give:
-
-\\[
-\odv{}{x}\int\_{u(x)}^{v(x)}f(t)\dd{t}
-=f(v(x))\odv{v}{x}-f(u(x))\odv{u}{x}
-\\]
-
-The formula also holds when the limits cross, by the convention for reversed limits of integration.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Mean Value Theorem for Definite Integrals Mean Value Theorem for Definite Integrals Let $f$ be integrable on $[a,b]$, where $a&amp;lt;b$. Its average value on this interval is: \[ \frac1{b-a}\int_a^b f(x)\dd{x} \] If $f$ is continuous, there exists $c\in[a,b]$ such that: \[ f(c)=\frac1{b-a}\int_a^b f(x)\dd{x} \]</summary></entry></feed>
+The right-hand side tends to $+\infty$. Therefore $\int\_1^\infty(\sin x)/x\dd{x}$ converges conditionally.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html"></summary></entry></feed>
