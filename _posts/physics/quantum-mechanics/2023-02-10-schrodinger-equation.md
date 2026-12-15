@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Schrödinger equation"
-subtitle: "qm1.7"
-classification: "Quantum Mechanics 1.7"
+classification: "1.7"
 categories: physics
 tags: quantum-mechanics
 image:

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Exact Solutions of the Navier–Stokes Equation"
-subtitle: "fl2.8"
-classification: "Fluid Mechanics 2.8"
+classification: "2.8"
 categories: physics
 tags: fluid-mechanics
 ---

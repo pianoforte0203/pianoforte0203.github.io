@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Energy Function and the Conservation of Energy"
-subtitle: "cm1.6"
-classification: "Classical Mechanics 1.6"
+classification: "1.6"
 categories: physics
 tags: classical-mechanics
 ---

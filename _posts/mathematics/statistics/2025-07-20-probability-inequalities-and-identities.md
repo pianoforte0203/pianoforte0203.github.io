@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Probability Inequalities & Identities"
-subtitle: "stat3.4"
-classification: "Statistics 3.4"
+classification: "3.4"
 categories: mathematics
 tags: statistics
 ---

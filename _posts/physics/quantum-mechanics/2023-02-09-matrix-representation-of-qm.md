@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Matrix Representation of Quantum Mechanics"
-subtitle: "qm1.5"
-classification: "Quantum Mechanics 1.5"
+classification: "1.5"
 categories: physics
 tags: quantum-mechanics
 image:

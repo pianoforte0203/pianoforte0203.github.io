@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Heavy-Light Decomposition"
-subtitle: "heavy-light-decomposition"
 categories: computer-science
+classification: "Tree Algorithms"
 tags: algorithms
 ---
 

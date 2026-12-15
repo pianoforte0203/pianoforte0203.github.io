@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Parametric Curves"
-subtitle: "cal7.1"
-classification: "Calculus 7.1"
+classification: "7.1"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -22,6 +20,8 @@ Let $I$ be an interval. A **parametrized plane curve** is a continuous map
 The variable $t$ is the **parameter**, and $x=x(t)$ and $y=y(t)$ are the **parametric equations**. The image $\gamma(I)$ is the **trace** of the curve. Increasing $t$ gives an orientation and an order in which the points are visited. On $I=[a,b]$, the initial and terminal points are $\gamma(a)$ and $\gamma(b)$.
 
 The graph of $y=f(x)$ has the parametrization $\gamma(t)=(t,f(t))$. More generally, a strictly monotone bijection $\phi:J\to I$ gives a **reparametrization** $\gamma\circ\phi$ with the same trace. An increasing $\phi$ preserves the orientation, and a decreasing $\phi$ reverses it.
+
+<!--more-->
 
 ### Eliminating the Parameter
 

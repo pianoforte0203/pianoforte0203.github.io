@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Topological Manifold"
-subtitle: "dg1.1"
-classification: "Differential Geometry 1.1"
+classification: "1.1"
 categories: mathematics
 tags: differential-geometry
 image:

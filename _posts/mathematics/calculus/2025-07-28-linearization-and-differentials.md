@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Linearization and Differentials"
-subtitle: "cal3.2"
-classification: "Calculus 3.2"
+classification: "3.2"
 categories: mathematics
 tags: calculus
 ---

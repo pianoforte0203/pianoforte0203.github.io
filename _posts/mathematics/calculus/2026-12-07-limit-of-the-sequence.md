@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Limit of the Sequence"
-subtitle: "cal6.1"
-classification: "Calculus 6.1"
+classification: "6.1"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -23,6 +21,8 @@ The sequence **converges** to $L\in\mathbb{R}$, written $a\_n\to L$ or $\lim\_{n
 \forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad
 \abs{a\_n-L}<\varepsilon.
 \\]
+
+<!--more-->
 
 Thus a finite change of terms has no effect on convergence or the limit. The limit is unique. Indeed, if $a\_n\to L$ and $a\_n\to M$ with $L\ne M$, take $\varepsilon=\abs{L-M}/2$. For all sufficiently large $n$ the triangle inequality would give $\abs{L-M}<2\varepsilon$, a contradiction.
 

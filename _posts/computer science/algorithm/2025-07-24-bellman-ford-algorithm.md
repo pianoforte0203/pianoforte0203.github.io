@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Bellman-Ford Algorithm"
-subtitle: "bellman-ford-algorithm"
 categories: computer-science
+classification: "Graph Algorithms / Shortest Path Algorithms"
 tags: algorithms
 ---
 

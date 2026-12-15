@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Laminar Wake"
-subtitle: "fl2.6"
-classification: "Fluid Mechanics 2.6"
+classification: "2.6"
 categories: physics
 tags: fluid-mechanics
 ---

@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Improper Integrals"
-subtitle: "cal5.3"
-classification: "Calculus 5.3"
+classification: "5.3"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -26,6 +24,8 @@ provided the limit exists and is finite. In this case the integral **converges**
 \int\_{-\infty}^b f(x)\dd{x}
 =\lim\_{L\to-\infty}\int\_L^b f(x)\dd{x}.
 \\]
+
+<!--more-->
 
 If $f$ is Riemann integrable on every bounded interval of $\mathbb{R}$, choose any $c\in\mathbb{R}$ and define
 

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Bra-ket Notation and Wavefunction"
-subtitle: "qm1.2"
-classification: "Quantum Mechanics 1.2"
+classification: "1.2"
 categories: physics
 tags: quantum-mechanics
 image:

@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Relative Rates of Growth"
-subtitle: "cal5.4"
-classification: "Calculus 5.4"
+classification: "5.4"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -20,6 +18,8 @@ If $f$ and $g$ are positive for sufficiently large $x$, compare the limit of $f(
 * If the limit is $0$, then $f$ grows more slowly than $g$.
 * If the limit is a number $L$ with $0<L<\infty$, then $f$ and $g$ grow at the same rate.
 * If the limit is $+\infty$, then $f$ grows faster than $g$.
+
+<!--more-->
 
 ## Little-o and Big-O
 

@@ -11,8 +11,9 @@
         {{ post.title }}
       {% unless no_link_title %}</a>{% endunless %}
     </h1>
-    {% if post.classification %}
-      <p class="post-classification">{{ post.classification }}</p>
+    {% capture classification_label %}{% include_cached components/classification-label.html post=post %}{% endcapture %}
+    {% if classification_label != '' %}
+      <p class="post-classification">{{ classification_label | escape }}</p>
     {% endif %}
 
     <div class="post-date post-meta">
@@ -36,9 +37,18 @@
           {%- include components/tag-list.html tags=post.tags meta=site.featured_tags start_with=tag_start separator=tag_separator -%}
         {%- endif -%}
       </span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        {% include components/read-time.html content=post.content %}
+      <span class="post-meta__details">
+        {% if post.applause_button and site.applause_api %}
+          <span class="post-meta__applause" data-applause-api="{{ site.applause_api | escape }}"
+                data-post-url="{{ post.url | absolute_url | escape }}" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count>&nbsp;</span>
+          </span>
+        {% endif %}
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          {% include components/read-time.html content=post.content %}
+        </span>
       </span>
       {% unless site.hydejack.hide_dates or site.hydejack.hide_last_modified or post.hide_last_modified %}
         {% if post.last_modified_at %}

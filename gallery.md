@@ -7,6 +7,6 @@ description: >
   Photographs and videos.
 grouped: true
 accent_image:
-  background: url('/assets/img/chicago.jpg') center / cover
+  background: url('/assets/img/chicago-sidebar.webp') center / cover
   overlay: false
 ---

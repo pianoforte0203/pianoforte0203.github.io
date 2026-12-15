@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Distributions of Functions of a Random Variable"
-subtitle: "stat2.1"
-classification: "Statistics 2.1"
+classification: "2.1"
 categories: mathematics
 tags: statistics
 ---

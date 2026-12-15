@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Basic Probability Theory"
-subtitle: "stat1.2"
-classification: "Statistics 1.2"
+classification: "1.2"
 categories: mathematics
 tags: statistics
 ---

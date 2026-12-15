@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Ternary Search"
-subtitle: "ternary-search"
 categories: computer-science
+classification: "Search Algorithms"
 tags: algorithms
 ---
 

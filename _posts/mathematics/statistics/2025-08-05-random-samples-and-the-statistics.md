@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Random Samples and the Statistics"
-subtitle: "stat5.1"
-classification: "Statistics 5.1"
+classification: "5.1"
 categories: mathematics
 tags: statistics
 ---

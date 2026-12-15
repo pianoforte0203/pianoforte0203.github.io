@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Viscous Fluids and the Navier–Stokes Equation"
-subtitle: "fl2.1"
-classification: "Fluid Mechanics 2.1"
+classification: "2.1"
 categories: physics
 tags: fluid-mechanics
 ---

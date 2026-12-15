@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Sqrt Decomposition"
-subtitle: "sqrt-decomposition"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

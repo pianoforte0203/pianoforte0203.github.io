@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Uncertainty Principle"
-subtitle: "qm1.8"
-classification: "Quantum Mechanics 1.8"
+classification: "1.8"
 categories: physics
 tags: quantum-mechanics
 image:

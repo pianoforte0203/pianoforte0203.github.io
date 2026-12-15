@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Set Theory for Statistics"
-subtitle: "stat1.1"
-classification: "Statistics 1.1"
+classification: "1.1"
 categories: mathematics
 tags: statistics
 ---

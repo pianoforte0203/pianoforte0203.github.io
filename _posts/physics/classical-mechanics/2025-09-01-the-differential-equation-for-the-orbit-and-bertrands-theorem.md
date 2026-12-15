@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Differential Equation for the Orbit and Bertrand's Theorem"
-subtitle: "cm2.3"
-classification: "Classical Mechanics 2.3"
+classification: "2.3"
 categories: physics
 tags: classical-mechanics
 ---

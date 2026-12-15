@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Mechanics of a System of Particles"
-subtitle: "cm1.1"
-classification: "Classical Mechanics 1.1"
+classification: "1.1"
 categories: physics
 tags: classical-mechanics
 ---

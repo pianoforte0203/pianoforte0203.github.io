@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Infinite Series"
-subtitle: "cal6.2"
-classification: "Calculus 6.2"
+classification: "6.2"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -26,6 +24,8 @@ is its sequence of **partial sums**. The series **converges** if $(S\_N)$ has a 
 \\]
 
 Otherwise, the series **diverges**. If $a\_n\ge0$ for all $n\ge m$, then $S\_{N+1}-S\_N=a\_{N+1}\ge0$. By the [monotone sequence theorem](/mathematics/limit-of-the-sequence.html#monotone-sequence-theorem), such a series converges exactly when its partial sums are bounded above.
+
+<!--more-->
 
 ## Geometric Series
 

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Joint and Marginal Distributions"
-subtitle: "stat4.1"
-classification: "Statistics 4.1"
+classification: "4.1"
 categories: mathematics
 tags: statistics
 ---

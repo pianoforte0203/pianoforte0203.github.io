@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "PS: Segment Tree Beats"
-subtitle: "ps-segment-tree-beats"
 categories: computer-science
 tags: problem-solving
 ---

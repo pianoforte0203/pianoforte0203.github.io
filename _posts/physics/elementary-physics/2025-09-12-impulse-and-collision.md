@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Impulse and Collision"
-subtitle: "eph6"
-classification: "Elementary Physics 6"
+classification: "6"
 categories: physics
 tags: elementary-physics
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Topological Space"
-subtitle: "tplg1.1"
-classification: "Topology 1.1"
+classification: "1.1"
 categories: mathematics
 tags: topology
 image:

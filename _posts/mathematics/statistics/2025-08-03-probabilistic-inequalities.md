@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Probabilistic Inequalities"
-subtitle: "stat4.6"
-classification: "Statistics 4.6"
+classification: "4.6"
 categories: mathematics
 tags: statistics
 ---

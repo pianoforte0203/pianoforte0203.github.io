@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Hermitian operator"
-subtitle: "qm1.3"
-classification: "Quantum Mechanics 1.3"
+classification: "1.3"
 categories: physics
 tags: quantum-mechanics
 image:

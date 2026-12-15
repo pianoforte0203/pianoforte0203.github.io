@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Mo's Algorithm"
-subtitle: "mos-algorithm"
 categories: computer-science
+classification: "Offline Query Algorithms"
 tags: algorithms
 ---
 

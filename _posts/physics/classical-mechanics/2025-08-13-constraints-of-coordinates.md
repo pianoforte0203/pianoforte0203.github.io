@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Constraints of Coordinates"
-subtitle: "cm1.2"
-classification: "Classical Mechanics 1.2"
+classification: "1.2"
 categories: physics
 tags: classical-mechanics
 ---

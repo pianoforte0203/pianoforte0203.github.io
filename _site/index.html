@@ -66,6 +66,11 @@
 
 
 
+
+  <link rel="preload" as="image" href="/assets/img/nyc-skyline.webp">
+
+
+
 <link rel="alternate" href="http://localhost:4000/" hreflang="en">
 
 <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Jiho's Blog">
@@ -93,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797187076">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
 
 
 
@@ -134,7 +139,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797187076"></script>
+<script defer src="/assets/js/katex.js?v=1797356701"></script>
 
 
 
@@ -145,9 +150,9 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797187076" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
@@ -186,7 +191,7 @@
 
 
 
-<div class="sidebar-bg sidebar-bg--night" style="background:url('/assets/img/nyc-skyline.webp') center / cover"></div>
+<div class="sidebar-background sidebar-bg--night" style="background:url('/assets/img/nyc-skyline.webp') center / cover" aria-hidden="true"></div>
 
     <div class="sidebar-sticky no-fouc">
   <div class="sidebar-about">
@@ -651,7 +656,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797187076">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -699,23 +704,31 @@
 
 
 
-<article id="post-mathematics-polar-coordinates" class="page post post-preview">
+<article id="post-mathematics-conic-sections" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/polar-coordinates.html" class="flip-title">
-        Polar Coordinates
+      <a href="/mathematics/conic-sections.html" class="flip-title">
+        Conic Sections
       </a>
     </h1>
     
-      <p class="post-classification">Calculus 7.2</p>
+    
+      <p class="post-classification">Calculus 7.3</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2026-12-14T00:00:00+09:00">14 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-15T00:00:00+09:00">15 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/conic-sections.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -730,11 +743,12 @@
 
 
 
-<time class="readtime" datetime="PT5M" title="354 words">
+<time class="readtime" datetime="PT20M" title="1232 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  20 min
 </time>
 
+        </span>
       </span>
       
         
@@ -758,6 +772,142 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#plane-sections-of-a-cone" data-excerpt-toc-id="markdown-toc-plane-sections-of-a-cone">Plane Sections of a Cone</a></li>
+</ul>
+
+<h2 data-excerpt-heading="plane-sections-of-a-cone">Plane Sections of a Cone</h2>
+
+<p>A <strong>conic section</strong> is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/conic-sections.html" class="heading flip-title ellipsis" title="Conic Sections">Conic Sections</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-polar-coordinates" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/polar-coordinates.html" class="flip-title">
+        Polar Coordinates
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Calculus 7.2</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-14T00:00:00+09:00">14 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/polar-coordinates.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT19M" title="1197 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  19 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#polar-coordinates" data-excerpt-toc-id="markdown-toc-polar-coordinates">Polar Coordinates</a></li>
+  <li>
+<a href="#polar-graphs" data-excerpt-toc-id="markdown-toc-polar-graphs">Polar Graphs</a>    <ul>
+      <li><a href="#symmetry" data-excerpt-toc-id="markdown-toc-symmetry">Symmetry</a></li>
+      <li><a href="#tangents" data-excerpt-toc-id="markdown-toc-tangents">Tangents</a></li>
+      <li><a href="#lima%C3%A7ons" data-excerpt-toc-id="markdown-toc-limaçons">Limaçons</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#area-in-polar-coordinates" data-excerpt-toc-id="markdown-toc-area-in-polar-coordinates">Area in Polar Coordinates</a>    <ul>
+      <li><a href="#intersections" data-excerpt-toc-id="markdown-toc-intersections">Intersections</a></li>
+    </ul>
+  </li>
+  <li><a href="#arc-length" data-excerpt-toc-id="markdown-toc-arc-length">Arc Length</a></li>
+  <li>
+<a href="#rose-curves-and-a-cardioid" data-excerpt-toc-id="markdown-toc-rose-curves-and-a-cardioid">Rose Curves and a Cardioid</a>    <ul>
+      <li><a href="#petal-count-and-area-of-a-rose" data-excerpt-toc-id="markdown-toc-petal-count-and-area-of-a-rose">Petal Count and Area of a Rose</a></li>
+      <li><a href="#a-cardioid-and-a-circle" data-excerpt-toc-id="markdown-toc-a-cardioid-and-a-circle">A Cardioid and a Circle</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 data-excerpt-heading="polar-coordinates">Polar Coordinates</h2>
+
+<p>Fix an origin $O$, called the <strong>pole</strong>, and the positive $x$-axis as the <strong>polar axis</strong>. The polar pair $(r,\theta)$ represents the point</p>
+
+<p>\[
+\Phi(r,\theta)=r(\cos\theta,\sin\theta).
+\]</p>
+
+<p>Here $\theta$ is measured in radians counterclockwise from the polar axis. For $r&lt;0$, the point lies a distance $\abs{r}$ from $O$ on the opposite ray. For $r\ne0$, all pairs representing the same point are</p>
+
+<p>\[
+(r,\theta+2k\pi),\qquad (-r,\theta+(2k+1)\pi),\qquad k\in\mathbb{Z}.
+\]</p>
+
+<p>Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requires reversing the direction of the ray. The pairs $(0,\theta)$ all represent $O$.</p>
+
 </div>
 
     
@@ -787,15 +937,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 7.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-13T00:00:00+09:00">13 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/parametric-curves.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -810,11 +968,12 @@
 
 
 
-<time class="readtime" datetime="PT20M" title="1208 words">
+<time class="readtime" datetime="PT20M" title="1222 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   20 min
 </time>
 
+        </span>
       </span>
       
         
@@ -838,6 +997,22 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#parametrizations-of-plane-curves" data-excerpt-toc-id="markdown-toc-parametrizations-of-plane-curves">Parametrizations of Plane Curves</a></li>
+</ul>
+
+<h2 data-excerpt-heading="parametrizations-of-plane-curves">Parametrizations of Plane Curves</h2>
+
+<p>Let $I$ be an interval. A <strong>parametrized plane curve</strong> is a continuous map</p>
+
+<p>\[
+\gamma:I\to\mathbb{R}^2,\qquad \gamma(t)=(x(t),y(t)).
+\]</p>
+
+<p>The variable $t$ is the <strong>parameter</strong>, and $x=x(t)$ and $y=y(t)$ are the <strong>parametric equations</strong>. The image $\gamma(I)$ is the <strong>trace</strong> of the curve. Increasing $t$ gives an orientation and an order in which the points are visited. On $I=[a,b]$, the initial and terminal points are $\gamma(a)$ and $\gamma(b)$.</p>
+
+<p>The graph of $y=f(x)$ has the parametrization $\gamma(t)=(t,f(t))$. More generally, a strictly monotone bijection $\phi:J\to I$ gives a <strong>reparametrization</strong> $\gamma\circ\phi$ with the same trace. An increasing $\phi$ preserves the orientation, and a decreasing $\phi$ reverses it.</p>
+
 </div>
 
     
@@ -867,15 +1042,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Number Theory 1.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-12T00:00:00+09:00">12 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/defining-the-natural-numbers.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -890,11 +1073,12 @@
 
 
 
-<time class="readtime" datetime="PT11M" title="687 words">
+<time class="readtime" datetime="PT12M" title="752 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  11 min
+  12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -955,15 +1139,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 6.5</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-11T00:00:00+09:00">11 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/taylor-series.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -978,11 +1170,12 @@
 
 
 
-<time class="readtime" datetime="PT9M" title="589 words">
+<time class="readtime" datetime="PT13M" title="792 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  9 min
+  13 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1006,6 +1199,29 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#taylor-polynomials-and-taylor-series" data-excerpt-toc-id="markdown-toc-taylor-polynomials-and-taylor-series">Taylor Polynomials and Taylor Series</a></li>
+</ul>
+
+<h2 data-excerpt-heading="taylor-polynomials-and-taylor-series">Taylor Polynomials and Taylor Series</h2>
+
+<p>Suppose $f$ has derivatives through order $n$ at $a$. The polynomial of degree at most $n$ whose derivatives agree with those of $f$ through order $n$ at $a$ is</p>
+
+<p>\[
+T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k,
+\qquad f^{(0)}=f.
+\]</p>
+
+<p>Indeed, the $k$th derivative of $\sum_{j=0}^{n}c_j(x-a)^j$ at $a$ is $k!\,c_k$. Thus $T_n$ is uniquely determined and is called the <strong>Taylor polynomial of order $n$</strong>. In particular, $T_1$ is the linearization and $T_2$ is the quadratic approximation.</p>
+
+<p>If $f$ is infinitely differentiable near $a$, its <strong>Taylor series</strong> at $a$ is</p>
+
+<p>\[
+\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n.
+\]</p>
+
+<p>At $a=0$, it is called the <strong>Maclaurin series</strong>. By <a href="/mathematics/power-series.html#uniqueness-of-the-coefficients">uniqueness of power series coefficients</a>, any power series that represents $f$ near $a$ is its Taylor series at $a$.</p>
+
 </div>
 
     
@@ -1035,15 +1251,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 6.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-10T00:00:00+09:00">10 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/power-series.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1058,11 +1282,12 @@
 
 
 
-<time class="readtime" datetime="PT7M" title="449 words">
+<time class="readtime" datetime="PT12M" title="743 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  7 min
+  12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1086,6 +1311,26 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#radius-and-interval-of-convergence" data-excerpt-toc-id="markdown-toc-radius-and-interval-of-convergence">Radius and Interval of Convergence</a></li>
+</ul>
+
+<h2 data-excerpt-heading="radius-and-interval-of-convergence">Radius and Interval of Convergence</h2>
+
+<p>Let $a\in\mathbb{R}$ and let $(c_n)_{n\ge0}$ be a sequence of real coefficients. A <strong>power series centered at $a$</strong> is a series of the form</p>
+
+<p>\[
+\sum_{n=0}^{\infty}c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots.
+\]</p>
+
+<p>The series always converges at $x=a$, where its sum is $c_0$. If it converges at $x_0\ne a$, then its terms at $x_0$ are bounded. Choose $M$ such that $\abs{c_n(x_0-a)^n}\le M$ for all $n$. For $\abs{x-a}&lt;\abs{x_0-a}$,</p>
+
+<p>\[
+\abs{c_n(x-a)^n}\le M\left(\frac{\abs{x-a}}{\abs{x_0-a}}\right)^n.
+\]</p>
+
+<p>Thus convergence at $x_0$ implies absolute convergence at every point closer to $a$.</p>
+
 </div>
 
     
@@ -1115,15 +1360,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 6.3</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-09T00:00:00+09:00">09 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/convergence-tests-for-series.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1138,11 +1391,12 @@
 
 
 
-<time class="readtime" datetime="PT13M" title="796 words">
+<time class="readtime" datetime="PT20M" title="1247 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  13 min
+  20 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1166,6 +1420,16 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#the-integral-test" data-excerpt-toc-id="markdown-toc-the-integral-test">The Integral Test</a></li>
+</ul>
+
+<p>Throughout, write $S_N=\sum_{n=1}^{N}a_n$ and, when $S_N\to S$, write $R_N=S-S_N=\sum_{n=N+1}^{\infty}a_n$ for the <strong>remainder</strong>. The hypotheses of each test need only hold from some index onward, since removing finitely many terms preserves convergence.</p>
+
+<h2 data-excerpt-heading="the-integral-test">The Integral Test</h2>
+
+<p>Let $f$ be continuous, nonnegative, and nonincreasing on $[m,\infty)$, where $m$ is a positive integer. Suppose that $a_n=f(n)$ for all $n\ge m$. Then $\sum a_n$ and $\int_m^\infty f(x)\,\dd{x}$ either both converge or both diverge.</p>
+
 </div>
 
     
@@ -1195,15 +1459,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 6.2</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-08T00:00:00+09:00">08 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/infinite-series.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1218,11 +1490,12 @@
 
 
 
-<time class="readtime" datetime="PT4M" title="251 words">
+<time class="readtime" datetime="PT8M" title="511 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  4 min
+  8 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1246,6 +1519,26 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#infinite-series-and-partial-sums" data-excerpt-toc-id="markdown-toc-infinite-series-and-partial-sums">Infinite Series and Partial Sums</a></li>
+</ul>
+
+<h2 data-excerpt-heading="infinite-series-and-partial-sums">Infinite Series and Partial Sums</h2>
+
+<p>Let $(a_n)_{n\ge m}$ be a real sequence. The expression $\sum_{n=m}^{\infty}a_n$ is called an <strong>infinite series</strong>, and the sequence</p>
+
+<p>\[
+S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
+\]</p>
+
+<p>is its sequence of <strong>partial sums</strong>. The series <strong>converges</strong> if $(S_N)$ has a finite limit $S$, in which case</p>
+
+<p>\[
+\sum_{n=m}^{\infty}a_n=\lim_{N\to\infty} S_N=S.
+\]</p>
+
+<p>Otherwise, the series <strong>diverges</strong>. If $a_n\ge0$ for all $n\ge m$, then $S_{N+1}-S_N=a_{N+1}\ge0$. By the <a href="/mathematics/limit-of-the-sequence.html#monotone-sequence-theorem">monotone sequence theorem</a>, such a series converges exactly when its partial sums are bounded above.</p>
+
 </div>
 
     
@@ -1275,15 +1568,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 6.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-07T00:00:00+09:00">07 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/limit-of-the-sequence.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1298,11 +1599,12 @@
 
 
 
-<time class="readtime" datetime="PT3M" title="223 words">
+<time class="readtime" datetime="PT12M" title="773 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  3 min
+  12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1326,6 +1628,42 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li>
+<a href="#sequences-and-their-limits" data-excerpt-toc-id="markdown-toc-sequences-and-their-limits">Sequences and Their Limits</a>    <ul>
+      <li><a href="#convergence-and-divergence" data-excerpt-toc-id="markdown-toc-convergence-and-divergence">Convergence and Divergence</a></li>
+      <li><a href="#subsequences" data-excerpt-toc-id="markdown-toc-subsequences">Subsequences</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#calculating-limits" data-excerpt-toc-id="markdown-toc-calculating-limits">Calculating Limits</a>    <ul>
+      <li><a href="#limit-laws" data-excerpt-toc-id="markdown-toc-limit-laws">Limit Laws</a></li>
+      <li><a href="#sandwich-theorem" data-excerpt-toc-id="markdown-toc-sandwich-theorem">Sandwich Theorem</a></li>
+      <li><a href="#using-functions-to-find-limits" data-excerpt-toc-id="markdown-toc-using-functions-to-find-limits">Using Functions to Find Limits</a></li>
+      <li><a href="#common-sequence-limits" data-excerpt-toc-id="markdown-toc-common-sequence-limits">Common Sequence Limits</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#bounded-monotone-sequences" data-excerpt-toc-id="markdown-toc-bounded-monotone-sequences">Bounded Monotone Sequences</a>    <ul>
+      <li><a href="#monotone-sequence-theorem" data-excerpt-toc-id="markdown-toc-monotone-sequence-theorem">Monotone Sequence Theorem</a></li>
+      <li><a href="#recursively-defined-sequences" data-excerpt-toc-id="markdown-toc-recursively-defined-sequences">Recursively Defined Sequences</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 data-excerpt-heading="sequences-and-their-limits">Sequences and Their Limits</h2>
+
+<p>A <strong>real sequence</strong> is a function $a:\mathbb{N}\to\mathbb{R}$, with $\mathbb{N}=\{1,2,\ldots\}$. We write $a_n=a(n)$ and denote the sequence by $(a_n)_{n\ge1}$. The terms may be given by a formula in $n$ or defined recursively from initial terms.</p>
+
+<h3 data-excerpt-heading="convergence-and-divergence">Convergence and Divergence</h3>
+
+<p>The sequence <strong>converges</strong> to $L\in\mathbb{R}$, written $a_n\to L$ or $\lim_{n\to\infty} a_n=L$, if</p>
+
+<p>\[
+\forall\varepsilon&gt;0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad
+\abs{a_n-L}&lt;\varepsilon.
+\]</p>
+
 </div>
 
     
@@ -1355,15 +1693,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 5.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-06T00:00:00+09:00">06 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/relative-rates-of-growth.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1378,11 +1724,12 @@
 
 
 
-<time class="readtime" datetime="PT12M" title="727 words">
+<time class="readtime" datetime="PT12M" title="724 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1406,6 +1753,33 @@
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#growth-rates-of-functions" data-excerpt-toc-id="markdown-toc-growth-rates-of-functions">Growth Rates of Functions</a></li>
+  <li>
+<a href="#little-o-and-big-o" data-excerpt-toc-id="markdown-toc-little-o-and-big-o">Little-o and Big-O</a>    <ul>
+      <li><a href="#comparing-functions-of-the-same-order" data-excerpt-toc-id="markdown-toc-comparing-functions-of-the-same-order">Comparing Functions of the Same Order</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#hierarchy-of-growth" data-excerpt-toc-id="markdown-toc-hierarchy-of-growth">Hierarchy of Growth</a>    <ul>
+      <li><a href="#proof-of-the-comparisons" data-excerpt-toc-id="markdown-toc-proof-of-the-comparisons">Proof of the Comparisons</a></li>
+    </ul>
+  </li>
+  <li><a href="#trigonometric-and-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-trigonometric-and-hyperbolic-functions">Trigonometric and Hyperbolic Functions</a></li>
+</ul>
+
+<h2 data-excerpt-heading="growth-rates-of-functions">Growth Rates of Functions</h2>
+
+<p>Let $f$ and $g$ be real functions on a common domain unbounded above. All comparisons are as $x\to+\infty$ through that domain.</p>
+
+<p>If $f$ and $g$ are positive for sufficiently large $x$, compare the limit of $f(x)/g(x)$.</p>
+
+<ul>
+  <li>If the limit is $0$, then $f$ grows more slowly than $g$.</li>
+  <li>If the limit is a number $L$ with $0&lt;L&lt;\infty$, then $f$ and $g$ grow at the same rate.</li>
+  <li>If the limit is $+\infty$, then $f$ grows faster than $g$.</li>
+</ul>
+
 </div>
 
     
@@ -1415,86 +1789,6 @@
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/mathematics/relative-rates-of-growth.html" class="heading flip-title ellipsis" title="Relative Rates of Growth">Relative Rates of Growth</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-improper-integrals" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/improper-integrals.html" class="flip-title">
-        Improper Integrals
-      </a>
-    </h1>
-    
-      <p class="post-classification">Calculus 5.3</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2026-12-05T00:00:00+09:00">05 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT9M" title="580 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  9 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/improper-integrals.html" class="heading flip-title ellipsis" title="Improper Integrals">Improper Integrals</a>
 </p>
     </footer>
   
@@ -1568,33 +1862,37 @@
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -1607,13 +1905,48 @@
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -1621,19 +1954,13 @@
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 
@@ -1699,19 +2026,20 @@
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797187076" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797187076" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797187076" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
+<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797187076" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797187076" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797187076" defer></script>
+  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
 
 
 <script type="module">

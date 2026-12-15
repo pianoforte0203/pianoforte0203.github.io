@@ -25,6 +25,8 @@
   align-items: baseline;
 }
 
+.post-meta__details,
+.post-meta__applause,
 .post-meta__reading-time,
 .post-meta__updated,
 .readtime {
@@ -34,11 +36,30 @@
   white-space: nowrap;
 }
 
-.post-meta__reading-time,
+.post-meta__details,
 .post-meta__updated {
   grid-column: -2 / -1;
   justify-self: end;
   font-variant-numeric: tabular-nums;
+}
+
+.post-meta__details {
+  gap: .55rem;
+}
+
+.post-meta__applause {
+  flex: none;
+  inline-size: 4.25em;
+  justify-content: flex-end;
+
+  &[data-applause-pending] {
+    visibility: hidden;
+  }
+
+  [data-applause-count] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .readtime {
@@ -114,13 +135,23 @@
 @media screen and (max-width: $break-point-1) {
   .post-date.post-meta {
     grid-template-columns: minmax(0, 1fr);
+
+    &:has(.post-meta__applause) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: .65rem;
+    }
   }
 
   .post-meta__reading-time {
     display: none;
   }
 
+  .post-meta__details:not(:has(.post-meta__applause)) {
+    display: none;
+  }
+
   .post-meta__updated {
+    grid-column: 1 / -1;
     justify-self: start;
   }
 
@@ -303,6 +334,37 @@ img.centered {
   display: block;
 }
 
+// Related posts below articles
+
+.related-posts--article > li:not(.related-post--current) {
+  font-weight: 500;
+
+  > a {
+    color: var(--gray-text);
+    font-weight: inherit;
+    @include theme-color-transition(color);
+
+    &:hover, &:focus-visible {
+      color: var(--body-color);
+    }
+  }
+}
+
+.related-post--current {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -.4rem -.65rem;
+    z-index: -1;
+    border-radius: .25rem;
+    background-color: var(--gray-bg);
+    @include theme-color-transition(background-color);
+  }
+}
+
 // Tag contents
 
 .tag-toc {
@@ -379,6 +441,12 @@ img.centered {
 .tag-toc__chapter-content {
   min-block-size: 0;
   overflow: clip;
+
+  > .tag-toc__chapter {
+    margin-inline-start: 1rem;
+
+    &:last-child { border-bottom: 0; }
+  }
 }
 
 .tag-toc__entries {
@@ -403,7 +471,8 @@ img.centered {
 }
 
 .tag-toc__number {
-  flex: 0 0 3rem;
+  flex: 0 0 auto;
+  min-inline-size: 3rem;
   color: var(--gray);
   font-variant-numeric: tabular-nums;
 }
@@ -666,7 +735,7 @@ hr.dingbat::after {
   border: 1px solid var(--border-color);
   background: var(--body-bg);
   color: var(--body-color);
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-heading);
   text-decoration: none;
   transition: color var(--box-color-timing), background-color var(--box-color-timing), border-color var(--box-color-timing), box-shadow var(--box-transition-duration) ease;
 }

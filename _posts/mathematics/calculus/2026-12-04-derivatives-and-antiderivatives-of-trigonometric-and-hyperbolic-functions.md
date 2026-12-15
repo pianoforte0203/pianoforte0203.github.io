@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions"
-subtitle: "cal5.2"
-classification: "Calculus 5.2"
+classification: "5.2"
 categories: mathematics
 tags: calculus
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Dynamical Pictures"
-subtitle: "qm1.6"
-classification: "Quantum Mechanics 1.6"
+classification: "1.6"
 categories: physics
 tags: quantum-mechanics
 image:

@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Polar Coordinates"
-subtitle: "cal7.2"
-classification: "Calculus 7.2"
+classification: "7.2"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -26,6 +24,8 @@ Here $\theta$ is measured in radians counterclockwise from the polar axis. For $
 \\]
 
 Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requires reversing the direction of the ray. The pairs $(0,\theta)$ all represent $O$.
+
+<!--more-->
 
 The conversion formulas are
 

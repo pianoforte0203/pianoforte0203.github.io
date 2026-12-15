@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Fundamental Theorem of Calculus"
-subtitle: "cal4.2"
-classification: "Calculus 4.2"
+classification: "4.2"
 categories: mathematics
 tags: calculus
 ---

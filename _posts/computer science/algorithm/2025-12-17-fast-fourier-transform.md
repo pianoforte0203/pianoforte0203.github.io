@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Fast Fourier Transform"
-subtitle: "fast-fourier-transform"
 categories: computer-science
+classification: "Transforms"
 tags: algorithms
 ---
 

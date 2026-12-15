@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Merge Sort Tree"
-subtitle: "merge-sort-tree"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

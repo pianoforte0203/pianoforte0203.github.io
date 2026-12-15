@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Conditional Probability and Independence"
-subtitle: "stat1.3"
-classification: "Statistics 1.3"
+classification: "1.3"
 categories: mathematics
 tags: statistics
 ---

@@ -67,6 +67,11 @@
 
 
 
+
+  <link rel="preload" as="image" href="/assets/img/note-sidebar.webp">
+
+
+
 <link rel="alternate" href="http://localhost:4000/page-10/" hreflang="en">
 
 <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Jiho's Blog">
@@ -94,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797187076">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
 
 
 
@@ -135,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797187076"></script>
+<script defer src="/assets/js/katex.js?v=1797356701"></script>
 
 
 
@@ -146,9 +151,9 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797187076" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
@@ -187,7 +192,7 @@
 
 
 
-<div class="sidebar-bg" style="background:center / cover url(/assets/img/note.jpg)"></div>
+<div class="sidebar-background" style="background:center / cover url(/assets/img/note-sidebar.webp)" aria-hidden="true"></div>
 
     <div class="sidebar-sticky no-fouc">
   <div class="sidebar-about">
@@ -652,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797187076">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -710,23 +715,31 @@
 
 
 
-<article id="post-physics-constraints-of-coordinates" class="page post post-preview">
+<article id="post-physics-dalemberts-principle-and-lagranges-equations" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/physics/constraints-of-coordinates.html" class="flip-title">
-        Constraints of Coordinates
+      <a href="/physics/dalemberts-principle-and-lagranges-equations.html" class="flip-title">
+        D'Alembert's Principle and Lagrange's Equations
       </a>
     </h1>
     
-      <p class="post-classification">Classical Mechanics 1.2</p>
+    
+      <p class="post-classification">Classical Mechanics 1.3</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-13T00:00:00+09:00">13 Aug 2025</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-classical-mechanics/" class="flip-title">Classical Mechanics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/dalemberts-principle-and-lagranges-equations.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -741,11 +754,112 @@
 
 
 
-<time class="readtime" datetime="PT9M" title="591 words">
+<time class="readtime" datetime="PT25M" title="1548 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  25 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#virtual-displacements-and-virtual-work" data-excerpt-toc-id="markdown-toc-virtual-displacements-and-virtual-work">Virtual Displacements and Virtual Work</a></li>
+</ul>
+
+<h2 data-excerpt-heading="virtual-displacements-and-virtual-work">Virtual Displacements and Virtual Work</h2>
+
+<p>In a system of particles, a <strong>virtual displacement</strong> is an infinitesimal change in the configuration of the system
+that is consistent with the constraints at a given instant in time. It does not correspond to an actual motion of the system but rather represents a hypothetical change in position.
+Therefore, to distinguish between actual displacements and virtual displacements, we denote actual displacements by
+$\dd{\b{r}}$ and virtual displacements by $\delta \b{r}$.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/physics/dalemberts-principle-and-lagranges-equations.html" class="heading flip-title ellipsis" title="D'Alembert's Principle and Lagrange's Equations">D'Alembert's Principle and Lagrange's Equations</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-constraints-of-coordinates" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/constraints-of-coordinates.html" class="flip-title">
+        Constraints of Coordinates
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Classical Mechanics 1.2</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-08-13T00:00:00+09:00">13 Aug 2025</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-classical-mechanics/" class="flip-title">Classical Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/constraints-of-coordinates.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT9M" title="585 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   9 min
 </time>
 
+        </span>
       </span>
       
         
@@ -808,15 +922,23 @@ Constraints can be classified to two main types.</p>
       </a>
     </h1>
     
+    
       <p class="post-classification">Classical Mechanics 1.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-12T00:00:00+09:00">12 Aug 2025</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-classical-mechanics/" class="flip-title">Classical Mechanics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/mechanics-of-a-system-of-particles.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -831,11 +953,12 @@ Constraints can be classified to two main types.</p>
 
 
 
-<time class="readtime" datetime="PT22M" title="1369 words">
+<time class="readtime" datetime="PT28M" title="1729 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  22 min
+  28 min
 </time>
 
+        </span>
       </span>
       
         
@@ -909,15 +1032,23 @@ Constraints can be classified to two main types.</p>
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 5.3</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-06T00:00:00+09:00">06 Aug 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/order-statistics.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -932,11 +1063,12 @@ Constraints can be classified to two main types.</p>
 
 
 
-<time class="readtime" datetime="PT7M" title="462 words">
+<time class="readtime" datetime="PT13M" title="794 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  7 min
+  13 min
 </time>
 
+        </span>
       </span>
       
         
@@ -998,15 +1130,23 @@ We denote the order statistics by $X_{(1)},\ldots,X_{(n)}$, where $X_{(1)}$ is t
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 5.2</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-05T00:00:00+09:00">05 Aug 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/sampling-from-the-normal-distribution.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1021,11 +1161,12 @@ We denote the order statistics by $X_{(1)},\ldots,X_{(n)}$, where $X_{(1)}$ is t
 
 
 
-<time class="readtime" datetime="PT17M" title="1061 words">
+<time class="readtime" datetime="PT28M" title="1686 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  17 min
+  28 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1050,7 +1191,15 @@ We denote the order statistics by $X_{(1)},\ldots,X_{(n)}$, where $X_{(1)}$ is t
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#statistics-of-the-normal-random-sample" data-excerpt-toc-id="markdown-toc-statistics-of-the-normal-random-sample">Statistics of the normal random sample</a></li>
+  <li>
+<a href="#statistics-of-the-normal-random-sample" data-excerpt-toc-id="markdown-toc-statistics-of-the-normal-random-sample">Statistics of the normal random sample</a>    <ul>
+      <li><a href="#chi-squared-distribution" data-excerpt-toc-id="markdown-toc-chi-squared-distribution">Chi-squared distribution</a></li>
+      <li><a href="#proof-of-the-sample-variance" data-excerpt-toc-id="markdown-toc-proof-of-the-sample-variance">Proof of the sample variance</a></li>
+      <li><a href="#independence-of-barx-and-s2" data-excerpt-toc-id="markdown-toc-independence-of-barx-and-s2">Independence of $\bar{X}$ and $S^2$</a></li>
+    </ul>
+  </li>
+  <li><a href="#students-t-distribution" data-excerpt-toc-id="markdown-toc-students-t-distribution">Student’s t-distribution</a></li>
+  <li><a href="#snedecors-f-distribution" data-excerpt-toc-id="markdown-toc-snedecors-f-distribution">Snedecor’s F-distribution</a></li>
 </ul>
 
 <h2 data-excerpt-heading="statistics-of-the-normal-random-sample">Statistics of the normal random sample</h2>
@@ -1093,15 +1242,23 @@ Then the following properties hold:</p>
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 5.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-05T00:00:00+09:00">05 Aug 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/random-samples-and-the-statistics.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1116,11 +1273,12 @@ Then the following properties hold:</p>
 
 
 
-<time class="readtime" datetime="PT8M" title="528 words">
+<time class="readtime" datetime="PT8M" title="524 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   8 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1187,15 +1345,23 @@ f(x_1, \ldots, x_n) = \prod_{i=1}^n f(x_i)
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 4.6</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-03T00:00:00+09:00">03 Aug 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/probabilistic-inequalities.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1210,11 +1376,12 @@ f(x_1, \ldots, x_n) = \prod_{i=1}^n f(x_i)
 
 
 
-<time class="readtime" datetime="PT16M" title="1013 words">
+<time class="readtime" datetime="PT16M" title="1012 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   16 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1285,15 +1452,23 @@ f(x_1, \ldots, x_n) = \prod_{i=1}^n f(x_i)
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 3.5</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-08-01T00:00:00+09:00">01 Aug 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/extreme-values-of-functions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1308,11 +1483,12 @@ f(x_1, \ldots, x_n) = \prod_{i=1}^n f(x_i)
 
 
 
-<time class="readtime" datetime="PT9M" title="541 words">
+<time class="readtime" datetime="PT9M" title="543 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   9 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1376,15 +1552,23 @@ Absolute maxima and minima are also called <strong>global</strong> maxima and mi
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 3.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-30T00:00:00+09:00">30 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/inverse-functions-and-their-derivatives.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1399,11 +1583,12 @@ Absolute maxima and minima are also called <strong>global</strong> maxima and mi
 
 
 
-<time class="readtime" datetime="PT3M" title="234 words">
+<time class="readtime" datetime="PT6M" title="366 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  3 min
+  6 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1479,15 +1664,23 @@ The horizontal line test for $f$ follows from the vertical line test for its ref
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 4.5</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-29T00:00:00+09:00">29 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/covariance-and-correlation.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1502,11 +1695,12 @@ The horizontal line test for $f$ follows from the vertical line test for its ref
 
 
 
-<time class="readtime" datetime="PT8M" title="493 words">
+<time class="readtime" datetime="PT8M" title="485 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   8 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1552,99 +1746,6 @@ The covariance between two random variables $X$ and $Y$ is defined as:</p>
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/mathematics/covariance-and-correlation.html" class="heading flip-title ellipsis" title="Covariance and Correlation">Covariance and Correlation</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-the-chain-rule-univariate" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-chain-rule-univariate.html" class="flip-title">
-        The Chain Rule (univariate)
-      </a>
-    </h1>
-    
-      <p class="post-classification">Calculus 3.3</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-07-29T00:00:00+09:00">29 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT4M" title="295 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  4 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#the-chain-rule" data-excerpt-toc-id="markdown-toc-the-chain-rule">The Chain Rule</a></li>
-</ul>
-
-<h2 data-excerpt-heading="the-chain-rule">The Chain Rule</h2>
-
-<p>The <strong>chain rule</strong> is a fundamental theorem in calculus that allows us to differentiate composite functions.
-If $f$ and $g$ are functions such that $f$ is differentiable at $g(x)$ and $g$ is differentiable at $x$, then the derivative of the composite function $f(g(x))$ is given by:</p>
-
-<p>\[
-(f \circ g)'(x) = f'(g(x)) \cdot g'(x)
-\]</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-chain-rule-univariate.html" class="heading flip-title ellipsis" title="The Chain Rule (univariate)">The Chain Rule (univariate)</a>
 </p>
     </footer>
   
@@ -1718,33 +1819,37 @@ If $f$ and $g$ are functions such that $f$ is differentiable at $g(x)$ and $g$ i
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -1757,13 +1862,48 @@ If $f$ and $g$ are functions such that $f$ is differentiable at $g(x)$ and $g$ i
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -1771,19 +1911,13 @@ If $f$ and $g$ are functions such that $f$ is differentiable at $g(x)$ and $g$ i
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 
@@ -1849,19 +1983,20 @@ If $f$ and $g$ are functions such that $f$ is differentiable at $g(x)$ and $g$ i
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797187076" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797187076" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797187076" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
+<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797187076" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797187076" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797187076" defer></script>
+  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
 
 
 <script type="module">

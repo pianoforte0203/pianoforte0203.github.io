@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Density and Mass Functions"
-subtitle: "stat1.5"
-classification: "Statistics 1.5"
+classification: "1.5"
 categories: mathematics
 tags: statistics
 ---

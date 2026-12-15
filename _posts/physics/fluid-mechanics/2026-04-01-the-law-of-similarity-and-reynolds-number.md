@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Law of Similarity and Reynolds Number"
-subtitle: "fl2.4"
-classification: "Fluid Mechanics 2.4"
+classification: "2.4"
 categories: physics
 tags: fluid-mechanics
 ---

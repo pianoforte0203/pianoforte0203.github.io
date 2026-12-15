@@ -67,6 +67,11 @@
 
 
 
+
+  <link rel="preload" as="image" href="/assets/img/note-sidebar.webp">
+
+
+
 <link rel="alternate" href="http://localhost:4000/page-12/" hreflang="en">
 
 <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Jiho's Blog">
@@ -94,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797187076">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
 
 
 
@@ -135,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797187076"></script>
+<script defer src="/assets/js/katex.js?v=1797356701"></script>
 
 
 
@@ -146,9 +151,9 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797187076" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
@@ -187,7 +192,7 @@
 
 
 
-<div class="sidebar-bg" style="background:center / cover url(/assets/img/note.jpg)"></div>
+<div class="sidebar-background" style="background:center / cover url(/assets/img/note-sidebar.webp)" aria-hidden="true"></div>
 
     <div class="sidebar-sticky no-fouc">
   <div class="sidebar-about">
@@ -652,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797187076">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -710,23 +715,29 @@
 
 
 
-<article id="post-mathematics-probability-inequalities-and-identities" class="page post post-preview">
+<article id="post-computer-science-minimum-spanning-tree" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/probability-inequalities-and-identities.html" class="flip-title">
-        Probability Inequalities &amp; Identities
+      <a href="/computer-science/minimum-spanning-tree.html" class="flip-title">
+        Minimum Spanning Tree
       </a>
     </h1>
     
-      <p class="post-classification">Statistics 3.4</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2025-07-20T00:00:00+09:00">20 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-21T00:00:00+09:00">21 Jul 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/minimum-spanning-tree.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -741,11 +752,610 @@
 
 
 
-<time class="readtime" datetime="PT6M" title="401 words">
+<time class="readtime" datetime="PT25M" title="1525 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  6 min
+  25 min
 </time>
 
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
+</ul>
+
+<h2 data-excerpt-heading="introduction">Introduction</h2>
+
+<p>A <strong>Minimum Spanning Tree (MST)</strong> of a connected, undirected graph is a spanning tree that has the minimum possible total edge weight.
+A spanning tree is a subgraph that includes all the vertices of the original graph and is a tree (i.e., it is connected and has no cycles).
+The MST is useful in various applications, such as network design, clustering, and optimization problems.
+There are two popular algorithms to find the MST: <strong>Kruskal’s Algorithm</strong> and <strong>Prim’s Algorithm</strong>.</p>
+
+</div>
+
+    
+    
+      
+      
+        <div class="post-preview__visualizer">
+
+<div id="mst-kruskal-demo" class="mstkv-root">
+  <style>
+    #mst-kruskal-demo { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #mst-kruskal-demo * { box-sizing: border-box; }
+    #mst-kruskal-demo .mstkv-stack { display: grid; gap: 0; }
+    #mst-kruskal-demo .mstkv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #mst-kruskal-demo .mstkv-graph svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+    #mst-kruskal-demo .mstkv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #f8fafc; line-height: 1.65; }
+    #mst-kruskal-demo .mstkv-status p { margin: 0; }
+    #mst-kruskal-demo code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
+    #mst-kruskal-demo .mstkv-controls-shell { padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #mst-kruskal-demo .mstkv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    #mst-kruskal-demo .mstkv-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
+    #mst-kruskal-demo .mstkv-controls button:hover { background: #e6edf5; }
+    #mst-kruskal-demo .mstkv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #mst-kruskal-demo .mstkv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
+    #mst-kruskal-demo .mstkv-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
+    #mst-kruskal-demo .mstkv-line { overflow-x: auto; white-space: nowrap; }
+    #mst-kruskal-demo .mstkv-edge { stroke: #64748b; stroke-width: 2.2; }
+    #mst-kruskal-demo .mstkv-edge-tree { stroke: #2563eb; stroke-width: 4; }
+    #mst-kruskal-demo .mstkv-edge-current { stroke: #dc2626; stroke-width: 5; }
+    #mst-kruskal-demo .mstkv-edge-rejected { stroke: #94a3b8; stroke-width: 3; stroke-dasharray: 7 6; }
+    #mst-kruskal-demo .mstkv-edge-label-bg { fill: #ffffff; stroke: rgba(100,116,139,0.35); stroke-width: 1; }
+    #mst-kruskal-demo .mstkv-edge-label { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    #mst-kruskal-demo .mstkv-node circle { fill: #f8fafc; stroke: #475569; stroke-width: 2.5; }
+    #mst-kruskal-demo .mstkv-node-current circle { fill: #fee2e2; stroke: #dc2626; stroke-width: 4; }
+    #mst-kruskal-demo .mstkv-node-selected circle { fill: #dbeafe; stroke: #2563eb; }
+    #mst-kruskal-demo .mstkv-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #mst-kruskal-demo .mstkv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; font-size: 0.9em; line-height: 1.55; }
+    #mst-kruskal-demo .mstkv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
+    #mst-kruskal-demo .mstkv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
+    #mst-kruskal-demo .mstkv-swatch-current { background: #fee2e2; border-color: #dc2626; }
+    #mst-kruskal-demo .mstkv-swatch-tree { background: #dbeafe; border-color: #2563eb; }
+    #mst-kruskal-demo .mstkv-swatch-rejected { background: #f8fafc; border-color: #94a3b8; }
+  </style>
+
+  <div class="mstkv-stack">
+    <div class="mstkv-controls-shell">
+      <div class="mstkv-controls">
+        <button type="button" data-role="prev">Prev</button>
+        <button type="button" data-role="next">Step</button>
+        <button type="button" data-role="run">Run</button>
+        <button type="button" data-role="reset">Reset</button>
+        <span class="mstkv-counter">Step <span data-role="counter"></span></span>
+      </div>
+    </div>
+    <div class="mstkv-graph" data-role="graph"></div>
+    <div class="mstkv-status" data-role="status"></div>
+    <div class="mstkv-info">
+      <div class="mstkv-line">
+<strong>Sorted edges:</strong> <span data-role="sorted"></span>
+</div>
+      <div class="mstkv-line">
+<strong>Accepted edges:</strong> <span data-role="accepted"></span>
+</div>
+      <div class="mstkv-line">
+<strong>Components:</strong> <span data-role="components"></span>
+</div>
+    </div>
+    <div class="mstkv-legend">
+      <div class="mstkv-legend-item">
+<span class="mstkv-swatch mstkv-swatch-current"></span> Edge currently considered</div>
+      <div class="mstkv-legend-item">
+<span class="mstkv-swatch mstkv-swatch-tree"></span> Edge accepted into the forest</div>
+      <div class="mstkv-legend-item">
+<span class="mstkv-swatch mstkv-swatch-rejected"></span> Edge rejected because it forms a cycle</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("mst-kruskal-demo");
+      if (!root) return;
+      function byRole(name) { return root.querySelector('[data-role="' + name + '"]'); }
+      function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function html(s) { return "<p>" + esc(s).replace(/`([^`]+)`/g,"<code>$1</code>") + "</p>"; }
+      function key(a,b) { return a < b ? a + "-" + b : b + "-" + a; }
+      function has(a,x) { return a.indexOf(x) !== -1; }
+      function copy(a) { return a.slice(); }
+      var svgNS = "http://www.w3.org/2000/svg";
+      var vertices = ["A","B","C","D"];
+      var edges = [
+        { u:"C", v:"D", w:3 },
+        { u:"B", v:"D", w:4 },
+        { u:"B", v:"C", w:5, label:[302,158] },
+        { u:"A", v:"B", w:6 },
+        { u:"A", v:"D", w:8, label:[302,202] },
+        { u:"A", v:"C", w:10 }
+      ];
+      var pos = { A:[115,85], B:[425,85], C:[115,275], D:[425,275] };
+      function edgeKey(e) { return key(e.u,e.v); }
+      function edgeText(e) { return "(" + e.u + "," + e.v + "," + e.w + ")"; }
+      function keysText(keys) {
+        if (!keys.length) return "<code>-</code>";
+        return "<code>" + keys.map(function (k) {
+          return edgeText(edges.filter(function (e) { return edgeKey(e) === k; })[0]);
+        }).join(", ") + "</code>";
+      }
+      function find(parent,x) { if (parent[x] !== x) parent[x] = find(parent,parent[x]); return parent[x]; }
+      function componentText(parent) {
+        var groups = {};
+        vertices.forEach(function (v) {
+          var r = find(parent,v);
+          if (!groups[r]) groups[r] = [];
+          groups[r].push(v);
+        });
+        return Object.keys(groups).map(function (r) { return "{" + groups[r].join(",") + "}"; }).join(", ");
+      }
+      function selectedFromEdges(edgeKeys) {
+        var out = [];
+        edgeKeys.forEach(function (k) {
+          var e = edges.filter(function (x) { return edgeKey(x) === k; })[0];
+          if (!has(out,e.u)) out.push(e.u);
+          if (!has(out,e.v)) out.push(e.v);
+        });
+        return out;
+      }
+      function makeState(title, desc, current, accepted, rejected, selected, components) {
+        return { title:title, desc:desc, current:current ? edgeKey(current) : null, accepted:copy(accepted), rejected:copy(rejected), selected:copy(selected), components:components };
+      }
+      function buildStates() {
+        var parent = {}, accepted = [], rejected = [], states = [];
+        vertices.forEach(function (v) { parent[v] = v; });
+        states.push(makeState("Initial forest", "Start with singleton components and scan the sorted edge list.", null, accepted, rejected, [], componentText(parent)));
+        edges.some(function (e) {
+          var ru = find(parent,e.u), rv = find(parent,e.v);
+          if (ru !== rv) {
+            parent[rv] = ru;
+            accepted.push(edgeKey(e));
+            states.push(makeState("Accept " + edgeText(e), "The endpoints of `" + edgeText(e) + "` are in different components. Add it to the forest.", e, accepted, rejected, selectedFromEdges(accepted), componentText(parent)));
+          } else {
+            rejected.push(edgeKey(e));
+            states.push(makeState("Reject " + edgeText(e), "The endpoints of `" + edgeText(e) + "` are already connected. Adding it would create a cycle.", e, accepted, rejected, selectedFromEdges(accepted), componentText(parent)));
+          }
+          return accepted.length === vertices.length - 1;
+        });
+        states.push(makeState("Finished", "The forest has `|V|-1` accepted edges, hence it is a spanning tree.", null, accepted, rejected, vertices, componentText(parent)));
+        return states;
+      }
+      var states = buildStates(), index = 0, timer = null;
+      function svgEl(name, attrs) {
+        var el = document.createElementNS(svgNS,name);
+        Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k,attrs[k]); });
+        return el;
+      }
+      function edgeClass(s,e) {
+        var k = edgeKey(e);
+        if (s.current === k) return "mstkv-edge mstkv-edge-current";
+        if (has(s.accepted,k)) return "mstkv-edge mstkv-edge-tree";
+        if (has(s.rejected,k)) return "mstkv-edge mstkv-edge-rejected";
+        return "mstkv-edge";
+      }
+      function nodeClass(s,v) {
+        if (s.current) {
+          var e = edges.filter(function (x) { return edgeKey(x) === s.current; })[0];
+          if (e && (e.u === v || e.v === v)) return "mstkv-node mstkv-node-current";
+        }
+        if (has(s.selected,v)) return "mstkv-node mstkv-node-selected";
+        return "mstkv-node";
+      }
+      function draw(s) {
+        var target = byRole("graph");
+        target.innerHTML = "";
+        var svg = svgEl("svg", { viewBox:"0 0 540 360", role:"img", "aria-label":"Kruskal algorithm visualizer" });
+        edges.forEach(function (e) {
+          var a = pos[e.u], b = pos[e.v];
+          svg.appendChild(svgEl("line", { x1:a[0], y1:a[1], x2:b[0], y2:b[1], class:edgeClass(s,e), "stroke-linecap":"round" }));
+        });
+        edges.forEach(function (e) {
+          var a = pos[e.u], b = pos[e.v], x = e.label ? e.label[0] : (a[0]+b[0])/2, y = e.label ? e.label[1] : (a[1]+b[1])/2;
+          svg.appendChild(svgEl("rect", { x:x-13, y:y-11, width:26, height:22, rx:5, ry:5, class:"mstkv-edge-label-bg" }));
+          var t = svgEl("text", { x:x, y:y, class:"mstkv-edge-label" });
+          t.textContent = String(e.w);
+          svg.appendChild(t);
+        });
+        vertices.forEach(function (v) {
+          var p = pos[v], g = svgEl("g", { class:nodeClass(s,v) });
+          g.appendChild(svgEl("circle", { cx:p[0], cy:p[1], r:25 }));
+          var t = svgEl("text", { x:p[0], y:p[1] });
+          t.textContent = v;
+          g.appendChild(t);
+          svg.appendChild(g);
+        });
+        target.appendChild(svg);
+      }
+      function render() {
+        var s = states[index], last = states.length - 1;
+        byRole("counter").textContent = index + " / " + last;
+        byRole("status").innerHTML = html("Step " + index + ": " + s.title + ". " + s.desc);
+        byRole("sorted").innerHTML = "<code>" + edges.map(edgeText).join(", ") + "</code>";
+        byRole("accepted").innerHTML = keysText(s.accepted);
+        byRole("components").innerHTML = "<code>" + esc(s.components) + "</code>";
+        byRole("prev").disabled = index === 0;
+        byRole("next").disabled = index === last;
+        byRole("run").textContent = timer ? "Pause" : "Run";
+        draw(s);
+      }
+      function stopRun() {
+        if (timer) clearInterval(timer);
+        timer = null;
+        var button = byRole("run");
+        if (button) button.textContent = "Run";
+      }
+      function stepForward() {
+        if (index >= states.length - 1) {
+          stopRun();
+          return false;
+        }
+        index += 1;
+        render();
+        if (index >= states.length - 1) stopRun();
+        return true;
+      }
+      function toggleRun() {
+        if (timer) {
+          stopRun();
+          return;
+        }
+        if (index >= states.length - 1) {
+          index = 0;
+          render();
+        }
+        timer = setInterval(stepForward, 800);
+        byRole("run").textContent = "Pause";
+      }
+      function start() {
+        if (root.dataset.initialized === "true") return;
+        root.dataset.initialized = "true";
+        byRole("prev").addEventListener("click", function () { stopRun(); if (index > 0) { index -= 1; render(); } });
+        byRole("next").addEventListener("click", function () { stopRun(); stepForward(); });
+        byRole("run").addEventListener("click", toggleRun);
+        byRole("reset").addEventListener("click", function () { stopRun(); index = 0; render(); });
+        render();
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once:true });
+      else start();
+    })();
+  </script>
+</div>
+
+</div>
+      
+    
+      
+      
+        <div class="post-preview__visualizer">
+
+<div id="mst-prim-demo" class="mstpv-root">
+  <style>
+    #mst-prim-demo { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #mst-prim-demo * { box-sizing: border-box; }
+    #mst-prim-demo .mstpv-stack { display: grid; gap: 0; }
+    #mst-prim-demo .mstpv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #mst-prim-demo .mstpv-graph svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+    #mst-prim-demo .mstpv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #f8fafc; line-height: 1.65; }
+    #mst-prim-demo .mstpv-status p { margin: 0; }
+    #mst-prim-demo code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
+    #mst-prim-demo .mstpv-controls-shell { padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #mst-prim-demo .mstpv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    #mst-prim-demo .mstpv-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
+    #mst-prim-demo .mstpv-controls button:hover { background: #e6edf5; }
+    #mst-prim-demo .mstpv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #mst-prim-demo .mstpv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
+    #mst-prim-demo .mstpv-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
+    #mst-prim-demo .mstpv-line { overflow-x: auto; white-space: nowrap; }
+    #mst-prim-demo .mstpv-edge { stroke: #64748b; stroke-width: 2.2; }
+    #mst-prim-demo .mstpv-edge-frontier { stroke: #d97706; stroke-width: 3.2; }
+    #mst-prim-demo .mstpv-edge-tree { stroke: #2563eb; stroke-width: 4; }
+    #mst-prim-demo .mstpv-edge-current { stroke: #dc2626; stroke-width: 5; }
+    #mst-prim-demo .mstpv-edge-label-bg { fill: #ffffff; stroke: rgba(100,116,139,0.35); stroke-width: 1; }
+    #mst-prim-demo .mstpv-edge-label { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    #mst-prim-demo .mstpv-node circle { fill: #f8fafc; stroke: #475569; stroke-width: 2.5; }
+    #mst-prim-demo .mstpv-node-selected circle { fill: #dbeafe; stroke: #2563eb; }
+    #mst-prim-demo .mstpv-node-current circle { fill: #fee2e2; stroke: #dc2626; stroke-width: 4; }
+    #mst-prim-demo .mstpv-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #mst-prim-demo .mstpv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; font-size: 0.9em; line-height: 1.55; }
+    #mst-prim-demo .mstpv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
+    #mst-prim-demo .mstpv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
+    #mst-prim-demo .mstpv-swatch-current { background: #fee2e2; border-color: #dc2626; }
+    #mst-prim-demo .mstpv-swatch-tree { background: #dbeafe; border-color: #2563eb; }
+    #mst-prim-demo .mstpv-swatch-frontier { background: #fef3c7; border-color: #d97706; }
+  </style>
+
+  <div class="mstpv-stack">
+    <div class="mstpv-controls-shell">
+      <div class="mstpv-controls">
+        <button type="button" data-role="prev">Prev</button>
+        <button type="button" data-role="next">Step</button>
+        <button type="button" data-role="run">Run</button>
+        <button type="button" data-role="reset">Reset</button>
+        <span class="mstpv-counter">Step <span data-role="counter"></span></span>
+      </div>
+    </div>
+    <div class="mstpv-graph" data-role="graph"></div>
+    <div class="mstpv-status" data-role="status"></div>
+    <div class="mstpv-info">
+      <div class="mstpv-line">
+<strong>Selected vertices:</strong> <span data-role="selected"></span>
+</div>
+      <div class="mstpv-line">
+<strong>Accepted edges:</strong> <span data-role="accepted"></span>
+</div>
+      <div class="mstpv-line">
+<strong>Priority queue:</strong> <span data-role="queue"></span>
+</div>
+    </div>
+    <div class="mstpv-legend">
+      <div class="mstpv-legend-item">
+<span class="mstpv-swatch mstpv-swatch-current"></span> Edge currently chosen from the priority queue</div>
+      <div class="mstpv-legend-item">
+<span class="mstpv-swatch mstpv-swatch-tree"></span> Selected vertex or accepted edge</div>
+      <div class="mstpv-legend-item">
+<span class="mstpv-swatch mstpv-swatch-frontier"></span> Edge crossing from the tree to the outside</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("mst-prim-demo");
+      if (!root) return;
+      function byRole(name) { return root.querySelector('[data-role="' + name + '"]'); }
+      function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function html(s) { return "<p>" + esc(s).replace(/`([^`]+)`/g,"<code>$1</code>") + "</p>"; }
+      function key(a,b) { return a < b ? a + "-" + b : b + "-" + a; }
+      function has(a,x) { return a.indexOf(x) !== -1; }
+      function copy(a) { return a.slice(); }
+      var svgNS = "http://www.w3.org/2000/svg";
+      var vertices = ["A","B","C","D"];
+      var edges = [
+        { u:"C", v:"D", w:3 },
+        { u:"B", v:"D", w:4 },
+        { u:"B", v:"C", w:5, label:[302,158] },
+        { u:"A", v:"B", w:6 },
+        { u:"A", v:"D", w:8, label:[302,202] },
+        { u:"A", v:"C", w:10 }
+      ];
+      var pos = { A:[115,85], B:[425,85], C:[115,275], D:[425,275] };
+      function edgeKey(e) { return key(e.u,e.v); }
+      function edgeText(e) { return "(" + e.u + "," + e.v + "," + e.w + ")"; }
+      function keysText(keys) {
+        if (!keys.length) return "<code>-</code>";
+        return "<code>" + keys.map(function (k) {
+          return edgeText(edges.filter(function (e) { return edgeKey(e) === k; })[0]);
+        }).join(", ") + "</code>";
+      }
+      function queueText(queue) {
+        if (!queue.length) return "<code>-</code>";
+        return "<code>" + queue.slice().sort(function (a,b) {
+          return a.edge.w - b.edge.w || edgeText(a.edge).localeCompare(edgeText(b.edge));
+        }).map(function (x) { return edgeText(x.edge); }).join(", ") + "</code>";
+      }
+      function frontierKeys(queue, selected) {
+        return queue.filter(function (x) {
+          var left = has(selected,x.edge.u);
+          var right = has(selected,x.edge.v);
+          return left !== right;
+        }).map(function (x) { return edgeKey(x.edge); });
+      }
+      function makeState(title, desc, current, accepted, selected, queue) {
+        return { title:title, desc:desc, current:current ? edgeKey(current) : null, accepted:copy(accepted), selected:copy(selected), queue:queue.slice(), frontier:frontierKeys(queue,selected) };
+      }
+      function buildStates() {
+        var states = [], selected = ["A"], accepted = [];
+        var queue = [
+          { edge:edges[3], to:"B" },
+          { edge:edges[4], to:"D" },
+          { edge:edges[5], to:"C" }
+        ];
+        function pushFrom(v) {
+          edges.forEach(function (e) {
+            var other = null;
+            if (e.u === v) other = e.v;
+            if (e.v === v) other = e.u;
+            if (other && !has(selected,other)) queue.push({ edge:e, to:other });
+          });
+        }
+        states.push(makeState("Start at A", "The current tree contains only `A`. Insert all edges incident to `A`.", null, accepted, selected, queue));
+        while (accepted.length < vertices.length - 1) {
+          queue.sort(function (a,b) { return a.edge.w - b.edge.w || edgeText(a.edge).localeCompare(edgeText(b.edge)); });
+          var item = queue.shift();
+          if (has(selected,item.to)) continue;
+          accepted.push(edgeKey(item.edge));
+          selected.push(item.to);
+          pushFrom(item.to);
+          queue = queue.filter(function (x) { return !has(selected,x.to); });
+          states.push(makeState("Accept " + edgeText(item.edge), "This is the minimum edge crossing from the current tree to an unselected vertex.", item.edge, accepted, selected, queue));
+        }
+        states.push(makeState("Finished", "All vertices are selected, and the accepted edges form a spanning tree.", null, accepted, selected, []));
+        return states;
+      }
+      var states = buildStates(), index = 0, timer = null;
+      function svgEl(name, attrs) {
+        var el = document.createElementNS(svgNS,name);
+        Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k,attrs[k]); });
+        return el;
+      }
+      function edgeClass(s,e) {
+        var k = edgeKey(e);
+        if (s.current === k) return "mstpv-edge mstpv-edge-current";
+        if (has(s.accepted,k)) return "mstpv-edge mstpv-edge-tree";
+        if (has(s.frontier,k)) return "mstpv-edge mstpv-edge-frontier";
+        return "mstpv-edge";
+      }
+      function nodeClass(s,v) {
+        if (s.current) {
+          var e = edges.filter(function (x) { return edgeKey(x) === s.current; })[0];
+          if (e && (e.u === v || e.v === v)) return "mstpv-node mstpv-node-current";
+        }
+        if (has(s.selected,v)) return "mstpv-node mstpv-node-selected";
+        return "mstpv-node";
+      }
+      function draw(s) {
+        var target = byRole("graph");
+        target.innerHTML = "";
+        var svg = svgEl("svg", { viewBox:"0 0 540 360", role:"img", "aria-label":"Prim algorithm visualizer" });
+        edges.forEach(function (e) {
+          var a = pos[e.u], b = pos[e.v];
+          svg.appendChild(svgEl("line", { x1:a[0], y1:a[1], x2:b[0], y2:b[1], class:edgeClass(s,e), "stroke-linecap":"round" }));
+        });
+        edges.forEach(function (e) {
+          var a = pos[e.u], b = pos[e.v], x = e.label ? e.label[0] : (a[0]+b[0])/2, y = e.label ? e.label[1] : (a[1]+b[1])/2;
+          svg.appendChild(svgEl("rect", { x:x-13, y:y-11, width:26, height:22, rx:5, ry:5, class:"mstpv-edge-label-bg" }));
+          var t = svgEl("text", { x:x, y:y, class:"mstpv-edge-label" });
+          t.textContent = String(e.w);
+          svg.appendChild(t);
+        });
+        vertices.forEach(function (v) {
+          var p = pos[v], g = svgEl("g", { class:nodeClass(s,v) });
+          g.appendChild(svgEl("circle", { cx:p[0], cy:p[1], r:25 }));
+          var t = svgEl("text", { x:p[0], y:p[1] });
+          t.textContent = v;
+          g.appendChild(t);
+          svg.appendChild(g);
+        });
+        target.appendChild(svg);
+      }
+      function render() {
+        var s = states[index], last = states.length - 1;
+        byRole("counter").textContent = index + " / " + last;
+        byRole("status").innerHTML = html("Step " + index + ": " + s.title + ". " + s.desc);
+        byRole("selected").innerHTML = "<code>{" + s.selected.join(",") + "}</code>";
+        byRole("accepted").innerHTML = keysText(s.accepted);
+        byRole("queue").innerHTML = queueText(s.queue);
+        byRole("prev").disabled = index === 0;
+        byRole("next").disabled = index === last;
+        byRole("run").textContent = timer ? "Pause" : "Run";
+        draw(s);
+      }
+      function stopRun() {
+        if (timer) clearInterval(timer);
+        timer = null;
+        var button = byRole("run");
+        if (button) button.textContent = "Run";
+      }
+      function stepForward() {
+        if (index >= states.length - 1) {
+          stopRun();
+          return false;
+        }
+        index += 1;
+        render();
+        if (index >= states.length - 1) stopRun();
+        return true;
+      }
+      function toggleRun() {
+        if (timer) {
+          stopRun();
+          return;
+        }
+        if (index >= states.length - 1) {
+          index = 0;
+          render();
+        }
+        timer = setInterval(stepForward, 800);
+        byRole("run").textContent = "Pause";
+      }
+      function start() {
+        if (root.dataset.initialized === "true") return;
+        root.dataset.initialized = "true";
+        byRole("prev").addEventListener("click", function () { stopRun(); if (index > 0) { index -= 1; render(); } });
+        byRole("next").addEventListener("click", function () { stopRun(); stepForward(); });
+        byRole("run").addEventListener("click", toggleRun);
+        byRole("reset").addEventListener("click", function () { stopRun(); index = 0; render(); });
+        render();
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once:true });
+      else start();
+    })();
+  </script>
+</div>
+
+</div>
+      
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/computer-science/minimum-spanning-tree.html" class="heading flip-title ellipsis" title="Minimum Spanning Tree">Minimum Spanning Tree</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-probability-inequalities-and-identities" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/probability-inequalities-and-identities.html" class="flip-title">
+        Probability Inequalities &amp; Identities
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Statistics 3.4</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-20T00:00:00+09:00">20 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/probability-inequalities-and-identities.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT7M" title="432 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  7 min
+</time>
+
+        </span>
       </span>
       
         
@@ -810,15 +1420,23 @@ P(g(X) \geq r) \leq \frac{\mathrm{E}[g(X)]}{r}
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 3.3</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-20T00:00:00+09:00">20 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/location-and-scale-families.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -833,11 +1451,12 @@ P(g(X) \geq r) \leq \frac{\mathrm{E}[g(X)]}{r}
 
 
 
-<time class="readtime" datetime="PT1M" title="113 words">
+<time class="readtime" datetime="PT1M" title="100 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   1 min
 </time>
 
+        </span>
       </span>
       
         
@@ -911,13 +1530,21 @@ Then we have:</p>
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-20T00:00:00+09:00">20 Jul 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/disjoint-set-forest.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -937,6 +1564,7 @@ Then we have:</p>
   35 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1166,13 +1794,21 @@ It supports three main operations:</p>
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-17T00:00:00+09:00">17 Jul 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/dijkstras-algorithm.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1192,6 +1828,7 @@ It supports three main operations:</p>
   11 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1496,15 +2133,23 @@ Commonly used in routing and navigation systems, Dijkstra’s algorithm is effic
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 3.2</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-07T00:00:00+09:00">07 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/exponential-families.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1519,11 +2164,12 @@ Commonly used in routing and navigation systems, Dijkstra’s algorithm is effic
 
 
 
-<time class="readtime" datetime="PT4M" title="264 words">
+<time class="readtime" datetime="PT4M" title="257 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   4 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1589,15 +2235,23 @@ f(x \mid \bs{\theta}) = h(x) \exp\left( \bs{\eta}(\bs{\theta})\cdot\mathbf{T}(x)
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 3.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-04T00:00:00+09:00">04 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/common-discrete-and-continuous-distributions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1612,11 +2266,12 @@ f(x \mid \bs{\theta}) = h(x) \exp\left( \bs{\eta}(\bs{\theta})\cdot\mathbf{T}(x)
 
 
 
-<time class="readtime" datetime="PT29M" title="1762 words">
+<time class="readtime" datetime="PT30M" title="1836 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  29 min
+  30 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1640,6 +2295,44 @@ f(x \mid \bs{\theta}) = h(x) \exp\left( \bs{\eta}(\bs{\theta})\cdot\mathbf{T}(x)
   
     
     <div class="post-preview__excerpt">
+<ul hidden>
+  <li>
+<a href="#common-discrete-distributions" data-excerpt-toc-id="markdown-toc-common-discrete-distributions">Common Discrete Distributions</a>    <ul>
+      <li><a href="#discrete-uniform-distribution" data-excerpt-toc-id="markdown-toc-discrete-uniform-distribution">Discrete Uniform Distribution</a></li>
+      <li><a href="#hypergeometric-distribution" data-excerpt-toc-id="markdown-toc-hypergeometric-distribution">Hypergeometric Distribution</a></li>
+      <li><a href="#bernoulli-distribution" data-excerpt-toc-id="markdown-toc-bernoulli-distribution">Bernoulli Distribution</a></li>
+      <li><a href="#binomial-distribution" data-excerpt-toc-id="markdown-toc-binomial-distribution">Binomial Distribution</a></li>
+      <li><a href="#poisson-distribution" data-excerpt-toc-id="markdown-toc-poisson-distribution">Poisson Distribution</a></li>
+      <li><a href="#negative-binomial-distribution" data-excerpt-toc-id="markdown-toc-negative-binomial-distribution">Negative Binomial Distribution</a></li>
+      <li><a href="#geometric-distribution" data-excerpt-toc-id="markdown-toc-geometric-distribution">Geometric Distribution</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#common-continuous-distributions" data-excerpt-toc-id="markdown-toc-common-continuous-distributions">Common Continuous Distributions</a>    <ul>
+      <li><a href="#continuous-uniform-distribution" data-excerpt-toc-id="markdown-toc-continuous-uniform-distribution">Continuous Uniform Distribution</a></li>
+      <li><a href="#gamma-distribution" data-excerpt-toc-id="markdown-toc-gamma-distribution">Gamma Distribution</a></li>
+      <li><a href="#chi-squared-distribution" data-excerpt-toc-id="markdown-toc-chi-squared-distribution">Chi-Squared Distribution</a></li>
+      <li><a href="#exponential-distribution" data-excerpt-toc-id="markdown-toc-exponential-distribution">Exponential Distribution</a></li>
+      <li>
+<a href="#normal-distribution" data-excerpt-toc-id="markdown-toc-normal-distribution">Normal Distribution</a>        <ul>
+          <li><a href="#standard-normal-distribution" data-excerpt-toc-id="markdown-toc-standard-normal-distribution">Standard Normal Distribution</a></li>
+        </ul>
+      </li>
+      <li><a href="#beta-distribution" data-excerpt-toc-id="markdown-toc-beta-distribution">Beta Distribution</a></li>
+      <li><a href="#cauchy-distribution" data-excerpt-toc-id="markdown-toc-cauchy-distribution">Cauchy Distribution</a></li>
+      <li><a href="#log-normal-distribution" data-excerpt-toc-id="markdown-toc-log-normal-distribution">Log-Normal Distribution</a></li>
+      <li><a href="#laplace-distribution" data-excerpt-toc-id="markdown-toc-laplace-distribution">Laplace Distribution</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#properties" data-excerpt-toc-id="markdown-toc-properties">Properties</a>    <ul>
+      <li><a href="#poisson-approximation" data-excerpt-toc-id="markdown-toc-poisson-approximation">Poisson Approximation</a></li>
+      <li><a href="#gammapoisson-relation" data-excerpt-toc-id="markdown-toc-gammapoisson-relation">Gamma–Poisson Relation</a></li>
+      <li><a href="#normal-approximation" data-excerpt-toc-id="markdown-toc-normal-approximation">Normal Approximation</a></li>
+    </ul>
+  </li>
+</ul>
+
 <ul>
   <li>PMFs are only provided on the supports</li>
   <li>CDFs are defined for all real numbers, but assume that the “real” CDFs are obtained by operating the “Ramp Function”</li>
@@ -1682,15 +2375,23 @@ x &amp; ; 0 \le x \le 1 \nl
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 2.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-02T00:00:00+09:00">02 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/skewness-and-kurtosis.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1705,11 +2406,12 @@ x &amp; ; 0 \le x \le 1 \nl
 
 
 
-<time class="readtime" datetime="PT5M" title="321 words">
+<time class="readtime" datetime="PT5M" title="301 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   5 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1776,15 +2478,23 @@ x &amp; ; 0 \le x \le 1 \nl
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 2.3</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-01T00:00:00+09:00">01 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/moments-and-moment-generating-functions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1799,11 +2509,12 @@ x &amp; ; 0 \le x \le 1 \nl
 
 
 
-<time class="readtime" datetime="PT14M" title="884 words">
+<time class="readtime" datetime="PT14M" title="886 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   14 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1876,15 +2587,23 @@ x &amp; ; 0 \le x \le 1 \nl
       </a>
     </h1>
     
+    
       <p class="post-classification">Statistics 2.2</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-07-01T00:00:00+09:00">01 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/expected-values.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1899,11 +2618,12 @@ x &amp; ; 0 \le x \le 1 \nl
 
 
 
-<time class="readtime" datetime="PT5M" title="307 words">
+<time class="readtime" datetime="PT4M" title="298 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  4 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1954,95 +2674,6 @@ It is defined as:</p>
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/mathematics/expected-values.html" class="heading flip-title ellipsis" title="Expected Values">Expected Values</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-distributions-of-functions-of-a-random-variable" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/distributions-of-functions-of-a-random-variable.html" class="flip-title">
-        Distributions of Functions of a Random Variable
-      </a>
-    </h1>
-    
-      <p class="post-classification">Statistics 2.1</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-06-25T00:00:00+09:00">25 Jun 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT11M" title="685 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  11 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#transformation-of-random-variables" data-excerpt-toc-id="markdown-toc-transformation-of-random-variables">Transformation of Random Variables</a></li>
-</ul>
-
-<h2 data-excerpt-heading="transformation-of-random-variables">Transformation of Random Variables</h2>
-
-<p>If $X$ is a random variable with cdf $F_X(x)$, then any function of $X$, say $Y = g(X)$, is also a random variable.
-We can describe the probabilistic behavior of $Y$ in terms of $X$ and $g$.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/distributions-of-functions-of-a-random-variable.html" class="heading flip-title ellipsis" title="Distributions of Functions of a Random Variable">Distributions of Functions of a Random Variable</a>
 </p>
     </footer>
   
@@ -2116,33 +2747,37 @@ We can describe the probabilistic behavior of $Y$ in terms of $X$ and $g$.</p>
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -2155,13 +2790,48 @@ We can describe the probabilistic behavior of $Y$ in terms of $X$ and $g$.</p>
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -2169,19 +2839,13 @@ We can describe the probabilistic behavior of $Y$ in terms of $X$ and $g$.</p>
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 
@@ -2247,19 +2911,20 @@ We can describe the probabilistic behavior of $Y$ in terms of $X$ and $g$.</p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797187076" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797187076" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797187076" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
+<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797187076" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797187076" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797187076" defer></script>
+  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
 
 
 <script type="module">

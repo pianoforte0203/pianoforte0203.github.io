@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Irrotational and Incompressible Flow"
-subtitle: "fl1.7"
-classification: "Fluid Mechanics 1.7"
+classification: "1.7"
 categories: physics
 tags: fluid-mechanics
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Postulates of Quantum Mechanics"
-subtitle: "qm1.1"
-classification: "Quantum Mechanics 1.1"
+classification: "1.1"
 categories: physics
 tags: quantum-mechanics
 image:

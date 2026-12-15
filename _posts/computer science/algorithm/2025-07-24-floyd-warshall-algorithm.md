@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Floyd-Warshall Algorithm"
-subtitle: "floyd-warshall-algorithm"
 categories: computer-science
+classification: "Graph Algorithms / Shortest Path Algorithms"
 tags: algorithms
 ---
 

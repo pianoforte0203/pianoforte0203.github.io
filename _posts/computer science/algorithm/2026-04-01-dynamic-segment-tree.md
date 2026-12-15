@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Dynamic Segment Tree"
-subtitle: "dynamic-segment-tree"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

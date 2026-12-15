@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Quantum Harmonic Oscillator"
-subtitle: "qm2.3"
-classification: "Quantum Mechanics 2.3"
+classification: "2.3"
 categories: physics
 tags: quantum-mechanics
 image:

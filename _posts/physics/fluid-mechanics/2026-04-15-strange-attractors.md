@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Strange Attractors"
-subtitle: "fl3.3"
-classification: "Fluid Mechanics 3.3"
+classification: "3.3"
 categories: physics
 tags: fluid-mechanics
 ---

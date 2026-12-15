@@ -5,6 +5,17 @@
 {% include        head/meta.html %}
 {% include_cached head/meta-static.html %}
 
+{% capture sidebar_preload_url -%}
+  {%- if image.background contains 'url(' -%}
+    {{- image.background | split: 'url(' | last | split: ')' | first | remove: "'" | remove: '"' | strip -}}
+  {%- elsif image and image.background == nil and image != 'none' -%}
+    {%- include_cached smart-url url=image -%}
+  {%- endif -%}
+{%- endcapture %}
+{% unless sidebar_preload_url == '' %}
+  <link rel="preload" as="image" href="{{ sidebar_preload_url | escape }}">
+{% endunless %}
+
 {% include        head/links.html lang=page.lang %}
 {% include_cached head/links-static.html %}
 

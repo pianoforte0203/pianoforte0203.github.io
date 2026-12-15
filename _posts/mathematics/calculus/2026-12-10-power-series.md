@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Power Series"
-subtitle: "cal6.4"
-classification: "Calculus 6.4"
+classification: "6.4"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -26,6 +24,8 @@ The series always converges at $x=a$, where its sum is $c\_0$. If it converges a
 \\]
 
 Thus convergence at $x\_0$ implies absolute convergence at every point closer to $a$.
+
+<!--more-->
 
 The **radius of convergence** is
 

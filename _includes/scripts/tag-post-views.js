@@ -12,33 +12,37 @@
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -51,13 +55,48 @@
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -65,19 +104,13 @@
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Ideal Fluids and the Equation of Continuity"
-subtitle: "fl1.2"
-classification: "Fluid Mechanics 1.2"
+classification: "1.2"
 categories: physics
 tags: fluid-mechanics
 ---

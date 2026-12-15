@@ -1,0 +1,11 @@
+<aside class="related mb4" role="complementary">
+  <h2 class="hr-bottom">{{ site.data.strings.related_posts | default:"Related Posts" }}</h2>
+
+  <ul class="related-posts related-posts--article">
+    {% for item in include.posts %}
+      {% assign is_current = false %}
+      {% if item.url == page.url %}{% assign is_current = true %}{% endif %}
+      {% include_cached components/post-list-item.html post=item current=is_current %}
+    {% endfor %}
+  </ul>
+</aside>

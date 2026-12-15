@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Euler's Equation and Hydrostatics"
-subtitle: "fl1.3"
-classification: "Fluid Mechanics 1.3"
+classification: "1.3"
 categories: physics
 tags: fluid-mechanics
 ---

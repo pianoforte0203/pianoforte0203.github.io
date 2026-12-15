@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Extreme Values of Functions"
-subtitle: "cal3.5"
-classification: "Calculus 3.5"
+classification: "3.5"
 categories: mathematics
 tags: calculus
 ---

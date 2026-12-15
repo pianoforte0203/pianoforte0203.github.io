@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Calculus of Variations and Hamilton's Principle"
-subtitle: "cm1.4"
-classification: "Classical Mechanics 1.4"
+classification: "1.4"
 categories: physics
 tags: classical-mechanics
 ---

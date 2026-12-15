@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Oscillatory Motion in a Viscous Fluid"
-subtitle: "fl2.9"
-classification: "Fluid Mechanics 2.9"
+classification: "2.9"
 categories: physics
 tags: fluid-mechanics
 ---

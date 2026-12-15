@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Linear Transformations and their Kernels and Images"
-subtitle: "la2.1"
-classification: "Linear Algebra 2.1"
+classification: "2.1"
 categories: mathematics
 tags: linear-algebra
 ---

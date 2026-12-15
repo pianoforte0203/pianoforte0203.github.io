@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Rotating Calipers"
-subtitle: "rotating-calipers"
 categories: computer-science
+classification: "Computational Geometry"
 tags: algorithms
 ---
 

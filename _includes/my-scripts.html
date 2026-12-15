@@ -1,5 +1,6 @@
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="{{ '/assets/js/clap-button.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/sidebar-background.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/clap-button.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/horizontal-wheel.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% if site.comments.provider == 'giscus' and site.giscus.repo %}
   <script src="{{ '/assets/js/giscus-theme.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

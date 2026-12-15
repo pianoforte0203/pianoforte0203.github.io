@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Segment Tree"
-subtitle: "segment-tree"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

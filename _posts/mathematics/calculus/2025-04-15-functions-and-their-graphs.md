@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Functions and Their Graphs"
-subtitle: "calc1.1"
-classification: "Calculus 1.1"
+classification: "1.1"
 categories: mathematics
 tags: calculus
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Introduction to Fluid Mechanics"
-subtitle: "fl1.1"
-classification: "Fluid Mechanics 1.1"
+classification: "1.1"
 categories: physics
 tags: fluid-mechanics
 ---

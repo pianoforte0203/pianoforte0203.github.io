@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Binary Search"
-subtitle: "binary-search"
 categories: computer-science
+classification: "Search Algorithms"
 tags: algorithms
 ---
 

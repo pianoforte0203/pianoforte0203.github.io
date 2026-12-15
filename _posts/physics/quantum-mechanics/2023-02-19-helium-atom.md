@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Helium Atom"
-subtitle: "qmun"
 classification: "Quantum Mechanics Unclassified"
 categories: physics
 tags: quantum-mechanics

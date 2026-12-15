@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Measurements and Significant Figures"
-subtitle: "eph2"
-classification: "Elementary Physics 2"
+classification: "2"
 categories: physics
 tags: elementary-physics
 ---

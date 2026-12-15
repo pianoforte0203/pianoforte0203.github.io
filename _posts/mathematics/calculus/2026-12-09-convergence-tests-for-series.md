@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Convergence Tests for Series"
-subtitle: "cal6.3"
-classification: "Calculus 6.3"
+classification: "6.3"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -16,6 +14,8 @@ Throughout, write $S\_N=\sum\_{n=1}^{N}a\_n$ and, when $S\_N\to S$, write $R\_N=
 ## The Integral Test
 
 Let $f$ be continuous, nonnegative, and nonincreasing on $[m,\infty)$, where $m$ is a positive integer. Suppose that $a\_n=f(n)$ for all $n\ge m$. Then $\sum a\_n$ and $\int\_m^\infty f(x)\,\dd{x}$ either both converge or both diverge.
+
+<!--more-->
 
 _Proof._
 For $n\ge m$ and $x\in[n,n+1]$, we have $f(n+1)\le f(x)\le f(n)$. Integrating over each interval and summing gives

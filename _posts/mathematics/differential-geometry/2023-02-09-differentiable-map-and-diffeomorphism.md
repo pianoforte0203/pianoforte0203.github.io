@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Differentiable Map and Diffeomorphism"
-subtitle: "dg1.4"
-classification: "Differential Geometry 1.4"
+classification: "1.4"
 categories: mathematics
 tags: differential-geometry
 image:

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Wavefunctions in Momentum Space"
-subtitle: "qm1.11"
-classification: "Quantum Mechanics 1.11"
+classification: "1.11"
 categories: physics
 tags: quantum-mechanics
 image:

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Volumes, Arc Length, and Centroids"
-subtitle: "cal4.4"
-classification: "Calculus 4.4"
+classification: "4.4"
 categories: mathematics
 tags: calculus
 ---

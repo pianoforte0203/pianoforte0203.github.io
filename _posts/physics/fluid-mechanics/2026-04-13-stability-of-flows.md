@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Stability of Flows"
-subtitle: "fl3.1"
-classification: "Fluid Mechanics 3.1"
+classification: "3.1"
 categories: physics
 tags: fluid-mechanics
 ---

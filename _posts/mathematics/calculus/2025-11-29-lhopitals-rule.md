@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "L'Hôpital's rule"
-subtitle: "cal3.9"
-classification: "Calculus 3.9"
+classification: "3.9"
 categories: mathematics
 tags: calculus
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Work and Energy & Conservations"
-subtitle: "eph5"
-classification: "Elementary Physics 5"
+classification: "5"
 categories: physics
 tags: elementary-physics
 ---

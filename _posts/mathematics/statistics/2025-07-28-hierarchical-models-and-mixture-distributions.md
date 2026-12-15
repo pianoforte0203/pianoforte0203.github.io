@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Hierarchical Models and Mixture Distributions"
-subtitle: "stat4.4"
-classification: "Statistics 4.4"
+classification: "4.4"
 categories: mathematics
 tags: statistics
 ---

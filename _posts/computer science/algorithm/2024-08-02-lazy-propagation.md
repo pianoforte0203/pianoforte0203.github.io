@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Lazy Propagation"
-subtitle: "lazy-propagation"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

@@ -124,6 +124,7 @@ Do not rename existing posts casually. Renaming changes URLs and may break inter
 ## General post front matter
 
 Every post starts with YAML front matter. Match nearby posts exactly.
+Omit `subtitle` from post front matter. Use `classification` for series labels and tag contents.
 
 ### Academic math/physics posts
 
@@ -133,26 +134,13 @@ Typical form:
 ---
 layout: post
 title: "Bases and Dimension"
-subtitle: "la1.4"
-classification: "Linear Algebra 1.4"
+classification: "1.4"
 categories: mathematics
 tags: linear-algebra
 ---
 ```
 
-The `subtitle` is usually a compact series code:
-
-- `calc1.1`, `calc...` for Calculus
-- `stat1.2`, `stat...` for Statistics
-- `la1.4`, `la2.1`, etc. for Linear Algebra
-- `dg1.2` for Differential Geometry
-- `nt1.3` for Number Theory
-- `qm1.1` for Quantum Mechanics
-- `fl2.1` for Fluid Mechanics
-- `cm1.3` for Classical Mechanics
-- `eph3` for Elementary Physics
-
-The `classification` field expands the compact subtitle into a readable series label. Use it for textbook/lecture-note series posts. If nearby posts omit `classification`, do not add it unnecessarily.
+Use a quoted chapter or section number for `classification` in textbook series. The site adds the primary tag title to the visible label. A value such as `"5.1.1"` nests under `5.1` in the tag contents. Optional titles in `_data/chapters/<tag>.yml` can use a chapter number or a quoted section key such as `"5.1"`. If nearby posts omit `classification`, do not add it unnecessarily.
 
 Some older posts include:
 
@@ -178,13 +166,13 @@ Typical form:
 ---
 layout: post
 title: "Segment Tree"
-subtitle: "segment-tree"
+classification: "Data Structures / Range Queries"
 categories: computer-science
 tags: algorithms
 ---
 ```
 
-Algorithm posts usually omit `classification`. `subtitle` is usually the slug.
+For algorithm posts, use a group name such as `"String Algorithms"` or separate nested group names with ` / `. Named groups are displayed in the tag contents.
 
 ### Problem-solving posts
 
@@ -194,7 +182,6 @@ Typical form:
 ---
 layout: post
 title: "[BOJ 1792] 공약수"
-subtitle: "boj1792"
 categories: computer-science
 tags: problem-solving
 ---
@@ -206,7 +193,7 @@ Immediately after the front matter, include the problem link if the post is abou
 [https://www.acmicpc.net/problem/1792](https://www.acmicpc.net/problem/1792)
 ```
 
-Use the problem ID in the subtitle. Korean problem names in titles are acceptable and existing style.
+Use the problem ID in the title. Korean problem names in titles are acceptable and existing style.
 
 ### Classical music posts
 
@@ -216,7 +203,6 @@ Typical form:
 ---
 layout: post
 title: "Rachmaninoff, 9 Etudes-Tableaux, Op. 39"
-subtitle: "rach-op39"
 categories: classical-music
 tags: rachmaninoff
 ---
@@ -231,17 +217,20 @@ Preserve this minimal media-centered format unless the user asks for analysis/re
 
 ## Standard post opening
 
-Most posts begin with the excerpt separator and TOC seed:
+Keep the ToC seed near the top of the post body, after any opening source caption or problem link. Follow it with a short, self-contained introduction, such as a definition, a problem summary, or a description of the featured work. Put `<!--more-->` on its own line after the complete passage. Keep any displayed equation, list, or code block included in the preview intact.
 
 ```markdown
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
+
+## Plane Sections of a Cone
+
+A **conic section** is the intersection of a plane with a double right circular cone.
+
+<!--more-->
 ```
 
-Use this exact pattern for substantial new posts. Place it after any initial source caption, blockquote teaser, or problem link, matching nearby posts.
-
-Do not remove `<!--more-->`; `_config.yml` uses it as `excerpt_separator`.
+`_config.yml` uses `<!--more-->` as `excerpt_separator`. Check that the feed preview contains readable text before publishing.
 
 Some posts have a small trailing-space variation in the TOC line. Do not rewrite old posts just to normalize whitespace.
 
@@ -542,18 +531,18 @@ Problem-solving posts should not copy full problem statements. They should summa
 
 Pattern:
 
-1. front matter;
-2. online judge link;
-3. `<!--more-->` and TOC;
-4. `## Task`;
-5. `## Solution`;
-6. optional `## Optimization`;
-7. optional `## Code`.
+1. Front matter
+2. Online judge link
+3. ToC seed
+4. `## Task` with a short problem summary
+5. `<!--more-->` after the summary
+6. `## Solution`
+7. Optional `## Optimization`
+8. Optional `## Code`
 
 For BOJ posts:
 
 - title format: `"[BOJ <id>] <Korean problem title>"`
-- subtitle format: `"boj<id>"`
 - tag: `problem-solving`
 - category: `computer-science`
 - first body line: Markdown link to the BOJ problem.
@@ -664,12 +653,13 @@ Be careful with notation consistency. Do not simplify derivations by removing te
 
 ## Classical music post style
 
-Current classical music posts are media-reference pages:
+Keep new classical music posts in the media-reference format.
 
-- front matter;
-- TOC seed;
-- embedded IMSLP PDF;
-- embedded YouTube performance.
+- Front matter
+- ToC seed
+- A short introduction identifying the work or performance, followed by `<!--more-->`
+- Embedded IMSLP PDF
+- Embedded YouTube performance
 
 Do not convert them into long essays unless the user explicitly asks. If adding a new piece, match the same `<object>` and `<iframe>` pattern.
 
@@ -682,7 +672,7 @@ Rules:
 - Do not delete them.
 - Do not mark them as errors.
 - Do not remove them from the site unless the user asks.
-- If asked to complete one, preserve its filename, front matter, subtitle, category, tag, and TOC seed.
+- If asked to complete one, preserve its filename, front matter, category, tag, and TOC seed.
 - Add content after the existing TOC seed.
 - If an empty heading exists, either complete it naturally or remove it only as part of completing that post.
 
@@ -764,7 +754,7 @@ Before committing changes, verify:
 - Did I use the existing front matter pattern?
 - Did I use an existing category slug?
 - Did I use an existing tag slug?
-- Did I keep `<!--more-->` and the TOC seed?
+- Is the ToC seed near the top, with `<!--more-->` after a short, complete introduction that appears in the feed preview?
 - Did I match the local math macro/vector notation style?
 - Did I avoid deleting placeholder posts?
 - Did I avoid hand-editing `_site`?

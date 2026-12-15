@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Defining the Natural Numbers; Peano's Axioms"
-subtitle: "nt1.3"
-classification: "Number Theory 1.1"
+classification: "1.1"
 categories: mathematics
 tags: number-theory
 ---

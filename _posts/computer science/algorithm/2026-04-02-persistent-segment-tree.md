@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Persistent Segment Tree"
-subtitle: "persistent-segment-tree"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

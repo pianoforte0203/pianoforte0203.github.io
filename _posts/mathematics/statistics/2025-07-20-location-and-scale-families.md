@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Location and Scale Families"
-subtitle: "stat3.3"
-classification: "Statistics 3.3"
+classification: "3.3"
 categories: mathematics
 tags: statistics
 ---

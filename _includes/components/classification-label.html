@@ -1,0 +1,16 @@
+{%- assign class_value = include.post.classification | strip -%}
+{%- assign class_tail = class_value | split: ' ' | last -%}
+{%- assign class_non_digits = class_tail | remove: '.' | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+{%- if class_tail and class_non_digits == '' -%}
+  {%- if class_tail == class_value -%}
+    {%- assign class_tag = site.featured_tags | where: 'slug', include.post.tags.first | first -%}
+    {%- if class_tag.title -%}{{ class_tag.title }}{{ ' ' }}{%- endif -%}
+    {{- class_value -}}
+  {%- elsif class_value contains ' / ' -%}
+    {%- comment -%}Named paths only appear in the contents.{%- endcomment -%}
+  {%- else -%}
+    {{- class_value -}}
+  {%- endif -%}
+{%- elsif class_value contains ' Unclassified' -%}
+  {{- class_value -}}
+{%- endif -%}

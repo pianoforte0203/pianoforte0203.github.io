@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Integration by Substitution & Integration by Parts"
-subtitle: "cal4.3"
-classification: "Calculus 4.3"
+classification: "4.3"
 categories: mathematics
 tags: calculus
 ---

@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Convex Hull Algorithm"
-subtitle: "convex-hull-algorithm"
 categories: computer-science
+classification: "Computational Geometry"
 tags: algorithms
 ---
 

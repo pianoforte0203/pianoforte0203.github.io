@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Minimum Spanning Tree"
-subtitle: "minimum-spanning-tree"
 categories: computer-science
+classification: "Graph Algorithms / Minimum Spanning Trees"
 tags: algorithms
 ---
 

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Sampling from the Normal Distribution"
-subtitle: "stat5.2"
-classification: "Statistics 5.2"
+classification: "5.2"
 categories: mathematics
 tags: statistics
 ---

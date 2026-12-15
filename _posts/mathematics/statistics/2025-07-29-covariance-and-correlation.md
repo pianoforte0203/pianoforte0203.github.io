@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Covariance and Correlation"
-subtitle: "stat4.5"
-classification: "Statistics 4.5"
+classification: "4.5"
 categories: mathematics
 tags: statistics
 ---

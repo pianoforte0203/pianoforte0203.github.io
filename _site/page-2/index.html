@@ -67,6 +67,11 @@
 
 
 
+
+  <link rel="preload" as="image" href="/assets/img/note-sidebar.webp">
+
+
+
 <link rel="alternate" href="http://localhost:4000/page-2/" hreflang="en">
 
 <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Jiho's Blog">
@@ -94,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797187076">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
 
 
 
@@ -135,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797187076"></script>
+<script defer src="/assets/js/katex.js?v=1797356701"></script>
 
 
 
@@ -146,9 +151,9 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797187076" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
@@ -187,7 +192,7 @@
 
 
 
-<div class="sidebar-bg" style="background:center / cover url(/assets/img/note.jpg)"></div>
+<div class="sidebar-background" style="background:center / cover url(/assets/img/note-sidebar.webp)" aria-hidden="true"></div>
 
     <div class="sidebar-sticky no-fouc">
   <div class="sidebar-about">
@@ -652,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797187076">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -710,23 +715,31 @@
 
 
 
-<article id="post-mathematics-derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions" class="page post post-preview">
+<article id="post-mathematics-improper-integrals" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" class="flip-title">
-        Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions
+      <a href="/mathematics/improper-integrals.html" class="flip-title">
+        Improper Integrals
       </a>
     </h1>
     
-      <p class="post-classification">Calculus 5.2</p>
+    
+      <p class="post-classification">Calculus 5.3</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2026-12-04T00:00:00+09:00">04 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-05T00:00:00+09:00">05 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/improper-integrals.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -741,11 +754,121 @@
 
 
 
-<time class="readtime" datetime="PT16M" title="993 words">
+<time class="readtime" datetime="PT10M" title="649 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  16 min
+  10 min
 </time>
 
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#infinite-intervals" data-excerpt-toc-id="markdown-toc-infinite-intervals">Infinite Intervals</a></li>
+</ul>
+
+<h2 data-excerpt-heading="infinite-intervals">Infinite Intervals</h2>
+
+<p>Let $f$ be Riemann integrable on every bounded subinterval of $[a,\infty)$. Define the <strong>improper integral</strong> by</p>
+
+<p>\[
+\int_a^\infty f(x)\dd{x}
+=\lim_{R\to\infty}\int_a^R f(x)\dd{x},
+\]</p>
+
+<p>provided the limit exists and is finite. In this case the integral <strong>converges</strong>. Otherwise it <strong>diverges</strong>. For an interval unbounded to the left, use</p>
+
+<p>\[
+\int_{-\infty}^b f(x)\dd{x}
+=\lim_{L\to-\infty}\int_L^b f(x)\dd{x}.
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/improper-integrals.html" class="heading flip-title ellipsis" title="Improper Integrals">Improper Integrals</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" class="flip-title">
+        Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Calculus 5.2</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-04T00:00:00+09:00">04 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT12M" title="779 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  12 min
+</time>
+
+        </span>
       </span>
       
         
@@ -771,6 +894,26 @@
     <div class="post-preview__excerpt">
 <ul hidden>
   <li><a href="#trigonometric-functions" data-excerpt-toc-id="markdown-toc-trigonometric-functions">Trigonometric Functions</a></li>
+  <li>
+<a href="#inverse-trigonometric-functions" data-excerpt-toc-id="markdown-toc-inverse-trigonometric-functions">Inverse Trigonometric Functions</a>    <ul>
+      <li><a href="#branches-and-derivatives" data-excerpt-toc-id="markdown-toc-branches-and-derivatives">Branches and Derivatives</a></li>
+      <li><a href="#integrating-inverse-trigonometric-functions" data-excerpt-toc-id="markdown-toc-integrating-inverse-trigonometric-functions">Integrating Inverse Trigonometric Functions</a></li>
+      <li><a href="#antiderivatives-given-by-inverse-trigonometric-functions" data-excerpt-toc-id="markdown-toc-antiderivatives-given-by-inverse-trigonometric-functions">Antiderivatives Given by Inverse Trigonometric Functions</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#hyperbolic-functions" data-excerpt-toc-id="markdown-toc-hyperbolic-functions">Hyperbolic Functions</a>    <ul>
+      <li><a href="#definitions-and-identities" data-excerpt-toc-id="markdown-toc-definitions-and-identities">Definitions and Identities</a></li>
+      <li><a href="#derivatives-and-antiderivatives" data-excerpt-toc-id="markdown-toc-derivatives-and-antiderivatives">Derivatives and Antiderivatives</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#inverse-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-inverse-hyperbolic-functions">Inverse Hyperbolic Functions</a>    <ul>
+      <li><a href="#logarithmic-forms-and-derivatives" data-excerpt-toc-id="markdown-toc-logarithmic-forms-and-derivatives">Logarithmic Forms and Derivatives</a></li>
+      <li><a href="#integrating-inverse-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-integrating-inverse-hyperbolic-functions">Integrating Inverse Hyperbolic Functions</a></li>
+      <li><a href="#antiderivatives-given-by-inverse-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-antiderivatives-given-by-inverse-hyperbolic-functions">Antiderivatives Given by Inverse Hyperbolic Functions</a></li>
+    </ul>
+  </li>
 </ul>
 
 <h2 data-excerpt-heading="trigonometric-functions">Trigonometric Functions</h2>
@@ -806,15 +949,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 5.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-03T00:00:00+09:00">03 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/logarithmic-and-exponential-functions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -829,11 +980,12 @@
 
 
 
-<time class="readtime" datetime="PT11M" title="673 words">
+<time class="readtime" datetime="PT11M" title="710 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   11 min
 </time>
 
+        </span>
       </span>
       
         
@@ -906,15 +1058,23 @@
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 4.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-02T00:00:00+09:00">02 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/volumes-arc-length-and-centroids.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -929,11 +1089,12 @@
 
 
 
-<time class="readtime" datetime="PT16M" title="980 words">
+<time class="readtime" datetime="PT16M" title="990 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   16 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1007,15 +1168,23 @@ V=\lim_{\norm{P}\to0}\sum_{i=1}^n A(\xi_i)\Delta x_i
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 4.3</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-01T00:00:00+09:00">01 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/integration-by-substitution.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1030,11 +1199,12 @@ V=\lim_{\norm{P}\to0}\sum_{i=1}^n A(\xi_i)\Delta x_i
 
 
 
-<time class="readtime" datetime="PT4M" title="255 words">
+<time class="readtime" datetime="PT4M" title="250 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   4 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1100,15 +1270,23 @@ If $F^\prime=f$ on $J$, the <a href="/mathematics/the-chain-rule-univariate.html
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 4.2</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-30T00:00:00+09:00">30 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-fundamental-theorem-of-calculus.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1128,6 +1306,7 @@ If $F^\prime=f$ on $J$, the <a href="/mathematics/the-chain-rule-univariate.html
   8 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1199,13 +1378,21 @@ f(c)=\frac1{b-a}\int_a^b f(x)\dd{x}
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-29T00:00:00+09:00">29 Nov 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/ps-fwht.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1220,11 +1407,12 @@ f(c)=\frac1{b-a}\int_a^b f(x)\dd{x}
 
 
 
-<time class="readtime" datetime="PT3M" title="227 words">
+<time class="readtime" datetime="PT28M" title="1702 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  3 min
+  28 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1297,13 +1485,21 @@ x_1\oplus\cdots\oplus x_N\ne0}}
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-28T00:00:00+09:00">28 Nov 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/sos-dp.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1323,6 +1519,7 @@ x_1\oplus\cdots\oplus x_N\ne0}}
   12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1390,13 +1587,21 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-27T00:00:00+09:00">27 Nov 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/convex-hull-trick.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1416,6 +1621,7 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
   16 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1770,13 +1976,21 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-26T00:00:00+09:00">26 Nov 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/PS-segbeats.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1791,11 +2005,12 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
 
 
 
-<time class="readtime" datetime="PT21M" title="1309 words">
+<time class="readtime" datetime="PT63M" title="3797 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  21 min
+  63 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1830,96 +2045,6 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/computer-science/PS-segbeats.html" class="heading flip-title ellipsis" title="PS: Segment Tree Beats">PS: Segment Tree Beats</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-computer-science-segment-tree-beats" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/computer-science/segment-tree-beats.html" class="flip-title">
-        Segment Tree Beats
-      </a>
-    </h1>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2026-11-25T00:00:00+09:00">25 Nov 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT39M" title="2362 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  39 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
-</ul>
-
-<h2 data-excerpt-heading="introduction">Introduction</h2>
-
-<p><strong>Segment Tree Beats</strong> is a technique used to solve problems that involve range queries and updates on arrays,
-particularly when the operations are more complex than simple sum or minimum/maximum queries.
-It is an extension of the segment tree with lazy propagation, designed to handle more advanced operations efficiently.
-Read posts on <a href="/computer-science/segment-tree.html">segment tree</a> and <a href="/computer-science/lazy-propagation.html">lazy propagation</a>
-for a prerequisite understanding of the concepts.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/segment-tree-beats.html" class="heading flip-title ellipsis" title="Segment Tree Beats">Segment Tree Beats</a>
 </p>
     </footer>
   
@@ -1993,33 +2118,37 @@ for a prerequisite understanding of the concepts.</p>
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -2032,13 +2161,48 @@ for a prerequisite understanding of the concepts.</p>
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -2046,19 +2210,13 @@ for a prerequisite understanding of the concepts.</p>
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 
@@ -2124,19 +2282,20 @@ for a prerequisite understanding of the concepts.</p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797187076" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797187076" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797187076" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
+<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797187076" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797187076" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797187076" defer></script>
+  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
 
 
 <script type="module">

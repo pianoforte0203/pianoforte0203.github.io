@@ -67,6 +67,11 @@
 
 
 
+
+  <link rel="preload" as="image" href="/assets/img/note-sidebar.webp">
+
+
+
 <link rel="alternate" href="http://localhost:4000/page-4/" hreflang="en">
 
 <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Jiho's Blog">
@@ -94,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797187076">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
 
 
 
@@ -135,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797187076"></script>
+<script defer src="/assets/js/katex.js?v=1797356701"></script>
 
 
 
@@ -146,9 +151,9 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797187076" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
@@ -187,7 +192,7 @@
 
 
 
-<div class="sidebar-bg" style="background:center / cover url(/assets/img/note.jpg)"></div>
+<div class="sidebar-background" style="background:center / cover url(/assets/img/note-sidebar.webp)" aria-hidden="true"></div>
 
     <div class="sidebar-sticky no-fouc">
   <div class="sidebar-about">
@@ -652,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797187076">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -710,23 +715,31 @@
 
 
 
-<article id="post-physics-the-laminar-wake" class="page post post-preview">
+<article id="post-physics-the-viscosity-of-suspensions" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/physics/the-laminar-wake.html" class="flip-title">
-        The Laminar Wake
+      <a href="/physics/the-viscosity-of-suspensions.html" class="flip-title">
+        The Viscosity of Suspensions
       </a>
     </h1>
     
-      <p class="post-classification">Fluid Mechanics 2.6</p>
+    
+      <p class="post-classification">Fluid Mechanics 2.7</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2026-04-03T00:00:00+09:00">03 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-04T00:00:00+09:00">04 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/the-viscosity-of-suspensions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -741,11 +754,117 @@
 
 
 
-<time class="readtime" datetime="PT16M" title="984 words">
+<time class="readtime" datetime="PT12M" title="722 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  12 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#dilute-suspension" data-excerpt-toc-id="markdown-toc-dilute-suspension">Dilute Suspension</a></li>
+  <li><a href="#disturbance-by-one-sphere" data-excerpt-toc-id="markdown-toc-disturbance-by-one-sphere">Disturbance by One Sphere</a></li>
+  <li><a href="#mean-stress" data-excerpt-toc-id="markdown-toc-mean-stress">Mean Stress</a></li>
+  <li><a href="#non-spherical-particles" data-excerpt-toc-id="markdown-toc-non-spherical-particles">Non-spherical Particles</a></li>
+  <li><a href="#range-of-validity" data-excerpt-toc-id="markdown-toc-range-of-validity">Range of Validity</a></li>
+</ul>
+
+<h2 data-excerpt-heading="dilute-suspension">Dilute Suspension</h2>
+
+<p>Consider a fluid containing many small rigid particles.
+If the characteristic length of the observed motion is large compared with the particle radius, the mixture may be
+regarded as a homogeneous medium.
+Its viscosity is then not the viscosity $\mu_0$ of the pure liquid, but an effective viscosity
+$\mu_{\mathrm{eff}}$.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/physics/the-viscosity-of-suspensions.html" class="heading flip-title ellipsis" title="The Viscosity of Suspensions">The Viscosity of Suspensions</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-the-laminar-wake" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/the-laminar-wake.html" class="flip-title">
+        The Laminar Wake
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Fluid Mechanics 2.6</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-03T00:00:00+09:00">03 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/the-laminar-wake.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT16M" title="982 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   16 min
 </time>
 
+        </span>
       </span>
       
         
@@ -821,15 +940,23 @@ This region is called the <strong>laminar wake</strong>.</p>
       </a>
     </h1>
     
+    
       <p class="post-classification">Fluid Mechanics 2.5</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-04-02T00:00:00+09:00">02 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/flow-with-small-reynolds-numbers.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -844,11 +971,12 @@ This region is called the <strong>laminar wake</strong>.</p>
 
 
 
-<time class="readtime" datetime="PT12M" title="747 words">
+<time class="readtime" datetime="PT12M" title="743 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -923,15 +1051,23 @@ Then</p>
       </a>
     </h1>
     
+    
       <p class="post-classification">Linear Algebra 2.1</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-04-02T00:00:00+09:00">02 Apr 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-linear-algebra/" class="flip-title">Linear Algebra</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/linear-transformations-and-their-kernels-and-images.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -946,11 +1082,12 @@ Then</p>
 
 
 
-<time class="readtime" datetime="PT7M" title="441 words">
+<time class="readtime" datetime="PT7M" title="420 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   7 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1017,13 +1154,21 @@ Then</p>
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-04-02T00:00:00+09:00">02 Apr 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/persistent-segment-tree.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1043,6 +1188,7 @@ Then</p>
   12 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1356,15 +1502,23 @@ It preserves old roots after updates, so queries can be made on any previous ver
       </a>
     </h1>
     
+    
       <p class="post-classification">Fluid Mechanics 2.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-04-01T00:00:00+09:00">01 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/the-law-of-similarity-and-reynolds-number.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1379,11 +1533,12 @@ It preserves old roots after updates, so queries can be made on any previous ver
 
 
 
-<time class="readtime" datetime="PT17M" title="1045 words">
+<time class="readtime" datetime="PT17M" title="1043 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   17 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1453,13 +1608,21 @@ The hydrodynamical problem is then specified, apart from the dimensionless shape
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-04-01T00:00:00+09:00">01 Apr 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/dynamic-segment-tree.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1479,6 +1642,7 @@ The hydrodynamical problem is then specified, apart from the dimensionless shape
   13 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1823,15 +1987,23 @@ The only difference is that nodes are created only when they are first needed.</
       </a>
     </h1>
     
+    
       <p class="post-classification">Linear Algebra 1.5</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-03-31T00:00:00+09:00">31 Mar 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-linear-algebra/" class="flip-title">Linear Algebra</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/ordered-bases-and-coordinate-matrices.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1846,11 +2018,12 @@ The only difference is that nodes are created only when they are first needed.</
 
 
 
-<time class="readtime" datetime="PT3M" title="183 words">
+<time class="readtime" datetime="PT2M" title="176 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  3 min
+  2 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1918,13 +2091,21 @@ there exist unique ordered $n$-tuples of scalars $(a_1, \dots, a_n)$ such that</
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-03-25T00:00:00+09:00">25 Mar 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/trie.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1944,6 +2125,7 @@ there exist unique ordered $n$-tuples of scalars $(a_1, \dots, a_n)$ such that</
   9 min
 </time>
 
+        </span>
       </span>
       
         
@@ -2250,15 +2432,23 @@ s=s_0s_1\cdots s_{m-1},
       </a>
     </h1>
     
+    
       <p class="post-classification">Linear Algebra 1.4</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2026-03-18T00:00:00+09:00">18 Mar 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-linear-algebra/" class="flip-title">Linear Algebra</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/bases-and-dimension.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -2273,11 +2463,12 @@ s=s_0s_1\cdots s_{m-1},
 
 
 
-<time class="readtime" datetime="PT23M" title="1437 words">
+<time class="readtime" datetime="PT23M" title="1415 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   23 min
 </time>
 
+        </span>
       </span>
       
         
@@ -2325,503 +2516,6 @@ s=s_0s_1\cdots s_{m-1},
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/mathematics/bases-and-dimension.html" class="heading flip-title ellipsis" title="Bases and Dimension">Bases and Dimension</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-computer-science-rotating-calipers" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/computer-science/rotating-calipers.html" class="flip-title">
-        Rotating Calipers
-      </a>
-    </h1>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2026-03-17T00:00:00+09:00">17 Mar 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT14M" title="848 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  14 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
-</ul>
-
-<h2 data-excerpt-heading="introduction">Introduction</h2>
-
-<p><strong>Rotating calipers</strong> is a technique for scanning pairs of supporting lines of a convex polygon.
-It is used after computing the <a href="/computer-science/convex-hull-algorithm.html">convex hull</a> of the given point set.</p>
-
-</div>
-
-    
-    
-      
-      
-        <div class="post-preview__visualizer">
-<div id="rotating-calipers-visualizer" class="rcv-panel">
-  <div class="rcv-toolbar">
-    <button type="button" data-action="prev">Prev</button>
-    <button type="button" data-action="step">Step</button>
-    <button type="button" data-action="run">Run</button>
-    <button type="button" data-action="reset">Reset</button>
-    <button type="button" data-action="random">Random</button>
-    <span class="rcv-status" data-role="status"></span>
-  </div>
-  <canvas aria-label="Rotating calipers diameter visualizer"></canvas>
-</div>
-
-<style>
-  .rcv-panel {
-    width: 100%;
-    max-width: 760px;
-    margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
-    border-radius: 8px;
-    background: #f8fafc;
-    overflow: hidden;
-  }
-
-  .rcv-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
-  }
-
-  .rcv-toolbar button {
-    border: 1px solid #b9c5d6;
-    border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
-    font: inherit;
-    font-size: 0.85rem;
-    line-height: 1;
-    padding: 0.45rem 0.65rem;
-    cursor: pointer;
-  }
-
-  .rcv-toolbar button:hover {
-    background: #e6edf5;
-  }
-
-  .rcv-status {
-    margin-left: auto;
-    color: #475569;
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
-
-  .rcv-panel canvas {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    background: #ffffff;
-    cursor: crosshair;
-  }
-</style>
-
-<script>
-(() => {
-  const root = document.getElementById("rotating-calipers-visualizer");
-  if (!root) return;
-
-  const canvas = root.querySelector("canvas");
-  const ctx = canvas.getContext("2d");
-  const status = root.querySelector("[data-role='status']");
-  const buttons = root.querySelectorAll("button[data-action]");
-
-  let points = [
-    {x: 14, y: 20}, {x: 20, y: 70}, {x: 34, y: 88}, {x: 58, y: 83},
-    {x: 80, y: 61}, {x: 88, y: 28}, {x: 63, y: 10}, {x: 31, y: 12},
-    {x: 44, y: 45}, {x: 67, y: 49}, {x: 51, y: 28}
-  ];
-
-  let hull = [];
-  let states = [];
-  let step = 0;
-  let timer = null;
-  let view = {scale: 1, ox: 0, oy: 0, h: 1};
-
-  function sub(a, b) {
-    return {x: a.x - b.x, y: a.y - b.y};
-  }
-
-  function cross(a, b) {
-    return a.x * b.y - a.y * b.x;
-  }
-
-  function ccw(a, b, c) {
-    return cross(sub(b, a), sub(c, a));
-  }
-
-  function dist2(a, b) {
-    const dx = a.x - b.x;
-    const dy = a.y - b.y;
-    return dx * dx + dy * dy;
-  }
-
-  function clonePoint(p) {
-    return {x: p.x, y: p.y};
-  }
-
-  function clonePair(pair) {
-    return pair ? [clonePoint(pair[0]), clonePoint(pair[1])] : null;
-  }
-
-  function convexHull(input) {
-    const pts = input
-      .slice()
-      .sort((a, b) => a.x === b.x ? a.y - b.y : a.x - b.x);
-    const unique = [];
-    for (const p of pts) {
-      const last = unique[unique.length - 1];
-      if (!last || last.x !== p.x || last.y !== p.y) unique.push(p);
-    }
-    if (unique.length <= 1) return unique.map(clonePoint);
-
-    const lower = [];
-    for (const p of unique) {
-      while (lower.length >= 2 && ccw(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
-        lower.pop();
-      }
-      lower.push(p);
-    }
-
-    const upper = [];
-    for (let i = unique.length - 1; i >= 0; i--) {
-      const p = unique[i];
-      while (upper.length >= 2 && ccw(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
-        upper.pop();
-      }
-      upper.push(p);
-    }
-
-    lower.pop();
-    upper.pop();
-    return lower.concat(upper).map(clonePoint);
-  }
-
-  function buildStates() {
-    hull = convexHull(points);
-    states = [];
-    step = 0;
-
-    const n = hull.length;
-    if (n === 0) {
-      states.push({phase: "empty", best: null, bestDist: 0});
-      return;
-    }
-    if (n === 1) {
-      states.push({phase: "point", i: 0, j: 0, best: [hull[0], hull[0]], bestDist: 0});
-      return;
-    }
-    if (n === 2) {
-      states.push({phase: "segment", i: 0, j: 1, best: [hull[0], hull[1]], bestDist: dist2(hull[0], hull[1])});
-      return;
-    }
-
-    const area = (i, j) => {
-      const ni = (i + 1) % n;
-      return cross(sub(hull[ni], hull[i]), sub(hull[j], hull[i]));
-    };
-
-    let j = 1;
-    let bestDist = 0;
-    let best = [hull[0], hull[0]];
-
-    const updateBest = (a, b) => {
-      const d = dist2(a, b);
-      if (d > bestDist) {
-        bestDist = d;
-        best = [a, b];
-      }
-    };
-
-    for (let i = 0; i < n; i++) {
-      const ni = (i + 1) % n;
-      let guard = 0;
-      while (area(i, (j + 1) % n) > area(i, j) && guard < n + 1) {
-        states.push({
-          phase: "advance",
-          i,
-          j,
-          next: (j + 1) % n,
-          best: clonePair(best),
-          bestDist
-        });
-        j = (j + 1) % n;
-        guard++;
-      }
-
-      updateBest(hull[i], hull[j]);
-      updateBest(hull[ni], hull[j]);
-      states.push({
-        phase: "check",
-        i,
-        j,
-        next: null,
-        best: clonePair(best),
-        bestDist
-      });
-    }
-  }
-
-  function fitCanvas() {
-    const ratio = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = Math.max(1, Math.floor(rect.width * ratio));
-    canvas.height = Math.max(1, Math.floor(rect.height * ratio));
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw();
-  }
-
-  function computeView(all) {
-    const rect = canvas.getBoundingClientRect();
-    const pad = 30;
-    if (!all.length) {
-      view = {scale: 1, ox: pad, oy: pad, h: rect.height};
-      return;
-    }
-
-    const minX = Math.min(...all.map(p => p.x));
-    const maxX = Math.max(...all.map(p => p.x));
-    const minY = Math.min(...all.map(p => p.y));
-    const maxY = Math.max(...all.map(p => p.y));
-    const w = Math.max(1, maxX - minX);
-    const h = Math.max(1, maxY - minY);
-    const scale = Math.min((rect.width - 2 * pad) / w, (rect.height - 2 * pad) / h);
-    view = {
-      scale,
-      ox: pad - minX * scale + ((rect.width - 2 * pad) - w * scale) / 2,
-      oy: pad - minY * scale + ((rect.height - 2 * pad) - h * scale) / 2,
-      h: rect.height
-    };
-  }
-
-  function sx(p) {
-    return view.ox + p.x * view.scale;
-  }
-
-  function sy(p) {
-    return view.h - (view.oy + p.y * view.scale);
-  }
-
-  function worldFromEvent(event) {
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left - view.ox) / view.scale;
-    const y = ((rect.height - (event.clientY - rect.top)) - view.oy) / view.scale;
-    return {
-      x: Math.max(0, Math.min(100, x)),
-      y: Math.max(0, Math.min(100, y))
-    };
-  }
-
-  function drawPoint(p, fill, radius) {
-    ctx.beginPath();
-    ctx.arc(sx(p), sy(p), radius, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-
-  function drawSegment(a, b, color, width) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(sx(a), sy(a));
-    ctx.lineTo(sx(b), sy(b));
-    ctx.stroke();
-  }
-
-  function drawLineThrough(p, dir, color) {
-    const len = 1000;
-    const norm = Math.hypot(dir.x, dir.y) || 1;
-    const ux = dir.x / norm;
-    const uy = dir.y / norm;
-    const a = {x: p.x - ux * len, y: p.y - uy * len};
-    const b = {x: p.x + ux * len, y: p.y + uy * len};
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([6, 6]);
-    ctx.beginPath();
-    ctx.moveTo(sx(a), sy(a));
-    ctx.lineTo(sx(b), sy(b));
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  function drawPolygon(poly) {
-    if (!poly.length) return;
-    ctx.fillStyle = "rgba(148, 163, 184, 0.14)";
-    ctx.strokeStyle = "#334155";
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(sx(poly[0]), sy(poly[0]));
-    for (let i = 1; i < poly.length; i++) ctx.lineTo(sx(poly[i]), sy(poly[i]));
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  function draw() {
-    if (!states.length) buildStates();
-    const state = states[Math.min(step, states.length - 1)];
-    const rect = canvas.getBoundingClientRect();
-    computeView(points);
-    ctx.clearRect(0, 0, rect.width, rect.height);
-
-    for (const p of points) drawPoint(p, "#94a3b8", 3.7);
-    drawPolygon(hull);
-
-    if (hull.length >= 2 && state.i !== undefined && state.j !== undefined) {
-      const n = hull.length;
-      const ni = (state.i + 1) % n;
-      const edge = sub(hull[ni], hull[state.i]);
-      drawLineThrough(hull[state.i], edge, "rgba(220, 38, 38, 0.55)");
-      drawLineThrough(hull[state.j], edge, "rgba(37, 99, 235, 0.55)");
-      drawSegment(hull[state.i], hull[ni], "#dc2626", 4);
-      drawPoint(hull[state.j], "#2563eb", 6);
-      if (state.next !== null && state.next !== undefined) drawPoint(hull[state.next], "#f59e0b", 5.5);
-    }
-
-    if (state.best) drawSegment(state.best[0], state.best[1], "#059669", 3.5);
-    for (const p of hull) drawPoint(p, "#0f172a", 4.5);
-
-    const best = state.bestDist ? Math.sqrt(state.bestDist).toFixed(2) : "0.00";
-    status.textContent = (step + 1) + " / " + states.length + "  " + state.phase + "  d=" + best;
-  }
-
-  function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-  }
-
-  function rebuild() {
-    stop();
-    buildStates();
-    draw();
-  }
-
-  function randomPoints() {
-    const next = [];
-    for (let i = 0; i < 15; i++) {
-      next.push({
-        x: 8 + Math.random() * 84,
-        y: 8 + Math.random() * 84
-      });
-    }
-    points = next;
-    rebuild();
-  }
-
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      const action = button.dataset.action;
-      if (action === "prev") {
-        stop();
-        step = Math.max(0, step - 1);
-      } else if (action === "step") {
-        stop();
-        step = Math.min(states.length - 1, step + 1);
-      } else if (action === "run") {
-        if (timer) {
-          stop();
-        } else {
-          timer = setInterval(() => {
-            if (step >= states.length - 1) stop();
-            else {
-              step++;
-              draw();
-            }
-          }, 560);
-        }
-      } else if (action === "reset") {
-        rebuild();
-        return;
-      } else if (action === "random") {
-        randomPoints();
-        return;
-      }
-      draw();
-    });
-  });
-
-  canvas.addEventListener("click", event => {
-    points.push(worldFromEvent(event));
-    rebuild();
-  });
-
-  buildStates();
-  new ResizeObserver(fitCanvas).observe(canvas);
-  fitCanvas();
-})();
-</script>
-
-</div>
-      
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/rotating-calipers.html" class="heading flip-title ellipsis" title="Rotating Calipers">Rotating Calipers</a>
 </p>
     </footer>
   
@@ -2895,33 +2589,37 @@ It is used after computing the <a href="/computer-science/convex-hull-algorithm.
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -2934,13 +2632,48 @@ It is used after computing the <a href="/computer-science/convex-hull-algorithm.
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -2948,19 +2681,13 @@ It is used after computing the <a href="/computer-science/convex-hull-algorithm.
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 
@@ -3026,19 +2753,20 @@ It is used after computing the <a href="/computer-science/convex-hull-algorithm.
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797187076" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797187076" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797187076" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
+<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797187076" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797187076" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797187076" defer></script>
+  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
 
 
 <script type="module">

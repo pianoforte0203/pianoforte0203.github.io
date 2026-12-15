@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Rotational Motions and Angular Quantities"
-subtitle: "eph7"
-classification: "Elementary Physics 7"
+classification: "7"
 categories: physics
 tags: elementary-physics
 ---

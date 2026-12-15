@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "A Particle in a Box"
-subtitle: "qm2.2"
-classification: "Quantum Mechanics 2.2"
+classification: "2.2"
 categories: physics
 tags: quantum-mechanics
 image:

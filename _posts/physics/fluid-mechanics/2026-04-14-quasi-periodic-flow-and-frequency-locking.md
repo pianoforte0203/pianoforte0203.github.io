@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Quasi-periodic Flow and Frequency Locking"
-subtitle: "fl3.2"
-classification: "Fluid Mechanics 3.2"
+classification: "3.2"
 categories: physics
 tags: fluid-mechanics
 ---

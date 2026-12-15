@@ -67,6 +67,11 @@
 
 
 
+
+  <link rel="preload" as="image" href="/assets/img/note-sidebar.webp">
+
+
+
 <link rel="alternate" href="http://localhost:4000/page-6/" hreflang="en">
 
 <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Jiho's Blog">
@@ -94,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797187076">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
 
 
 
@@ -135,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797187076"></script>
+<script defer src="/assets/js/katex.js?v=1797356701"></script>
 
 
 
@@ -146,9 +151,9 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797187076" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
@@ -187,7 +192,7 @@
 
 
 
-<div class="sidebar-bg" style="background:center / cover url(/assets/img/note.jpg)"></div>
+<div class="sidebar-background" style="background:center / cover url(/assets/img/note-sidebar.webp)" aria-hidden="true"></div>
 
     <div class="sidebar-sticky no-fouc">
   <div class="sidebar-about">
@@ -652,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797187076">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -710,21 +715,29 @@
 
 
 
-<article id="post-computer-science-boj26194" class="page post post-preview">
+<article id="post-computer-science-boj23205" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/computer-science/boj26194.html" class="flip-title">
-        [BOJ 26194] Money Laundering
+      <a href="/computer-science/boj23205.html" class="flip-title">
+        [BOJ 23205] What’s Our Vector, Victor?
       </a>
     </h1>
+    
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2025-12-06T00:00:00+09:00">06 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__summary ellipsis"><time datetime="2025-12-09T00:00:00+09:00">09 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/boj23205.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -739,11 +752,125 @@
 
 
 
-<time class="readtime" datetime="PT11M" title="680 words">
+<time class="readtime" datetime="PT6M" title="381 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  6 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<p><a href="https://www.acmicpc.net/problem/23205">[BOJ 23205] What’s Our Vector, Victor?</a></p>
+
+<ul hidden>
+  <li><a href="#task" data-excerpt-toc-id="markdown-toc-task">Task</a></li>
+</ul>
+
+<h2 data-excerpt-heading="task">Task</h2>
+
+<p>For $\b{x}=(x_1,\ldots,x_D)\in\mathbb{R}^D$, define
+$\abs{\b{x}}:=\sqrt{\sum_{j=1}^{D}x_j^2}$.</p>
+
+<p>$N$ vectors $\b{x}_1,\ldots,\b{x}_N\in\mathbb{R}^D$ are given, along with
+$N$ nonnegative real numbers $e_1,\ldots,e_N \in \mathbb{R}_{\geq 0}$.
+Here, $e_i$ is the Euclidean distance from $\b{x}_i$ to a deleted vector.
+Define the set of all vectors consistent with the training results by</p>
+
+<p>\[
+\mathcal{S} :=
+\Set{
+\b{y}\in\mathbb{R}^D |
+\abs{\b{y}-\b{x}_i}=e_i
+\quad
+(1\leq i\leq N)
+}
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/computer-science/boj23205.html" class="heading flip-title ellipsis" title="[BOJ 23205] What’s Our Vector, Victor?">[BOJ 23205] What’s Our Vector, Victor?</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-computer-science-boj26194" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/computer-science/boj26194.html" class="flip-title">
+        [BOJ 26194] Money Laundering
+      </a>
+    </h1>
+    
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-12-06T00:00:00+09:00">06 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/boj26194.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT11M" title="668 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   11 min
 </time>
 
+        </span>
       </span>
       
         
@@ -812,13 +939,21 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-12-04T00:00:00+09:00">04 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/boj7139.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -833,11 +968,12 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
 
 
 
-<time class="readtime" datetime="PT29M" title="1769 words">
+<time class="readtime" datetime="PT30M" title="1814 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  29 min
+  30 min
 </time>
 
+        </span>
       </span>
       
         
@@ -894,15 +1030,23 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 3.10</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-30T00:00:00+09:00">30 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/antiderivatives-and-indefinite-integrals.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -917,11 +1061,12 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
 
 
 
-<time class="readtime" datetime="PT5M" title="308 words">
+<time class="readtime" datetime="PT4M" title="277 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  4 min
 </time>
 
+        </span>
       </span>
       
         
@@ -947,6 +1092,12 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
     <div class="post-preview__excerpt">
 <ul hidden>
   <li><a href="#antiderivatives" data-excerpt-toc-id="markdown-toc-antiderivatives">Antiderivatives</a></li>
+  <li>
+<a href="#indefinite-integrals" data-excerpt-toc-id="markdown-toc-indefinite-integrals">Indefinite Integrals</a>    <ul>
+      <li><a href="#properties" data-excerpt-toc-id="markdown-toc-properties">Properties</a></li>
+      <li><a href="#examples" data-excerpt-toc-id="markdown-toc-examples">Examples</a></li>
+    </ul>
+  </li>
 </ul>
 
 <h2 data-excerpt-heading="antiderivatives">Antiderivatives</h2>
@@ -982,13 +1133,21 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-30T00:00:00+09:00">30 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/lowest-common-ancestor.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1008,6 +1167,7 @@ For each company $i\in C$, let $k_i$ be the number of its direct owners, where</
   18 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1279,15 +1439,23 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 3.9</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-29T00:00:00+09:00">29 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/lhopitals-rule.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1302,11 +1470,12 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
 
 
 
-<time class="readtime" datetime="PT4M" title="248 words">
+<time class="readtime" datetime="PT9M" title="541 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  4 min
+  9 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1372,15 +1541,23 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 3.8</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-29T00:00:00+09:00">29 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1395,11 +1572,12 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
 
 
 
-<time class="readtime" datetime="PT3M" title="204 words">
+<time class="readtime" datetime="PT10M" title="605 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  3 min
+  10 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1472,13 +1650,21 @@ Strict concavity is defined similarly.</p>
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-29T00:00:00+09:00">29 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/sparse-table.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1498,6 +1684,7 @@ Strict concavity is defined similarly.</p>
   14 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1560,15 +1747,23 @@ It does not support efficient updates, but it can answer many static queries ver
       </a>
     </h1>
     
+    
       <p class="post-classification">Calculus 3.7</p>
     
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-28T00:00:00+09:00">28 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/monotonic-functions-and-the-first-derivative-test.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1583,11 +1778,12 @@ It does not support efficient updates, but it can answer many static queries ver
 
 
 
-<time class="readtime" datetime="PT2M" title="122 words">
+<time class="readtime" datetime="PT5M" title="304 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  2 min
+  5 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1649,13 +1845,21 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.<
       </a>
     </h1>
     
+    
 
     <div class="post-date post-meta">
       
       <span class="post-meta__summary ellipsis"><time datetime="2025-11-28T00:00:00+09:00">28 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/strongly-connected-components.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
   Calculate the post's reading time, and display the word count in tooltip
  -->
 
@@ -1675,6 +1879,7 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.<
   33 min
 </time>
 
+        </span>
       </span>
       
         
@@ -1716,98 +1921,6 @@ The <strong>strongly connected components(SCC)</strong> of a directed graph are 
     
     <footer class="post-preview__footer">
       <p class="read-more">Continue reading <a href="/computer-science/strongly-connected-components.html" class="heading flip-title ellipsis" title="Strongly Connected Components">Strongly Connected Components</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-the-mean-value-theorem" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-mean-value-theorem.html" class="flip-title">
-        The Mean Value Theorem
-      </a>
-    </h1>
-    
-      <p class="post-classification">Calculus 3.6</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-27T00:00:00+09:00">27 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__reading-time">
-        <span aria-hidden="true">·</span>
-        <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT5M" title="353 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
-</time>
-
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#rolles-theorem" data-excerpt-toc-id="markdown-toc-rolles-theorem">Rolle’s Theorem</a></li>
-</ul>
-
-<h2 data-excerpt-heading="rolles-theorem">Rolle’s Theorem</h2>
-
-<p><strong>Rolle’s Theorem</strong> is a Lemma that serves as a foundation for the Mean Value Theorem.</p>
-<blockquote>
-  <p>Let $f$ be a continuous function on the closed interval $[a, b]$ and differentiable on the open interval $(a, b)$.
-If $f(a) = f(b)$, then there exists at least one point $c \in (a, b)$ such that $f^\prime(c) = 0$.</p>
-</blockquote>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-mean-value-theorem.html" class="heading flip-title ellipsis" title="The Mean Value Theorem">The Mean Value Theorem</a>
 </p>
     </footer>
   
@@ -1881,33 +1994,37 @@ If $f(a) = f(b)$, then there exists at least one point $c \in (a, b)$ such that 
     const chapterTitles = JSON.parse(book.dataset.chapterTitles || "null") || {};
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
     const series = new Map();
+    const named = new Map();
     const unnumbered = [];
+
+    function insert(groups, path, entry) {
+      let node;
+      for (const segment of path) {
+        if (!groups.has(segment)) groups.set(segment, { entries: [], children: new Map() });
+        node = groups.get(segment);
+        groups = node.children;
+      }
+      node.entries.push(entry);
+    }
 
     for (const item of index.children) {
       const classification = (item.dataset.classification || "").trim();
-      const match = /^(.+?)\s+(\d+(?:\.\d+)*)$/.exec(classification);
-      if (!match) {
+      const match = /^(?:(.+?)\s+)?(\d+(?:\.\d+)*)$/.exec(classification);
+      if (match && !classification.includes(" / ")) {
+        const seriesName = match[1] || book.dataset.tagTitle;
+        const number = match[2];
+        if (!series.has(seriesName)) series.set(seriesName, new Map());
+        insert(series.get(seriesName), number.split("."), { item, number });
+      } else if (!classification || /(?:^|\s)Unclassified$/i.test(classification)) {
         unnumbered.push({ item, number: "" });
-        continue;
+      } else {
+        const path = classification.split(" / ").map(segment => segment.trim()).filter(Boolean);
+        insert(named, path, { item, number: "" });
       }
-
-      const [, seriesName, number] = match;
-      const chapterNumber = Number(number.split(".")[0]);
-      if (!series.has(seriesName)) series.set(seriesName, new Map());
-      const chapters = series.get(seriesName);
-      if (!chapters.has(chapterNumber)) chapters.set(chapterNumber, []);
-      chapters.get(chapterNumber).push({ item, number });
     }
 
-    function chapter(label, entries, open) {
-      const details = document.createElement("details");
-      details.className = "tag-toc__chapter";
-      details.open = open;
-      const summary = document.createElement("summary");
-      summary.className = "heading";
-      summary.textContent = label;
-      const chapterContent = document.createElement("div");
-      chapterContent.className = "tag-toc__chapter-content";
+    function appendEntries(container, entries) {
+      if (!entries.length) return;
       const list = document.createElement("ul");
       list.className = "tag-toc__entries";
 
@@ -1920,13 +2037,48 @@ If $f(a) = f(b)$, then there exists at least one point $c \in (a, b)$ such that 
         }
         list.append(item);
       }
-      chapterContent.append(list);
-      details.append(summary, chapterContent);
-      return details;
+      container.append(list);
+    }
+
+    function section(label, open) {
+      const details = document.createElement("details");
+      details.className = "tag-toc__chapter";
+      details.open = open;
+      const summary = document.createElement("summary");
+      summary.className = "heading";
+      summary.textContent = label;
+      const body = document.createElement("div");
+      body.className = "tag-toc__chapter-content";
+      details.append(summary, body);
+      return { details, body };
     }
 
     const contents = document.createDocumentFragment();
     let firstChapter = true;
+    function renderGroups(container, groups, parent, numbered, entries = []) {
+      let rows = [...entries];
+      const topLevel = !parent;
+      for (const key of [...groups.keys()].sort(collator.compare)) {
+        const node = groups.get(key);
+        if (numbered && !topLevel && node.children.size === 0) {
+          rows.push(...node.entries);
+          continue;
+        }
+
+        appendEntries(container, rows);
+        rows = [];
+        const path = parent && numbered ? parent + "." + key : key;
+        const title = numbered && chapterTitles[path];
+        const prefix = numbered && topLevel ? "Chapter " + Number(key) : path;
+        const label = typeof title === "string" && title.trim() ? prefix + " — " + title.trim() : prefix;
+        const { details, body } = section(label, !topLevel || firstChapter);
+        if (topLevel) firstChapter = false;
+        container.append(details);
+        renderGroups(body, node.children, path, numbered, node.entries);
+      }
+      appendEntries(container, rows);
+    }
+
     for (const seriesName of [...series.keys()].sort(collator.compare)) {
       if (series.size > 1 || collator.compare(seriesName, book.dataset.tagTitle) !== 0) {
         const heading = document.createElement("h2");
@@ -1934,19 +2086,13 @@ If $f(a) = f(b)$, then there exists at least one point $c \in (a, b)$ such that 
         heading.textContent = seriesName;
         contents.append(heading);
       }
-      const chapters = series.get(seriesName);
-      for (const chapterNumber of [...chapters.keys()].sort((a, b) => a - b)) {
-        const entries = chapters.get(chapterNumber).sort((a, b) => collator.compare(a.number, b.number));
-        const title = chapterTitles[chapterNumber];
-        const label = typeof title === "string" && title.trim()
-          ? "Chapter " + chapterNumber + " — " + title.trim()
-          : "Chapter " + chapterNumber;
-        contents.append(chapter(label, entries, firstChapter));
-        firstChapter = false;
-      }
+      renderGroups(contents, series.get(seriesName), "", true);
     }
+    renderGroups(contents, named, "", false);
     if (unnumbered.length) {
-      contents.append(chapter(firstChapter ? "A–Z" : "Other notes", unnumbered, firstChapter));
+      const { details, body } = section(firstChapter ? "A–Z" : "Other notes", firstChapter);
+      appendEntries(body, unnumbered);
+      contents.append(details);
     }
     index.replaceWith(contents);
 
@@ -2012,19 +2158,20 @@ If $f(a) = f(b)$, then there exists at least one point $c \in (a, b)$ such that 
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797187076" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797187076" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/clap-button.js" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797187076" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
+<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797187076" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797187076" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797187076" defer></script>
+  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
 
 
 <script type="module">

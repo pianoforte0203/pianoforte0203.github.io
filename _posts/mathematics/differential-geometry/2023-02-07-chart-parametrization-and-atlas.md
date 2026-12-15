@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Chart, Parametrization and Atlas"
-subtitle: "dg1.2"
-classification: "Differential Geometry 1.2"
+classification: "1.2"
 categories: mathematics
 tags: differential-geometry
 image:

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Damping of Gravity Waves"
-subtitle: "fl2.10"
-classification: "Fluid Mechanics 2.10"
+classification: "2.10"
 categories: physics
 tags: fluid-mechanics
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Exponential Families"
-subtitle: "stat3.2"
-classification: "Statistics 3.2"
+classification: "3.2"
 categories: mathematics
 tags: statistics
 ---

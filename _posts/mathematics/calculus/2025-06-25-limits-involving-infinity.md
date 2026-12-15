@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Limits Involving Infinity"
-subtitle: "cal2.4"
-classification: "Calculus 2.4"
+classification: "2.4"
 categories: mathematics
 tags: calculus
 ---

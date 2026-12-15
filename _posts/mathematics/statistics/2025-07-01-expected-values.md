@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Expected Values"
-subtitle: "stat2.2"
-classification: "Statistics 2.2"
+classification: "2.2"
 categories: mathematics
 tags: statistics
 ---

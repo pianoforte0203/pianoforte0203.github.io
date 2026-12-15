@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Multidimensional Segment Tree"
-subtitle: "multidimensional-segment-tree"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

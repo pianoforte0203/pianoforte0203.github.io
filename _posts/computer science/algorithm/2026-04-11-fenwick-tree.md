@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Fenwick Tree"
-subtitle: "fenwick-tree"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

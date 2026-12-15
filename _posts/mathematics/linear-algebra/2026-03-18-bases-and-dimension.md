@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Bases and Dimension"
-subtitle: "la1.4"
-classification: "Linear Algebra 1.4"
+classification: "1.4"
 categories: mathematics
 tags: linear-algebra
 ---

@@ -1,4 +1,5 @@
 {% assign post = page %}
+{% assign series_index = nil %}
 
 {% if page.related_posts %}
   {% if major >= 4 and minor >= 1 %}
@@ -13,51 +14,25 @@
 {% elsif post.tags.first %}
   {% assign list_posts = site.tags[post.tags.first] %}
   {% for item in list_posts %}
-    {% if item.title == post.title %}
-      {% assign idx = forloop.index0 %}
+    {% if item.url == page.url %}
+      {% assign series_index = forloop.index0 %}
       {% break %}
     {% endif %}
   {% endfor %}
-  {% assign related_posts = "" | split: "" %}
-  {% assign start = idx | minus: 2 %}
-  {% assign end = idx | plus: 2 %}
-  {% for i in (start..end) %}
-    {% if i >= 0 and i < list_posts.size and i != idx %}
-      {% assign related_posts = related_posts | push: list_posts[i] %}
-    {% endif %}
-  {% endfor %}
+  {% if series_index %}
+    {% assign start = series_index | minus: 2 | at_least: 0 %}
+    {% assign count = series_index | plus: 3 | minus: start %}
+    {% assign related_posts = list_posts | slice: start, count %}
+  {% else %}
+    {% assign related_posts = list_posts %}
+  {% endif %}
 {% elsif post.categories.first %}
   {% assign related_posts = site.categories[post.categories.first] | where_exp:"post", "post.url != page.url" %}
 {% else %}
   {% assign related_posts = site.related_posts %}
 {% endif %}
 
-{% if related_posts.size > 0 %}
-
-<!--
-<aside class="other-projects related mb0" role="complementary">
-  <h2>{{ site.data.strings.related_posts | default:"Related Posts" }}</h2>
-  <div class="columns">
-    {% for post in related_posts limit:2 %}
-      <div class="column column-1-2">
-        {% if post %}
-          {% include_cached pro/post-card.html post=post %}
-        {% else %}
-          Post with path <code>{{ post_path }}</code> not found.
-        {% endif %}
-      </div>
-    {% endfor %}
-  </div>
-</aside>
--->
-
-<aside class="related mb4" role="complementary">
-  <h2 class="hr-bottom">{{ site.data.strings.related_posts | default:"Related Posts" }}</h2>
-
-  <ul class="related-posts">
-    {% for post in related_posts limit:5 %}
-      {% include_cached components/post-list-item.html post=post %}
-    {% endfor %}
-  </ul>
-</aside>
-{% endif %}
+{% unless series_index %}
+  {% assign related_posts = related_posts | where_exp: 'item', 'item.url != page.url' | slice: 0, 5 | unshift: page %}
+{% endunless %}
+{% include components/related-post-list.html posts=related_posts %}

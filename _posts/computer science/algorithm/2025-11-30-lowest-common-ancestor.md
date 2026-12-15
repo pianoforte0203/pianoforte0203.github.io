@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Lowest Common Ancestor"
-subtitle: "lowest-common-ancestor"
 categories: computer-science
+classification: "Tree Algorithms"
 tags: algorithms
 ---
 

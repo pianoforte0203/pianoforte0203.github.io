@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Kepler Problem"
-subtitle: "cm2.4"
-classification: "Classical Mechanics 2.4"
+classification: "2.4"
 categories: physics
 tags: classical-mechanics
 ---

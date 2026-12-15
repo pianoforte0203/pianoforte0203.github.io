@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Strongly Connected Components"
-subtitle: "strongly-connected-components"
 categories: computer-science
+classification: "Graph Algorithms / Traversal and Connectivity"
 tags: algorithms
 ---
 

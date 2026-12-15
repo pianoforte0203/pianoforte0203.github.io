@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Viscosity of Suspensions"
-subtitle: "fl2.7"
-classification: "Fluid Mechanics 2.7"
+classification: "2.7"
 categories: physics
 tags: fluid-mechanics
 ---

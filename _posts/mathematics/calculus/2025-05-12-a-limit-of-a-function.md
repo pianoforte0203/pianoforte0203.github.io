@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "A Limit of a Function"
-subtitle: "cal2.1"
-classification: "Calculus 2.1"
+classification: "2.1"
 categories: mathematics
 tags: calculus
 ---

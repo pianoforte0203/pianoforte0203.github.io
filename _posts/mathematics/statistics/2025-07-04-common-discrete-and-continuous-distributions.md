@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Common Discrete and Continuous Distributions"
-subtitle: "stat3.1"
-classification: "Statistics 3.1"
+classification: "3.1"
 categories: mathematics
 tags: statistics
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Vector Spaces"
-subtitle: "la1.1"
-classification: "Linear Algebra 1.1"
+classification: "1.1"
 categories: mathematics
 tags: linear-algebra
 ---

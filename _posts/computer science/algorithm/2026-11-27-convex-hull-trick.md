@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Convex Hull Trick"
-subtitle: "convex-hull-trick"
 categories: computer-science
+classification: "Dynamic Programming"
 tags: algorithms
 ---
 

@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Topological Sorting"
-subtitle: "topological-sorting"
 categories: computer-science
+classification: "Graph Algorithms / Traversal and Connectivity"
 tags: algorithms
 ---
 

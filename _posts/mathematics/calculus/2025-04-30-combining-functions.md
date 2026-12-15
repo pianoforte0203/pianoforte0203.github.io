@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Combining Functions"
-subtitle: "cal1.2"
-classification: "Calculus 1.2"
+classification: "1.2"
 categories: mathematics
 tags: calculus
 ---

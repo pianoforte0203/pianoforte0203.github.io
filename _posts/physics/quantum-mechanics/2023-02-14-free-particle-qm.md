@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "A Free Particle"
-subtitle: "qm2.1"
-classification: "Quantum Mechanics 2.1"
+classification: "2.1"
 categories: physics
 tags: quantum-mechanics
 image:

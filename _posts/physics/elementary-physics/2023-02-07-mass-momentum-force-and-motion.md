@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Mass, Momentum, Force and Motion"
-subtitle: "eph4"
-classification: "Elementary Physics 4"
+classification: "4"
 categories: physics
 tags: elementary-physics
 ---

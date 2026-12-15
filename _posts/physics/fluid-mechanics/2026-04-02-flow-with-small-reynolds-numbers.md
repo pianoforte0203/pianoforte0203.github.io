@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Flow with Small Reynolds Numbers"
-subtitle: "fl2.5"
-classification: "Fluid Mechanics 2.5"
+classification: "2.5"
 categories: physics
 tags: fluid-mechanics
 ---

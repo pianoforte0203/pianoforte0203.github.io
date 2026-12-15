@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Interpretations of the Wavefunction"
-subtitle: "qm1.13"
-classification: "Quantum Mechanics 1.13"
+classification: "1.13"
 categories: physics
 tags: quantum-mechanics
 image:

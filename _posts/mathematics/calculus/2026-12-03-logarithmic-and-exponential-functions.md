@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Logarithmic and Exponential Functions"
-subtitle: "cal5.1"
-classification: "Calculus 5.1"
+classification: "5.1"
 categories: mathematics
 tags: calculus
 ---

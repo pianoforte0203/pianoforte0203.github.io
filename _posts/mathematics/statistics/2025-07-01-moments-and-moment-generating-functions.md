@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Moments and Moment Generating Functions"
-subtitle: "stat2.3"
-classification: "Statistics 2.3"
+classification: "2.3"
 categories: mathematics
 tags: statistics
 ---

@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Dijkstra's Algorithm"
-subtitle: "dijkstras-algorithm"
 categories: computer-science
+classification: "Graph Algorithms / Shortest Path Algorithms"
 tags: algorithms
 ---
 

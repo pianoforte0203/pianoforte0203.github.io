@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "PS: Mertens Trick"
-subtitle: "ps-mertens-trick"
 categories: computer-science
 tags: problem-solving
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Differentiable Manifold"
-subtitle: "dg1.3"
-classification: "Differential Geometry 1.3"
+classification: "1.3"
 categories: mathematics
 tags: differential-geometry
 image:

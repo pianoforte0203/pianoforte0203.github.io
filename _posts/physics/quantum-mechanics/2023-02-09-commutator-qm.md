@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Commutator"
-subtitle: "qm1.4"
-classification: "Quantum Mechanics 1.4"
+classification: "1.4"
 categories: physics
 tags: quantum-mechanics
 image:

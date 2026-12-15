@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Taylor Series"
-subtitle: "cal6.5"
-classification: "Calculus 6.5"
+classification: "6.5"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -29,6 +27,8 @@ If $f$ is infinitely differentiable near $a$, its **Taylor series** at $a$ is
 \\]
 
 At $a=0$, it is called the **Maclaurin series**. By [uniqueness of power series coefficients](/mathematics/power-series.html#uniqueness-of-the-coefficients), any power series that represents $f$ near $a$ is its Taylor series at $a$.
+
+<!--more-->
 
 ## Taylor's Theorem and Convergence
 

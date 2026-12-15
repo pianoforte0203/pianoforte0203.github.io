@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Multivariate Transformations"
-subtitle: "stat4.3"
-classification: "Statistics 4.3"
+classification: "4.3"
 categories: mathematics
 tags: statistics
 ---

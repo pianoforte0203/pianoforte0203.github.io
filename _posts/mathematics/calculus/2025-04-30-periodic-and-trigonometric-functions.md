@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Periodic and Trigonometric Functions"
-subtitle: "cal1.3"
-classification: "Calculus 1.3"
+classification: "1.3"
 categories: mathematics
 tags: calculus
 ---

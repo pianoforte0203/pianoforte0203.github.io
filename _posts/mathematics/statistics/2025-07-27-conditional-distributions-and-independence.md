@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Conditional Distributions and Independence"
-subtitle: "stat4.2"
-classification: "Statistics 4.2"
+classification: "4.2"
 categories: mathematics
 tags: statistics
 ---

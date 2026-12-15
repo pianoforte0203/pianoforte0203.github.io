@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "DFS & BFS"
-subtitle: "dfs-bfs"
 categories: computer-science
+classification: "Graph Algorithms / Traversal and Connectivity"
 tags: algorithms
 ---
 

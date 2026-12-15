@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Skewness and Kurtosis"
-subtitle: "stat2.4"
-classification: "Statistics 2.4"
+classification: "2.4"
 categories: mathematics
 tags: statistics
 ---

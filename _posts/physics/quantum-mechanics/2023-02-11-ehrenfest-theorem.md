@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Ehrenfest's Theorem"
-subtitle: "qm1.9"
-classification: "Quantum Mechanics 1.9"
+classification: "1.9"
 categories: physics
 tags: quantum-mechanics
 image:

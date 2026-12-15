@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Continuity"
-subtitle: "cal2.3"
-classification: "Calculus 2.3"
+classification: "2.3"
 categories: mathematics
 tags: calculus
 ---

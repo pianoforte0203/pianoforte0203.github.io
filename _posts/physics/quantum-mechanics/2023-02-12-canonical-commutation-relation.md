@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Canonical Commutation Relation"
-subtitle: "qm1.10"
-classification: "Quantum Mechanics 1.10"
+classification: "1.10"
 categories: physics
 tags: quantum-mechanics
 image:

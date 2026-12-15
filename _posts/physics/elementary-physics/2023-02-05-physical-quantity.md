@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Physical Quantity"
-subtitle: "eph1"
-classification: "Elementary Physics 1"
+classification: "1"
 categories: physics
 tags: elementary-physics
 ---

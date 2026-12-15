@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Monotonic Functions and the First Derivative Test"
-subtitle: "cal3.7"
-classification: "Calculus 3.7"
+classification: "3.7"
 categories: mathematics
 tags: calculus
 ---

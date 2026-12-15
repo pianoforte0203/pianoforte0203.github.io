@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Random Variables and Distribution Functions"
-subtitle: "stat1.4"
-classification: "Statistics 1.4"
+classification: "1.4"
 categories: mathematics
 tags: statistics
 ---

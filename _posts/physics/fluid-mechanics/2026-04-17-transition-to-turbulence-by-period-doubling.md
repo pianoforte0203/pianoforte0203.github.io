@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Transition to Turbulence by Period Doubling"
-subtitle: "fl3.4"
-classification: "Fluid Mechanics 3.4"
+classification: "3.4"
 categories: physics
 tags: fluid-mechanics
 ---

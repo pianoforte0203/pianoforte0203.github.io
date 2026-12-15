@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Linear Subspaces"
-subtitle: "la1.2"
-classification: "Linear Algebra 1.2"
+classification: "1.2"
 categories: mathematics
 tags: linear-algebra
 ---

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Dyson Series"
-subtitle: "qm1.12"
-classification: "Quantum Mechanics 1.12"
+classification: "1.12"
 categories: physics
 tags: quantum-mechanics
 image:

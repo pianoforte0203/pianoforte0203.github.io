@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Antiderivatives and Indefinite Integrals"
-subtitle: "cal3.10"
-classification: "Calculus 3.10"
+classification: "3.10"
 categories: mathematics
 tags: calculus
 ---

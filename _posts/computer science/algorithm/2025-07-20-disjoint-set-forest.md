@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Disjoint-Set Forest"
-subtitle: "disjoint-set-forest"
 categories: computer-science
+classification: "Data Structures / Disjoint Sets"
 tags: algorithms
 ---
 

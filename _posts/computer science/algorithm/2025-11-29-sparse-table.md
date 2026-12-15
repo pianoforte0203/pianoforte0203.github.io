@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Sparse Table"
-subtitle: "sparse-table"
 categories: computer-science
+classification: "Data Structures / Range Queries"
 tags: algorithms
 ---
 

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "One-Sided Limits"
-subtitle: "cal2.2"
-classification: "Calculus 2.2"
+classification: "2.2"
 categories: mathematics
 tags: calculus
 ---

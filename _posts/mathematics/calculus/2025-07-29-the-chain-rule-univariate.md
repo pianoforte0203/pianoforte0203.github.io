@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Chain Rule (univariate)"
-subtitle: "cal3.3"
-classification: "Calculus 3.3"
+classification: "3.3"
 categories: mathematics
 tags: calculus
 ---

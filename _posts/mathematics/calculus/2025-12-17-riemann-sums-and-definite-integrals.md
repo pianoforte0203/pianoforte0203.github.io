@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Riemann Sums and Definite Integrals"
-subtitle: "cal4.1"
-classification: "Calculus 4.1"
+classification: "4.1"
 categories: mathematics
 tags: calculus
 ---

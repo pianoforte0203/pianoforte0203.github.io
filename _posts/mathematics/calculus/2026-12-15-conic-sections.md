@@ -1,19 +1,19 @@
 ---
 layout: post
 title: "Conic Sections"
-subtitle: "cal7.3"
-classification: "Calculus 7.3"
+classification: "7.3"
 categories: mathematics
 tags: calculus
 ---
 
-<!--more-->
 * this unordered seed list will be replaced by the toc
 {:toc}
 
 ## Plane Sections of a Cone
 
 A **conic section** is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.
+
+<!--more-->
 
 <details markdown="1"> <summary> Derivation from the cone equation </summary>
 

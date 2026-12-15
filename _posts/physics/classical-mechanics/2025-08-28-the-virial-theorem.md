@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Virial Theorem"
-subtitle: "cm2.2"
-classification: "Classical Mechanics 2.2"
+classification: "2.2"
 categories: physics
 tags: classical-mechanics
 ---

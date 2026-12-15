@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Space and Time & Motion of a Body"
-subtitle: "eph3"
-classification: "Elementary Physics 3"
+classification: "3"
 categories: physics
 tags: elementary-physics
 ---

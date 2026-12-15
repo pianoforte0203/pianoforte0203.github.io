@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "The Mean Value Theorem"
-subtitle: "cal3.6"
-classification: "Calculus 3.6"
+classification: "3.6"
 categories: mathematics
 tags: calculus
 ---

@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Mertens Trick"
-subtitle: "mertens-trick"
 categories: computer-science
+classification: "Number-Theoretic Algorithms"
 tags: algorithms
 ---
 

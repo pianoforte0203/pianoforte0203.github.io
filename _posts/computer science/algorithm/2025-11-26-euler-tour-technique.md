@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Euler Tour Technique"
-subtitle: "euler-tour-technique"
 categories: computer-science
+classification: "Tree Algorithms"
 tags: algorithms
 ---
 

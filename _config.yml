@@ -86,7 +86,7 @@ excerpt_separator:     <!--more-->
 
 # Sidebar image and theme color of the site.
 accent_image:
-  background:          center / cover url(/assets/img/note.jpg)
+  background:          center / cover url(/assets/img/note-sidebar.webp)
   overlay:             false
 accent_color:          rgb(0,174,239)
 
@@ -97,7 +97,7 @@ theme_color:           rgb(31,55,75)
 
 # The string encoding which fonts to fetch from Google Fonts.
 # See: <https://hydejack.com/docs/config/#changing-fonts>
-google_fonts:          Roboto+Slab:700|Noto+Sans+KR|JetBrains+Mono|Nanum+Gothic+Coding
+google_fonts:          Roboto+Slab:400,500,700|Noto+Sans+KR|JetBrains+Mono|Nanum+Gothic+Coding
 
 # The text font. Expects a string that is a valid CSS font-family value.
 # To change font-weight, see _sass/variables.scss

@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Convexity of a Function and the Second Derivative Test"
-subtitle: "cal3.8"
-classification: "Calculus 3.8"
+classification: "3.8"
 categories: mathematics
 tags: calculus
 ---

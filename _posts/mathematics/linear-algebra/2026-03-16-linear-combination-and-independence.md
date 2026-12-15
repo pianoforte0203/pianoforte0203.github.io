@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Linear Combination and Independence"
-subtitle: "la1.3"
-classification: "Linear Algebra 1.3"
+classification: "1.3"
 categories: mathematics
 tags: linear-algebra
 ---

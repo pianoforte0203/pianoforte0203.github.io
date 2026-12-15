@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Inverse Functions and Their Derivatives"
-subtitle: "cal3.4"
-classification: "Calculus 3.4"
+classification: "3.4"
 categories: mathematics
 tags: calculus
 ---
