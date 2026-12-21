@@ -19,7 +19,10 @@ layout: page
 
 {{ content }}
 
-{% assign posts = site.categories[page.slug] | default:site.tags[page.slug] | default:site.posts %}
+{% assign posts = site.categories[page.slug] %}
+{% unless page.type == 'category' %}
+  {% assign posts = posts | default:site.tags[page.slug] | default:site.posts %}
+{% endunless %}
 {% unless posts %}
   {% assign posts = "" | split: "" %}
 {% endunless %}
@@ -76,6 +79,7 @@ layout: page
   {% endif %}
 {% endif %}
 
+{% if posts.size > 0 %}
 {% assign date_formats  = site.data.strings.date_formats               %}
 {% assign list_group_by = date_formats.list_group_by | default:"%Y"    %}
 {% assign list_entry    = date_formats.list_entry    | default:"%d %b" %}
@@ -128,3 +132,6 @@ layout: page
   });
 })();
 </script>
+{% else %}
+  <p class="faded">No posts yet.</p>
+{% endif %}

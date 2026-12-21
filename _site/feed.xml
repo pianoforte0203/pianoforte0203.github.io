@@ -1,5 +1,427 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-16T02:45:01+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>noting down my thoughts and experiences
-</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Conic Sections</title><link href="http://localhost:4000/mathematics/conic-sections.html" rel="alternate" type="text/html" title="Conic Sections" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/conic-sections</id><content type="html" xml:base="http://localhost:4000/mathematics/conic-sections.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-22T01:34:55+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>noting down my thoughts and experiences
+</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Totient Identities and Coprime Pairs</title><link href="http://localhost:4000/mathematics/totient-identities-and-coprime-pairs.html" rel="alternate" type="text/html" title="Totient Identities and Coprime Pairs" /><published>2026-12-22T00:00:00+09:00</published><updated>2026-12-22T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/totient-identities-and-coprime-pairs</id><content type="html" xml:base="http://localhost:4000/mathematics/totient-identities-and-coprime-pairs.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-divisor-sum-of-the-totient&quot; id=&quot;markdown-toc-the-divisor-sum-of-the-totient&quot;&gt;The Divisor Sum of the Totient&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#möbius-inversion-of-the-identity&quot; id=&quot;markdown-toc-möbius-inversion-of-the-identity&quot;&gt;Möbius Inversion of the Identity&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#counting-coprime-pairs&quot; id=&quot;markdown-toc-counting-coprime-pairs&quot;&gt;Counting Coprime Pairs&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;the-divisor-sum-of-the-totient&quot;&gt;The Divisor Sum of the Totient&lt;/h2&gt;
+
+&lt;p&gt;For every $n\in\mathbb{N}$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{d\mid n}\varphi(d)=n.
+\]&lt;/p&gt;
+
+&lt;p&gt;The identity counts the integers from $1$ to $n$ by the denominator of their reduced fraction with original denominator $n$.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;For $1\le a\le n$, reduce $a/n$ to $b/d$ with $d&amp;gt;0$. By &lt;a href=&quot;/mathematics/the-rational-numbers.html#reduced-representatives&quot;&gt;reduction using the greatest common divisor&lt;/a&gt;, the denominator $d$ divides $n$.&lt;/p&gt;
+
+&lt;p&gt;Conversely, fix $d\mid n$ and $b\in R(d)$. Writing $n=gd$ gives $a=gb$ with $1\le a\le n$ and $a/n=b/d$. The fraction $b/d$ is already reduced, so the map $b\mapsto a$ gives precisely the integers whose reduced denominator is $d$. There are $\varphi(d)$ such integers. Summing the sizes of these disjoint classes gives $n$.&lt;/p&gt;
+
+&lt;h3 id=&quot;möbius-inversion-of-the-identity&quot;&gt;Möbius Inversion of the Identity&lt;/h3&gt;
+
+&lt;p&gt;By &lt;a href=&quot;/mathematics/dirichlet-convolution-and-mobius-inversion.html#möbius-inversion&quot;&gt;Möbius inversion&lt;/a&gt;,&lt;/p&gt;
+
+&lt;p&gt;\[
+\varphi(n)=\sum_{d\mid n}\mu(d)\frac{n}{d}
+=n\sum_{d\mid n}\frac{\mu(d)}{d}.
+\]&lt;/p&gt;
+
+&lt;p&gt;In convolution notation, the divisor sum says $\varphi\ast \mathbf{1}=I_1$, so $\varphi=I_1\ast \mu$. Only squarefree divisors contribute to the last sum. For each prime divisor $p$ of $n$, the choice to omit $p$ contributes $1$ and the choice to include it contributes $-1/p$. Thus the sum factors as $\prod_{p\mid n}(1-1/p)$, giving the prime product formula again.&lt;/p&gt;
+
+&lt;h2 id=&quot;counting-coprime-pairs&quot;&gt;Counting Coprime Pairs&lt;/h2&gt;
+
+&lt;p&gt;Let $C(N)$ be the number of ordered pairs $(a,b)$ with $1\le a,b\le N$ and $\gcd(a,b)=1$. Then&lt;/p&gt;
+
+&lt;p&gt;\[
+C(N)=2\sum_{n=1}^{N}\varphi(n)-1
+=\sum_{d=1}^{N}\mu(d)\left\lfloor\frac{N}{d}\right\rfloor^2.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;For each second coordinate $b$, there are $\varphi(b)$ coprime pairs with $1\le a\le b$. Interchanging the coordinates counts the other half of the square. The overlap consists of the single diagonal pair $(1,1)$, since $\gcd(a,a)=a$. This proves the first equality.&lt;/p&gt;
+
+&lt;p&gt;For the second equality, the sum $\sum_{d\mid\gcd(a,b)}\mu(d)$ is $1$ when the pair is coprime and $0$ otherwise. Sum this identity over the square and group the contributions by $d$. For fixed $d$, both coordinates must be multiples of $d$ at most $N$. There are $\lfloor N/d\rfloor^2$ such pairs, giving the second formula.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">The Divisor Sum of the Totient The Divisor Sum of the Totient For every $n\in\mathbb{N}$, \[ \sum_{d\mid n}\varphi(d)=n. \] The identity counts the integers from $1$ to $n$ by the denominator of their reduced fraction with original denominator $n$.</summary></entry><entry><title type="html">Euler’s Theorem and Exponent Reduction</title><link href="http://localhost:4000/mathematics/eulers-theorem.html" rel="alternate" type="text/html" title="Euler’s Theorem and Exponent Reduction" /><published>2026-12-21T00:00:00+09:00</published><updated>2026-12-21T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/eulers-theorem</id><content type="html" xml:base="http://localhost:4000/mathematics/eulers-theorem.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#eulers-theorem&quot; id=&quot;markdown-toc-eulers-theorem&quot;&gt;Euler’s Theorem&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#integer-powers-of-an-invertible-class&quot; id=&quot;markdown-toc-integer-powers-of-an-invertible-class&quot;&gt;Integer Powers of an Invertible Class&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#reduction-of-exponents&quot; id=&quot;markdown-toc-reduction-of-exponents&quot;&gt;Reduction of Exponents&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;eulers-theorem&quot;&gt;Euler’s Theorem&lt;/h2&gt;
+
+&lt;p&gt;Let $n\ge2$ and $a\in\mathbb{Z}$ with $\gcd(a,n)=1$. Then&lt;/p&gt;
+
+&lt;p&gt;\[
+a^{\varphi(n)}\equiv1\pmod n.
+\]&lt;/p&gt;
+
+&lt;p&gt;The exponent is the number of invertible residue classes. Multiplication by the class of $a$ permutes these classes.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Let $r_1,\ldots,r_k$ be a &lt;a href=&quot;/mathematics/eulers-totient-function.html#reduced-residue-systems&quot;&gt;reduced residue system&lt;/a&gt; modulo $n$, where $k=\varphi(n)$. Since the class of $a$ has an inverse, multiplying by it is a bijection on the invertible classes. Consequently, $ar_1,\ldots,ar_k$ represent the same classes in another order. Taking their products gives&lt;/p&gt;
+
+&lt;p&gt;\[
+a^k\prod_{i=1}^k r_i\equiv\prod_{i=1}^k r_i\pmod n.
+\]&lt;/p&gt;
+
+&lt;p&gt;The product of the classes of the $r_i$ is invertible, since each class has an inverse. Cancelling that class gives $a^k\equiv1\pmod n$.&lt;/p&gt;
+
+&lt;p&gt;For $n=p$ prime, $\varphi(p)=p-1$, so the theorem gives the nonzero-residue form of Fermat’s little theorem.&lt;/p&gt;
+
+&lt;h2 id=&quot;integer-powers-of-an-invertible-class&quot;&gt;Integer Powers of an Invertible Class&lt;/h2&gt;
+
+&lt;p&gt;Let $A$ be an invertible class modulo $n$. For any $k\in\mathbb{Z}$, write $k=r-s$ with $r,s\in\mathbb{N}_0$ and put&lt;/p&gt;
+
+&lt;p&gt;\[
+A^k=A^r(A^s)^{-1}.
+\]&lt;/p&gt;
+
+&lt;p&gt;If also $k=u-v$, then $r+v=u+s$ and $A^rA^v=A^uA^s$. Multiplying by the inverses of $A^s,A^v$ proves well-definedness. Taking $r=0$ gives $A^{-s}=(A^s)^{-1}$ for $s&amp;gt;0$. The &lt;a href=&quot;/mathematics/rational-arithmetic-and-division.html#laws-of-integer-exponents&quot;&gt;integer-exponent laws&lt;/a&gt; apply by the same product and inverse identities.&lt;/p&gt;
+
+&lt;h3 id=&quot;reduction-of-exponents&quot;&gt;Reduction of Exponents&lt;/h3&gt;
+
+&lt;p&gt;For an invertible class $A$ modulo $n$ and integers $k,\ell$,&lt;/p&gt;
+
+&lt;p&gt;\[
+k\equiv\ell\pmod{\varphi(n)}
+\quad\Longrightarrow\quad A^k=A^\ell.
+\]&lt;/p&gt;
+
+&lt;p&gt;Indeed, write $k-\ell=t\varphi(n)$. By Euler’s theorem,
+\[
+A^k=A^\ell(A^{\varphi(n)})^t=A^\ell.
+\]&lt;/p&gt;
+
+&lt;p&gt;In particular, if $r$ is the nonnegative remainder of $k$ upon division by $\varphi(n)$, then $A^k=A^r$. Taking $k=-1$ gives $A^{-1}=A^{\varphi(n)-1}$.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Euler’s Theorem Euler’s Theorem Let $n\ge2$ and $a\in\mathbb{Z}$ with $\gcd(a,n)=1$. Then \[ a^{\varphi(n)}\equiv1\pmod n. \] The exponent is the number of invertible residue classes. Multiplication by the class of $a$ permutes these classes.</summary></entry><entry><title type="html">Prime Powers and the Totient Product Formula</title><link href="http://localhost:4000/mathematics/computing-the-totient.html" rel="alternate" type="text/html" title="Prime Powers and the Totient Product Formula" /><published>2026-12-20T00:00:00+09:00</published><updated>2026-12-20T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/computing-the-totient</id><content type="html" xml:base="http://localhost:4000/mathematics/computing-the-totient.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-totient-of-a-prime-power&quot; id=&quot;markdown-toc-the-totient-of-a-prime-power&quot;&gt;The Totient of a Prime Power&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#multiplicativity&quot; id=&quot;markdown-toc-multiplicativity&quot;&gt;Multiplicativity&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-product-formula&quot; id=&quot;markdown-toc-the-product-formula&quot;&gt;The Product Formula&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#products-with-common-prime-divisors&quot; id=&quot;markdown-toc-products-with-common-prime-divisors&quot;&gt;Products with Common Prime Divisors&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;the-totient-of-a-prime-power&quot;&gt;The Totient of a Prime Power&lt;/h2&gt;
+
+&lt;p&gt;For a prime $p$ and $e\ge1$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\varphi(p^e)=p^e-p^{e-1}.
+\]&lt;/p&gt;
+
+&lt;p&gt;An integer is coprime to $p^e$ exactly when it is not divisible by $p$. Of the integers from $1$ to $p^e$, exactly $p^{e-1}$ are multiples of $p$.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;h2 id=&quot;multiplicativity&quot;&gt;Multiplicativity&lt;/h2&gt;
+
+&lt;p&gt;The totient is a &lt;a href=&quot;/mathematics/multiplicative-arithmetic-functions.html#multiplicativity&quot;&gt;multiplicative arithmetic function&lt;/a&gt;:&lt;/p&gt;
+
+&lt;p&gt;\[
+\varphi(1)=1,\qquad
+\varphi(mn)=\varphi(m)\varphi(n)\quad\text{if }\gcd(m,n)=1.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The formula holds if either modulus is $1$, so take coprime $m,n\ge2$. The &lt;a href=&quot;/mathematics/the-chinese-remainder-theorem.html#product-of-residue-classes&quot;&gt;Chinese remainder theorem&lt;/a&gt; identifies the residue classes modulo $mn$ with pairs of classes modulo $m$ and $n$, preserving multiplication and the identity.&lt;/p&gt;
+
+&lt;p&gt;If a class modulo $mn$ is invertible, its inverse gives inverses in both coordinates. Conversely, if both coordinates are invertible, the pair of their inverses has a preimage by the Chinese remainder theorem. Multiplying by that preimage gives the identity in both coordinates and hence in the original residue-class set. Thus invertible classes correspond exactly to pairs of invertible classes. Their numbers are $\varphi(mn)$ and $\varphi(m)\varphi(n)$, respectively.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-product-formula&quot;&gt;The Product Formula&lt;/h2&gt;
+
+&lt;p&gt;Let $n=\prod_{i=1}^r p_i^{e_i}$ be the prime factorization of $n$. The prime-power formula and multiplicativity give&lt;/p&gt;
+
+&lt;p&gt;\[
+\varphi(n)
+=\prod_{i=1}^{r}(p_i^{e_i}-p_i^{e_i-1})
+=n\prod_{p\mid n}\left(1-\frac{1}{p}\right).
+\]&lt;/p&gt;
+
+&lt;p&gt;The last product runs over the distinct prime divisors. At $n=1$ it is the empty product, giving $\varphi(1)=1$.&lt;/p&gt;
+
+&lt;h3 id=&quot;products-with-common-prime-divisors&quot;&gt;Products with Common Prime Divisors&lt;/h3&gt;
+
+&lt;p&gt;For positive $m,n$ and $d=\gcd(m,n)$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\varphi(mn)=\varphi(m)\varphi(n)\frac{d}{\varphi(d)}.
+\]&lt;/p&gt;
+
+&lt;p&gt;In $\varphi(m)\varphi(n)$, the factor $1-1/p$ occurs twice exactly for the primes common to $m$ and $n$. In $\varphi(mn)$ it occurs once for each prime of the product. The ratio of the two expressions is therefore
+\[
+\frac{\varphi(m)\varphi(n)}{\varphi(mn)}
+=\prod_{p\mid d}\left(1-\frac{1}{p}\right)
+=\frac{\varphi(d)}{d}.
+\]
+The denominators are nonzero because $1$ is counted by the totient of every positive integer.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">The Totient of a Prime Power The Totient of a Prime Power For a prime $p$ and $e\ge1$, \[ \varphi(p^e)=p^e-p^{e-1}. \] An integer is coprime to $p^e$ exactly when it is not divisible by $p$. Of the integers from $1$ to $p^e$, exactly $p^{e-1}$ are multiples of $p$.</summary></entry><entry><title type="html">Euler’s Totient Function and Reduced Residues</title><link href="http://localhost:4000/mathematics/eulers-totient-function.html" rel="alternate" type="text/html" title="Euler’s Totient Function and Reduced Residues" /><published>2026-12-19T00:00:00+09:00</published><updated>2026-12-19T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/eulers-totient-function</id><content type="html" xml:base="http://localhost:4000/mathematics/eulers-totient-function.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#eulers-totient-function&quot; id=&quot;markdown-toc-eulers-totient-function&quot;&gt;Euler’s Totient Function&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#reduced-residue-systems&quot; id=&quot;markdown-toc-reduced-residue-systems&quot;&gt;Reduced Residue Systems&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#symmetry-of-the-reduced-residues&quot; id=&quot;markdown-toc-symmetry-of-the-reduced-residues&quot;&gt;Symmetry of the Reduced Residues&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;eulers-totient-function&quot;&gt;Euler’s Totient Function&lt;/h2&gt;
+
+&lt;p&gt;For $n\in\mathbb{N}$, set&lt;/p&gt;
+
+&lt;p&gt;\[
+R(n)=\lbrace a\in\mathbb{N}\mid 1\le a\le n,\ \gcd(a,n)=1\rbrace.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Euler’s totient function&lt;/strong&gt; is $\varphi(n)=\card{R(n)}$. For $n\ge2$, it counts the multiplicatively invertible residue classes modulo $n$.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;The definition gives $R(1)=\{1\}$ and $\varphi(1)=1$. For $n&amp;gt;1$, the integer $n$ is absent from $R(n)$, so its elements lie between $1$ and $n-1$.&lt;/p&gt;
+
+&lt;h3 id=&quot;reduced-residue-systems&quot;&gt;Reduced Residue Systems&lt;/h3&gt;
+
+&lt;p&gt;A &lt;strong&gt;complete residue system&lt;/strong&gt; modulo $n$ contains exactly one integer from each residue class. A &lt;strong&gt;reduced residue system&lt;/strong&gt; modulo $n\ge2$ contains exactly one integer from each invertible residue class.&lt;/p&gt;
+
+&lt;p&gt;The set $R(n)$ is a reduced residue system, and every reduced residue system has $\varphi(n)$ elements.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;If $a\equiv b\pmod n$, then $b=a+kn$ for some integer $k$. Each common divisor of $a,n$ divides $b$, and the reverse follows from $a=b-kn$. Hence $\gcd(a,n)=\gcd(b,n)$. Coprimality with $n$ is therefore a property of the residue class.&lt;/p&gt;
+
+&lt;p&gt;By the &lt;a href=&quot;/mathematics/linear-congruences-and-modular-inverses.html#invertible-residue-classes&quot;&gt;inverse criterion&lt;/a&gt;, coprimality with $n$ is equivalent to invertibility of the class. The integers $1,\ldots,n$ contain one representative of each class: the representative of the zero class is $n$, and the others are their positive remainders. Selecting the integers coprime to $n$ selects exactly the invertible classes.&lt;/p&gt;
+
+&lt;h2 id=&quot;symmetry-of-the-reduced-residues&quot;&gt;Symmetry of the Reduced Residues&lt;/h2&gt;
+
+&lt;p&gt;For $n&amp;gt;1$, the map $a\mapsto n-a$ permutes $R(n)$. It follows that&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{a\in R(n)}a=\frac{n\varphi(n)}{2},\qquad
+2\mid\varphi(n)\quad\text{if }n&amp;gt;2.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;If $a\in R(n)$, then $1\le n-a&amp;lt;n$, and $a$ and $n-a$ have the same common divisors with $n$. Thus $n-a$ also belongs to $R(n)$. Applying the map twice returns $a$. Reindexing the sum and adding gives&lt;/p&gt;
+
+&lt;p&gt;\[
+2\sum_{a\in R(n)}a
+=\sum_{a\in R(n)}\bigl(a+(n-a)\bigr)=n\varphi(n).
+\]&lt;/p&gt;
+
+&lt;p&gt;A fixed point would satisfy $n=2a$. Since then $\gcd(a,n)=a$, membership in $R(n)$ forces $a=1$ and $n=2$. For $n&amp;gt;2$, the permutation partitions $R(n)$ into pairs of distinct elements, so $\varphi(n)$ is even.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Euler’s Totient Function Euler’s Totient Function For $n\in\mathbb{N}$, set \[ R(n)=\lbrace a\in\mathbb{N}\mid 1\le a\le n,\ \gcd(a,n)=1\rbrace. \] Euler’s totient function is $\varphi(n)=\card{R(n)}$. For $n\ge2$, it counts the multiplicatively invertible residue classes modulo $n$.</summary></entry><entry><title type="html">Gregorian Dates and Weekdays</title><link href="http://localhost:4000/mathematics/gregorian-dates-and-weekdays.html" rel="alternate" type="text/html" title="Gregorian Dates and Weekdays" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/gregorian-dates-and-weekdays</id><content type="html" xml:base="http://localhost:4000/mathematics/gregorian-dates-and-weekdays.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#counting-leap-years&quot; id=&quot;markdown-toc-counting-leap-years&quot;&gt;Counting Leap Years&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#serial-day-numbers&quot; id=&quot;markdown-toc-serial-day-numbers&quot;&gt;Serial Day Numbers&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#weekdays-modulo-seven&quot; id=&quot;markdown-toc-weekdays-modulo-seven&quot;&gt;Weekdays Modulo Seven&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#the-four-hundred-year-period&quot; id=&quot;markdown-toc-the-four-hundred-year-period&quot;&gt;The Four-Hundred-Year Period&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;counting-leap-years&quot;&gt;Counting Leap Years&lt;/h2&gt;
+
+&lt;p&gt;Apply the Gregorian leap-year rule to the positive years. A year $Y$ is a &lt;strong&gt;leap year&lt;/strong&gt; if $400\mid Y$, or if $4\mid Y$ and $100\nmid Y$. For a nonnegative integer $T$, the number of leap years among the years $1,\ldots,T$ is&lt;/p&gt;
+
+&lt;p&gt;\[
+L(T)=\left\lfloor\frac{T}{4}\right\rfloor
+-\left\lfloor\frac{T}{100}\right\rfloor
++\left\lfloor\frac{T}{400}\right\rfloor.
+\]&lt;/p&gt;
+
+&lt;p&gt;Counting elapsed days with this correction turns weekday arithmetic into congruence modulo $7$.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;The first term counts years divisible by $4$. Subtracting the years divisible by $100$ removes the excluded centuries, and the last term restores those divisible by $400$. This uses the &lt;a href=&quot;/mathematics/the-floor-function-and-factorials.html#translation-addition-and-multiples&quot;&gt;count of positive multiples&lt;/a&gt; in an initial interval.&lt;/p&gt;
+
+&lt;h2 id=&quot;serial-day-numbers&quot;&gt;Serial Day Numbers&lt;/h2&gt;
+
+&lt;p&gt;Let $\ell(Y)$ be $1$ in a leap year and $0$ otherwise. For month $m\in\{1,\ldots,12\}$, let $\lambda_m$ be its length in an ordinary year:&lt;/p&gt;
+
+&lt;p&gt;\[
+\lambda_m=
+\begin{cases}
+28,&amp;amp;m=2,\cr
+30,&amp;amp;m\in\lbrace 4,6,9,11\rbrace,\cr
+31,&amp;amp;\text{otherwise}.
+\end{cases}
+\]&lt;/p&gt;
+
+&lt;p&gt;In a leap year February has one additional day. A valid date $(Y,m,d)$ uses a day $d$ between $1$ and the length of its month. Its &lt;strong&gt;serial day number&lt;/strong&gt; is the number of days before it, counting from the first day of year $1$:&lt;/p&gt;
+
+&lt;p&gt;\[
+D(Y,m,d)=365(Y-1)+L(Y-1)
++\sum_{j=1}^{m-1}\lambda_j
++\ell(Y)\mathbf{1}_{m&amp;gt;2}+d-1.
+\]&lt;/p&gt;
+
+&lt;p&gt;Here $\mathbf{1}_{m&amp;gt;2}$ is $1$ if $m&amp;gt;2$ and $0$ otherwise. The first two terms account for completed years. The sum and indicator account for completed months in the current year, including the extra day only when February has ended. Finally, $d-1$ counts the completed days in the current month.&lt;/p&gt;
+
+&lt;h2 id=&quot;weekdays-modulo-seven&quot;&gt;Weekdays Modulo Seven&lt;/h2&gt;
+
+&lt;p&gt;Label consecutive weekdays by consecutive residue classes modulo $7$. If a reference date has serial day number $D_0$ and weekday class $w_0$, a date with serial day number $D$ has weekday class&lt;/p&gt;
+
+&lt;p&gt;\[
+w=w_0+[D-D_0]_7.
+\]&lt;/p&gt;
+
+&lt;p&gt;Each elapsed day increments the class by $[1]_7$, so the elapsed day count determines the shift. The reference fixes the correspondence between the seven residue classes and the weekday names.&lt;/p&gt;
+
+&lt;h3 id=&quot;the-four-hundred-year-period&quot;&gt;The Four-Hundred-Year Period&lt;/h3&gt;
+
+&lt;p&gt;The leap-year rule repeats after $400$ years. Also,&lt;/p&gt;
+
+&lt;p&gt;\[
+L(T+400)-L(T)=100-4+1=97
+\]&lt;/p&gt;
+
+&lt;p&gt;by integer translation of the floor function. A block of $400$ years therefore contains&lt;/p&gt;
+
+&lt;p&gt;\[
+365\cdot400+97=146097=7\cdot20871
+\]&lt;/p&gt;
+
+&lt;p&gt;days. Consequently, a valid date and the date with the same month and day $400$ years later have the same weekday.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Counting Leap Years Counting Leap Years Apply the Gregorian leap-year rule to the positive years. A year $Y$ is a leap year if $400\mid Y$, or if $4\mid Y$ and $100\nmid Y$. For a nonnegative integer $T$, the number of leap years among the years $1,\ldots,T$ is \[ L(T)=\left\lfloor\frac{T}{4}\right\rfloor -\left\lfloor\frac{T}{100}\right\rfloor +\left\lfloor\frac{T}{400}\right\rfloor. \] Counting elapsed days with this correction turns weekday arithmetic into congruence modulo $7$.</summary></entry><entry><title type="html">Summatory Divisor Identities</title><link href="http://localhost:4000/mathematics/summatory-divisor-identities.html" rel="alternate" type="text/html" title="Summatory Divisor Identities" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/summatory-divisor-identities</id><content type="html" xml:base="http://localhost:4000/mathematics/summatory-divisor-identities.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#summing-a-divisor-sum&quot; id=&quot;markdown-toc-summing-a-divisor-sum&quot;&gt;Summing a Divisor Sum&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#divisor-counts-divisor-powers-and-möbius-sums&quot; id=&quot;markdown-toc-divisor-counts-divisor-powers-and-möbius-sums&quot;&gt;Divisor Counts, Divisor Powers, and Möbius Sums&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#pairing-below-the-hyperbola&quot; id=&quot;markdown-toc-pairing-below-the-hyperbola&quot;&gt;Pairing Below the Hyperbola&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;summing-a-divisor-sum&quot;&gt;Summing a Divisor Sum&lt;/h2&gt;
+
+&lt;p&gt;Let $f$ be an arithmetic function and put $F(n)=\sum_{d\mid n} f(d)$. For a positive integer $N$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=1}^{N}F(n)
+=\sum_{d=1}^{N} f(d)\left\lfloor\frac{N}{d}\right\rfloor .
+\]&lt;/p&gt;
+
+&lt;p&gt;On the left, contributions are grouped by the integer $n$. On the right, they are grouped by a divisor common to all its multiples up to $N$.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Each term $f(d)$ on the left comes from a pair $(n,d)$ with $d\mid n$ and $1\le n\le N$. Writing $n=dk$ identifies these pairs with positive pairs $(d,k)$ satisfying $dk\le N$. Thus&lt;/p&gt;
+
+&lt;p&gt;\[
+\begin{aligned}
+\sum_{n=1}^{N}\sum_{d\mid n}f(d)
+&amp;amp;=\sum_{\substack{d,k\in\mathbb{N},\,dk\le N}}f(d)\cr
+&amp;amp;=\sum_{d=1}^{N} f(d)\left\lfloor\frac{N}{d}\right\rfloor.
+\end{aligned}
+\]&lt;/p&gt;
+
+&lt;p&gt;The last equality counts the allowed $k$ for fixed $d$.&lt;/p&gt;
+
+&lt;h3 id=&quot;divisor-counts-divisor-powers-and-möbius-sums&quot;&gt;Divisor Counts, Divisor Powers, and Möbius Sums&lt;/h3&gt;
+
+&lt;p&gt;Applying the identity to $I_s(d)=d^s$, and then to $\mu$, gives&lt;/p&gt;
+
+&lt;p&gt;\[
+\begin{aligned}
+\sum_{n=1}^{N}\sigma_s(n)
+ &amp;amp;=\sum_{d=1}^{N}d^s\left\lfloor\frac{N}{d}\right\rfloor,\cr
+\sum_{d=1}^{N}\mu(d)\left\lfloor\frac{N}{d}\right\rfloor
+ &amp;amp;=1.
+\end{aligned}
+\]&lt;/p&gt;
+
+&lt;p&gt;The first formula includes the summatory functions of $\tau$ and $\sigma$ at $s=0$ and $s=1$, respectively. For the second, the &lt;a href=&quot;/mathematics/dirichlet-convolution-and-mobius-inversion.html#the-möbius-function&quot;&gt;divisor sum of $\mu$&lt;/a&gt; equals $\varepsilon(n)$, whose sum from $1$ to $N$ is $1$.&lt;/p&gt;
+
+&lt;h2 id=&quot;pairing-below-the-hyperbola&quot;&gt;Pairing Below the Hyperbola&lt;/h2&gt;
+
+&lt;p&gt;Let $r$ be the greatest nonnegative integer with $r^2\le N$. Then&lt;/p&gt;
+
+&lt;p&gt;\[
+\sum_{n=1}^{N}\tau(n)=
+2\sum_{d=1}^{r}\left\lfloor\frac{N}{d}\right\rfloor-r^2.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The left side counts positive pairs $(d,k)$ with $dk\le N$. Since $(r+1)^2&amp;gt;N$, each pair has $d\le r$ or $k\le r$. The number with $d\le r$ is $\sum_{d=1}^r\lfloor N/d\rfloor$, and symmetry gives the same count when $k\le r$. The overlap consists of all $r^2$ pairs in the square $1\le d,k\le r$, because $dk\le r^2\le N$. Subtracting this overlap gives the formula.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Summing a Divisor Sum Summing a Divisor Sum Let $f$ be an arithmetic function and put $F(n)=\sum_{d\mid n} f(d)$. For a positive integer $N$, \[ \sum_{n=1}^{N}F(n) =\sum_{d=1}^{N} f(d)\left\lfloor\frac{N}{d}\right\rfloor . \] On the left, contributions are grouped by the integer $n$. On the right, they are grouped by a divisor common to all its multiples up to $N$.</summary></entry><entry><title type="html">The Floor Function and Prime Exponents of Factorials</title><link href="http://localhost:4000/mathematics/the-floor-function-and-factorials.html" rel="alternate" type="text/html" title="The Floor Function and Prime Exponents of Factorials" /><published>2026-12-16T00:00:00+09:00</published><updated>2026-12-16T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/the-floor-function-and-factorials</id><content type="html" xml:base="http://localhost:4000/mathematics/the-floor-function-and-factorials.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-floor-function&quot; id=&quot;markdown-toc-the-floor-function&quot;&gt;The Floor Function&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#translation-addition-and-multiples&quot; id=&quot;markdown-toc-translation-addition-and-multiples&quot;&gt;Translation, Addition, and Multiples&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#prime-exponents-of-a-factorial&quot; id=&quot;markdown-toc-prime-exponents-of-a-factorial&quot;&gt;Prime Exponents of a Factorial&lt;/a&gt;    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#binomial-coefficients&quot; id=&quot;markdown-toc-binomial-coefficients&quot;&gt;Binomial Coefficients&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;the-floor-function&quot;&gt;The Floor Function&lt;/h2&gt;
+
+&lt;p&gt;The &lt;strong&gt;floor&lt;/strong&gt; of a real number $x$ is the integer $\lfloor x\rfloor$ characterized by&lt;/p&gt;
+
+&lt;p&gt;\[
+\lfloor x\rfloor\le x&amp;lt;\lfloor x\rfloor+1.
+\]&lt;/p&gt;
+
+&lt;p&gt;It counts positive integers in an initial interval. Applied to multiples of prime powers, this count determines the prime exponents of a factorial.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;For a rational number $x=a/b$ with $b&amp;gt;0$, divide $a=bq+r$ with $0\le r&amp;lt;b$. Then $x=q+r/b$ lies in $[q,q+1)$, so $\lfloor x\rfloor=q$.&lt;/p&gt;
+
+&lt;p&gt;For a real $x$, the Archimedean property gives a natural number $N$ greater than both $x$ and $-x$. The integers between $-N$ and $N$ that are at most $x$ form a nonempty finite set. Let $q$ be its largest element. Since $x&amp;lt;N$, if $q+1\le x$ then $q+1$ would belong to the same set, contradicting maximality. Thus $q\le x&amp;lt;q+1$. In either case uniqueness follows because distinct integers differ by at least $1$.&lt;/p&gt;
+
+&lt;h3 id=&quot;translation-addition-and-multiples&quot;&gt;Translation, Addition, and Multiples&lt;/h3&gt;
+
+&lt;p&gt;For real $x,y$ and integer $k$,&lt;/p&gt;
+
+&lt;p&gt;\[
+\lfloor x+k\rfloor=\lfloor x\rfloor+k,\qquad
+\lfloor x\rfloor+\lfloor y\rfloor
+\le\lfloor x+y\rfloor
+\le\lfloor x\rfloor+\lfloor y\rfloor+1.
+\]&lt;/p&gt;
+
+&lt;p&gt;The first identity follows by translating the defining interval by $k$. For the bounds, put $q=\lfloor x\rfloor$ and $r=\lfloor y\rfloor$. Adding the two defining intervals gives $q+r\le x+y&amp;lt;q+r+2$, proving both inequalities.&lt;/p&gt;
+
+&lt;p&gt;For $x\ge0$ and $d\in\mathbb{N}$, the number of positive multiples of $d$ at most $x$ is $\lfloor x/d\rfloor$. They have the form $jd$ with $j\in\mathbb{N}$ and $1\le j\le x/d$.&lt;/p&gt;
+
+&lt;h2 id=&quot;prime-exponents-of-a-factorial&quot;&gt;Prime Exponents of a Factorial&lt;/h2&gt;
+
+&lt;p&gt;For $n\in\mathbb{N}_0$ and a prime $p$,&lt;/p&gt;
+
+&lt;p&gt;\[
+v_p(n!)=\sum_{\substack{j\ge1,\,p^j\le n}}
+\left\lfloor\frac{n}{p^j}\right\rfloor .
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The &lt;a href=&quot;/mathematics/prime-exponents-and-least-common-multiples.html#arithmetic-of-the-exponents&quot;&gt;product law for prime exponents&lt;/a&gt; gives $v_p(n!)=\sum_{k=1}^n v_p(k)$. Each $k$ contributes once for every $j\ge1$ with $p^j\mid k$, because these indices are exactly $1,\ldots,v_p(k)$. Counting those contributions first for fixed $j$ counts the positive multiples of $p^j$ at most $n$. Their number is $\lfloor n/p^j\rfloor$. For $n=0$ the sum is empty.&lt;/p&gt;
+
+&lt;h3 id=&quot;binomial-coefficients&quot;&gt;Binomial Coefficients&lt;/h3&gt;
+
+&lt;p&gt;For $0\le r\le n$, the prime exponent in a binomial coefficient is&lt;/p&gt;
+
+&lt;p&gt;\[
+v_p\left(\binom nr\right)=
+\sum_{\substack{j\ge1,\,p^j\le n}}
+\left(
+\left\lfloor\frac{n}{p^j}\right\rfloor
+-\left\lfloor\frac{r}{p^j}\right\rfloor
+-\left\lfloor\frac{n-r}{p^j}\right\rfloor
+\right).
+\]&lt;/p&gt;
+
+&lt;p&gt;Each summand is $0$ or $1$. This follows by applying the floor bounds to $x=r/p^j$ and $y=(n-r)/p^j$. In particular, the factorial exponent formula gives $v_p(r!(n-r)!)\le v_p(n!)$ for every prime. The prime-exponent criterion therefore shows directly that $r!(n-r)!$ divides $n!$. Taking prime exponents in $n!=r!(n-r)!\binom nr$ yields the formula.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">The Floor Function The Floor Function The floor of a real number $x$ is the integer $\lfloor x\rfloor$ characterized by \[ \lfloor x\rfloor\le x&amp;lt;\lfloor x\rfloor+1. \] It counts positive integers in an initial interval. Applied to multiples of prime powers, this count determines the prime exponents of a factorial.</summary></entry><entry><title type="html">Conic Sections</title><link href="http://localhost:4000/mathematics/conic-sections.html" rel="alternate" type="text/html" title="Conic Sections" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/conic-sections</id><content type="html" xml:base="http://localhost:4000/mathematics/conic-sections.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
   &lt;li&gt;&lt;a href=&quot;#plane-sections-of-a-cone&quot; id=&quot;markdown-toc-plane-sections-of-a-cone&quot;&gt;Plane Sections of a Cone&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#cartesian-forms&quot; id=&quot;markdown-toc-cartesian-forms&quot;&gt;Cartesian Forms&lt;/a&gt;    &lt;ul&gt;
       &lt;li&gt;&lt;a href=&quot;#parabola&quot; id=&quot;markdown-toc-parabola&quot;&gt;Parabola&lt;/a&gt;&lt;/li&gt;
@@ -193,7 +615,104 @@ r=\frac{\ell}{e\cos(\theta-\varphi)-1},
 r^2-2rr_0\cos(\theta-\theta_0)+r_0^2=R^2.
 \]&lt;/p&gt;
 
-&lt;p&gt;If the center is the pole, we may take $r=R$. This also follows from the focus-based polar form by keeping $\ell=R$ fixed and letting $e\to0$. If the circle passes through the pole and $r_0=R&amp;gt;0$, the equation factors as $r(r-2r_0\cos(\theta-\theta_0))=0$. The circle is traced by $r=2r_0\cos(\theta-\theta_0)$, including the pole where the cosine vanishes.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Plane Sections of a Cone Plane Sections of a Cone A conic section is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.</summary></entry><entry><title type="html">Polar Coordinates</title><link href="http://localhost:4000/mathematics/polar-coordinates.html" rel="alternate" type="text/html" title="Polar Coordinates" /><published>2026-12-14T00:00:00+09:00</published><updated>2026-12-14T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/polar-coordinates</id><content type="html" xml:base="http://localhost:4000/mathematics/polar-coordinates.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+&lt;p&gt;If the center is the pole, we may take $r=R$. This also follows from the focus-based polar form by keeping $\ell=R$ fixed and letting $e\to0$. If the circle passes through the pole and $r_0=R&amp;gt;0$, the equation factors as $r(r-2r_0\cos(\theta-\theta_0))=0$. The circle is traced by $r=2r_0\cos(\theta-\theta_0)$, including the pole where the cosine vanishes.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Plane Sections of a Cone Plane Sections of a Cone A conic section is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.</summary></entry><entry><title type="html">Dirichlet Convolution and Möbius Inversion</title><link href="http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html" rel="alternate" type="text/html" title="Dirichlet Convolution and Möbius Inversion" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion</id><content type="html" xml:base="http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#dirichlet-convolution&quot; id=&quot;markdown-toc-dirichlet-convolution&quot;&gt;Dirichlet Convolution&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#the-möbius-function&quot; id=&quot;markdown-toc-the-möbius-function&quot;&gt;The Möbius Function&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#möbius-inversion&quot; id=&quot;markdown-toc-möbius-inversion&quot;&gt;Möbius Inversion&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;dirichlet-convolution&quot;&gt;Dirichlet Convolution&lt;/h2&gt;
+
+&lt;p&gt;For arithmetic functions $f,g$, their &lt;strong&gt;Dirichlet convolution&lt;/strong&gt; is the function&lt;/p&gt;
+
+&lt;p&gt;\[
+(f\ast g)(n)=\sum_{ab=n} f(a)g(b)
+=\sum_{d\mid n} f(d)g(n/d).
+\]&lt;/p&gt;
+
+&lt;p&gt;The first sum is over ordered pairs of positive integers.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;Let $\mathbf{1}$ be the arithmetic function with constant value $1$, and define&lt;/p&gt;
+
+&lt;p&gt;\[
+\varepsilon(n)=
+\begin{cases}
+1,&amp;amp;n=1,\cr
+0,&amp;amp;n&amp;gt;1.
+\end{cases}
+\]&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Commutativity.&lt;/strong&gt; $f\ast g=g\ast f$.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Associativity.&lt;/strong&gt; $(f\ast g)\ast h=f\ast (g\ast h)$.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Identity.&lt;/strong&gt; $f\ast \varepsilon=f$.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Multiplicativity.&lt;/strong&gt; If $f,g$ are multiplicative, then $f\ast g$ is multiplicative.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;details&gt;
+  &lt;summary&gt; Proof of the convolution laws &lt;/summary&gt;
+
+  &lt;p&gt;Swapping $a,b$ in the factor-pair sum proves commutativity. Both bracketings in the associativity law give the same sum, over positive triples with $abc=n$:
+\[
+\sum_{abc=n} f(a)g(b)h(c).
+\]
+In the sum for $f\ast \varepsilon$, only the factor pair $(n,1)$ contributes, giving the identity.&lt;/p&gt;
+
+  &lt;p&gt;For coprime $m,n$, the &lt;a href=&quot;/mathematics/divisor-counts-and-divisor-sums.html#divisors-of-a-coprime-product&quot;&gt;divisor bijection&lt;/a&gt; writes each divisor of $mn$ as $de$ with $d\mid m$, $e\mid n$, uniquely. The factors $d,e$ are coprime, as are $m/d,n/e$. Since $f,g$ are multiplicative, the summand becomes
+\[
+f(de)g\bigl((m/d)(n/e)\bigr)=f(d)g(m/d)\,f(e)g(n/e).
+\]
+Summing over $d,e$ separates the sums, giving $(f\ast g)(mn)=(f\ast g)(m)(f\ast g)(n)$. At $1$ the convolution has value $f(1)g(1)=1$.&lt;/p&gt;
+
+&lt;/details&gt;
+
+&lt;p&gt;In this notation a divisor sum is convolution with $\mathbf{1}$. In particular, $\tau=\mathbf{1}\ast \mathbf{1}$ and $\sigma_s=I_s\ast \mathbf{1}$.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-möbius-function&quot;&gt;The Möbius Function&lt;/h2&gt;
+
+&lt;p&gt;For $n\in\mathbb{N}$, let $r$ be the number of its distinct prime divisors. The &lt;strong&gt;Möbius function&lt;/strong&gt; is&lt;/p&gt;
+
+&lt;p&gt;\[
+\mu(n)=
+\begin{cases}
+(-1)^r,&amp;amp;n\text{ is squarefree},\cr
+0,&amp;amp;n\text{ has a prime divisor of exponent at least }2.
+\end{cases}
+\]&lt;/p&gt;
+
+&lt;p&gt;The integer $1$ is squarefree with $r=0$, so $\mu(1)=1$. For coprime $a,b$, their prime factorizations have disjoint sets of prime factors. If either contains a square, both $\mu(ab)$ and $\mu(a)\mu(b)$ vanish. Otherwise the numbers of prime factors add, giving $\mu(ab)=\mu(a)\mu(b)$. Thus $\mu$ is multiplicative.&lt;/p&gt;
+
+&lt;p&gt;The divisor sum of $\mu$ is&lt;/p&gt;
+
+&lt;p&gt;\[
+(\mu\ast \mathbf{1})(n)=\sum_{d\mid n}\mu(d)=\varepsilon(n).
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The convolution is multiplicative. At a prime power $p^e$ with $e\ge1$, the sum is $1-1=0$, since $\mu(p^j)=0$ for $j\ge2$. At $1$ it equals $1$. The values at prime powers therefore give the stated identity.&lt;/p&gt;
+
+&lt;h2 id=&quot;möbius-inversion&quot;&gt;Möbius Inversion&lt;/h2&gt;
+
+&lt;p&gt;For arithmetic functions $f,F$,&lt;/p&gt;
+
+&lt;p&gt;\[
+F(n)=\sum_{d\mid n} f(d)\ \text{for all }n
+\quad\Longleftrightarrow\quad
+f(n)=\sum_{d\mid n}\mu(d)F(n/d)\ \text{for all }n.
+\]&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The first relation is $F=f\ast \mathbf{1}$. Convolving with $\mu$ gives
+\[
+F\ast \mu=f\ast (\mathbf{1}\ast \mu)=f\ast \varepsilon=f.
+\]
+Conversely, $f=F\ast \mu$ gives $f\ast \mathbf{1}=F\ast (\mu\ast \mathbf{1})=F$. Expanding $F\ast \mu$ gives the displayed formula.&lt;/p&gt;
+
+&lt;p&gt;As a consequence, $f$ is multiplicative if and only if its divisor-sum function $F$ is multiplicative. One implication uses convolution with $\mathbf{1}$, and the other uses convolution with $\mu$.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \[ (f\ast g)(n)=\sum_{ab=n} f(a)g(b) =\sum_{d\mid n} f(d)g(n/d). \] The first sum is over ordered pairs of positive integers.</summary></entry><entry><title type="html">Polar Coordinates</title><link href="http://localhost:4000/mathematics/polar-coordinates.html" rel="alternate" type="text/html" title="Polar Coordinates" /><published>2026-12-14T00:00:00+09:00</published><updated>2026-12-14T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/polar-coordinates</id><content type="html" xml:base="http://localhost:4000/mathematics/polar-coordinates.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
   &lt;li&gt;&lt;a href=&quot;#polar-coordinates&quot; id=&quot;markdown-toc-polar-coordinates&quot;&gt;Polar Coordinates&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#polar-graphs&quot; id=&quot;markdown-toc-polar-graphs&quot;&gt;Polar Graphs&lt;/a&gt;    &lt;ul&gt;
       &lt;li&gt;&lt;a href=&quot;#symmetry&quot; id=&quot;markdown-toc-symmetry&quot;&gt;Symmetry&lt;/a&gt;&lt;/li&gt;
@@ -394,1405 +913,4 @@ $(1-\cos\theta)^2+\sin^2\theta=4\sin^2(\theta/2)$, its length is&lt;/p&gt;
 
 &lt;p&gt;\[
 L=2a\int_0^{2\pi}\sin(\theta/2)\,\dd{\theta}=8a.
-\]&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Polar Coordinates Polar Graphs Symmetry Tangents Limaçons Area in Polar Coordinates Intersections Arc Length Rose Curves and a Cardioid Petal Count and Area of a Rose A Cardioid and a Circle Polar Coordinates Fix an origin $O$, called the pole, and the positive $x$-axis as the polar axis. The polar pair $(r,\theta)$ represents the point \[ \Phi(r,\theta)=r(\cos\theta,\sin\theta). \] Here $\theta$ is measured in radians counterclockwise from the polar axis. For $r&amp;lt;0$, the point lies a distance $\abs{r}$ from $O$ on the opposite ray. For $r\ne0$, all pairs representing the same point are \[ (r,\theta+2k\pi),\qquad (-r,\theta+(2k+1)\pi),\qquad k\in\mathbb{Z}. \] Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requires reversing the direction of the ray. The pairs $(0,\theta)$ all represent $O$.</summary></entry><entry><title type="html">Parametric Curves</title><link href="http://localhost:4000/mathematics/parametric-curves.html" rel="alternate" type="text/html" title="Parametric Curves" /><published>2026-12-13T00:00:00+09:00</published><updated>2026-12-13T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/parametric-curves</id><content type="html" xml:base="http://localhost:4000/mathematics/parametric-curves.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#parametrizations-of-plane-curves&quot; id=&quot;markdown-toc-parametrizations-of-plane-curves&quot;&gt;Parametrizations of Plane Curves&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#eliminating-the-parameter&quot; id=&quot;markdown-toc-eliminating-the-parameter&quot;&gt;Eliminating the Parameter&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#tangents-and-second-derivatives&quot; id=&quot;markdown-toc-tangents-and-second-derivatives&quot;&gt;Tangents and Second Derivatives&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#areas-from-parametric-equations&quot; id=&quot;markdown-toc-areas-from-parametric-equations&quot;&gt;Areas from Parametric Equations&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#arc-length-and-surfaces-of-revolution&quot; id=&quot;markdown-toc-arc-length-and-surfaces-of-revolution&quot;&gt;Arc Length and Surfaces of Revolution&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#arc-length&quot; id=&quot;markdown-toc-arc-length&quot;&gt;Arc Length&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#surface-area-of-revolution&quot; id=&quot;markdown-toc-surface-area-of-revolution&quot;&gt;Surface Area of Revolution&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#one-arch-of-the-cycloid&quot; id=&quot;markdown-toc-one-arch-of-the-cycloid&quot;&gt;One Arch of the Cycloid&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#brachistochrone-and-tautochrone&quot; id=&quot;markdown-toc-brachistochrone-and-tautochrone&quot;&gt;Brachistochrone and Tautochrone&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;parametrizations-of-plane-curves&quot;&gt;Parametrizations of Plane Curves&lt;/h2&gt;
-
-&lt;p&gt;Let $I$ be an interval. A &lt;strong&gt;parametrized plane curve&lt;/strong&gt; is a continuous map&lt;/p&gt;
-
-&lt;p&gt;\[
-\gamma:I\to\mathbb{R}^2,\qquad \gamma(t)=(x(t),y(t)).
-\]&lt;/p&gt;
-
-&lt;p&gt;The variable $t$ is the &lt;strong&gt;parameter&lt;/strong&gt;, and $x=x(t)$ and $y=y(t)$ are the &lt;strong&gt;parametric equations&lt;/strong&gt;. The image $\gamma(I)$ is the &lt;strong&gt;trace&lt;/strong&gt; of the curve. Increasing $t$ gives an orientation and an order in which the points are visited. On $I=[a,b]$, the initial and terminal points are $\gamma(a)$ and $\gamma(b)$.&lt;/p&gt;
-
-&lt;p&gt;The graph of $y=f(x)$ has the parametrization $\gamma(t)=(t,f(t))$. More generally, a strictly monotone bijection $\phi:J\to I$ gives a &lt;strong&gt;reparametrization&lt;/strong&gt; $\gamma\circ\phi$ with the same trace. An increasing $\phi$ preserves the orientation, and a decreasing $\phi$ reverses it.&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;h3 id=&quot;eliminating-the-parameter&quot;&gt;Eliminating the Parameter&lt;/h3&gt;
-
-&lt;p&gt;To recover a Cartesian description, eliminate $t$ from the coordinate equations and retain the restrictions imposed by $I$. Conversely, introducing a parameter can turn an implicit equation into explicit formulas for both coordinates.&lt;/p&gt;
-
-&lt;p&gt;For instance, take $t$ to be the slope of a line through $(-1,0)$ on the unit circle. Substitution of $y=t(x+1)$ into $x^2+y^2=1$ gives&lt;/p&gt;
-
-&lt;p&gt;\[
-(x+1)\bigl(x-1+t^2(x+1)\bigr)=0.
-\]&lt;/p&gt;
-
-&lt;p&gt;The second intersection yields a rational parametrization&lt;/p&gt;
-
-&lt;p&gt;\[
-x(t)=\frac{1-t^2}{1+t^2},\qquad y(t)=\frac{2t}{1+t^2},
-\qquad t\in\mathbb{R}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Every point of the circle except $(-1,0)$ occurs, since its slope from $(-1,0)$ is $t=y/(x+1)$. The omitted point is approached as $\abs{t}\to\infty$. The Cartesian equation alone loses this domain restriction.&lt;/p&gt;
-
-&lt;h2 id=&quot;tangents-and-second-derivatives&quot;&gt;Tangents and Second Derivatives&lt;/h2&gt;
-
-&lt;p&gt;A $C^1$ parametrization is &lt;strong&gt;regular&lt;/strong&gt; wherever $\gamma^{\prime}(t)\ne(0,0)$. At a regular point $\gamma(t_0)$, the tangent line is&lt;/p&gt;
-
-&lt;p&gt;\[
-\gamma(t_0)+\lambda\gamma^{\prime}(t_0),\qquad\lambda\in\mathbb{R}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Indeed, the secant directions are given by $(\gamma(t)-\gamma(t_0))/(t-t_0)$, which tends to the nonzero vector $\gamma^{\prime}(t_0)$. The tangent is horizontal if $y^{\prime}(t_0)=0$ and vertical if $x^{\prime}(t_0)=0$. At a self-intersection, each parameter value gives the tangent of its own branch.&lt;/p&gt;
-
-&lt;p&gt;If $x^{\prime}(t_0)\ne0$, then $x$ has a &lt;a href=&quot;/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions&quot;&gt;differentiable local inverse&lt;/a&gt;, and the curve is locally the graph of $y\circ x^{-1}$. The chain rule gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\left.\odv{y}{x}\right|_{t=t_0}
-=\frac{y^{\prime}(t_0)}{x^{\prime}(t_0)}.
-\]&lt;/p&gt;
-
-&lt;p&gt;If $x$ and $y$ are twice differentiable near $t_0$, the same rule applied to the slope, followed by the quotient rule, gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{\d^2 y}{\d x^2}
-=\frac{1}{x^{\prime}(t)}\odv{}{t}\left(\frac{y^{\prime}(t)}{x^{\prime}(t)}\right)
-=\frac{x^{\prime}(t)y^{\prime\prime}(t)-y^{\prime}(t)x^{\prime\prime}(t)}
-{\bigl(x^{\prime}(t)\bigr)^3}.
-\]&lt;/p&gt;
-
-&lt;p&gt;At a point with $\gamma^{\prime}(t_0)=(0,0)$, a tangent can still exist. If the first nonzero derivative of a smooth parametrization at $t_0$ has order $k\ge2$, &lt;a href=&quot;/mathematics/taylor-series.html#the-lagrange-remainder&quot;&gt;Taylor’s formula&lt;/a&gt; gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\gamma(t_0+h)-\gamma(t_0)=\frac{h^k}{k!}\gamma^{(k)}(t_0)+o(h^k).
-\]&lt;/p&gt;
-
-&lt;p&gt;Thus $\gamma^{(k)}(t_0)$ gives the tangent direction.&lt;/p&gt;
-
-&lt;h2 id=&quot;areas-from-parametric-equations&quot;&gt;Areas from Parametric Equations&lt;/h2&gt;
-
-&lt;p&gt;Suppose $\gamma(t)=(x(t),y(t))$ is $C^1$ on $[a,b]$ and $x$ is strictly increasing. Then $y(t)=f(x(t))$ for a continuous $f$ on $[x(a),x(b)]$. Substitution gives the signed area&lt;/p&gt;
-
-&lt;p&gt;\[
-\int_{x(a)}^{x(b)} f(u)\,\dd{u}
-=\int_a^b y(t)x^{\prime}(t)\,\dd{t}.
-\]&lt;/p&gt;
-
-&lt;p&gt;For either direction of strict monotonicity, the area between the graph and the $x$-axis is $\int_a^b \abs{y(t)x^{\prime}(t)}\,\dd{t}$. Interchanging $x$ and $y$ gives the corresponding formula for a graph over the $y$-axis.&lt;/p&gt;
-
-&lt;p&gt;For a simple closed boundary given by an upper and a lower graph over the same $x$-interval, take a piecewise $C^1$ parametrization that goes once counterclockwise. The lower graph is traversed toward increasing $x$, and the upper graph toward decreasing $x$. Vertical end segments contribute zero. Subtracting the two graph integrals gives&lt;/p&gt;
-
-&lt;p&gt;\[
-A=-\int_a^b y(t)x^{\prime}(t)\,\dd{t}
-=\frac12\int_a^b\bigl(x(t)y^{\prime}(t)-y(t)x^{\prime}(t)\bigr)\,\dd{t}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The second equality follows by integrating $(xy)^{\prime}$ around the closed curve.&lt;/p&gt;
-
-&lt;h2 id=&quot;arc-length-and-surfaces-of-revolution&quot;&gt;Arc Length and Surfaces of Revolution&lt;/h2&gt;
-
-&lt;h3 id=&quot;arc-length&quot;&gt;Arc Length&lt;/h3&gt;
-
-&lt;p&gt;Let $\gamma$ be $C^1$ on $[a,b]$. For a partition $P=(t_0,\ldots,t_n)$, write $\Delta t_i=t_i-t_{i-1}$ and $\ell_i=\norm{\gamma(t_i)-\gamma(t_{i-1})}$. The length of the parametrized path is&lt;/p&gt;
-
-&lt;p&gt;\[
-L=\sup_P\sum_{i=1}^{n}\ell_i
-=\int_a^b v(t)\,\dd{t},
-\qquad v(t)=\sqrt{x^{\prime}(t)^2+y^{\prime}(t)^2}.
-\]&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;Applying the mean value theorem to each coordinate gives $\ell_i/\Delta t_i=\norm{(x^{\prime}(\xi_i),y^{\prime}(\eta_i))}$ for some $\xi_i,\eta_i\in[t_{i-1},t_i]$. Given $\varepsilon&amp;gt;0$, uniform continuity of the two derivatives and the reverse triangle inequality give&lt;/p&gt;
-
-  &lt;p&gt;\[
-\abs{\ell_i-v(\tau_i)\Delta t_i}\le\varepsilon\Delta t_i
-\]&lt;/p&gt;
-
-  &lt;p&gt;for any tag $\tau_i\in[t_{i-1},t_i]$ once the mesh is small enough. Thus the polygonal lengths tend to the Riemann integral of $v$. Refining a partition can only increase the polygonal length, and every partition has refinements of arbitrarily small mesh. Hence this limit equals the supremum.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;p&gt;The &lt;strong&gt;arc length function&lt;/strong&gt; measured from $a$ is $s(t)=\int_a^t v(u)\,\dd{u}$, so $\d s=v(t)\,\d t$. For a graph $\gamma(t)=(t,f(t))$, this reduces to $\d s=\sqrt{1+f^{\prime}(t)^2}\,\d t$. A strictly monotone reparametrization preserves length because it carries partitions to partitions. If the path retraces an arc, the integral counts each traversal.&lt;/p&gt;
-
-&lt;p&gt;For a uniform arc of positive length, &lt;a href=&quot;/mathematics/volumes-arc-length-and-centroids.html#plane-regions-and-arcs&quot;&gt;the centroid formula&lt;/a&gt; gives $(\bar x,\bar y)=L^{-1}\int_a^b (x(t),y(t))v(t)\,\dd{t}$.&lt;/p&gt;
-
-&lt;h3 id=&quot;surface-area-of-revolution&quot;&gt;Surface Area of Revolution&lt;/h3&gt;
-
-&lt;p&gt;Suppose a $C^1$ curve is traced once without self-intersections, allowing a common initial and terminal point. Let it lie on one side of a line in its plane and write $r(t)$ for its distance to that line. The surface obtained by rotating the curve about the line has area&lt;/p&gt;
-
-&lt;p&gt;\[
-S=2\pi\int_a^b r(t)v(t)\,\dd{t}.
-\]&lt;/p&gt;
-
-&lt;p&gt;In particular, the radii of revolution about the $x$- and $y$-axes are $\abs{y(t)}$ and $\abs{x(t)}$, respectively.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-Rotating the chord of length $\ell_i$ gives a frustum with lateral area $\pi\bigl(r(t_{i-1})+r(t_i)\bigr)\ell_i$. This formula also gives the area of a cylinder or planar annulus when the chord is parallel or perpendicular to the axis. As the mesh tends to zero, the average of the endpoint radii approaches $r(\tau_i)$ uniformly, and the arc length estimate gives $\ell_i=v(\tau_i)\Delta t_i+o(\Delta t_i)$ uniformly. The sum of frustum areas therefore tends to the stated Riemann integral.&lt;/p&gt;
-
-&lt;h2 id=&quot;one-arch-of-the-cycloid&quot;&gt;One Arch of the Cycloid&lt;/h2&gt;
-
-&lt;p&gt;Let a circle of radius $r&amp;gt;0$ roll to the right along the $x$-axis, starting with a marked point at the origin. After a clockwise rotation through $t$ radians, rolling without slipping puts the center at $(rt,r)$. The radius vector to the marked point is $(-r\sin t,-r\cos t)$. Thus the &lt;strong&gt;cycloid&lt;/strong&gt; has the parametrization&lt;/p&gt;
-
-&lt;p&gt;\[
-x(t)=r(t-\sin t),\qquad y(t)=r(1-\cos t).
-\]&lt;/p&gt;
-
-&lt;p&gt;For one arch, $0\le t\le2\pi$. In the interior $x^{\prime}(t)&amp;gt;0$ and the slope is $\sin t/(1-\cos t)=\cot(t/2)$. Both derivatives vanish at $t=0$, but the expansion&lt;/p&gt;
-
-&lt;p&gt;\[
-\gamma(t)=\left(\frac{r}{6}t^3+O(t^5),\frac{r}{2}t^2+O(t^4)\right)
-\]&lt;/p&gt;
-
-&lt;p&gt;shows a vertical tangent there. In the full cycloid the two branches at the cusp approach the same vertical ray from opposite sides. The endpoints of each arch are related by a horizontal translation of $2\pi r$.&lt;/p&gt;
-
-&lt;p&gt;The identity $(1-\cos t)^2+\sin^2 t=4\sin^2(t/2)$ gives $v(t)=2r\sin(t/2)$ on the arch. Since $x^{\prime}(t)=y(t)$, its length and the area under it are&lt;/p&gt;
-
-&lt;p&gt;\[
-L=2r\int_0^{2\pi}\sin(t/2)\,\dd{t}=8r,\qquad
-A=r^2\int_0^{2\pi}(1-\cos t)^2\,\dd{t}=3\pi r^2.
-\]&lt;/p&gt;
-
-&lt;h3 id=&quot;brachistochrone-and-tautochrone&quot;&gt;Brachistochrone and Tautochrone&lt;/h3&gt;
-
-&lt;p&gt;Take $y$ to measure depth downward. Under constant gravity $g$, conservation of energy gives a speed of $\sqrt{2g(y-y_0)}$ for a bead released from rest at depth $y_0$. Its travel time is $\int \dd{s}/\sqrt{2g(y-y_0)}$.&lt;/p&gt;
-
-&lt;p&gt;For the &lt;strong&gt;tautochrone&lt;/strong&gt; property, measure arc length $s$ from the bottom $t=\pi$ back along this half-arch. Then&lt;/p&gt;
-
-&lt;p&gt;\[
-s=4r\cos(t/2),\qquad 2r-y=\frac{s^2}{8r}.
-\]&lt;/p&gt;
-
-&lt;p&gt;If released at distance $s_0&amp;gt;0$ from the bottom, the bead takes time&lt;/p&gt;
-
-&lt;p&gt;\[
-T=\sqrt{\frac{4r}{g}}\int_0^{s_0}\frac{\dd{s}}{\sqrt{s_0^2-s^2}}
-=\pi\sqrt{\frac{r}{g}}
-\]&lt;/p&gt;
-
-&lt;p&gt;to reach the bottom, independently of $s_0$.&lt;/p&gt;
-
-&lt;p&gt;Taking $s_0=4r$ gives the travel time from the origin. This half-arch is also a &lt;strong&gt;brachistochrone&lt;/strong&gt;. It minimizes travel time among piecewise $C^1$ paths from $(0,0)$ to $(\pi r,2r)$ that stay at positive depth after departure.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;Let $D$ be the maximum depth of a competing path and set $w(y)=\sqrt{1/y-1/D}$. Up to the first point of depth $D$, Cauchy–Schwarz gives&lt;/p&gt;
-
-  &lt;p&gt;\[
-\frac{\sqrt{x^{\prime}(t)^2+y^{\prime}(t)^2}}{\sqrt{y(t)}}
-\ge \frac{x^{\prime}(t)}{\sqrt D}+w(y(t))y^{\prime}(t).
-\]&lt;/p&gt;
-
-  &lt;p&gt;On the rest of the path the left side is at least $x^{\prime}(t)/\sqrt D$. Integrating the horizontal term gives $\pi r/\sqrt D$. The depth term integrates to $\int_0^D w(y)\,\dd{y}=\pi\sqrt D/2$ by the substitution $y=D\sin^2\theta$. The integral at depth zero is understood as an improper limit. Thus&lt;/p&gt;
-
-  &lt;p&gt;\[
-\sqrt{2g}\,T\ge\frac{\pi r}{\sqrt D}+\frac{\pi\sqrt D}{2}
-\ge\pi\sqrt{2r}.
-\]&lt;/p&gt;
-
-  &lt;p&gt;The last inequality is the arithmetic–geometric mean inequality. The cycloid attains this lower bound.&lt;/p&gt;
-
-&lt;/details&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Parametrizations of Plane Curves Parametrizations of Plane Curves Let $I$ be an interval. A parametrized plane curve is a continuous map \[ \gamma:I\to\mathbb{R}^2,\qquad \gamma(t)=(x(t),y(t)). \] The variable $t$ is the parameter, and $x=x(t)$ and $y=y(t)$ are the parametric equations. The image $\gamma(I)$ is the trace of the curve. Increasing $t$ gives an orientation and an order in which the points are visited. On $I=[a,b]$, the initial and terminal points are $\gamma(a)$ and $\gamma(b)$. The graph of $y=f(x)$ has the parametrization $\gamma(t)=(t,f(t))$. More generally, a strictly monotone bijection $\phi:J\to I$ gives a reparametrization $\gamma\circ\phi$ with the same trace. An increasing $\phi$ preserves the orientation, and a decreasing $\phi$ reverses it.</summary></entry><entry><title type="html">Defining the Natural Numbers; Peano’s Axioms</title><link href="http://localhost:4000/mathematics/defining-the-natural-numbers.html" rel="alternate" type="text/html" title="Defining the Natural Numbers; Peano’s Axioms" /><published>2026-12-12T00:00:00+09:00</published><updated>2026-12-12T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/defining-the-natural-numbers</id><content type="html" xml:base="http://localhost:4000/mathematics/defining-the-natural-numbers.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#introduction&quot; id=&quot;markdown-toc-introduction&quot;&gt;Introduction&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#peanos-axioms&quot; id=&quot;markdown-toc-peanos-axioms&quot;&gt;Peano’s Axioms&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#recursion&quot; id=&quot;markdown-toc-recursion&quot;&gt;Recursion&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#existence-and-uniqueness&quot; id=&quot;markdown-toc-existence-and-uniqueness&quot;&gt;Existence and Uniqueness&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#arithmetic-and-order&quot; id=&quot;markdown-toc-arithmetic-and-order&quot;&gt;Arithmetic and Order&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#well-ordering-and-strong-induction&quot; id=&quot;markdown-toc-well-ordering-and-strong-induction&quot;&gt;Well-Ordering and Strong Induction&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
-
-&lt;p&gt;The natural numbers abstract the process of counting. To describe them axiomatically, we begin with a first number and an operation that assigns a successor to each number.&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;blockquote class=&quot;lead&quot;&gt;
-  &lt;p&gt;&lt;strong&gt;“God made the integers, all else is the work of man.”&lt;/strong&gt; — &lt;a href=&quot;https://old.maa.org/press/periodicals/convergence/quotations/kronecker-leopold-1823-1891&quot;&gt;Leopold Kronecker&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;h2 id=&quot;peanos-axioms&quot;&gt;Peano’s Axioms&lt;/h2&gt;
-
-&lt;p&gt;A &lt;strong&gt;Peano system&lt;/strong&gt; is a triple $(N,1,S)$ consisting of a set $N$, a distinguished element $1\in N$, and a successor map $S\colon N\to N$ satisfying the following axioms.&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;$1\notin S(N)$.&lt;/li&gt;
-  &lt;li&gt;$S$ is injective. Thus $S(m)=S(n)$ implies $m=n$.&lt;/li&gt;
-  &lt;li&gt;If $A\subseteq N$, $1\in A$, and $S(A)\subseteq A$, then $A=N$.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;The third axiom is the &lt;strong&gt;principle of mathematical induction&lt;/strong&gt;. Given a property $P(n)$, apply it to the set of $n\in N$ satisfying $P(n)$. It suffices to prove $P(1)$ and to show that $P(n)$ implies $P(S(n))$ for each $n\in N$.&lt;/p&gt;
-
-&lt;p&gt;In particular, apply induction to $A=\{1\}\cup S(N)$. The set contains $1$ and is closed under $S$, so every element other than $1$ has a predecessor. That predecessor is unique by injectivity.&lt;/p&gt;
-
-&lt;h2 id=&quot;recursion&quot;&gt;Recursion&lt;/h2&gt;
-
-&lt;p&gt;Let $x_1\in X$ and $g\colon N\times X\to X$. There is a unique map $f\colon N\to X$ satisfying&lt;/p&gt;
-
-&lt;p&gt;\[
-f(1)=x_1,\qquad f(S(n))=g(n,f(n))\quad(n\in N).
-\]&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;Let $G$ be the intersection of all subsets of $N\times X$ containing $(1,x_1)$ and closed under $(n,x)\mapsto(S(n),g(n,x))$. Then $G$ has both properties. Every pair in $G$ is either $(1,x_1)$ or obtained by applying this map to a pair in $G$. Indeed, the set of these pairs is itself closed under the map and contains $(1,x_1)$, so it equals $G$ by minimality.&lt;/p&gt;
-
-  &lt;p&gt;The only pair in $G$ with first coordinate $1$ is $(1,x_1)$, since $1\notin S(N)$. If $(n,x)$ is the unique pair with first coordinate $n$, then by injectivity of $S$ the unique pair with first coordinate $S(n)$ is $(S(n),g(n,x))$. By induction, $G$ is the graph of a function on all of $N$. Two functions satisfying the recursion agree at $1$ and at each successor whenever they agree at its predecessor, so they coincide by induction.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;h2 id=&quot;existence-and-uniqueness&quot;&gt;Existence and Uniqueness&lt;/h2&gt;
-
-&lt;p&gt;In set theory, take $0=\varnothing$ and define $S(x)=x\cup\{x\}$. By the axiom of infinity there is a set containing $0$ and closed under $S$. The intersection of its subsets with those two properties is the least such subset, denoted by $\omega$.&lt;/p&gt;
-
-&lt;p&gt;Every successor is nonempty. Moreover, if $S(x)=S(y)$ and $x\ne y$, then $x\in y$ and $y\in x$, contrary to foundation. Hence $S$ is injective. Take $1=S(0)$ and $N=\omega\setminus\{0\}$. Then $S$ maps $N$ into $N$, and $1\notin S(N)$. If $A\subseteq N$ contains $1$ and is closed under $S$, then $A\cup\{0\}$ contains $0$ and is closed under $S$. By the minimality of $\omega$, $A=N$.&lt;/p&gt;
-
-&lt;p&gt;Any two Peano systems $(N,1,S)$ and $(N^{\prime},1^{\prime},S^{\prime})$ are &lt;strong&gt;uniquely isomorphic&lt;/strong&gt;. Recursion gives a unique $f\colon N\to N^{\prime}$ satisfying&lt;/p&gt;
-
-&lt;p&gt;\[
-f(1)=1^{\prime},\qquad f(S(n))=S^{\prime}(f(n)).
-\]&lt;/p&gt;
-
-&lt;p&gt;The analogous map from $N^{\prime}$ to $N$ is its inverse, since each composition fixes the first element and commutes with the successor, as does the identity map. We write $\mathbb{N}$ for the system beginning at $1$ and $\mathbb{N}_0$ when $0$ is included.&lt;/p&gt;
-
-&lt;h2 id=&quot;arithmetic-and-order&quot;&gt;Arithmetic and Order&lt;/h2&gt;
-
-&lt;p&gt;For fixed $m\in\mathbb{N}$, recursion defines addition and then multiplication by&lt;/p&gt;
-
-&lt;p&gt;\[
-m+1=S(m),\qquad m+S(n)=S(m+n),
-\]&lt;/p&gt;
-
-&lt;p&gt;\[
-m\cdot1=m,\qquad m\cdot S(n)=m\cdot n+m.
-\]&lt;/p&gt;
-
-&lt;p&gt;Define $m&amp;lt;n$ if $n=m+k$ for some $k\in\mathbb{N}$, and $m\le n$ if $m&amp;lt;n$ or $m=n$. In particular, $m&amp;lt;S(m)$.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof that this is a strict total order &lt;/summary&gt;
-
-  &lt;p&gt;Induction on $k$ in the addition recursion gives $1+k=S(k)$ and $S(m)+k=S(m+k)$. Induction on the last summand gives associativity of addition, so $&amp;lt;$ is transitive. Also $m+k\ne m$ for all $m,k\in\mathbb{N}$. For $m=1$ this is $S(k)\ne1$, and the induction step follows from $S(m)+k=S(m+k)$ and injectivity of $S$. Thus $&amp;lt;$ is irreflexive.&lt;/p&gt;
-
-  &lt;p&gt;For fixed $m$, compare $m$ with $n$ by induction on $n$. At $n=1$, either $m=1$ or $m=S(k)=1+k$ for some $k$. At the induction step, if $m\le n$, then $m&amp;lt;S(n)$. If $m&amp;gt;n$, write $m=n+k$. For $k=1$, this gives $m=S(n)$. Otherwise, $k=S(j)$ for some $j$, so $m=S(n+j)=S(n)+j&amp;gt;S(n)$. This proves comparability.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;h3 id=&quot;well-ordering-and-strong-induction&quot;&gt;Well-Ordering and Strong Induction&lt;/h3&gt;
-
-&lt;p&gt;Every nonempty subset $A\subseteq\mathbb{N}$ has a least element. To see this, suppose $A$ has none. Then $1\notin A$. If $A$ has no element at most $n$, it cannot contain $S(n)$ either, since every number less than $S(n)$ is at most $n$. Indeed, if $S(n)=m+k$, then either $k=1$ and $m=n$, or $k=S(j)$ and injectivity gives $n=m+j$. Thus induction would give $A=\varnothing$.&lt;/p&gt;
-
-&lt;p&gt;The &lt;strong&gt;principle of strong induction&lt;/strong&gt; follows. If for every $n\in\mathbb{N}$ the truth of $P(m)$ for all $m&amp;lt;n$ implies $P(n)$, then $P$ holds on $\mathbb{N}$. Otherwise, the least counterexample would satisfy the hypothesis and hence could not be a counterexample.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Introduction Introduction The natural numbers abstract the process of counting. To describe them axiomatically, we begin with a first number and an operation that assigns a successor to each number.</summary></entry><entry><title type="html">Taylor Series</title><link href="http://localhost:4000/mathematics/taylor-series.html" rel="alternate" type="text/html" title="Taylor Series" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/taylor-series</id><content type="html" xml:base="http://localhost:4000/mathematics/taylor-series.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#taylor-polynomials-and-taylor-series&quot; id=&quot;markdown-toc-taylor-polynomials-and-taylor-series&quot;&gt;Taylor Polynomials and Taylor Series&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#taylors-theorem-and-convergence&quot; id=&quot;markdown-toc-taylors-theorem-and-convergence&quot;&gt;Taylor’s Theorem and Convergence&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-lagrange-remainder&quot; id=&quot;markdown-toc-the-lagrange-remainder&quot;&gt;The Lagrange Remainder&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#error-bounds-and-representation&quot; id=&quot;markdown-toc-error-bounds-and-representation&quot;&gt;Error Bounds and Representation&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#standard-maclaurin-expansions&quot; id=&quot;markdown-toc-standard-maclaurin-expansions&quot;&gt;Standard Maclaurin Expansions&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#exponential-and-trigonometric-functions&quot; id=&quot;markdown-toc-exponential-and-trigonometric-functions&quot;&gt;Exponential and Trigonometric Functions&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#geometric-logarithmic-and-arctangent-series&quot; id=&quot;markdown-toc-geometric-logarithmic-and-arctangent-series&quot;&gt;Geometric, Logarithmic, and Arctangent Series&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-binomial-series&quot; id=&quot;markdown-toc-the-binomial-series&quot;&gt;The Binomial Series&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#applications&quot; id=&quot;markdown-toc-applications&quot;&gt;Applications&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#indeterminate-forms&quot; id=&quot;markdown-toc-indeterminate-forms&quot;&gt;Indeterminate Forms&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#non-elementary-integrals&quot; id=&quot;markdown-toc-non-elementary-integrals&quot;&gt;Non-elementary Integrals&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;taylor-polynomials-and-taylor-series&quot;&gt;Taylor Polynomials and Taylor Series&lt;/h2&gt;
-
-&lt;p&gt;Suppose $f$ has derivatives through order $n$ at $a$. The polynomial of degree at most $n$ whose derivatives agree with those of $f$ through order $n$ at $a$ is&lt;/p&gt;
-
-&lt;p&gt;\[
-T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k,
-\qquad f^{(0)}=f.
-\]&lt;/p&gt;
-
-&lt;p&gt;Indeed, the $k$th derivative of $\sum_{j=0}^{n}c_j(x-a)^j$ at $a$ is $k!\,c_k$. Thus $T_n$ is uniquely determined and is called the &lt;strong&gt;Taylor polynomial of order $n$&lt;/strong&gt;. In particular, $T_1$ is the linearization and $T_2$ is the quadratic approximation.&lt;/p&gt;
-
-&lt;p&gt;If $f$ is infinitely differentiable near $a$, its &lt;strong&gt;Taylor series&lt;/strong&gt; at $a$ is&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n.
-\]&lt;/p&gt;
-
-&lt;p&gt;At $a=0$, it is called the &lt;strong&gt;Maclaurin series&lt;/strong&gt;. By &lt;a href=&quot;/mathematics/power-series.html#uniqueness-of-the-coefficients&quot;&gt;uniqueness of power series coefficients&lt;/a&gt;, any power series that represents $f$ near $a$ is its Taylor series at $a$.&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;h2 id=&quot;taylors-theorem-and-convergence&quot;&gt;Taylor’s Theorem and Convergence&lt;/h2&gt;
-
-&lt;h3 id=&quot;the-lagrange-remainder&quot;&gt;The Lagrange Remainder&lt;/h3&gt;
-
-&lt;p&gt;Suppose $f^{(k)}$ is continuous on the closed interval between $a$ and $x\ne a$ for $0\le k\le n$, and $f^{(n+1)}$ exists on its interior. Then for some $\xi$ strictly between $a$ and $x$,&lt;/p&gt;
-
-&lt;p&gt;\[
-f(x)=T_n(x)+R_n(x),
-\qquad
-R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;For $n=0$ this is the mean value theorem.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-Put $C=(f(x)-T_n(x))/(x-a)^{n+1}$ and define $G(t)=f(t)-T_n(t)-C(t-a)^{n+1}$. Then $G(a)=G(x)=0$ and $G^{(k)}(a)=0$ for $1\le k\le n$. Applying Rolle’s theorem successively to $G,G^{\prime},\dots,G^{(n)}$ gives $G^{(n+1)}(\xi)=0$ at some interior point $\xi$. Hence $(n+1)!\,C=f^{(n+1)}(\xi)$.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;h3 id=&quot;error-bounds-and-representation&quot;&gt;Error Bounds and Representation&lt;/h3&gt;
-
-&lt;p&gt;If $\abs{f^{(n+1)}(t)}\le M_{n+1}$ between $a$ and $x$, then&lt;/p&gt;
-
-&lt;p&gt;\[
-\abs{f(x)-T_n(x)}\le\frac{M_{n+1}}{(n+1)!}\abs{x-a}^{n+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The Taylor series represents $f$ at $x$ exactly when $R_n(x)\to0$. In particular, if the bound holds on $\abs{t-a}\le r$ and $M_{n+1}r^{n+1}/(n+1)!\to0$, the Taylor polynomials converge to $f$ uniformly there.&lt;/p&gt;
-
-&lt;p&gt;An infinitely differentiable function can have a convergent Taylor series with a different sum. For $f(0)=0$ and $f(x)=e^{-1/x^2}$ when $x\ne0$, each derivative away from zero has the form $P(1/x)e^{-1/x^2}$ for a polynomial $P$. Each such expression divided by $x$ still tends to $0$ at $0$, so induction on the difference quotient gives $f^{(n)}(0)=0$ for every $n$. Its Maclaurin series is identically zero, while $f(x)&amp;gt;0$ for $x\ne0$.&lt;/p&gt;
-
-&lt;h2 id=&quot;standard-maclaurin-expansions&quot;&gt;Standard Maclaurin Expansions&lt;/h2&gt;
-
-&lt;h3 id=&quot;exponential-and-trigonometric-functions&quot;&gt;Exponential and Trigonometric Functions&lt;/h3&gt;
-
-&lt;p&gt;The derivatives of $e^x$ are bounded by $e^{\abs{x}}$ between $0$ and $x$, and all derivatives of $\sin x$ and $\cos x$ have magnitude at most $1$. For fixed $x$, $\abs{x}^{n+1}/(n+1)!\to0$. Evaluating the derivatives at $0$ gives, for all $x\in\mathbb{R}$,&lt;/p&gt;
-
-&lt;p&gt;\[
-e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},
-\qquad
-\cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!},
-\qquad
-\sin x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The exponential series also converges absolutely for complex arguments and defines $e^z$ for $z\in\mathbb{C}$. At $z=ix$, its even and odd parts give $e^{ix}=\cos x+i\sin x$.&lt;/p&gt;
-
-&lt;h3 id=&quot;geometric-logarithmic-and-arctangent-series&quot;&gt;Geometric, Logarithmic, and Arctangent Series&lt;/h3&gt;
-
-&lt;p&gt;For $\abs{x}&amp;lt;1$, the geometric series gives $(1-x)^{-1}=\sum_{n=0}^{\infty}x^n$. By substituting $-x$ or $-x^2$ and integrating from $0$ to $x$, we obtain&lt;/p&gt;
-
-&lt;p&gt;\[
-\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1} x^n}{n},
-\qquad
-\arctan x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The logarithm series converges at $x=1$ and diverges at $x=-1$. The arctangent series converges at both endpoints. &lt;a href=&quot;/mathematics/power-series.html#uniform-convergence-and-endpoints&quot;&gt;Abel’s theorem&lt;/a&gt; gives the values $\ln2$ and $\arctan(\pm1)=\pm\pi/4$ at the respective endpoints. In particular,&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{\pi}{4}=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\cdots.
-\]&lt;/p&gt;
-
-&lt;h3 id=&quot;the-binomial-series&quot;&gt;The Binomial Series&lt;/h3&gt;
-
-&lt;p&gt;For $\alpha\in\mathbb{R}$, define $\binom{\alpha}{0}=1$ and&lt;/p&gt;
-
-&lt;p&gt;\[
-\binom{\alpha}{n}=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}
-\qquad(n\ge1).
-\]&lt;/p&gt;
-
-&lt;p&gt;Then&lt;/p&gt;
-
-&lt;p&gt;\[
-(1+x)^\alpha=\sum_{n=0}^{\infty}\binom{\alpha}{n}x^n
-\qquad(\abs{x}&amp;lt;1).
-\]&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-If $\alpha\in\mathbb{N}_0$, the series terminates and gives the binomial polynomial. Otherwise the ratio test gives radius $1$. Let $B$ be the sum and write $c_n=\binom{\alpha}{n}$. The recurrence $(n+1)c_{n+1}=(\alpha-n)c_n$ gives $(1+x)B^{\prime}(x)=\alpha B(x)$. Thus $\left((1+x)^{-\alpha}B(x)\right)^{\prime}=0$, and $B(0)=1$ yields the identity.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;For $\alpha\notin\mathbb{N}_0$, the series converges absolutely at both endpoints if $\alpha&amp;gt;0$, conditionally only at $x=1$ if $-1&amp;lt;\alpha&amp;lt;0$, and diverges at both endpoints if $\alpha\le-1$. At any convergent endpoint, Abel’s theorem gives the corresponding one-sided limit of $(1+x)^\alpha$.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;For large $n$, $\abs{c_n/c_{n-1}}=1-(\alpha+1)/n$. Taking logarithms and using $\ln(1-u)=-u+O(u^2)$ gives&lt;/p&gt;
-
-  &lt;p&gt;\[
-\ln\abs{c_n}=-(\alpha+1)\sum_{k=1}^n\frac{1}{k}+O(1)
-=-(\alpha+1)\ln n+O(1).
-\]&lt;/p&gt;
-
-  &lt;p&gt;Thus $\abs{c_n}$ lies between positive constant multiples of $n^{-(\alpha+1)}$. If $\alpha&amp;gt;0$, the $p$-series test gives absolute convergence at both endpoints. If $-1&amp;lt;\alpha&amp;lt;0$, the magnitudes decrease to zero and the signs of $c_n$ eventually alternate. At $x=1$ the alternating series test applies. At $x=-1$ the terms eventually have constant sign, and comparison gives divergence. If $\alpha\le-1$, the terms fail to tend to zero at either endpoint.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;p&gt;With $\alpha=-1/2$ and $x$ replaced by $-x^2$, the binomial series expands $(1-x^2)^{-1/2}$. Integration gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\arcsin x=\sum_{n=0}^{\infty}
-\frac{\binom{2n}{n}}{4^n(2n+1)}x^{2n+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The coefficient bound above with $\alpha=-1/2$ gives absolute convergence at $x=\pm1$. By Abel’s theorem the identity holds on $[-1,1]$.&lt;/p&gt;
-
-&lt;h2 id=&quot;applications&quot;&gt;Applications&lt;/h2&gt;
-
-&lt;h3 id=&quot;indeterminate-forms&quot;&gt;Indeterminate Forms&lt;/h3&gt;
-
-&lt;p&gt;Suppose $f(x)=A(x-a)^m+o((x-a)^m)$ and $g(x)=B(x-a)^n+o((x-a)^n)$ as $x\to a$, with $A,B\ne0$. Factoring out the first nonzero powers gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\lim_{x\to a}(x-a)^{n-m}\frac{f(x)}{g(x)}=\frac{A}{B}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The Taylor remainder justifies truncating each expansion at its first nonzero coefficient. For instance, $\ln(1+x)-\sin x=-x^2/2+O(x^3)$, so $\lim_{x\to0}(\ln(1+x)-\sin x)/x^2=-1/2$.&lt;/p&gt;
-
-&lt;h3 id=&quot;non-elementary-integrals&quot;&gt;Non-elementary Integrals&lt;/h3&gt;
-
-&lt;p&gt;Substituting $-x^2$ into the exponential series and integrating term by term gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\int_0^b e^{-x^2}\,\dd{x}
-=\sum_{n=0}^{\infty}\frac{(-1)^n b^{2n+1}}{(2n+1)n!}.
-\]&lt;/p&gt;
-
-&lt;p&gt;For $0\le b\le1$, the magnitudes decrease to zero. The &lt;a href=&quot;/mathematics/convergence-tests-for-series.html#alternating-series-estimation-theorem&quot;&gt;alternating series estimate&lt;/a&gt; bounds the error after the term of index $N$ by $b^{2N+3}/((2N+3)(N+1)!)$.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Taylor Polynomials and Taylor Series Taylor Polynomials and Taylor Series Suppose $f$ has derivatives through order $n$ at $a$. The polynomial of degree at most $n$ whose derivatives agree with those of $f$ through order $n$ at $a$ is \[ T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k, \qquad f^{(0)}=f. \] Indeed, the $k$th derivative of $\sum_{j=0}^{n}c_j(x-a)^j$ at $a$ is $k!\,c_k$. Thus $T_n$ is uniquely determined and is called the Taylor polynomial of order $n$. In particular, $T_1$ is the linearization and $T_2$ is the quadratic approximation. If $f$ is infinitely differentiable near $a$, its Taylor series at $a$ is \[ \sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n. \] At $a=0$, it is called the Maclaurin series. By uniqueness of power series coefficients, any power series that represents $f$ near $a$ is its Taylor series at $a$.</summary></entry><entry><title type="html">Power Series</title><link href="http://localhost:4000/mathematics/power-series.html" rel="alternate" type="text/html" title="Power Series" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/power-series</id><content type="html" xml:base="http://localhost:4000/mathematics/power-series.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#radius-and-interval-of-convergence&quot; id=&quot;markdown-toc-radius-and-interval-of-convergence&quot;&gt;Radius and Interval of Convergence&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#finding-the-radius&quot; id=&quot;markdown-toc-finding-the-radius&quot;&gt;Finding the Radius&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#uniform-convergence-and-endpoints&quot; id=&quot;markdown-toc-uniform-convergence-and-endpoints&quot;&gt;Uniform Convergence and Endpoints&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#algebra-of-power-series&quot; id=&quot;markdown-toc-algebra-of-power-series&quot;&gt;Algebra of Power Series&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#division&quot; id=&quot;markdown-toc-division&quot;&gt;Division&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#differentiation-and-integration&quot; id=&quot;markdown-toc-differentiation-and-integration&quot;&gt;Differentiation and Integration&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#uniqueness-of-the-coefficients&quot; id=&quot;markdown-toc-uniqueness-of-the-coefficients&quot;&gt;Uniqueness of the Coefficients&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;radius-and-interval-of-convergence&quot;&gt;Radius and Interval of Convergence&lt;/h2&gt;
-
-&lt;p&gt;Let $a\in\mathbb{R}$ and let $(c_n)_{n\ge0}$ be a sequence of real coefficients. A &lt;strong&gt;power series centered at $a$&lt;/strong&gt; is a series of the form&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=0}^{\infty}c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots.
-\]&lt;/p&gt;
-
-&lt;p&gt;The series always converges at $x=a$, where its sum is $c_0$. If it converges at $x_0\ne a$, then its terms at $x_0$ are bounded. Choose $M$ such that $\abs{c_n(x_0-a)^n}\le M$ for all $n$. For $\abs{x-a}&amp;lt;\abs{x_0-a}$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\abs{c_n(x-a)^n}\le M\left(\frac{\abs{x-a}}{\abs{x_0-a}}\right)^n.
-\]&lt;/p&gt;
-
-&lt;p&gt;Thus convergence at $x_0$ implies absolute convergence at every point closer to $a$.&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;p&gt;The &lt;strong&gt;radius of convergence&lt;/strong&gt; is&lt;/p&gt;
-
-&lt;p&gt;\[
-R=\sup\left\{\,\abs{x-a}:\sum_{n=0}^{\infty}c_n(x-a)^n\text{ converges}\,\right\}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The series converges absolutely for $\abs{x-a}&amp;lt;R$ and diverges for $\abs{x-a}&amp;gt;R$. Hence when $R=0$, it converges only at $a$, and when $R=\infty$, it converges absolutely on $\mathbb{R}$. If $0&amp;lt;R&amp;lt;\infty$, the endpoints $a-R$ and $a+R$ must be tested separately. The set of all points of convergence is the &lt;strong&gt;interval of convergence&lt;/strong&gt;.&lt;/p&gt;
-
-&lt;h3 id=&quot;finding-the-radius&quot;&gt;Finding the Radius&lt;/h3&gt;
-
-&lt;p&gt;The &lt;a href=&quot;/mathematics/convergence-tests-for-series.html#root-test&quot;&gt;root test&lt;/a&gt; gives the &lt;strong&gt;Cauchy–Hadamard formula&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{1}{R}=\limsup_{n\to\infty}\sqrt[n]{\abs{c_n}},
-\qquad \frac{1}{0}=\infty,\qquad \frac{1}{\infty}=0.
-\]&lt;/p&gt;
-
-&lt;p&gt;Indeed, for $x\ne a$, write $L=\abs{x-a}\limsup\sqrt[n]{\abs{c_n}}$. If $L&amp;lt;1$, any $q$ with $L&amp;lt;q&amp;lt;1$ gives $\abs{c_n(x-a)^n}\le q^n$ eventually. If $L&amp;gt;1$, choosing $1&amp;lt;q&amp;lt;L$ gives $\abs{c_n(x-a)^n}&amp;gt;q^n$ for infinitely many $n$, hence the terms fail to tend to zero.&lt;/p&gt;
-
-&lt;p&gt;If $c_n\ne0$ eventually and $\lim_{n\to\infty}\abs{c_{n+1}/c_n}$ exists in $[0,\infty]$, the &lt;a href=&quot;/mathematics/convergence-tests-for-series.html#ratio-test&quot;&gt;ratio test&lt;/a&gt; also gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{1}{R}=\lim_{n\to\infty}\abs{\frac{c_{n+1}}{c_n}}.
-\]&lt;/p&gt;
-
-&lt;p&gt;For $\sum_{n=1}^{\infty}x^n/n$, the ratio gives $R=1$. At $x=-1$ the series is conditionally convergent, while at $x=1$ it is the divergent harmonic series. Thus its interval of convergence is $[-1,1)$.&lt;/p&gt;
-
-&lt;h3 id=&quot;uniform-convergence-and-endpoints&quot;&gt;Uniform Convergence and Endpoints&lt;/h3&gt;
-
-&lt;p&gt;Let $f$ be the sum of the series, and let $S_N$ be its $N$th partial sum. On every closed interval $[a-r,a+r]$ with $0&amp;lt;r&amp;lt;R$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\sup_{\abs{x-a}\le r}\abs{f(x)-S_N(x)}
-\le\sum_{n=N+1}^{\infty}\abs{c_n}r^n\longrightarrow0.
-\]&lt;/p&gt;
-
-&lt;p&gt;This is &lt;strong&gt;uniform convergence&lt;/strong&gt; on $[a-r,a+r]$. Since the partial sums are continuous, their uniform limit is continuous there, so $f$ is continuous throughout $(a-R,a+R)$.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Abel’s theorem.&lt;/strong&gt; If $0&amp;lt;R&amp;lt;\infty$ and the series converges at an endpoint $b=a\pm R$, then $\lim_{x\to b} f(x)=f(b)$ from inside the interval.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;Write $x=a+t(b-a)$ with $0\le t\le1$, and put $d_n=c_n(b-a)^n$. Given $\varepsilon&amp;gt;0$, choose $N$ such that $\abs{D_k}&amp;lt;\varepsilon$ for $k\ge N$, where $D_k=\sum_{n=N}^{k}d_n$. Summation by parts gives&lt;/p&gt;
-
-  &lt;p&gt;\[
-\sum_{n=N}^{M}d_n t^n
-=D_M t^M+\sum_{k=N}^{M-1} D_k(t^k-t^{k+1}).
-\]&lt;/p&gt;
-
-  &lt;p&gt;The absolute value is bounded by $\varepsilon t^N\le\varepsilon$ for every $t\in[0,1]$ and $M\ge N$. Thus convergence is uniform up to $t=1$, and continuity there gives the result.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;h2 id=&quot;algebra-of-power-series&quot;&gt;Algebra of Power Series&lt;/h2&gt;
-
-&lt;p&gt;Write $h=x-a$ and suppose $f(a+h)=\sum_{n=0}^{\infty}c_n h^n$ and $g(a+h)=\sum_{n=0}^{\infty}d_n h^n$. Within both radii, addition and scalar multiplication act coefficientwise. Multiplication gives the &lt;strong&gt;Cauchy product&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;\[
-f(a+h)g(a+h)=
-\sum_{n=0}^{\infty}\left(\sum_{k=0}^{n}c_k d_{n-k}\right)h^n.
-\]&lt;/p&gt;
-
-&lt;p&gt;The double series converges absolutely, since its sum of absolute values is $(\sum_{k\ge0}\abs{c_k h^k})(\sum_{j\ge0}\abs{d_j h^j})$. Hence the terms can be grouped by $k+j=n$. A substitution is also valid wherever the substituted argument lies in the interval of convergence. In particular, if $m\ge1$ is an integer, then&lt;/p&gt;
-
-&lt;p&gt;\[
-f(a+\lambda h^m)=\sum_{n=0}^{\infty}c_n\lambda^n h^{mn}
-\qquad (\abs{\lambda h^m}&amp;lt;R).
-\]&lt;/p&gt;
-
-&lt;h3 id=&quot;division&quot;&gt;Division&lt;/h3&gt;
-
-&lt;p&gt;If $d_0\ne0$ and both series have positive radius, the quotient has a power series near $a$. Equating coefficients in $g(f/g)=f$ determines the coefficients $(q_n)$.&lt;/p&gt;
-
-&lt;p&gt;\[
-q_0=\frac{c_0}{d_0},
-\qquad q_n=\frac{1}{d_0}\left(c_n-\sum_{k=1}^{n}d_k q_{n-k}\right)
-\qquad(n\ge1).
-\]&lt;/p&gt;
-
-&lt;p&gt;For convergence, put $E(h)=(g(a+h)-d_0)/d_0$. Choose $r&amp;gt;0$ inside both radii with $\rho=\sum_{n=1}^{\infty}\abs{d_n/d_0}r^n&amp;lt;1$. Such $r$ exists because the sum tends to $0$ as $r\to0^+$. Then&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{1}{g(a+h)}=\frac{1}{d_0}\sum_{j=0}^{\infty}(-E(h))^j
-\qquad (\abs{h}\le r).
-\]&lt;/p&gt;
-
-&lt;p&gt;The sum of the absolute values of the expanded terms in $E(h)^j$ is at most $\rho^j$. Hence the geometric sum can be collected in powers of $h$, and multiplication by $f(a+h)$ gives the asserted quotient series.&lt;/p&gt;
-
-&lt;h2 id=&quot;differentiation-and-integration&quot;&gt;Differentiation and Integration&lt;/h2&gt;
-
-&lt;p&gt;For $\abs{x-a}&amp;lt;R$, where $R&amp;gt;0$, power series can be differentiated and integrated term by term.&lt;/p&gt;
-
-&lt;p&gt;\[
-f^{\prime}(x)=\sum_{n=1}^{\infty}n c_n(x-a)^{n-1},
-\qquad
-\int_a^x f(t)\,\dd{t}=\sum_{n=0}^{\infty}\frac{c_n}{n+1}(x-a)^{n+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Both new series have the same radius $R$, as multiplication of $c_n$ by $n$ or $1/(n+1)$ leaves the limsup of its $n$th root unchanged. The extra factor $(x-a)^{-1}$ or $(x-a)$ for $x\ne a$ also leaves convergence unchanged. The endpoints must be checked again for each new series.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;On $[a-r,a+r]\subset(a-R,a+R)$, uniform convergence implies&lt;/p&gt;
-
-  &lt;p&gt;\[
-\abs{\int_a^x(f(t)-S_N(t))\,\dd{t}}
-\le r\sup_{\abs{t-a}\le r}\abs{f(t)-S_N(t)}\longrightarrow0.
-\]&lt;/p&gt;
-
-  &lt;p&gt;This proves termwise integration. Let $g$ be the sum of the derivative series. This series has radius $R$, so it can be integrated term by term and is continuous on $(a-R,a+R)$. Hence $\int_a^x g(t)\,\dd{t}=f(x)-c_0$. The fundamental theorem of calculus gives $f^{\prime}(x)=g(x)$.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;h3 id=&quot;uniqueness-of-the-coefficients&quot;&gt;Uniqueness of the Coefficients&lt;/h3&gt;
-
-&lt;p&gt;Repeated differentiation and evaluation at $x=a$ give&lt;/p&gt;
-
-&lt;p&gt;\[
-f^{(n)}(a)=n!\,c_n\qquad(n\ge0).
-\]&lt;/p&gt;
-
-&lt;p&gt;Thus a function represented by a power series near $a$ has a unique such expansion about $a$. Its coefficients are determined by its derivatives at $a$.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Radius and Interval of Convergence Radius and Interval of Convergence Let $a\in\mathbb{R}$ and let $(c_n)_{n\ge0}$ be a sequence of real coefficients. A power series centered at $a$ is a series of the form \[ \sum_{n=0}^{\infty}c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots. \] The series always converges at $x=a$, where its sum is $c_0$. If it converges at $x_0\ne a$, then its terms at $x_0$ are bounded. Choose $M$ such that $\abs{c_n(x_0-a)^n}\le M$ for all $n$. For $\abs{x-a}&amp;lt;\abs{x_0-a}$, \[ \abs{c_n(x-a)^n}\le M\left(\frac{\abs{x-a}}{\abs{x_0-a}}\right)^n. \] Thus convergence at $x_0$ implies absolute convergence at every point closer to $a$.</summary></entry><entry><title type="html">Convergence Tests for Series</title><link href="http://localhost:4000/mathematics/convergence-tests-for-series.html" rel="alternate" type="text/html" title="Convergence Tests for Series" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/convergence-tests-for-series</id><content type="html" xml:base="http://localhost:4000/mathematics/convergence-tests-for-series.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-integral-test&quot; id=&quot;markdown-toc-the-integral-test&quot;&gt;The Integral Test&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-p-series&quot; id=&quot;markdown-toc-the-p-series&quot;&gt;The $p$-Series&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#remainder-estimates&quot; id=&quot;markdown-toc-remainder-estimates&quot;&gt;Remainder Estimates&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#comparison-tests&quot; id=&quot;markdown-toc-comparison-tests&quot;&gt;Comparison Tests&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#direct-comparison-test&quot; id=&quot;markdown-toc-direct-comparison-test&quot;&gt;Direct Comparison Test&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#limit-comparison-test&quot; id=&quot;markdown-toc-limit-comparison-test&quot;&gt;Limit Comparison Test&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#absolute-convergence-ratio-and-root-tests&quot; id=&quot;markdown-toc-absolute-convergence-ratio-and-root-tests&quot;&gt;Absolute Convergence, Ratio, and Root Tests&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#ratio-test&quot; id=&quot;markdown-toc-ratio-test&quot;&gt;Ratio Test&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#root-test&quot; id=&quot;markdown-toc-root-test&quot;&gt;Root Test&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#alternating-series-and-conditional-convergence&quot; id=&quot;markdown-toc-alternating-series-and-conditional-convergence&quot;&gt;Alternating Series and Conditional Convergence&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#alternating-series-test&quot; id=&quot;markdown-toc-alternating-series-test&quot;&gt;Alternating Series Test&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#alternating-series-estimation-theorem&quot; id=&quot;markdown-toc-alternating-series-estimation-theorem&quot;&gt;Alternating Series Estimation Theorem&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-alternating-harmonic-series&quot; id=&quot;markdown-toc-the-alternating-harmonic-series&quot;&gt;The Alternating Harmonic Series&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#rearrangements&quot; id=&quot;markdown-toc-rearrangements&quot;&gt;Rearrangements&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Throughout, write $S_N=\sum_{n=1}^{N}a_n$ and, when $S_N\to S$, write $R_N=S-S_N=\sum_{n=N+1}^{\infty}a_n$ for the &lt;strong&gt;remainder&lt;/strong&gt;. The hypotheses of each test need only hold from some index onward, since removing finitely many terms preserves convergence.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-integral-test&quot;&gt;The Integral Test&lt;/h2&gt;
-
-&lt;p&gt;Let $f$ be continuous, nonnegative, and nonincreasing on $[m,\infty)$, where $m$ is a positive integer. Suppose that $a_n=f(n)$ for all $n\ge m$. Then $\sum a_n$ and $\int_m^\infty f(x)\,\dd{x}$ either both converge or both diverge.&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-For $n\ge m$ and $x\in[n,n+1]$, we have $f(n+1)\le f(x)\le f(n)$. Integrating over each interval and summing gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\int_m^{N+1}f(x)\,\dd{x}
-\le \sum_{n=m}^{N}a_n
-\le a_m+\int_m^N f(x)\,\dd{x}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Both the partial sums and the integrals increase with $N$. The inequalities show that either one is bounded above exactly when the other is bounded above.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;h3 id=&quot;the-p-series&quot;&gt;The $p$-Series&lt;/h3&gt;
-
-&lt;p&gt;By the &lt;a href=&quot;/mathematics/improper-integrals.html#power-integrals&quot;&gt;power integral criterion&lt;/a&gt;, for real $p$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=1}^{\infty}\frac{1}{n^p}\text{ converges}
-\quad\Longleftrightarrow\quad p&amp;gt;1.
-\]&lt;/p&gt;
-
-&lt;p&gt;For $p&amp;gt;0$, apply the integral test to $f(x)=x^{-p}$. For $p\le0$, the terms fail to tend to zero. At $p=1$, the same integral bounds give the rate of divergence of the harmonic series. With $H_N=\sum_{n=1}^N 1/n$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\ln(N+1)\le H_N\le 1+\ln N,
-\qquad
-\lim_{N\to\infty}\frac{H_N}{\ln N}=1.
-\]&lt;/p&gt;
-
-&lt;h3 id=&quot;remainder-estimates&quot;&gt;Remainder Estimates&lt;/h3&gt;
-
-&lt;p&gt;Suppose the series in the integral test converges. For $N\ge m$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\int_{N+1}^{\infty}f(x)\,\dd{x}
-\le R_N
-\le \int_N^{\infty}f(x)\,\dd{x}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Indeed, for $n&amp;gt;N$, the integral over $[n,n+1]$ is at most $a_n$, and the integral over $[n-1,n]$ is at least $a_n$. Summing gives the two bounds. In particular, the remainder for a $p$-series with $p&amp;gt;1$ satisfies&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{(N+1)^{1-p}}{p-1}\le R_N\le\frac{N^{1-p}}{p-1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;To make the error at most $\varepsilon$, it suffices to take $N\ge\big((p-1)\varepsilon\big)^{-1/(p-1)}$.&lt;/p&gt;
-
-&lt;h2 id=&quot;comparison-tests&quot;&gt;Comparison Tests&lt;/h2&gt;
-
-&lt;h3 id=&quot;direct-comparison-test&quot;&gt;Direct Comparison Test&lt;/h3&gt;
-
-&lt;p&gt;Suppose $0\le a_n\le b_n$ for all sufficiently large $n$. If $\sum b_n$ converges, then $\sum a_n$ converges. Equivalently, if $\sum a_n$ diverges, then $\sum b_n$ diverges.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-Starting at an index where the inequalities hold, the partial sums of $\sum a_n$ increase and are bounded above by the corresponding partial sums of $\sum b_n$.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;If both series converge, the same comparison on each tail gives $0\le R_N(a)\le R_N(b)$ once $N$ is sufficiently large.&lt;/p&gt;
-
-&lt;h3 id=&quot;limit-comparison-test&quot;&gt;Limit Comparison Test&lt;/h3&gt;
-
-&lt;p&gt;Suppose $a_n\ge0$ and $b_n&amp;gt;0$ for all sufficiently large $n$, and let $L=\lim_{n\to\infty}a_n/b_n$. Then&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;If $0&amp;lt;L&amp;lt;\infty$, the two series either both converge or both diverge.&lt;/li&gt;
-  &lt;li&gt;If $L=0$ and $\sum b_n$ converges, then $\sum a_n$ converges.&lt;/li&gt;
-  &lt;li&gt;If $L=+\infty$ and $\sum b_n$ diverges, then $\sum a_n$ diverges.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-In the first case, $\frac{L}{2}b_n\le a_n\le \frac{3L}{2}b_n$ for all sufficiently large $n$. Apply direct comparison in both directions. If $L=0$, eventually $a_n\le b_n$. If $L=+\infty$, eventually $b_n\le a_n$.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;h2 id=&quot;absolute-convergence-ratio-and-root-tests&quot;&gt;Absolute Convergence, Ratio, and Root Tests&lt;/h2&gt;
-
-&lt;p&gt;By the &lt;a href=&quot;/mathematics/infinite-series.html#absolute-and-conditional-convergence&quot;&gt;absolute convergence test&lt;/a&gt;, convergence of $\sum\abs{a_n}$ implies convergence of $\sum a_n$. Direct and limit comparison can therefore be applied to $\abs{a_n}$. The following tests compare the magnitudes to a &lt;a href=&quot;/mathematics/infinite-series.html#geometric-series&quot;&gt;geometric series&lt;/a&gt;.&lt;/p&gt;
-
-&lt;h3 id=&quot;ratio-test&quot;&gt;Ratio Test&lt;/h3&gt;
-
-&lt;p&gt;Suppose $a_n\ne0$ for all sufficiently large $n$ and the limit&lt;/p&gt;
-
-&lt;p&gt;\[
-L=\lim_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}}
-\]&lt;/p&gt;
-
-&lt;p&gt;exists in $[0,\infty]$. If $L&amp;lt;1$, then $\sum a_n$ converges absolutely. If $L&amp;gt;1$, then it diverges. The test is inconclusive when $L=1$.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-If $L&amp;lt;1$, choose $L&amp;lt;q&amp;lt;1$ and $m$ such that $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge m$. Iterating yields $\abs{a_{m+k}}\le\abs{a_m}q^k$ for every $k\ge0$, and direct comparison gives absolute convergence. If $L&amp;gt;1$, choose $1&amp;lt;q&amp;lt;L$ and $m$ such that $\abs{a_{n+1}}\ge q\abs{a_n}$ for $n\ge m$. Then $\abs{a_{m+k}}\ge\abs{a_m}q^k$, so the terms fail to tend to zero.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;If $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge N+1$ and $0\le q&amp;lt;1$, the geometric bound also gives $\abs{R_N}\le\abs{a_{N+1}}/(1-q)$.&lt;/p&gt;
-
-&lt;h3 id=&quot;root-test&quot;&gt;Root Test&lt;/h3&gt;
-
-&lt;p&gt;Suppose the limit&lt;/p&gt;
-
-&lt;p&gt;\[
-L=\lim_{n\to\infty}\sqrt[n]{\abs{a_n}}
-\]&lt;/p&gt;
-
-&lt;p&gt;exists in $[0,\infty]$. If $L&amp;lt;1$, then $\sum a_n$ converges absolutely. If $L&amp;gt;1$, then it diverges. The test is inconclusive when $L=1$.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-If $L&amp;lt;1$, choose $L&amp;lt;q&amp;lt;1$. Then $\abs{a_n}\le q^n$ for all sufficiently large $n$, giving absolute convergence by direct comparison. If $L&amp;gt;1$, choose $1&amp;lt;q&amp;lt;L$. Then $\abs{a_n}\ge q^n$ for all sufficiently large $n$, so the terms fail to tend to zero.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;For the $p$-series, the ratio $(1+1/n)^{-p}$ and the root $n^{-p/n}$ both tend to $1$ for every fixed $p$. Thus the same test value occurs for both convergent and divergent series.&lt;/p&gt;
-
-&lt;h2 id=&quot;alternating-series-and-conditional-convergence&quot;&gt;Alternating Series and Conditional Convergence&lt;/h2&gt;
-
-&lt;h3 id=&quot;alternating-series-test&quot;&gt;Alternating Series Test&lt;/h3&gt;
-
-&lt;p&gt;An &lt;strong&gt;alternating series&lt;/strong&gt; has the form $\sum_{n=1}^{\infty}(-1)^{n-1}b_n$ or its negative, where $b_n\ge0$. If $b_n$ is eventually nonincreasing and $b_n\to0$, then the series converges.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;For $\sum (-1)^{n-1}b_n$, assume the terms decrease from the start by discarding a finite prefix if necessary and changing the overall sign if needed. Set $S_0=0$. For $k\ge0$,&lt;/p&gt;
-
-  &lt;p&gt;\[
-S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0,
-\qquad
-S_{2k+3}-S_{2k+1}=-b_{2k+2}+b_{2k+3}\le0.
-\]&lt;/p&gt;
-
-  &lt;p&gt;Also $S_{2k+1}-S_{2k}=b_{2k+1}\ge0$. Thus the even partial sums increase and the odd partial sums decrease, with every even partial sum at most every odd partial sum. Both subsequences have limits. Since $b_{2k+1}\to0$, their limits coincide.&lt;/p&gt;
-
-&lt;/details&gt;
-
-&lt;h3 id=&quot;alternating-series-estimation-theorem&quot;&gt;Alternating Series Estimation Theorem&lt;/h3&gt;
-
-&lt;p&gt;Once the magnitudes are nonincreasing, the sum $S$ lies between adjacent partial sums $S_N$ and $S_{N+1}$. Hence the error has magnitude at most that of the first omitted term. For $a_n=(-1)^{n-1}b_n$,&lt;/p&gt;
-
-&lt;p&gt;\[
-0\le(-1)^N R_N\le b_{N+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Equivalently, the remainder is zero or has the same sign as $a_{N+1}$. Thus it suffices to take $b_{N+1}\le\varepsilon$ to make the error at most $\varepsilon$.&lt;/p&gt;
-
-&lt;h3 id=&quot;the-alternating-harmonic-series&quot;&gt;The Alternating Harmonic Series&lt;/h3&gt;
-
-&lt;p&gt;For the alternating $p$-series $\sum_{n=1}^{\infty}(-1)^{n-1}/n^p$, the alternating series test gives convergence for $p&amp;gt;0$, and the nth-term test gives divergence for $p\le0$. Taking absolute values gives the $p$-series, so convergence is absolute for $p&amp;gt;1$ and conditional for $0&amp;lt;p\le1$.&lt;/p&gt;
-
-&lt;p&gt;At $p=1$ we obtain the &lt;strong&gt;alternating harmonic series&lt;/strong&gt;. Its sum follows by integrating the finite geometric sum on $[0,1]$.&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=1}^{N}\frac{(-1)^{n-1}}{n}
-=\int_0^1\frac{1-(-x)^N}{1+x}\,\dd{x}
-=\ln2-(-1)^N\int_0^1\frac{x^N}{1+x}\,\dd{x}.
-\]&lt;/p&gt;
-
-&lt;p&gt;The last integral is at most $1/(N+1)$, so the sum is $\ln2$.&lt;/p&gt;
-
-&lt;h3 id=&quot;rearrangements&quot;&gt;Rearrangements&lt;/h3&gt;
-
-&lt;p&gt;A &lt;strong&gt;rearrangement&lt;/strong&gt; of $\sum_{n=1}^{\infty}a_n$ is a series $\sum_{n=1}^{\infty}a_{\pi(n)}$, where $\pi$ is a bijection of $\mathbb{N}$.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Rearrangement theorem for absolutely convergent series.&lt;/strong&gt; Every rearrangement of an absolutely convergent series converges absolutely to the same sum.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-Given $\varepsilon&amp;gt;0$, choose $m$ with $\sum_{n&amp;gt;m}\abs{a_n}&amp;lt;\varepsilon/2$. For sufficiently large $N$, the rearranged partial sum $T_N$ contains every one of $a_1,\dots,a_m$. Both $\abs{T_N-S_m}$ and $\abs{S-S_m}$ are then at most $\sum_{n&amp;gt;m}\abs{a_n}$, so $\abs{T_N-S}&amp;lt;\varepsilon$. The same argument applied to $\sum\abs{a_n}$ proves absolute convergence of the rearrangement.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;&lt;strong&gt;Riemann rearrangement theorem.&lt;/strong&gt; A conditionally convergent series can be rearranged to converge to any prescribed real number, to diverge to either infinity, or to oscillate.&lt;/p&gt;
-
-&lt;details&gt;
-  &lt;summary&gt; Proof &lt;/summary&gt;
-
-  &lt;p&gt;Set $a_n^+=\max(a_n,0)$ and $a_n^-=\max(-a_n,0)$. The partial sums of $\sum a_n^+$ and $\sum a_n^-$ both tend to $+\infty$, since&lt;/p&gt;
-
-  &lt;p&gt;\[
-\sum_{n=1}^{N}a_n^{\pm}
-=\frac{1}{2}\left(\sum_{n=1}^{N}\abs{a_n}\pm S_N\right).
-\]&lt;/p&gt;
-
-  &lt;p&gt;To obtain a sum $s\in\mathbb{R}$, take the unused positive terms in their original order until the partial sum exceeds $s$, then take the unused negative terms in their original order until it falls below $s$. Repeat. Every crossing is possible. After the first pair of blocks, each subsequent pair uses at least one term of each sign, so every nonzero term eventually appears. Insert the next zero term, if any, after each pair. The distance from $s$ at each crossing is at most the magnitude of the last term used, which tends to zero. Between crossings the partial sums are monotone, so they also tend to $s$.&lt;/p&gt;
-
-  &lt;p&gt;To obtain $+\infty$, at stage $k$ take at least one unused positive term and enough further positive terms to reach a partial sum greater than $k$, then take the next unused negative term. The partial sums at the ends of the stages tend to $+\infty$, since the negative terms tend to zero. Between these endpoints the positive terms increase the partial sum. Reversing signs gives $-\infty$. Alternately crossing $k$ and $-k$ at stage $k$, using positive and negative terms respectively, gives a divergent rearrangement with unbounded oscillation.&lt;/p&gt;
-
-&lt;/details&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">The Integral Test Throughout, write $S_N=\sum_{n=1}^{N}a_n$ and, when $S_N\to S$, write $R_N=S-S_N=\sum_{n=N+1}^{\infty}a_n$ for the remainder. The hypotheses of each test need only hold from some index onward, since removing finitely many terms preserves convergence. The Integral Test Let $f$ be continuous, nonnegative, and nonincreasing on $[m,\infty)$, where $m$ is a positive integer. Suppose that $a_n=f(n)$ for all $n\ge m$. Then $\sum a_n$ and $\int_m^\infty f(x)\,\dd{x}$ either both converge or both diverge.</summary></entry><entry><title type="html">Infinite Series</title><link href="http://localhost:4000/mathematics/infinite-series.html" rel="alternate" type="text/html" title="Infinite Series" /><published>2026-12-08T00:00:00+09:00</published><updated>2026-12-08T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/infinite-series</id><content type="html" xml:base="http://localhost:4000/mathematics/infinite-series.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#infinite-series-and-partial-sums&quot; id=&quot;markdown-toc-infinite-series-and-partial-sums&quot;&gt;Infinite Series and Partial Sums&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#geometric-series&quot; id=&quot;markdown-toc-geometric-series&quot;&gt;Geometric Series&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#telescoping-series&quot; id=&quot;markdown-toc-telescoping-series&quot;&gt;Telescoping Series&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-nth-term-test-for-divergence&quot; id=&quot;markdown-toc-the-nth-term-test-for-divergence&quot;&gt;The nth-Term Test for Divergence&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#algebra-of-series&quot; id=&quot;markdown-toc-algebra-of-series&quot;&gt;Algebra of Series&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#absolute-and-conditional-convergence&quot; id=&quot;markdown-toc-absolute-and-conditional-convergence&quot;&gt;Absolute and Conditional Convergence&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;infinite-series-and-partial-sums&quot;&gt;Infinite Series and Partial Sums&lt;/h2&gt;
-
-&lt;p&gt;Let $(a_n)_{n\ge m}$ be a real sequence. The expression $\sum_{n=m}^{\infty}a_n$ is called an &lt;strong&gt;infinite series&lt;/strong&gt;, and the sequence&lt;/p&gt;
-
-&lt;p&gt;\[
-S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
-\]&lt;/p&gt;
-
-&lt;p&gt;is its sequence of &lt;strong&gt;partial sums&lt;/strong&gt;. The series &lt;strong&gt;converges&lt;/strong&gt; if $(S_N)$ has a finite limit $S$, in which case&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=m}^{\infty}a_n=\lim_{N\to\infty} S_N=S.
-\]&lt;/p&gt;
-
-&lt;p&gt;Otherwise, the series &lt;strong&gt;diverges&lt;/strong&gt;. If $a_n\ge0$ for all $n\ge m$, then $S_{N+1}-S_N=a_{N+1}\ge0$. By the &lt;a href=&quot;/mathematics/limit-of-the-sequence.html#monotone-sequence-theorem&quot;&gt;monotone sequence theorem&lt;/a&gt;, such a series converges exactly when its partial sums are bounded above.&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;h2 id=&quot;geometric-series&quot;&gt;Geometric Series&lt;/h2&gt;
-
-&lt;p&gt;Let $a,r\in\mathbb{R}$. In the &lt;strong&gt;geometric series&lt;/strong&gt; $\sum_{n=0}^{\infty}ar^n$, each term after the first is obtained by multiplying the preceding term by $r$. Subtracting $rS_N$ from $S_N$ gives $(1-r)S_N=a-ar^{N+1}$. For $r\ne1$,&lt;/p&gt;
-
-&lt;p&gt;\[
-S_N=\sum_{n=0}^{N}ar^n=\frac{a(1-r^{N+1})}{1-r}.
-\]&lt;/p&gt;
-
-&lt;p&gt;For $r=1$, we have $S_N=(N+1)a$. If $\abs{r}&amp;lt;1$, then $r^{N+1}\to0$, hence&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r},
-\qquad
-\sum_{n=N+1}^{\infty}ar^n=\frac{ar^{N+1}}{1-r}.
-\]&lt;/p&gt;
-
-&lt;p&gt;If $a\ne0$ and $\abs{r}\ge1$, the terms do not tend to zero, so the series diverges by the &lt;a href=&quot;#the-nth-term-test-for-divergence&quot;&gt;test below&lt;/a&gt;. For $a=0$, every partial sum is zero.&lt;/p&gt;
-
-&lt;p&gt;For a repeating decimal $0.\overline{d_1\cdots d_k}$, let $B$ be the integer represented by its repeating block of $k$ digits. Then&lt;/p&gt;
-
-&lt;p&gt;\[
-0.\overline{d_1\cdots d_k}
-=\sum_{j=1}^{\infty}B\,10^{-kj}=\frac{B}{10^k-1}.
-\]&lt;/p&gt;
-
-&lt;h2 id=&quot;telescoping-series&quot;&gt;Telescoping Series&lt;/h2&gt;
-
-&lt;p&gt;A series &lt;strong&gt;telescopes&lt;/strong&gt; if its partial sums reduce by cancellation. In particular, if $a_n=b_n-b_{n+1}$, then&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=m}^{N}(b_n-b_{n+1})=b_m-b_{N+1}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Thus the series converges exactly when $b_n$ has a finite limit $B$, and its sum is $b_m-B$. For instance,&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=1}^{N}\frac{1}{n(n+1)}
-=\sum_{n=1}^{N}\left(\frac{1}{n}-\frac{1}{n+1}\right)
-=1-\frac{1}{N+1}\longrightarrow 1.
-\]&lt;/p&gt;
-
-&lt;h2 id=&quot;the-nth-term-test-for-divergence&quot;&gt;The nth-Term Test for Divergence&lt;/h2&gt;
-
-&lt;p&gt;If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-Let $S=\lim_{n\to\infty}S_n$. Since $S_{n-1}\to S$ as well,&lt;/p&gt;
-
-&lt;p&gt;\[
-\lim_{n\to\infty}a_n
-=\lim_{n\to\infty}(S_n-S_{n-1})=S-S=0.
-\]&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;Equivalently, if $a_n$ fails to tend to $0$, then $\sum a_n$ diverges. The converse fails for the &lt;strong&gt;harmonic series&lt;/strong&gt; $\sum_{n=1}^{\infty}1/n$. For $j\ge0$, the block $2^j&amp;lt;n\le 2^{j+1}$ contains $2^j$ terms, each at least $2^{-j-1}$. Hence&lt;/p&gt;
-
-&lt;p&gt;\[
-S_{2^m}=1+\sum_{j=0}^{m-1}\sum_{n=2^j+1}^{2^{j+1}}\frac{1}{n}
-\ge 1+\frac{m}{2}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Therefore $S_N\to+\infty$ although $1/n\to0$.&lt;/p&gt;
-
-&lt;h2 id=&quot;algebra-of-series&quot;&gt;Algebra of Series&lt;/h2&gt;
-
-&lt;p&gt;If $\sum_{n=m}^{\infty}a_n=A$ and $\sum_{n=m}^{\infty}b_n=B$, then for $\alpha,\beta\in\mathbb{R}$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=m}^{\infty}(\alpha a_n+\beta b_n)=\alpha A+\beta B.
-\]&lt;/p&gt;
-
-&lt;p&gt;This follows by applying the limit laws to the finite partial sums. In particular, multiplying a divergent series by a nonzero scalar or adding a convergent series to a divergent series gives a divergent series. Otherwise, the inverse operation would give a convergent series.&lt;/p&gt;
-
-&lt;p&gt;Removing, adding, or changing finitely many terms preserves convergence, since beyond those terms the partial sums differ by a constant. For any $k&amp;gt;m$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=k}^{\infty}a_n
-=\sum_{n=m}^{\infty}a_n-\sum_{n=m}^{k-1}a_n
-\]&lt;/p&gt;
-
-&lt;p&gt;whenever the series converges. Changing the starting index while keeping the same ordered terms also preserves the sum. For every integer $h$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\sum_{n=m}^{\infty}a_n=\sum_{j=m+h}^{\infty}a_{j-h}
-\]&lt;/p&gt;
-
-&lt;p&gt;whenever either side converges.&lt;/p&gt;
-
-&lt;h2 id=&quot;absolute-and-conditional-convergence&quot;&gt;Absolute and Conditional Convergence&lt;/h2&gt;
-
-&lt;p&gt;A series $\sum a_n$ &lt;strong&gt;converges absolutely&lt;/strong&gt; if $\sum\abs{a_n}$ converges. It &lt;strong&gt;converges conditionally&lt;/strong&gt; if $\sum a_n$ converges and $\sum\abs{a_n}$ diverges.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Absolute convergence implies convergence.&lt;/strong&gt; To see this, write&lt;/p&gt;
-
-&lt;p&gt;\[
-a_n^+=\max(a_n,0),\qquad a_n^-=\max(-a_n,0),
-\qquad a_n=a_n^+-a_n^-,\qquad \abs{a_n}=a_n^++a_n^-.
-\]&lt;/p&gt;
-
-&lt;p&gt;The partial sums of $\sum a_n^+$ and $\sum a_n^-$ increase and are bounded above by the sum of $\sum\abs{a_n}$. Thus both series converge, and so does their difference $\sum a_n$.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href=&quot;/mathematics/convergence-tests-for-series.html#the-alternating-harmonic-series&quot;&gt;alternating harmonic series&lt;/a&gt; converges conditionally, since taking absolute values gives the harmonic series.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Infinite Series and Partial Sums Infinite Series and Partial Sums Let $(a_n)_{n\ge m}$ be a real sequence. The expression $\sum_{n=m}^{\infty}a_n$ is called an infinite series, and the sequence \[ S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m) \] is its sequence of partial sums. The series converges if $(S_N)$ has a finite limit $S$, in which case \[ \sum_{n=m}^{\infty}a_n=\lim_{N\to\infty} S_N=S. \] Otherwise, the series diverges. If $a_n\ge0$ for all $n\ge m$, then $S_{N+1}-S_N=a_{N+1}\ge0$. By the monotone sequence theorem, such a series converges exactly when its partial sums are bounded above.</summary></entry><entry><title type="html">Limit of the Sequence</title><link href="http://localhost:4000/mathematics/limit-of-the-sequence.html" rel="alternate" type="text/html" title="Limit of the Sequence" /><published>2026-12-07T00:00:00+09:00</published><updated>2026-12-07T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/limit-of-the-sequence</id><content type="html" xml:base="http://localhost:4000/mathematics/limit-of-the-sequence.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#sequences-and-their-limits&quot; id=&quot;markdown-toc-sequences-and-their-limits&quot;&gt;Sequences and Their Limits&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#convergence-and-divergence&quot; id=&quot;markdown-toc-convergence-and-divergence&quot;&gt;Convergence and Divergence&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#subsequences&quot; id=&quot;markdown-toc-subsequences&quot;&gt;Subsequences&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#calculating-limits&quot; id=&quot;markdown-toc-calculating-limits&quot;&gt;Calculating Limits&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#limit-laws&quot; id=&quot;markdown-toc-limit-laws&quot;&gt;Limit Laws&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#sandwich-theorem&quot; id=&quot;markdown-toc-sandwich-theorem&quot;&gt;Sandwich Theorem&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#using-functions-to-find-limits&quot; id=&quot;markdown-toc-using-functions-to-find-limits&quot;&gt;Using Functions to Find Limits&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#common-sequence-limits&quot; id=&quot;markdown-toc-common-sequence-limits&quot;&gt;Common Sequence Limits&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#bounded-monotone-sequences&quot; id=&quot;markdown-toc-bounded-monotone-sequences&quot;&gt;Bounded Monotone Sequences&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#monotone-sequence-theorem&quot; id=&quot;markdown-toc-monotone-sequence-theorem&quot;&gt;Monotone Sequence Theorem&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#recursively-defined-sequences&quot; id=&quot;markdown-toc-recursively-defined-sequences&quot;&gt;Recursively Defined Sequences&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;sequences-and-their-limits&quot;&gt;Sequences and Their Limits&lt;/h2&gt;
-
-&lt;p&gt;A &lt;strong&gt;real sequence&lt;/strong&gt; is a function $a:\mathbb{N}\to\mathbb{R}$, with $\mathbb{N}=\{1,2,\ldots\}$. We write $a_n=a(n)$ and denote the sequence by $(a_n)_{n\ge1}$. The terms may be given by a formula in $n$ or defined recursively from initial terms.&lt;/p&gt;
-
-&lt;h3 id=&quot;convergence-and-divergence&quot;&gt;Convergence and Divergence&lt;/h3&gt;
-
-&lt;p&gt;The sequence &lt;strong&gt;converges&lt;/strong&gt; to $L\in\mathbb{R}$, written $a_n\to L$ or $\lim_{n\to\infty} a_n=L$, if&lt;/p&gt;
-
-&lt;p&gt;\[
-\forall\varepsilon&amp;gt;0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad
-\abs{a_n-L}&amp;lt;\varepsilon.
-\]&lt;/p&gt;
-
-&lt;!--more--&gt;
-
-&lt;p&gt;Thus a finite change of terms has no effect on convergence or the limit. The limit is unique. Indeed, if $a_n\to L$ and $a_n\to M$ with $L\ne M$, take $\varepsilon=\abs{L-M}/2$. For all sufficiently large $n$ the triangle inequality would give $\abs{L-M}&amp;lt;2\varepsilon$, a contradiction.&lt;/p&gt;
-
-&lt;p&gt;Every convergent sequence is bounded. Take $\varepsilon=1$ to bound its tail by $\abs{L}+1$, and enlarge this bound to include the finitely many preceding terms.&lt;/p&gt;
-
-&lt;p&gt;A sequence with no finite limit &lt;strong&gt;diverges&lt;/strong&gt;. In particular, $a_n\to+\infty$ means&lt;/p&gt;
-
-&lt;p&gt;\[
-\forall M&amp;gt;0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad a_n&amp;gt;M.
-\]&lt;/p&gt;
-
-&lt;p&gt;We write $a_n\to-\infty$ when $-a_n\to+\infty$.&lt;/p&gt;
-
-&lt;h3 id=&quot;subsequences&quot;&gt;Subsequences&lt;/h3&gt;
-
-&lt;p&gt;A &lt;strong&gt;subsequence&lt;/strong&gt; is $(a_{n_k})_{k\ge1}$ for strictly increasing positive integers $n_1&amp;lt;n_2&amp;lt;\cdots$. If $a_n\to L$, then every subsequence converges to $L$, since $n_k\ge k$ and the same $\varepsilon$ bound applies for $k\ge N$. Consequently, two distinct subsequential limits imply divergence, as with the even and odd terms of $((-1)^n)_{n\ge1}$.&lt;/p&gt;
-
-&lt;h2 id=&quot;calculating-limits&quot;&gt;Calculating Limits&lt;/h2&gt;
-
-&lt;h3 id=&quot;limit-laws&quot;&gt;Limit Laws&lt;/h3&gt;
-
-&lt;p&gt;If $a_n\to A$, $b_n\to B$, and $\alpha,\beta\in\mathbb{R}$, then&lt;/p&gt;
-
-&lt;p&gt;\[
-\lim_{n\to\infty}(\alpha a_n+\beta b_n)=\alpha A+\beta B,
-\qquad
-\lim_{n\to\infty}a_n b_n=AB.
-\]&lt;/p&gt;
-
-&lt;p&gt;If $B\ne0$, then $b_n$ is eventually nonzero and $\lim_{n\to\infty} a_n/b_n=A/B$. The estimates in the &lt;a href=&quot;/mathematics/a-limit-of-a-function.html#limit-laws&quot;&gt;limit laws for functions&lt;/a&gt; apply to the tails of the sequences. For the product, for instance, boundedness of $(a_n)$ gives $\abs{a_n}\le M$ for some $M$, so&lt;/p&gt;
-
-&lt;p&gt;\[
-\abs{a_n b_n-AB}
-\le M\abs{b_n-B}+\abs{B}\abs{a_n-A}\longrightarrow0.
-\]&lt;/p&gt;
-
-&lt;h3 id=&quot;sandwich-theorem&quot;&gt;Sandwich Theorem&lt;/h3&gt;
-
-&lt;p&gt;Suppose $a_n\le b_n\le c_n$ for all sufficiently large $n$. The &lt;strong&gt;Sandwich Theorem&lt;/strong&gt; gives, for $L\in\mathbb{R}$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=L
-\implies \lim_{n\to\infty}b_n=L.
-\]&lt;/p&gt;
-
-&lt;p&gt;For every $\varepsilon&amp;gt;0$, both bounds eventually lie in $(L-\varepsilon,L+\varepsilon)$, so $b_n$ lies there as well.&lt;/p&gt;
-
-&lt;h3 id=&quot;using-functions-to-find-limits&quot;&gt;Using Functions to Find Limits&lt;/h3&gt;
-
-&lt;p&gt;If $f$ is continuous at $L$ and $a_n\to L$, then $f(a_n)\to f(L)$, provided $f$ is defined at the terms in the tail. Indeed, choose $\delta$ from continuity for a given $\varepsilon$, then choose $N$ so that $\abs{a_n-L}&amp;lt;\delta$ for $n\ge N$.&lt;/p&gt;
-
-&lt;p&gt;If $a_n=f(n)$ for all sufficiently large $n$ and $\lim_{x\to\infty}f(x)=L$, then $a_n\to L$, since the limit bound for all large real $x$ also holds at large integers. This lets us apply L’Hôpital’s rule to a differentiable function extending the formula for the terms.&lt;/p&gt;
-
-&lt;h3 id=&quot;common-sequence-limits&quot;&gt;Common Sequence Limits&lt;/h3&gt;
-
-&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Term&lt;/th&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Limit&lt;/th&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Condition&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{\ln n}{n}$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$0$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt; &lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$n^{1/n}$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$1$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt; &lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$r^{1/n}$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$1$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$r&amp;gt;0$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$r^n$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$0$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\abs{r}&amp;lt;1$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\left(1+\dfrac{r}{n}\right)^n$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$e^r$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$r\in\mathbb{R}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\dfrac{r^n}{n!}$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$0$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$r\in\mathbb{R}$&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;The first limit follows from &lt;a href=&quot;/mathematics/relative-rates-of-growth.html#hierarchy-of-growth&quot;&gt;relative growth&lt;/a&gt;. The next two follow by writing the powers as $\exp((\ln n)/n)$ and $\exp((\ln r)/n)$. For $0&amp;lt;\abs{r}&amp;lt;1$, $\abs{r}^n=\exp(n\ln\abs{r})\to0$. The fifth limit is the &lt;a href=&quot;/mathematics/logarithmic-and-exponential-functions.html#limit-formulas&quot;&gt;limit formula for the exponential function&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;For the last limit, put $b_n=\abs{r}^n/n!$. Choose $N$ such that $\abs{r}/(n+1)\le1/2$ for $n\ge N$. Then&lt;/p&gt;
-
-&lt;p&gt;\[
-b_{n+1}=\frac{\abs{r}}{n+1}b_n\le\frac12 b_n,
-\qquad
-0\le b_{N+k}\le 2^{-k}b_N.
-\]&lt;/p&gt;
-
-&lt;p&gt;The Sandwich Theorem gives $b_n\to0$, and therefore $r^n/n!\to0$.&lt;/p&gt;
-
-&lt;h2 id=&quot;bounded-monotone-sequences&quot;&gt;Bounded Monotone Sequences&lt;/h2&gt;
-
-&lt;p&gt;A sequence is &lt;strong&gt;nondecreasing&lt;/strong&gt; if $a_n\le a_{n+1}$ for all $n$, and &lt;strong&gt;nonincreasing&lt;/strong&gt; if $a_n\ge a_{n+1}$ for all $n$. A sequence is &lt;strong&gt;monotone&lt;/strong&gt; if it satisfies either condition. It is bounded above if some $M$ satisfies $a_n\le M$ for all $n$, and bounded below if some $m$ satisfies $m\le a_n$ for all $n$.&lt;/p&gt;
-
-&lt;h3 id=&quot;monotone-sequence-theorem&quot;&gt;Monotone Sequence Theorem&lt;/h3&gt;
-
-&lt;p&gt;A nondecreasing sequence bounded above converges to $\sup_{n\ge1}a_n$. A nonincreasing sequence bounded below converges to $\inf_{n\ge1}a_n$.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;
-In the nondecreasing case, let $L=\sup_{n\ge1}a_n$, which exists by completeness of $\mathbb{R}$. For every $\varepsilon&amp;gt;0$, $L-\varepsilon$ fails to be an upper bound, so there is some $N$ with $a_N&amp;gt;L-\varepsilon$. For all $n\ge N$,&lt;/p&gt;
-
-&lt;p&gt;\[
-L-\varepsilon&amp;lt;a_N\le a_n\le L.
-\]&lt;/p&gt;
-
-&lt;p&gt;Hence $a_n\to L$. Apply this argument to $(-a_n)$ in the nonincreasing case.&lt;/p&gt;
-
-&lt;p&gt;If a nondecreasing sequence is unbounded above, it tends to $+\infty$, since every threshold is exceeded by some term and then by all later terms. The nonincreasing case is analogous. Each assertion also applies if monotonicity starts at some finite index.&lt;/p&gt;
-
-&lt;h3 id=&quot;recursively-defined-sequences&quot;&gt;Recursively Defined Sequences&lt;/h3&gt;
-
-&lt;p&gt;Suppose $a_{n+1}=F(a_n)$ and $a_n\to L$, with $F$ continuous at $L$. The shifted sequence $(a_{n+1})$ also tends to $L$, so&lt;/p&gt;
-
-&lt;p&gt;\[
-L=F(L).
-\]&lt;/p&gt;
-
-&lt;p&gt;This equation determines candidates for the limit of a recursive sequence. Monotonicity and boundedness can establish convergence before taking the limit.&lt;/p&gt;
-
-&lt;p&gt;For $c&amp;gt;0$ and $a_1&amp;gt;0$, consider&lt;/p&gt;
-
-&lt;p&gt;\[
-a_{n+1}=\frac12\left(a_n+\frac{c}{a_n}\right).
-\]&lt;/p&gt;
-
-&lt;p&gt;The terms are positive, and&lt;/p&gt;
-
-&lt;p&gt;\[
-a_{n+1}-\sqrt{c}=\frac{(a_n-\sqrt{c})^2}{2a_n}\ge0.
-\]&lt;/p&gt;
-
-&lt;p&gt;Thus $a_n\ge\sqrt{c}$ for $n\ge2$. For these indices, $a_{n+1}-a_n=(c-a_n^2)/(2a_n)\le0$. The tail is nonincreasing and bounded below, so it converges to some $L\ge\sqrt{c}$. The equation $L=(L+c/L)/2$ gives $L^2=c$, hence $L=\sqrt{c}$.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Sequences and Their Limits Convergence and Divergence Subsequences Calculating Limits Limit Laws Sandwich Theorem Using Functions to Find Limits Common Sequence Limits Bounded Monotone Sequences Monotone Sequence Theorem Recursively Defined Sequences Sequences and Their Limits A real sequence is a function $a:\mathbb{N}\to\mathbb{R}$, with $\mathbb{N}=\{1,2,\ldots\}$. We write $a_n=a(n)$ and denote the sequence by $(a_n)_{n\ge1}$. The terms may be given by a formula in $n$ or defined recursively from initial terms. Convergence and Divergence The sequence converges to $L\in\mathbb{R}$, written $a_n\to L$ or $\lim_{n\to\infty} a_n=L$, if \[ \forall\varepsilon&amp;gt;0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad \abs{a_n-L}&amp;lt;\varepsilon. \]</summary></entry><entry><title type="html">Relative Rates of Growth</title><link href="http://localhost:4000/mathematics/relative-rates-of-growth.html" rel="alternate" type="text/html" title="Relative Rates of Growth" /><published>2026-12-06T00:00:00+09:00</published><updated>2026-12-06T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/relative-rates-of-growth</id><content type="html" xml:base="http://localhost:4000/mathematics/relative-rates-of-growth.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#growth-rates-of-functions&quot; id=&quot;markdown-toc-growth-rates-of-functions&quot;&gt;Growth Rates of Functions&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#little-o-and-big-o&quot; id=&quot;markdown-toc-little-o-and-big-o&quot;&gt;Little-o and Big-O&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#comparing-functions-of-the-same-order&quot; id=&quot;markdown-toc-comparing-functions-of-the-same-order&quot;&gt;Comparing Functions of the Same Order&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#hierarchy-of-growth&quot; id=&quot;markdown-toc-hierarchy-of-growth&quot;&gt;Hierarchy of Growth&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#proof-of-the-comparisons&quot; id=&quot;markdown-toc-proof-of-the-comparisons&quot;&gt;Proof of the Comparisons&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#trigonometric-and-hyperbolic-functions&quot; id=&quot;markdown-toc-trigonometric-and-hyperbolic-functions&quot;&gt;Trigonometric and Hyperbolic Functions&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;growth-rates-of-functions&quot;&gt;Growth Rates of Functions&lt;/h2&gt;
-
-&lt;p&gt;Let $f$ and $g$ be real functions on a common domain unbounded above. All comparisons are as $x\to+\infty$ through that domain.&lt;/p&gt;
-
-&lt;p&gt;If $f$ and $g$ are positive for sufficiently large $x$, compare the limit of $f(x)/g(x)$.&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;If the limit is $0$, then $f$ grows more slowly than $g$.&lt;/li&gt;
-  &lt;li&gt;If the limit is a number $L$ with $0&amp;lt;L&amp;lt;\infty$, then $f$ and $g$ grow at the same rate.&lt;/li&gt;
-  &lt;li&gt;If the limit is $+\infty$, then $f$ grows faster than $g$.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;!--more--&gt;
-
-&lt;h2 id=&quot;little-o-and-big-o&quot;&gt;Little-o and Big-O&lt;/h2&gt;
-
-&lt;p&gt;We write $f(x)=O(g(x))$, called &lt;strong&gt;Big-O&lt;/strong&gt;, if&lt;/p&gt;
-
-&lt;p&gt;\[
-\exists C&amp;gt;0,\ \exists A,\quad
-x&amp;gt;A\implies\abs{f(x)}\le C\abs{g(x)}.
-\]&lt;/p&gt;
-
-&lt;p&gt;We write $f(x)=o(g(x))$, called &lt;strong&gt;Little-o&lt;/strong&gt;, if&lt;/p&gt;
-
-&lt;p&gt;\[
-\forall\varepsilon&amp;gt;0,\ \exists A,\quad
-x&amp;gt;A\implies\abs{f(x)}\le\varepsilon\abs{g(x)}.
-\]&lt;/p&gt;
-
-&lt;p&gt;If $g$ is eventually nonzero, Little-o is equivalent to $f(x)/g(x)\to0$. Little-o implies Big-O by taking $\varepsilon=1$.&lt;/p&gt;
-
-&lt;h3 id=&quot;comparing-functions-of-the-same-order&quot;&gt;Comparing Functions of the Same Order&lt;/h3&gt;
-
-&lt;p&gt;Write $f=\Theta(g)$ if $f=O(g)$ and $g=O(f)$. A finite nonzero limit of $f/g$ implies these two bounds. Define &lt;strong&gt;asymptotic equivalence&lt;/strong&gt; by&lt;/p&gt;
-
-&lt;p&gt;\[
-f\sim g\quad\Longleftrightarrow\quad
-\lim_{x\to\infty}\frac{f(x)}{g(x)}=1.
-\]&lt;/p&gt;
-
-&lt;p&gt;If $f=o(g)$ and $g$ is eventually nonzero, then $(f+g)/g=1+f/g\to1$, so $f+g\sim g$. Thus if $P$ and $Q$ are nonzero polynomials of degrees $m$ and $n$ with leading coefficients $a$ and $b$, respectively,&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{P(x)}{Q(x)}\sim \frac{a}{b}x^{m-n}.
-\]&lt;/p&gt;
-
-&lt;p&gt;Also, $\log_a x=(\ln x)/(\ln a)$ for $a&amp;gt;1$, so all such logarithms are of the same order. For $1&amp;lt;a&amp;lt;b$, the exponential rates are distinct because $a^x/b^x=(a/b)^x\to0$.&lt;/p&gt;
-
-&lt;h2 id=&quot;hierarchy-of-growth&quot;&gt;Hierarchy of Growth&lt;/h2&gt;
-
-&lt;p&gt;The table orders standard positive scales from smaller to larger. Each entry is Little-o of the next. The parameters are fixed with $p,q&amp;gt;0$, $0&amp;lt;r&amp;lt;1&amp;lt;s$, $0&amp;lt;\alpha&amp;lt;1&amp;lt;\beta$, and $a&amp;gt;1$.&lt;/p&gt;
-
-&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Scale&lt;/th&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Representative&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Exponential decay&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$a^{-x}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Power decay&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$x^{-p}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Logarithmic decay&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$(\ln x)^{-q}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Constant&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$1$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Iterated logarithm&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\ln\ln x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Logarithmic powers&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$(\ln x)^q$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Sublinear powers&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$x^r$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Linear&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Linear times logarithmic&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$x\ln x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Superlinear powers&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$x^s$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Stretched exponential&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$e^{x^\alpha}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Exponential&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$a^x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Variable power&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$x^x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Exponential of a higher power&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$e^{x^\beta}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Double exponential&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$e^{e^x}$&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;For any $u&amp;lt;v$, taking the ratio gives $x^u=o(x^v)$. The same comparison applies to powers of $\ln x$.&lt;/p&gt;
-
-&lt;h3 id=&quot;proof-of-the-comparisons&quot;&gt;Proof of the Comparisons&lt;/h3&gt;
-
-&lt;p&gt;For every $\lambda&amp;gt;0$, &lt;a href=&quot;/mathematics/lhopitals-rule.html&quot;&gt;L’Hôpital’s rule&lt;/a&gt; gives&lt;/p&gt;
-
-&lt;p&gt;\[
-\lim_{x\to\infty}\frac{\ln x}{x^\lambda}
-=\lim_{x\to\infty}\frac{1}{\lambda x^\lambda}=0.
-\]&lt;/p&gt;
-
-&lt;p&gt;Taking $\lambda=p/q$ and raising the quotient to the power $q$ gives $(\ln x)^q=o(x^p)$. Applying the same limit with $\ln x$ in place of $x$ gives $\ln\ln x=o((\ln x)^q)$.&lt;/p&gt;
-
-&lt;p&gt;For every $\varepsilon&amp;gt;0$,&lt;/p&gt;
-
-&lt;p&gt;\[
-\frac{x}{x\ln x}=\frac1{\ln x}\longrightarrow0,
-\qquad
-\frac{x\ln x}{x^{1+\varepsilon}}=\frac{\ln x}{x^\varepsilon}\longrightarrow0.
-\]&lt;/p&gt;
-
-&lt;p&gt;Thus $x\ln x$ grows faster than $x$ and more slowly than every $x^{1+\varepsilon}$ for $\varepsilon&amp;gt;0$. On integer inputs this is the $n\log n$ scale in the &lt;a href=&quot;/computer-science/fast-fourier-transform.html#complexity&quot;&gt;FFT time bound&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;For positive functions $u$ and $v$, a logarithmic difference $\ln u-\ln v\to-\infty$ gives $u/v\to0$. In particular,&lt;/p&gt;
-
-&lt;p&gt;\[
-\ln\frac{x^p}{a^x}=p\ln x-x\ln a\longrightarrow-\infty.
-\]&lt;/p&gt;
-
-&lt;p&gt;For the entries from $x^s$ through $e^{e^x}$, the logarithms are&lt;/p&gt;
-
-&lt;p&gt;\[
-s\ln x,\quad x^\alpha,\quad x\ln a,\quad x\ln x,\quad x^\beta,\quad e^x.
-\]&lt;/p&gt;
-
-&lt;p&gt;Each is Little-o of the next by the logarithm, power, and exponential comparisons above. Since every larger logarithm tends to infinity, the difference of each successive pair, smaller minus larger, tends to $-\infty$. Finally, taking reciprocals reverses the order among positive scales and gives the decay rows.&lt;/p&gt;
-
-&lt;h2 id=&quot;trigonometric-and-hyperbolic-functions&quot;&gt;Trigonometric and Hyperbolic Functions&lt;/h2&gt;
-
-&lt;p&gt;The &lt;a href=&quot;/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html&quot;&gt;principal branches and hyperbolic formulas&lt;/a&gt; give the following comparisons at $+\infty$.&lt;/p&gt;
-
-&lt;table class=&quot;centered scroll-table&quot; style=&quot;width: fit-content; max-width: 100%; margin-inline: auto&quot;&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Functions&lt;/th&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;Behavior as $x\to+\infty$&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\sin x,\ \cos x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Bounded and oscillatory, $O(1)$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\tan x,\ \cot x,\ \sec x,\ \csc x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Poles at arbitrarily large arguments&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\tan^{-1}x,\ \sec^{-1}x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Limit $\pi/2$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\cot^{-1}x,\ \csc^{-1}x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Asymptotic to $1/x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh x,\ \cosh x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Asymptotic to $e^x/2$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\tanh x,\ \coth x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Limit $1$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\sech x,\ \csch x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Asymptotic to $2e^{-x}$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\sinh^{-1}x,\ \cosh^{-1}x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Asymptotic to $\ln x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\coth^{-1}x,\ \csch^{-1}x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Asymptotic to $1/x$&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;$\sin^{-1}x,\ \cos^{-1}x,\ \tanh^{-1}x,\ \sech^{-1}x$&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;Bounded domains&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;The hyperbolic rates follow from $e^{-x}/e^x\to0$. The inverse hyperbolic sine and cosine have logarithmic forms because&lt;/p&gt;
-
-&lt;p&gt;\[
-\ln\bigl(x+\sqrt{x^2\pm1}\bigr)
-=\ln x+\ln\bigl(1+\sqrt{1\pm x^{-2}}\bigr).
-\]&lt;/p&gt;
-
-&lt;p&gt;The second term tends to $\ln2$. The inverse cotangent, cosecant, hyperbolic cotangent, and hyperbolic cosecant are obtained for large positive $x$ by evaluating their respective inverse tangent, sine, hyperbolic tangent, and hyperbolic sine at $1/x$. Each of these four inverse functions vanishes at zero and has derivative $1$ there, giving the rate $1/x$.&lt;/p&gt;
-
-&lt;p&gt;For the periodic functions with poles, a comparison with a positive continuous scale on the full tail fails even when the poles themselves are excluded from the common domain. Near any sufficiently large pole the scale stays bounded, while the magnitude of the trigonometric function is unbounded.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Growth Rates of Functions Little-o and Big-O Comparing Functions of the Same Order Hierarchy of Growth Proof of the Comparisons Trigonometric and Hyperbolic Functions Growth Rates of Functions Let $f$ and $g$ be real functions on a common domain unbounded above. All comparisons are as $x\to+\infty$ through that domain. If $f$ and $g$ are positive for sufficiently large $x$, compare the limit of $f(x)/g(x)$. If the limit is $0$, then $f$ grows more slowly than $g$. If the limit is a number $L$ with $0&amp;lt;L&amp;lt;\infty$, then $f$ and $g$ grow at the same rate. If the limit is $+\infty$, then $f$ grows faster than $g$.</summary></entry></feed>
+\]&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Polar Coordinates Polar Graphs Symmetry Tangents Limaçons Area in Polar Coordinates Intersections Arc Length Rose Curves and a Cardioid Petal Count and Area of a Rose A Cardioid and a Circle Polar Coordinates Fix an origin $O$, called the pole, and the positive $x$-axis as the polar axis. The polar pair $(r,\theta)$ represents the point \[ \Phi(r,\theta)=r(\cos\theta,\sin\theta). \] Here $\theta$ is measured in radians counterclockwise from the polar axis. For $r&amp;lt;0$, the point lies a distance $\abs{r}$ from $O$ on the opposite ray. For $r\ne0$, all pairs representing the same point are \[ (r,\theta+2k\pi),\qquad (-r,\theta+(2k+1)\pi),\qquad k\in\mathbb{Z}. \] Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requires reversing the direction of the ray. The pairs $(0,\theta)$ all represent $O$.</summary></entry></feed>

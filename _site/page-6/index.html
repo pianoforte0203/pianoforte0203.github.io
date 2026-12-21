@@ -20,7 +20,7 @@
   
     
 <!-- Begin Jekyll SEO tag v2.8.0 -->
-<title>Page 6 of 18 for Home | Jiho’s Blog</title>
+<title>Page 6 of 21 for Home | Jiho’s Blog</title>
 <meta name="generator" content="Jekyll v3.9.2">
 <meta property="og:title" content="Home">
 <meta name="author" content="Jiho Jun">
@@ -99,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797356701">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797870895">
 
 
 
@@ -140,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797356701"></script>
+<script defer src="/assets/js/katex.js?v=1797870895"></script>
 
 
 
@@ -151,7 +151,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797356701" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797870895" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -657,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797356701">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797870895">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -715,22 +715,24 @@
 
 
 
-<article id="post-computer-science-boj23205" class="page post post-preview">
+<article id="post-mathematics-order-and-induction-on-the-natural-numbers" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/computer-science/boj23205.html" class="flip-title">
-        [BOJ 23205] What’s Our Vector, Victor?
+      <a href="/mathematics/order-and-induction-on-the-natural-numbers.html" class="flip-title">
+        Order and Well-Ordering of the Natural Numbers
       </a>
     </h1>
     
     
+      <p class="post-classification">Number Theory 1.2</p>
+    
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2025-12-09T00:00:00+09:00">09 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-11-22T00:00:00+09:00">22 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/boj23205.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/order-and-induction-on-the-natural-numbers.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -752,827 +754,7 @@
 
 
 
-<time class="readtime" datetime="PT6M" title="381 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  6 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<p><a href="https://www.acmicpc.net/problem/23205">[BOJ 23205] What’s Our Vector, Victor?</a></p>
-
-<ul hidden>
-  <li><a href="#task" data-excerpt-toc-id="markdown-toc-task">Task</a></li>
-</ul>
-
-<h2 data-excerpt-heading="task">Task</h2>
-
-<p>For $\b{x}=(x_1,\ldots,x_D)\in\mathbb{R}^D$, define
-$\abs{\b{x}}:=\sqrt{\sum_{j=1}^{D}x_j^2}$.</p>
-
-<p>$N$ vectors $\b{x}_1,\ldots,\b{x}_N\in\mathbb{R}^D$ are given, along with
-$N$ nonnegative real numbers $e_1,\ldots,e_N \in \mathbb{R}_{\geq 0}$.
-Here, $e_i$ is the Euclidean distance from $\b{x}_i$ to a deleted vector.
-Define the set of all vectors consistent with the training results by</p>
-
-<p>\[
-\mathcal{S} :=
-\Set{
-\b{y}\in\mathbb{R}^D |
-\abs{\b{y}-\b{x}_i}=e_i
-\quad
-(1\leq i\leq N)
-}
-\]</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/boj23205.html" class="heading flip-title ellipsis" title="[BOJ 23205] What’s Our Vector, Victor?">[BOJ 23205] What’s Our Vector, Victor?</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-computer-science-boj26194" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/computer-science/boj26194.html" class="flip-title">
-        [BOJ 26194] Money Laundering
-      </a>
-    </h1>
-    
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-12-06T00:00:00+09:00">06 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/boj26194.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT11M" title="668 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  11 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<p><a href="https://www.acmicpc.net/problem/26194">[BOJ 26194] Money Laundering</a></p>
-
-<ul hidden>
-  <li><a href="#task" data-excerpt-toc-id="markdown-toc-task">Task</a></li>
-</ul>
-
-<h2 data-excerpt-heading="task">Task</h2>
-
-<p>Let $C:=\set{1,\cdots,c}$ and $P:=\set{1,\cdots,p}$ be the sets of companies and persons, respectively, where
-$1\leq c,p\leq 10^3$.
-For each company $i\in C$, let $k_i$ be the number of its direct owners, where</p>
-
-<p>\[
-1\leq \sum_{i\in C} k_i \leq 10^4.
-\]</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/boj26194.html" class="heading flip-title ellipsis" title="[BOJ 26194] Money Laundering">[BOJ 26194] Money Laundering</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-computer-science-boj7139" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/computer-science/boj7139.html" class="flip-title">
-        [BOJ 7139] Toll
-      </a>
-    </h1>
-    
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-12-04T00:00:00+09:00">04 Dec 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/boj7139.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT30M" title="1814 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  30 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<p><a href="https://www.acmicpc.net/problem/7139">[BOJ 7139] Toll</a></p>
-
-<p>Assign costs to the added edges to maximize their weighted contribution along paths to vertex $1$ in a minimum spanning tree.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/boj7139.html" class="heading flip-title ellipsis" title="[BOJ 7139] Toll">[BOJ 7139] Toll</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-antiderivatives-and-indefinite-integrals" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/antiderivatives-and-indefinite-integrals.html" class="flip-title">
-        Antiderivatives and Indefinite Integrals
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 3.10</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-30T00:00:00+09:00">30 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/antiderivatives-and-indefinite-integrals.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT4M" title="277 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  4 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#antiderivatives" data-excerpt-toc-id="markdown-toc-antiderivatives">Antiderivatives</a></li>
-  <li>
-<a href="#indefinite-integrals" data-excerpt-toc-id="markdown-toc-indefinite-integrals">Indefinite Integrals</a>    <ul>
-      <li><a href="#properties" data-excerpt-toc-id="markdown-toc-properties">Properties</a></li>
-      <li><a href="#examples" data-excerpt-toc-id="markdown-toc-examples">Examples</a></li>
-    </ul>
-  </li>
-</ul>
-
-<h2 data-excerpt-heading="antiderivatives">Antiderivatives</h2>
-
-<p>A function $F$ is called an <strong>antiderivative</strong> of $f$ on an interval $I$ if $F^\prime(x) = f(x)$ for all $x$ in $I$.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/antiderivatives-and-indefinite-integrals.html" class="heading flip-title ellipsis" title="Antiderivatives and Indefinite Integrals">Antiderivatives and Indefinite Integrals</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-computer-science-lowest-common-ancestor" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/computer-science/lowest-common-ancestor.html" class="flip-title">
-        Lowest Common Ancestor
-      </a>
-    </h1>
-    
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-30T00:00:00+09:00">30 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/lowest-common-ancestor.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT18M" title="1105 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  18 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
-</ul>
-
-<h2 data-excerpt-heading="introduction">Introduction</h2>
-
-<p>Let $T$ be a rooted tree.
-For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong> is the deepest vertex which is an ancestor of both vertices.</p>
-
-</div>
-
-    
-    
-      
-      
-        <div class="post-preview__visualizer">
-
-<div id="lca-demo" class="lcav-root">
-  <style>
-    #lca-demo { width: 100%; max-width: 900px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
-    #lca-demo * { box-sizing: border-box; }
-    #lca-demo .lcav-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
-    #lca-demo input, #lca-demo button { min-height: 2rem; border: 1px solid #b9c5d6; border-radius: 6px; background: #fff; color: #1f2937; font: inherit; font-size: 0.85rem; line-height: 1; }
-    #lca-demo input { width: 4.4rem; padding: 0 0.5rem; }
-    #lca-demo button { padding: 0.45rem 0.65rem; cursor: pointer; }
-    #lca-demo button:hover { background: #e6edf5; }
-    #lca-demo button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #lca-demo .lcav-status { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
-    #lca-demo .lcav-graph { width: 100%; padding: 0.75rem; background: #fff; overflow: hidden; }
-    #lca-demo .lcav-graph svg { display: block; width: 100%; height: auto; margin: 0 auto; }
-    #lca-demo .lcav-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
-    #lca-demo .lcav-info-line { overflow-x: auto; white-space: nowrap; }
-    #lca-demo code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
-    #lca-demo .lcav-edge { stroke: #94a3b8; stroke-width: 2; }
-    #lca-demo .lcav-edge-active { stroke: #2563eb; stroke-width: 4; }
-    #lca-demo .lcav-node circle { fill: #f8fafc; stroke: #475569; stroke-width: 2.2; }
-    #lca-demo .lcav-node-current circle { fill: #fee2e2; stroke: #dc2626; stroke-width: 3.5; }
-    #lca-demo .lcav-node-jump circle { fill: #fef3c7; stroke: #d97706; stroke-width: 3; }
-    #lca-demo .lcav-node-answer circle { fill: #dbeafe; stroke: #2563eb; stroke-width: 4; }
-    #lca-demo .lcav-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; text-anchor: middle; pointer-events: none; }
-    #lca-demo .lcav-name { font-size: 18px; font-weight: 700; dominant-baseline: central; }
-    #lca-demo .lcav-depth { font-size: 12px; dominant-baseline: central; fill: #64748b; }
-  </style>
-
-  <div class="lcav-controls">
-    <label>u <input type="number" min="1" max="17" step="1" value="17" data-role="u"></label>
-    <label>v <input type="number" min="1" max="17" step="1" value="13" data-role="v"></label>
-    <button type="button" data-role="query">Query</button>
-    <button type="button" data-role="prev">Previous Step</button>
-    <button type="button" data-role="next">Next Step</button>
-    <button type="button" data-role="reset">Reset</button>
-    <span class="lcav-status" data-role="status"></span>
-  </div>
-  <div class="lcav-graph" data-role="graph"></div>
-  <div class="lcav-info">
-    <div class="lcav-info-line">
-<strong>Current pair:</strong> <span data-role="pair"></span>
-</div>
-    <div class="lcav-info-line">
-<strong>Operation:</strong> <span data-role="desc"></span>
-</div>
-    <div class="lcav-info-line">
-<strong>Answer:</strong> <span data-role="answer"></span>
-</div>
-  </div>
-
-  <script>
-    (function () {
-      var root = document.getElementById("lca-demo");
-      if (!root) return;
-      function byRole(name) { return root.querySelector('[data-role="' + name + '"]'); }
-      function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-      function code(s) { return "<code>" + esc(s) + "</code>"; }
-      function has(a,x) { return a.indexOf(x) !== -1; }
-
-      var svgNS = "http://www.w3.org/2000/svg";
-      var nodes = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
-      var parent = {
-        1:1,
-        2:1, 3:1, 4:1,
-        5:2, 6:2, 7:3, 8:3, 9:4, 10:4,
-        11:5, 12:5, 13:6, 14:8, 15:8, 16:10,
-        17:15
-      };
-      var depth = {
-        1:0,
-        2:1, 3:1, 4:1,
-        5:2, 6:2, 7:2, 8:2, 9:2, 10:2,
-        11:3, 12:3, 13:3, 14:3, 15:3, 16:3,
-        17:4
-      };
-      var edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[8,14],[8,15],[10,16],[15,17]];
-      var pos = {
-        1:[450,48],
-        2:[170,142], 3:[450,142], 4:[730,142],
-        5:[95,250], 6:[245,250], 7:[370,250], 8:[530,250], 9:[665,250], 10:[805,250],
-        11:[55,352], 12:[135,352], 13:[245,352], 14:[490,352], 15:[570,352], 16:[805,352],
-        17:[570,455]
-      };
-      var LOG = 5;
-      var up = [];
-      for (var k = 0; k < LOG; k++) up[k] = {};
-      nodes.forEach(function (v) { up[0][v] = parent[v]; });
-      for (var kk = 1; kk < LOG; kk++) {
-        nodes.forEach(function (v) { up[kk][v] = up[kk - 1][up[kk - 1][v]]; });
-      }
-
-      function read(role) {
-        var input = byRole(role);
-        var x = Number(input.value);
-        if (!Number.isInteger(x) || x < 1 || x > 17) {
-          input.value = role === "u" ? 17 : 13;
-          return Number(input.value);
-        }
-        return x;
-      }
-
-      function makeState(title, u, v, active, answer) {
-        return { title:title, u:u, v:v, active:active.slice(), answer:answer || null };
-      }
-
-      function trace(u0, v0) {
-        var states = [];
-        var u = u0, v = v0;
-        states.push(makeState("Start from the two query vertices.", u, v, [u, v], null));
-        if (depth[u] < depth[v]) {
-          var tmp = u; u = v; v = tmp;
-          states.push(makeState("Swap so that `u` is not shallower than `v`.", u, v, [u, v], null));
-        }
-        var diff = depth[u] - depth[v];
-        for (var k = LOG - 1; k >= 0; k--) {
-          if (diff & (1 << k)) {
-            var old = u;
-            u = up[k][u];
-            states.push(makeState("Lift the deeper vertex by `2^" + k + "`: `" + old + " -> " + u + "`.", u, v, [old, u, v], null));
-          }
-        }
-        if (u === v) {
-          states.push(makeState("The vertices coincide after depth equalization.", u, v, [u], u));
-          return states;
-        }
-        for (var j = LOG - 1; j >= 0; j--) {
-          if (up[j][u] !== up[j][v]) {
-            var ou = u, ov = v;
-            u = up[j][u];
-            v = up[j][v];
-            states.push(makeState("Their `2^" + j + "`-th ancestors differ, so lift both vertices.", u, v, [ou, ov, u, v], null));
-          }
-        }
-        states.push(makeState("The two vertices are now different children of the LCA.", u, v, [u, v, parent[u]], parent[u]));
-        return states;
-      }
-
-      var states = trace(17, 13);
-      var index = 0;
-
-      function svgEl(name, attrs) {
-        var el = document.createElementNS(svgNS, name);
-        Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-        return el;
-      }
-
-      function edgeActive(s, a, b) {
-        if (!s.active.length) return false;
-        return has(s.active, a) && has(s.active, b) && (parent[a] === b || parent[b] === a);
-      }
-
-      function nodeClass(s, v) {
-        if (s.answer === v) return "lcav-node lcav-node-answer";
-        if (v === s.u || v === s.v) return "lcav-node lcav-node-current";
-        if (has(s.active, v)) return "lcav-node lcav-node-jump";
-        return "lcav-node";
-      }
-
-      function draw(s) {
-        var target = byRole("graph");
-        target.innerHTML = "";
-        var svg = svgEl("svg", { viewBox:"0 0 900 500", role:"img", "aria-label":"Lowest common ancestor visualizer" });
-        edges.forEach(function (e) {
-          var a = pos[e[0]], b = pos[e[1]];
-          svg.appendChild(svgEl("line", { x1:a[0], y1:a[1], x2:b[0], y2:b[1], class: edgeActive(s,e[0],e[1]) ? "lcav-edge lcav-edge-active" : "lcav-edge" }));
-        });
-        nodes.forEach(function (v) {
-          var p = pos[v], g = svgEl("g", { class:nodeClass(s,v) });
-          g.appendChild(svgEl("circle", { cx:p[0], cy:p[1], r:24 }));
-          var name = svgEl("text", { x:p[0], y:p[1] - 5, class:"lcav-name" });
-          name.textContent = String(v);
-          var dep = svgEl("text", { x:p[0], y:p[1] + 12, class:"lcav-depth" });
-          dep.textContent = "d=" + depth[v];
-          g.appendChild(name);
-          g.appendChild(dep);
-          svg.appendChild(g);
-        });
-        target.appendChild(svg);
-      }
-
-      function render() {
-        var s = states[index];
-        byRole("status").textContent = index + " / " + (states.length - 1);
-        byRole("pair").innerHTML = code("(" + s.u + ", " + s.v + ")");
-        byRole("desc").innerHTML = code(s.title);
-        byRole("answer").innerHTML = s.answer ? code("LCA = " + s.answer) : code("-");
-        byRole("prev").disabled = index === 0;
-        byRole("next").disabled = index === states.length - 1;
-        draw(s);
-      }
-
-      byRole("query").addEventListener("click", function () {
-        states = trace(read("u"), read("v"));
-        index = 0;
-        render();
-      });
-      byRole("prev").addEventListener("click", function () { if (index > 0) { index -= 1; render(); } });
-      byRole("next").addEventListener("click", function () { if (index < states.length - 1) { index += 1; render(); } });
-      byRole("reset").addEventListener("click", function () { index = 0; render(); });
-      render();
-    })();
-  </script>
-</div>
-
-</div>
-      
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/lowest-common-ancestor.html" class="heading flip-title ellipsis" title="Lowest Common Ancestor">Lowest Common Ancestor</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-lhopitals-rule" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/lhopitals-rule.html" class="flip-title">
-        L'Hôpital's rule
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 3.9</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-29T00:00:00+09:00">29 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/lhopitals-rule.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT9M" title="541 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  9 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#cauchys-mean-value-theorem" data-excerpt-toc-id="markdown-toc-cauchys-mean-value-theorem">Cauchy’s Mean Value Theorem</a></li>
-</ul>
-
-<h2 data-excerpt-heading="cauchys-mean-value-theorem">Cauchy’s Mean Value Theorem</h2>
-
-<p>Let $u&lt;v$ and suppose that $f$ and $g$ are continuous on $[u,v]$ and differentiable on $(u,v)$. Then some $\xi\in(u,v)$ satisfies</p>
-
-<p>\[
-\bigl(f(v)-f(u)\bigr)g^\prime(\xi)
-=\bigl(g(v)-g(u)\bigr)f^\prime(\xi).
-\]</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/lhopitals-rule.html" class="heading flip-title ellipsis" title="L'Hôpital's rule">L'Hôpital's rule</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-convexity-of-a-function-and-the-second-derivative-test" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" class="flip-title">
-        Convexity of a Function and the Second Derivative Test
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 3.8</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-29T00:00:00+09:00">29 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT10M" title="605 words">
+<time class="readtime" datetime="PT10M" title="622 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   10 min
 </time>
@@ -1602,24 +784,21 @@ For two vertices $u$ and $v$, their <strong>lowest common ancestor(LCA)</strong>
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#convex-and-concave-functions" data-excerpt-toc-id="markdown-toc-convex-and-concave-functions">Convex and Concave Functions</a></li>
+  <li><a href="#the-order-on-the-natural-numbers" data-excerpt-toc-id="markdown-toc-the-order-on-the-natural-numbers">The Order on the Natural Numbers</a></li>
 </ul>
 
-<h2 data-excerpt-heading="convex-and-concave-functions">Convex and Concave Functions</h2>
+<h2 data-excerpt-heading="the-order-on-the-natural-numbers">The Order on the Natural Numbers</h2>
 
-<p>Let $I\subseteq\mathbb{R}$ be an interval.
-A function $f:I\to\mathbb{R}$ is <strong>convex</strong>, or <strong>concave up</strong>, if:</p>
+<p>For $a,b\in\mathbb{N}_0$, define</p>
 
 <p>\[
-f((1-t)x+ty)\le(1-t)f(x)+tf(y)
-\qquad(x,y\in I,\ 0\le t\le1)
+\begin{aligned}
+a\le b &amp;\Longleftrightarrow b=a+k\text{ for some }k\in\mathbb{N}_0,\cr
+a&lt;b &amp;\Longleftrightarrow b=a+k\text{ for some }k\in\mathbb{N}.
+\end{aligned}
 \]</p>
 
-<p>Thus the graph lies on or below every chord joining two of its points.
-The function is <strong>concave</strong>, or <strong>concave down</strong>, if the inequality is reversed.
-Equivalently, $f$ is concave if and only if $-f$ is convex.
-If the convexity inequality is strict whenever $x\ne y$ and $0&lt;t&lt;1$, then $f$ is <strong>strictly convex</strong>.
-Strict concavity is defined similarly.</p>
+<p>The relation $&lt;$ is a discrete strict total order. Its well-ordering property gives a proof of <a href="/mathematics/defining-the-natural-numbers.html#strong-induction">strong induction</a> by a least counterexample.</p>
 
 </div>
 
@@ -1629,7 +808,7 @@ Strict concavity is defined similarly.</p>
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" class="heading flip-title ellipsis" title="Convexity of a Function and the Second Derivative Test">Convexity of a Function and the Second Derivative Test</a>
+      <p class="read-more">Continue reading <a href="/mathematics/order-and-induction-on-the-natural-numbers.html" class="heading flip-title ellipsis" title="Order and Well-Ordering of the Natural Numbers">Order and Well-Ordering of the Natural Numbers</a>
 </p>
     </footer>
   
@@ -1642,22 +821,24 @@ Strict concavity is defined similarly.</p>
 
 
 
-<article id="post-computer-science-sparse-table" class="page post post-preview">
+<article id="post-mathematics-defining-the-natural-numbers" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/computer-science/sparse-table.html" class="flip-title">
-        Sparse Table
+      <a href="/mathematics/defining-the-natural-numbers.html" class="flip-title">
+        Defining the Natural Numbers; Peano's Axioms
       </a>
     </h1>
     
     
+      <p class="post-classification">Number Theory 1.1</p>
+    
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-29T00:00:00+09:00">29 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-11-21T00:00:00+09:00">21 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/sparse-table.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/defining-the-natural-numbers.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1679,7 +860,104 @@ Strict concavity is defined similarly.</p>
 
 
 
-<time class="readtime" datetime="PT14M" title="879 words">
+<time class="readtime" datetime="PT27M" title="1659 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  27 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
+</ul>
+
+<h2 data-excerpt-heading="introduction">Introduction</h2>
+
+<p>A natural number system consists of an initial element $0$ and a successor map $S$. The induction axiom gives a method of proof on this system, and recursion gives a method of definition. We use them to construct addition and multiplication, prove their laws, and relate the two forms of induction.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/defining-the-natural-numbers.html" class="heading flip-title ellipsis" title="Defining the Natural Numbers; Peano's Axioms">Defining the Natural Numbers; Peano's Axioms</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-transition-to-turbulence-by-period-doubling" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/transition-to-turbulence-by-period-doubling.html" class="flip-title">
+        Transition to Turbulence by Period Doubling
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Fluid Mechanics 3.4</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-17T00:00:00+09:00">17 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/transition-to-turbulence-by-period-doubling.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT14M" title="841 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   14 min
 </time>
@@ -1709,14 +987,18 @@ Strict concavity is defined similarly.</p>
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
+  <li><a href="#period-doubling" data-excerpt-toc-id="markdown-toc-period-doubling">Period Doubling</a></li>
 </ul>
 
-<h2 data-excerpt-heading="introduction">Introduction</h2>
+<h2 data-excerpt-heading="period-doubling">Period Doubling</h2>
 
-<p>A <strong>sparse table</strong> is a data structure for static range queries.
-It preprocesses the aggregate values of all intervals whose lengths are powers of two.
-It does not support efficient updates, but it can answer many static queries very fast.</p>
+<p>Another route from regular motion to irregular motion is <strong>period doubling</strong>.
+Suppose that after the first instability of a steady flow the observed motion
+is periodic with period $T$:</p>
+
+<p>\[
+\b{v}(\b{r},t+T)=\b{v}(\b{r},t).
+\]</p>
 
 </div>
 
@@ -1726,7 +1008,7 @@ It does not support efficient updates, but it can answer many static queries ver
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/sparse-table.html" class="heading flip-title ellipsis" title="Sparse Table">Sparse Table</a>
+      <p class="read-more">Continue reading <a href="/physics/transition-to-turbulence-by-period-doubling.html" class="heading flip-title ellipsis" title="Transition to Turbulence by Period Doubling">Transition to Turbulence by Period Doubling</a>
 </p>
     </footer>
   
@@ -1739,24 +1021,24 @@ It does not support efficient updates, but it can answer many static queries ver
 
 
 
-<article id="post-mathematics-monotonic-functions-and-the-first-derivative-test" class="page post post-preview">
+<article id="post-physics-strange-attractors" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" class="flip-title">
-        Monotonic Functions and the First Derivative Test
+      <a href="/physics/strange-attractors.html" class="flip-title">
+        Strange Attractors
       </a>
     </h1>
     
     
-      <p class="post-classification">Calculus 3.7</p>
+      <p class="post-classification">Fluid Mechanics 3.3</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-28T00:00:00+09:00">28 Nov 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-15T00:00:00+09:00">15 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/monotonic-functions-and-the-first-derivative-test.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/strange-attractors.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1778,9 +1060,9 @@ It does not support efficient updates, but it can answer many static queries ver
 
 
 
-<time class="readtime" datetime="PT5M" title="304 words">
+<time class="readtime" datetime="PT14M" title="899 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  14 min
 </time>
 
         </span>
@@ -1808,13 +1090,19 @@ It does not support efficient updates, but it can answer many static queries ver
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#monotonicity-and-the-first-derivative" data-excerpt-toc-id="markdown-toc-monotonicity-and-the-first-derivative">Monotonicity and the First Derivative</a></li>
+  <li><a href="#attractors-in-a-dissipative-flow" data-excerpt-toc-id="markdown-toc-attractors-in-a-dissipative-flow">Attractors in a Dissipative Flow</a></li>
 </ul>
 
-<h2 data-excerpt-heading="monotonicity-and-the-first-derivative">Monotonicity and the First Derivative</h2>
+<h2 data-excerpt-heading="attractors-in-a-dissipative-flow">Attractors in a Dissipative Flow</h2>
 
-<p>As another corollary to the Mean Value Theorem, we can show that the functions with positive derivatives are increasing and those with negative derivatives are decreasing.
-Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.</p>
+<p>For a viscous fluid, the state at time $t$ may be regarded as a point $X(t)$
+in a phase space. Formally $X$ contains the velocity field, and possibly
+temperature or other fields, subject to the constraints and boundary
+conditions. The Navier-Stokes equation defines an evolution</p>
+
+<p>\[
+X(t)=S_tX(0).
+\]</p>
 
 </div>
 
@@ -1824,7 +1112,7 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.<
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" class="heading flip-title ellipsis" title="Monotonic Functions and the First Derivative Test">Monotonic Functions and the First Derivative Test</a>
+      <p class="read-more">Continue reading <a href="/physics/strange-attractors.html" class="heading flip-title ellipsis" title="Strange Attractors">Strange Attractors</a>
 </p>
     </footer>
   
@@ -1837,22 +1125,24 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.<
 
 
 
-<article id="post-computer-science-strongly-connected-components" class="page post post-preview">
+<article id="post-physics-quasi-periodic-flow-and-frequency-locking" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/computer-science/strongly-connected-components.html" class="flip-title">
-        Strongly Connected Components
+      <a href="/physics/quasi-periodic-flow-and-frequency-locking.html" class="flip-title">
+        Quasi-periodic Flow and Frequency Locking
       </a>
     </h1>
     
     
+      <p class="post-classification">Fluid Mechanics 3.2</p>
+    
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2025-11-28T00:00:00+09:00">28 Nov 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-14T00:00:00+09:00">14 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/strongly-connected-components.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/quasi-periodic-flow-and-frequency-locking.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1874,9 +1164,213 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.<
 
 
 
-<time class="readtime" datetime="PT33M" title="1983 words">
+<time class="readtime" datetime="PT12M" title="738 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  33 min
+  12 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#from-periodic-to-quasi-periodic-motion" data-excerpt-toc-id="markdown-toc-from-periodic-to-quasi-periodic-motion">From Periodic to Quasi-periodic Motion</a></li>
+</ul>
+
+<h2 data-excerpt-heading="from-periodic-to-quasi-periodic-motion">From Periodic to Quasi-periodic Motion</h2>
+
+<p>After the first instability of a steady flow, the new motion is often
+periodic. If the first unstable mode has frequency $\omega_1$, then the
+velocity may be written schematically as</p>
+
+<p>\[
+\b{v}(\b{r},t)
+=\b{V}(\b{r},\omega_1t),
+\qquad
+\b{V}(\b{r},\phi+2\pi)=\b{V}(\b{r},\phi).
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/physics/quasi-periodic-flow-and-frequency-locking.html" class="heading flip-title ellipsis" title="Quasi-periodic Flow and Frequency Locking">Quasi-periodic Flow and Frequency Locking</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-stability-of-flows" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/stability-of-flows.html" class="flip-title">
+        Stability of Flows
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Fluid Mechanics 3.1</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-13T00:00:00+09:00">13 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/stability-of-flows.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT30M" title="1809 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  30 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#stability-of-steady-flow" data-excerpt-toc-id="markdown-toc-stability-of-steady-flow">Stability of Steady Flow</a></li>
+</ul>
+
+<h2 data-excerpt-heading="stability-of-steady-flow">Stability of Steady Flow</h2>
+
+<p>For a prescribed steady viscous-flow problem, an exact steady solution of the
+Navier-Stokes equation may exist formally for every $\mathrm{Re}$. Such a
+solution is physically observed only if it is stable. That is, every
+sufficiently small perturbation must decay in time.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/physics/stability-of-flows.html" class="heading flip-title ellipsis" title="Stability of Flows">Stability of Flows</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-computer-science-multidimensional-segment-tree" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title">
+        Multidimensional Segment Tree
+      </a>
+    </h1>
+    
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-13T00:00:00+09:00">13 Apr 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/multidimensional-segment-tree.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT17M" title="1072 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  17 min
 </time>
 
         </span>
@@ -1909,8 +1403,598 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.<
 
 <h2 data-excerpt-heading="introduction">Introduction</h2>
 
-<p>In the theory of directed graphs, a graph is said to be <strong>strongly connected</strong> if there is a path from each vertex in the graph to every other vertex.
-The <strong>strongly connected components(SCC)</strong> of a directed graph are the maximal partitions of the graph such that each partitioned subgraph is strongly connected.</p>
+<p>A <strong>multidimensional segment tree</strong> is a segment tree applied recursively over several coordinates.
+It is the natural extension of the ordinary segment tree from intervals to rectangles, boxes, and higher-dimensional orthogonal ranges.</p>
+
+</div>
+
+    
+    
+      
+      
+        <div class="post-preview__visualizer">
+
+<div id="multidimensional-segment-tree-demo" class="mdstv-root">
+  <style>
+    #multidimensional-segment-tree-demo { width: 100%; max-width: 900px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #multidimensional-segment-tree-demo * { box-sizing: border-box; }
+    #multidimensional-segment-tree-demo .mdstv-controls-shell { overflow: hidden; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #multidimensional-segment-tree-demo .mdstv-controls { display: flex; flex-wrap: nowrap; gap: 0.28rem; align-items: center; width: 100%; padding: 0.55rem 0.6rem; }
+    #multidimensional-segment-tree-demo .mdstv-controls label { display: inline-flex; align-items: center; gap: 0.18rem; white-space: nowrap; }
+    #multidimensional-segment-tree-demo input, #multidimensional-segment-tree-demo button { min-height: 1.8rem; border: 1px solid #b9c5d6; border-radius: 6px; background: #fff; color: #1f2937; font: inherit; font-size: 0.82rem; line-height: 1; }
+    #multidimensional-segment-tree-demo input { width: 3.05rem; padding: 0 0.4rem; }
+    #multidimensional-segment-tree-demo button { padding: 0.4rem 0.55rem; cursor: pointer; white-space: nowrap; }
+    #multidimensional-segment-tree-demo button:hover { background: #e6edf5; }
+    #multidimensional-segment-tree-demo .mdstv-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; padding: 0.85rem; background: #fff; }
+    @media (min-width: 720px) { #multidimensional-segment-tree-demo .mdstv-body { grid-template-columns: minmax(260px, 0.7fr) minmax(320px, 1fr); } }
+    #multidimensional-segment-tree-demo .mdstv-grid { display: grid; grid-template-columns: repeat(4, minmax(48px, 1fr)); gap: 0.35rem; align-content: start; }
+    #multidimensional-segment-tree-demo .mdstv-cell { min-height: 3.2rem; border: 1px solid #94a3b8; border-radius: 6px; background: #f8fafc; display: grid; place-items: center; text-align: center; line-height: 1.2; }
+    #multidimensional-segment-tree-demo .mdstv-cell-query { background: #dbeafe; border-color: #2563eb; border-width: 2px; }
+    #multidimensional-segment-tree-demo .mdstv-cell-update { background: #fee2e2; border-color: #dc2626; border-width: 2px; }
+    #multidimensional-segment-tree-demo .mdstv-value { font-weight: 700; }
+    #multidimensional-segment-tree-demo .mdstv-index { font-size: 0.72rem; color: #64748b; }
+    #multidimensional-segment-tree-demo .mdstv-info { display: grid; gap: 0.45rem; line-height: 1.65; align-content: start; }
+    #multidimensional-segment-tree-demo .mdstv-info-line { overflow-x: auto; white-space: nowrap; }
+    #multidimensional-segment-tree-demo .mdstv-info-line-status { overflow-x: visible; white-space: normal; }
+    #multidimensional-segment-tree-demo .mdstv-info-line-status code { white-space: normal; overflow-wrap: anywhere; }
+    #multidimensional-segment-tree-demo code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
+    #multidimensional-segment-tree-demo .mdstv-rect-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    #multidimensional-segment-tree-demo .mdstv-rect { border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc; padding: 0.2rem 0.55rem; font-size: 0.9em; }
+  </style>
+
+  <div class="mdstv-controls-shell">
+    <div class="mdstv-controls">
+      <label>x1 <input type="number" min="1" max="4" step="1" value="2" data-role="x1"></label>
+      <label>x2 <input type="number" min="1" max="4" step="1" value="4" data-role="x2"></label>
+      <label>y1 <input type="number" min="1" max="4" step="1" value="2" data-role="y1"></label>
+      <label>y2 <input type="number" min="1" max="4" step="1" value="3" data-role="y2"></label>
+      <button type="button" data-role="query">Query</button>
+      <label>x <input type="number" min="1" max="4" step="1" value="3" data-role="ux"></label>
+      <label>y <input type="number" min="1" max="4" step="1" value="2" data-role="uy"></label>
+      <label>val <input type="number" min="-99" max="99" step="1" value="9" data-role="uv"></label>
+      <button type="button" data-role="update">Update</button>
+      <button type="button" data-role="reset">Reset</button>
+    </div>
+  </div>
+  <div class="mdstv-body">
+    <div class="mdstv-grid" data-role="grid"></div>
+    <div class="mdstv-info">
+      <div class="mdstv-info-line mdstv-info-line-status">
+<strong>Status:</strong> <span data-role="status"></span>
+</div>
+      <div class="mdstv-info-line">
+<strong>x canonical intervals:</strong> <span data-role="x-cover"></span>
+</div>
+      <div class="mdstv-info-line">
+<strong>y canonical intervals:</strong> <span data-role="y-cover"></span>
+</div>
+      <div>
+<strong>Product rectangles:</strong> <span class="mdstv-rect-list" data-role="rectangles"></span>
+</div>
+      <div class="mdstv-info-line">
+<strong>Answer:</strong> <span data-role="answer"></span>
+</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("multidimensional-segment-tree-demo");
+      if (!root) return;
+      function byRole(name) { return root.querySelector('[data-role="' + name + '"]'); }
+      function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function code(s) { return "<code>" + esc(s) + "</code>"; }
+
+      var initial = [
+        [0,0,0,0,0],
+        [0,2,1,3,4],
+        [0,5,6,2,1],
+        [0,4,3,7,2],
+        [0,1,8,5,6]
+      ];
+      var a = initial.map(function (row) { return row.slice(); });
+      var last = { type:"query", x1:2, x2:4, y1:2, y2:3, ux:null, uy:null, answer:null, xCover:[], yCover:[], rects:[], status:"Query a rectangle to see the product decomposition." };
+
+      function read(role, lo, hi) {
+        var input = byRole(role);
+        var x = Number(input.value);
+        if (!Number.isInteger(x)) x = lo;
+        x = Math.max(lo, Math.min(hi, x));
+        input.value = x;
+        return x;
+      }
+
+      function decompose(l,r,lo,hi,out) {
+        if (r < lo || hi < l) return;
+        if (l <= lo && hi <= r) {
+          out.push([lo,hi]);
+          return;
+        }
+        var m = Math.floor((lo + hi) / 2);
+        decompose(l,r,lo,m,out);
+        decompose(l,r,m+1,hi,out);
+      }
+
+      function intervalText(p) {
+        return p[0] === p[1] ? "[" + p[0] + "]" : "[" + p[0] + ":" + p[1] + "]";
+      }
+
+      function doQuery() {
+        var x1 = read("x1",1,4), x2 = read("x2",1,4);
+        var y1 = read("y1",1,4), y2 = read("y2",1,4);
+        if (x1 > x2) { var tx = x1; x1 = x2; x2 = tx; byRole("x1").value = x1; byRole("x2").value = x2; }
+        if (y1 > y2) { var ty = y1; y1 = y2; y2 = ty; byRole("y1").value = y1; byRole("y2").value = y2; }
+        var xs = [], ys = [], rects = [], sum = 0;
+        decompose(x1,x2,1,4,xs);
+        decompose(y1,y2,1,4,ys);
+        xs.forEach(function (xi) {
+          ys.forEach(function (yi) {
+            rects.push([xi,yi]);
+            for (var x = xi[0]; x <= xi[1]; x++) for (var y = yi[0]; y <= yi[1]; y++) sum += a[x][y];
+          });
+        });
+        last = { type:"query", x1:x1, x2:x2, y1:y1, y2:y2, ux:null, uy:null, answer:sum, xCover:xs, yCover:ys, rects:rects, status:"The rectangle is decomposed into canonical x-intervals and y-intervals." };
+        render();
+      }
+
+      function doUpdate() {
+        var x = read("ux",1,4), y = read("uy",1,4), v = read("uv",-99,99);
+        a[x][y] = v;
+        last = { type:"update", x1:x, x2:x, y1:y, y2:y, ux:x, uy:y, answer:null, xCover:[], yCover:[], rects:[], status:"A point update changes one cell and recomputes the affected inner trees along the outer path." };
+        render();
+      }
+
+      function inQuery(x,y) {
+        return last.type === "query" && last.x1 <= x && x <= last.x2 && last.y1 <= y && y <= last.y2;
+      }
+
+      function renderGrid() {
+        var out = "";
+        for (var x = 1; x <= 4; x++) {
+          for (var y = 1; y <= 4; y++) {
+            var cls = "mdstv-cell";
+            if (inQuery(x,y)) cls += " mdstv-cell-query";
+            if (last.type === "update" && last.ux === x && last.uy === y) cls += " mdstv-cell-update";
+            out += '<div class="' + cls + '"><div><span class="mdstv-index">(' + x + ',' + y + ')</span><br><span class="mdstv-value">' + a[x][y] + '</span></div></div>';
+          }
+        }
+        byRole("grid").innerHTML = out;
+      }
+
+      function renderIntervals(role, list) {
+        byRole(role).innerHTML = list.length ? code(list.map(intervalText).join(", ")) : code("-");
+      }
+
+      function renderRects() {
+        if (!last.rects.length) {
+          byRole("rectangles").innerHTML = '<span class="mdstv-rect">-</span>';
+          return;
+        }
+        byRole("rectangles").innerHTML = last.rects.map(function (r) {
+          return '<span class="mdstv-rect">' + intervalText(r[0]) + ' x ' + intervalText(r[1]) + '</span>';
+        }).join("");
+      }
+
+      function render() {
+        renderGrid();
+        byRole("status").innerHTML = code(last.status);
+        renderIntervals("x-cover", last.xCover);
+        renderIntervals("y-cover", last.yCover);
+        renderRects();
+        byRole("answer").innerHTML = last.answer == null ? code("-") : code(String(last.answer));
+      }
+
+      byRole("query").addEventListener("click", doQuery);
+      byRole("update").addEventListener("click", doUpdate);
+      byRole("reset").addEventListener("click", function () {
+        a = initial.map(function (row) { return row.slice(); });
+        last = { type:"query", x1:2, x2:4, y1:2, y2:3, ux:null, uy:null, answer:null, xCover:[], yCover:[], rects:[], status:"Query a rectangle to see the product decomposition." };
+        render();
+      });
+      doQuery();
+    })();
+  </script>
+</div>
+
+</div>
+      
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/computer-science/multidimensional-segment-tree.html" class="heading flip-title ellipsis" title="Multidimensional Segment Tree">Multidimensional Segment Tree</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-computer-science-fenwick-tree" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/computer-science/fenwick-tree.html" class="flip-title">
+        Fenwick Tree
+      </a>
+    </h1>
+    
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-11T00:00:00+09:00">11 Apr 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/fenwick-tree.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT9M" title="592 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  9 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
+</ul>
+
+<h2 data-excerpt-heading="introduction">Introduction</h2>
+
+<p>A <strong>Fenwick tree</strong>, or <strong>binary indexed tree</strong>, is a data structure for prefix queries and point updates.
+It is more compact than a segment tree and is especially convenient when every query is reducible to prefix aggregates.</p>
+
+</div>
+
+    
+    
+      
+      
+        <div class="post-preview__visualizer">
+<div id="fenwick-tree-visualizer" class="ftv-panel">
+  <div class="ftv-toolbar">
+    <button type="button" data-action="mode">Update Path</button>
+    <button type="button" data-action="prev">Prev</button>
+    <button type="button" data-action="step">Step</button>
+    <button type="button" data-action="reset">Reset</button>
+    <span class="ftv-status" data-role="status"></span>
+  </div>
+  <canvas aria-label="Fenwick tree visualizer"></canvas>
+</div>
+
+<style>
+  .ftv-panel {
+    width: 100%;
+    max-width: 760px;
+    margin: 1.25rem auto;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: #f8fafc;
+    overflow: hidden;
+  }
+
+  .ftv-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem;
+    border-bottom: 1px solid #d8dee8;
+    background: #eef3f8;
+  }
+
+  .ftv-toolbar button {
+    min-height: 2rem;
+    border: 1px solid #b9c5d6;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1;
+    padding: 0.45rem 0.65rem;
+    cursor: pointer;
+  }
+
+  .ftv-toolbar button:hover {
+    background: #e6edf5;
+  }
+
+  .ftv-status {
+    margin-left: auto;
+    color: #475569;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .ftv-panel canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #ffffff;
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("fenwick-tree-visualizer");
+  if (!root) return;
+
+  const canvas = root.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const status = root.querySelector("[data-role='status']");
+  const modeButton = root.querySelector("[data-action='mode']");
+  const buttons = root.querySelectorAll("button[data-action]");
+
+  const n = 8;
+  let mode = "prefix";
+  let step = 0;
+
+  function lowbit(x) {
+    return x & -x;
+  }
+
+  function prefixPath(idx) {
+    const out = [];
+    for (let i = idx; i > 0; i -= lowbit(i)) out.push(i);
+    return out;
+  }
+
+  function updatePath(idx) {
+    const out = [];
+    for (let i = idx; i <= n; i += lowbit(i)) out.push(i);
+    return out;
+  }
+
+  function states() {
+    return mode === "prefix" ? prefixPath(7) : updatePath(3);
+  }
+
+  function fitCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+    canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw();
+  }
+
+  function drawText(text, x, y, color, size) {
+    ctx.fillStyle = color;
+    ctx.font = `${size}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+
+  function draw() {
+    const rect = canvas.getBoundingClientRect();
+    const path = states();
+    const active = path[Math.min(step, path.length - 1)];
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    const pad = 34;
+    const gap = 8;
+    const cellW = (rect.width - 2 * pad - gap * (n - 1)) / n;
+    const y = rect.height * 0.46;
+
+    for (let i = 1; i <= n; i++) {
+      const x = pad + (i - 1) * (cellW + gap);
+      const l = i - lowbit(i) + 1;
+      const inPath = path.includes(i);
+      const isActive = i === active;
+      ctx.fillStyle = isActive ? "#bfdbfe" : inPath ? "#fef3c7" : "#f8fafc";
+      ctx.strokeStyle = isActive ? "#2563eb" : "#94a3b8";
+      ctx.lineWidth = isActive ? 2.5 : 1.4;
+      ctx.beginPath();
+      ctx.roundRect(x, y, cellW, 56, 6);
+      ctx.fill();
+      ctx.stroke();
+      drawText("bit[" + i + "]", x + cellW / 2, y + 17, "#0f172a", 13);
+      drawText("[" + l + "," + i + "]", x + cellW / 2, y + 39, "#64748b", 12);
+
+      const ix = x + cellW / 2;
+      ctx.strokeStyle = inPath ? "#2563eb" : "#cbd5e1";
+      ctx.lineWidth = inPath ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(ix, y - 12);
+      ctx.lineTo(ix, y - 34 - lowbit(i) * 4);
+      ctx.stroke();
+    }
+
+    const title = mode === "prefix"
+      ? "prefix(7): 7 -> 6 -> 4"
+      : "update(3): 3 -> 4 -> 8";
+    drawText(title, rect.width / 2, 30, "#0f172a", 15);
+    drawText("Each box stores the aggregate of its shown interval.", rect.width / 2, rect.height - 30, "#475569", 13);
+
+    status.textContent = (step + 1) + " / " + path.length + "  active bit[" + active + "]";
+    modeButton.textContent = mode === "prefix" ? "Update Path" : "Prefix Query";
+  }
+
+  if (!CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + rr, y);
+      this.arcTo(x + w, y, x + w, y + h, rr);
+      this.arcTo(x + w, y + h, x, y + h, rr);
+      this.arcTo(x, y + h, x, y, rr);
+      this.arcTo(x, y, x + w, y, rr);
+      return this;
+    };
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const action = button.dataset.action;
+      const path = states();
+      if (action === "mode") {
+        mode = mode === "prefix" ? "update" : "prefix";
+        step = 0;
+      } else if (action === "prev") {
+        step = Math.max(0, step - 1);
+      } else if (action === "step") {
+        step = Math.min(path.length - 1, step + 1);
+      } else if (action === "reset") {
+        step = 0;
+      }
+      draw();
+    });
+  });
+
+  new ResizeObserver(fitCanvas).observe(canvas);
+  fitCanvas();
+})();
+</script>
+
+</div>
+      
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/computer-science/fenwick-tree.html" class="heading flip-title ellipsis" title="Fenwick Tree">Fenwick Tree</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-damping-of-gravity-waves" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/damping-of-gravity-waves.html" class="flip-title">
+        Damping of Gravity Waves
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Fluid Mechanics 2.10</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-08T00:00:00+09:00">08 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/damping-of-gravity-waves.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT9M" title="561 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  9 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#surface-layer" data-excerpt-toc-id="markdown-toc-surface-layer">Surface Layer</a></li>
+</ul>
+
+<h2 data-excerpt-heading="surface-layer">Surface Layer</h2>
+
+<p>Consider gravity waves on the free surface of a viscous incompressible fluid.
+Let $k$ be the wave number, $\lambda=2\pi/k$ the wavelength, and $\omega$ the
+frequency. We assume that the amplitude is small and that</p>
+
+<p>\[
+\frac{\nu}{\lambda^2}\ll\omega.
+\]</p>
 
 </div>
 
@@ -1920,7 +2004,110 @@ The <strong>strongly connected components(SCC)</strong> of a directed graph are 
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/computer-science/strongly-connected-components.html" class="heading flip-title ellipsis" title="Strongly Connected Components">Strongly Connected Components</a>
+      <p class="read-more">Continue reading <a href="/physics/damping-of-gravity-waves.html" class="heading flip-title ellipsis" title="Damping of Gravity Waves">Damping of Gravity Waves</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-physics-oscillatory-motion-in-a-viscous-fluid" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/physics/oscillatory-motion-in-a-viscous-fluid.html" class="flip-title">
+        Oscillatory Motion in a Viscous Fluid
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Fluid Mechanics 2.9</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-04-07T00:00:00+09:00">07 Apr 2026</time> in <a href="/physics/" class="flip-title">Physics</a> on <a href="/tag-fluid-mechanics/" class="flip-title">Fluid Mechanics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/physics/oscillatory-motion-in-a-viscous-fluid.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT10M" title="625 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  10 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#oscillating-plane" data-excerpt-toc-id="markdown-toc-oscillating-plane">Oscillating Plane</a></li>
+</ul>
+
+<h2 data-excerpt-heading="oscillating-plane">Oscillating Plane</h2>
+
+<p>Consider a plane solid surface $x=0$ bounding a viscous fluid in $x&gt;0$.
+Suppose that the surface oscillates parallel to itself, in the $y$ direction,
+with velocity</p>
+
+<p>\[
+u(t)=\Re\left( {u_0e^{-i\omega t}} \right).
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/physics/oscillatory-motion-in-a-viscous-fluid.html" class="heading flip-title ellipsis" title="Oscillatory Motion in a Viscous Fluid">Oscillatory Motion in a Viscous Fluid</a>
 </p>
     </footer>
   
@@ -2158,20 +2345,20 @@ The <strong>strongly connected components(SCC)</strong> of a directed graph are 
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797356701" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797356701" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797870895" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797870895" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797356701" defer></script>
-<script src="/assets/js/clap-button.js?v=1797356701" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797356701" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797870895" defer></script>
+<script src="/assets/js/clap-button.js?v=1797870895" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797870895" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797356701" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797356701" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797870895" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797356701" defer></script>
+  <script src="/assets/js/post-search.js?v=1797870895" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797870895" defer></script>
 
 
 <script type="module">

@@ -1,2 +1,8 @@
 # Chapter titles keyed by chapter number. Empty titles use the default label.
-1: ""
+1: "Natural Numbers and Integers"
+2: "Divisibility and Rational Arithmetic"
+3: "Primes and Factorization"
+4: "Congruences and Residue Classes"
+5: "Arithmetic Modulo a Prime"
+6: "Arithmetic Functions and Divisor Sums"
+7: "The Totient and Euler's Theorem"

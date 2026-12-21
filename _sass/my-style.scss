@@ -336,16 +336,34 @@ img.centered {
 
 // Related posts below articles
 
-.related-posts--article > li:not(.related-post--current) {
-  font-weight: 500;
+.related--posts > .hr-bottom {
+  color: var(--body-color);
+  @include theme-color-transition(color, 0s, (border-color var(--theme-fade-timing),));
+}
 
-  > a {
-    color: var(--gray-text);
-    font-weight: inherit;
+.related-posts--article {
+  > li > a {
+    @include theme-color-transition(color text-decoration-color border-color, 250ms);
+
+    &:hover {
+      @include theme-color-transition(color text-decoration-color border-color, 50ms);
+    }
+  }
+
+  > li > time {
     @include theme-color-transition(color);
+  }
 
-    &:hover, &:focus-visible {
-      color: var(--body-color);
+  > li:not(.related-post--current) {
+    font-weight: 500;
+
+    > a {
+      color: var(--gray-text);
+      font-weight: inherit;
+
+      &:hover, &:focus-visible {
+        color: var(--body-color);
+      }
     }
   }
 }
