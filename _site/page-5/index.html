@@ -99,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797870895">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
 
 
 
@@ -140,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797870895"></script>
+<script defer src="/assets/js/katex.js?v=1797957341"></script>
 
 
 
@@ -151,7 +151,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797870895" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -657,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797870895">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -715,24 +715,22 @@
 
 
 
-<article id="post-mathematics-the-euclidean-algorithm" class="page post post-preview">
+<article id="post-computer-science-ps-fwht" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-euclidean-algorithm.html" class="flip-title">
-        The Euclidean Algorithm and Integer Linear Equations
+      <a href="/computer-science/ps-fwht.html" class="flip-title">
+        PS: Fast Walsh–Hadamard Transform
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 2.4</p>
-    
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2026-11-28T00:00:00+09:00">28 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-11-29T00:00:00+09:00">29 Nov 2026</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-problem-solving/" class="flip-title">Problem Solving</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-euclidean-algorithm.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/ps-fwht.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -754,9 +752,9 @@
 
 
 
-<time class="readtime" datetime="PT7M" title="454 words">
+<time class="readtime" datetime="PT28M" title="1702 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  7 min
+  28 min
 </time>
 
         </span>
@@ -784,18 +782,24 @@
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#the-euclidean-algorithm" data-excerpt-toc-id="markdown-toc-the-euclidean-algorithm">The Euclidean Algorithm</a></li>
+  <li>
+<a href="#boj-13758-rng-2" data-excerpt-toc-id="markdown-toc-boj-13758-rng-2">[BOJ 13758] RNG 2</a>    <ul>
+      <li><a href="#task" data-excerpt-toc-id="markdown-toc-task">Task</a></li>
+    </ul>
+  </li>
 </ul>
 
-<h2 data-excerpt-heading="the-euclidean-algorithm">The Euclidean Algorithm</h2>
+<h2 data-excerpt-heading="boj-13758-rng-2"><a href="https://www.acmicpc.net/problem/13758">[BOJ 13758] RNG 2</a></h2>
 
-<p>The <a href="/mathematics/divisibility.html#common-divisors-under-a-remainder-step">common-divisor identity</a> relates two successive pairs in a division:</p>
+<h3 data-excerpt-heading="task">Task</h3>
+
+<p>For given integers $1\le N\le20000$ and $1\le K\le50000$, compute:</p>
 
 <p>\[
-a=bq+r\quad\Longrightarrow\quad\gcd(a,b)=\gcd(b,r).
+\card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid
+x_1\oplus\cdots\oplus x_N\ne0}}
+\pmod{30011}
 \]</p>
-
-<p>Repeated division reaches a pair with a zero entry and determines the greatest common divisor. Keeping the same recurrences for the coefficients makes the computation constructive.</p>
 
 </div>
 
@@ -805,7 +809,110 @@ a=bq+r\quad\Longrightarrow\quad\gcd(a,b)=\gcd(b,r).
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-euclidean-algorithm.html" class="heading flip-title ellipsis" title="The Euclidean Algorithm and Integer Linear Equations">The Euclidean Algorithm and Integer Linear Equations</a>
+      <p class="read-more">Continue reading <a href="/computer-science/ps-fwht.html" class="heading flip-title ellipsis" title="PS: Fast Walsh–Hadamard Transform">PS: Fast Walsh–Hadamard Transform</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-congruences-and-residue-classes" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/congruences-and-residue-classes.html" class="flip-title">
+        Congruences and Residue Classes
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Number Theory 4.1</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-11-28T00:00:00+09:00">28 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/congruences-and-residue-classes.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT5M" title="329 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  5 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#congruence-modulo-an-integer" data-excerpt-toc-id="markdown-toc-congruence-modulo-an-integer">Congruence Modulo an Integer</a></li>
+</ul>
+
+<h2 data-excerpt-heading="congruence-modulo-an-integer">Congruence Modulo an Integer</h2>
+
+<p>Let $m\in\mathbb{N}$. The integers $a,b$ are <strong>congruent modulo $m$</strong> if</p>
+
+<p>\[
+a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
+\]</p>
+
+<p>Congruence identifies integers with equal remainders. Addition and multiplication descend to the resulting equivalence classes.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/congruences-and-residue-classes.html" class="heading flip-title ellipsis" title="Congruences and Residue Classes">Congruences and Residue Classes</a>
 </p>
     </footer>
   
@@ -920,16 +1027,16 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
 
 
 
-<article id="post-mathematics-greatest-common-divisors-and-bezouts-identity" class="page post post-preview">
+<article id="post-mathematics-the-infinitude-of-primes-and-the-sieve-of-eratosthenes" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/greatest-common-divisors-and-bezouts-identity.html" class="flip-title">
-        Greatest Common Divisors and Bézout's Identity
+      <a href="/mathematics/the-infinitude-of-primes-and-the-sieve-of-eratosthenes.html" class="flip-title">
+        Euclid's Theorem and the Sieve
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 2.3</p>
+      <p class="post-classification">Number Theory 3.3</p>
     
 
     <div class="post-date post-meta">
@@ -937,7 +1044,7 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-27T00:00:00+09:00">27 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/greatest-common-divisors-and-bezouts-identity.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-infinitude-of-primes-and-the-sieve-of-eratosthenes.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -959,9 +1066,9 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
 
 
 
-<time class="readtime" datetime="PT7M" title="420 words">
+<time class="readtime" datetime="PT5M" title="357 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  7 min
+  5 min
 </time>
 
         </span>
@@ -989,18 +1096,12 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#greatest-common-divisors" data-excerpt-toc-id="markdown-toc-greatest-common-divisors">Greatest Common Divisors</a></li>
+  <li><a href="#infinitely-many-primes" data-excerpt-toc-id="markdown-toc-infinitely-many-primes">Infinitely Many Primes</a></li>
 </ul>
 
-<h2 data-excerpt-heading="greatest-common-divisors">Greatest Common Divisors</h2>
+<h2 data-excerpt-heading="infinitely-many-primes">Infinitely Many Primes</h2>
 
-<p>For $(a,b)\ne(0,0)$, the <strong>greatest common divisor</strong> of $a,b\in\mathbb{Z}$ is the largest positive divisor common to both:</p>
-
-<p>\[
-\gcd(a,b)=\max\left\{d\in\mathbb{N}\mid d\mid a,\ d\mid b\right\}.
-\]</p>
-
-<p>The set contains $1$ and is finite by the divisor bound for either nonzero entry. Bézout’s identity identifies the greatest common divisor with the least positive integer linear combination.</p>
+<p>Every finite list of primes omits a prime. A prime divisor of one plus their product lies outside the list.</p>
 
 </div>
 
@@ -1010,7 +1111,7 @@ F(S)=\bigoplus_{T\subseteq S}f(T)
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/greatest-common-divisors-and-bezouts-identity.html" class="heading flip-title ellipsis" title="Greatest Common Divisors and Bézout's Identity">Greatest Common Divisors and Bézout's Identity</a>
+      <p class="read-more">Continue reading <a href="/mathematics/the-infinitude-of-primes-and-the-sieve-of-eratosthenes.html" class="heading flip-title ellipsis" title="Euclid's Theorem and the Sieve">Euclid's Theorem and the Sieve</a>
 </p>
     </footer>
   
@@ -1412,16 +1513,16 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
 
 
 
-<article id="post-mathematics-the-division-algorithm" class="page post post-preview">
+<article id="post-mathematics-prime-exponents-and-least-common-multiples" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-division-algorithm.html" class="flip-title">
-        Integer Quotients and Remainders
+      <a href="/mathematics/prime-exponents-and-least-common-multiples.html" class="flip-title">
+        Prime Exponents
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 2.2</p>
+      <p class="post-classification">Number Theory 3.2</p>
     
 
     <div class="post-date post-meta">
@@ -1429,7 +1530,7 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-26T00:00:00+09:00">26 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-division-algorithm.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/prime-exponents-and-least-common-multiples.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1451,9 +1552,9 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
 
 
 
-<time class="readtime" datetime="PT5M" title="347 words">
+<time class="readtime" datetime="PT9M" title="568 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  9 min
 </time>
 
         </span>
@@ -1481,18 +1582,24 @@ For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#the-division-algorithm" data-excerpt-toc-id="markdown-toc-the-division-algorithm">The Division Algorithm</a></li>
+  <li><a href="#prime-exponents" data-excerpt-toc-id="markdown-toc-prime-exponents">Prime Exponents</a></li>
 </ul>
 
-<h2 data-excerpt-heading="the-division-algorithm">The Division Algorithm</h2>
+<h2 data-excerpt-heading="prime-exponents">Prime Exponents</h2>
 
-<p>Let $a,b\in\mathbb{Z}$ with $b\ne0$. There exist unique integers $q$ and $r$ satisfying</p>
+<p>Let $p$ be a prime and $n\in\mathbb{Z}\setminus\{0\}$. The <strong>prime exponent</strong> of $p$ in $n$ is</p>
 
 <p>\[
-a=bq+r,\qquad 0\le r&lt;\abs{b}.
+v_p(n)=\max\lbrace e\in\mathbb{N}_0\mid p^e\mid n\rbrace.
 \]</p>
 
-<p>The integer $q$ is the <strong>Euclidean quotient</strong> and $r$ is the <strong>remainder</strong>. The theorem constructs both from integer multiplication, subtraction, and order.</p>
+<p>It is the multiplicity of $p$ in the prime factorization of $\abs{n}$. In particular, only finitely many of the exponents are positive, and</p>
+
+<p>\[
+\abs{n}=\prod_{p}p^{v_p(n)}.
+\]</p>
+
+<p>The product is over those primes with positive exponent. It is the empty product $1$ when none occur.</p>
 
 </div>
 
@@ -1502,7 +1609,7 @@ a=bq+r,\qquad 0\le r&lt;\abs{b}.
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-division-algorithm.html" class="heading flip-title ellipsis" title="Integer Quotients and Remainders">Integer Quotients and Remainders</a>
+      <p class="read-more">Continue reading <a href="/mathematics/prime-exponents-and-least-common-multiples.html" class="heading flip-title ellipsis" title="Prime Exponents">Prime Exponents</a>
 </p>
     </footer>
   
@@ -1604,16 +1711,16 @@ a=bq+r,\qquad 0\le r&lt;\abs{b}.
 
 
 
-<article id="post-mathematics-divisibility" class="page post post-preview">
+<article id="post-mathematics-prime-factorization" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/divisibility.html" class="flip-title">
-        Divisibility and Multiples
+      <a href="/mathematics/prime-factorization.html" class="flip-title">
+        Primes and Unique Factorization
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 2.1</p>
+      <p class="post-classification">Number Theory 3.1</p>
     
 
     <div class="post-date post-meta">
@@ -1621,7 +1728,7 @@ a=bq+r,\qquad 0\le r&lt;\abs{b}.
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-25T00:00:00+09:00">25 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/divisibility.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/prime-factorization.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1643,7 +1750,7 @@ a=bq+r,\qquad 0\le r&lt;\abs{b}.
 
 
 
-<time class="readtime" datetime="PT6M" title="364 words">
+<time class="readtime" datetime="PT6M" title="406 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   6 min
 </time>
@@ -1673,18 +1780,19 @@ a=bq+r,\qquad 0\le r&lt;\abs{b}.
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#divisors-and-multiples" data-excerpt-toc-id="markdown-toc-divisors-and-multiples">Divisors and Multiples</a></li>
+  <li><a href="#prime-and-composite-numbers" data-excerpt-toc-id="markdown-toc-prime-and-composite-numbers">Prime and Composite Numbers</a></li>
 </ul>
 
-<h2 data-excerpt-heading="divisors-and-multiples">Divisors and Multiples</h2>
+<h2 data-excerpt-heading="prime-and-composite-numbers">Prime and Composite Numbers</h2>
 
-<p>For $a,b\in\mathbb{Z}$, we say that $a$ <strong>divides</strong> $b$, or that $b$ is a <strong>multiple</strong> of $a$, if</p>
+<p>For an integer $n&gt;1$,</p>
 
-<p>\[
-a\mid b\quad\Longleftrightarrow\quad \exists k\in\mathbb{Z},\quad b=ak.
-\]</p>
+<ul>
+  <li>$n$ is <strong>prime</strong> if its only positive divisors are $1$ and $n$.</li>
+  <li>$n$ is <strong>composite</strong> if it has a positive divisor strictly between $1$ and $n$.</li>
+</ul>
 
-<p>Divisibility describes when an integer can be expressed as a product with a prescribed factor. It also determines which divisors are shared by two integers.</p>
+<p>The distinction leads to a description of every positive integer as a finite product of primes.</p>
 
 </div>
 
@@ -1694,7 +1802,7 @@ a\mid b\quad\Longleftrightarrow\quad \exists k\in\mathbb{Z},\quad b=ak.
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/divisibility.html" class="heading flip-title ellipsis" title="Divisibility and Multiples">Divisibility and Multiples</a>
+      <p class="read-more">Continue reading <a href="/mathematics/prime-factorization.html" class="heading flip-title ellipsis" title="Primes and Unique Factorization">Primes and Unique Factorization</a>
 </p>
     </footer>
   
@@ -1806,16 +1914,16 @@ for a prerequisite understanding of the concepts.</p>
 
 
 
-<article id="post-mathematics-finite-sums-products-and-powers" class="page post post-preview">
+<article id="post-mathematics-rational-arithmetic-and-division" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/finite-sums-products-and-powers.html" class="flip-title">
-        Finite Sums, Products, and Powers
+      <a href="/mathematics/rational-arithmetic-and-division.html" class="flip-title">
+        Rational Arithmetic
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 1.4</p>
+      <p class="post-classification">Number Theory 2.4</p>
     
 
     <div class="post-date post-meta">
@@ -1823,7 +1931,7 @@ for a prerequisite understanding of the concepts.</p>
       <span class="post-meta__summary ellipsis"><time datetime="2026-11-24T00:00:00+09:00">24 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/finite-sums-products-and-powers.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/rational-arithmetic-and-division.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1845,9 +1953,9 @@ for a prerequisite understanding of the concepts.</p>
 
 
 
-<time class="readtime" datetime="PT7M" title="440 words">
+<time class="readtime" datetime="PT19M" title="1195 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  7 min
+  19 min
 </time>
 
         </span>
@@ -1875,12 +1983,12 @@ for a prerequisite understanding of the concepts.</p>
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#finite-sums-and-products" data-excerpt-toc-id="markdown-toc-finite-sums-and-products">Finite Sums and Products</a></li>
+  <li><a href="#operations-on-fractions" data-excerpt-toc-id="markdown-toc-operations-on-fractions">Operations on Fractions</a></li>
 </ul>
 
-<h2 data-excerpt-heading="finite-sums-and-products">Finite Sums and Products</h2>
+<h2 data-excerpt-heading="operations-on-fractions">Operations on Fractions</h2>
 
-<p>The <a href="/mathematics/defining-the-natural-numbers.html#recursion">recursion theorem</a> defines finite sums and products on the integers. Addition starts from $0$ and multiplication starts from $1$. A power is a finite product in which every factor is the same.</p>
+<p>The rational numbers carry addition and multiplication that extend the corresponding integer operations. A nonzero rational number has a multiplicative inverse. These operations define division and let us evaluate integer-coefficient polynomials at rational numbers.</p>
 
 </div>
 
@@ -1890,104 +1998,7 @@ for a prerequisite understanding of the concepts.</p>
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/finite-sums-products-and-powers.html" class="heading flip-title ellipsis" title="Finite Sums, Products, and Powers">Finite Sums, Products, and Powers</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-the-integers" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-integers.html" class="flip-title">
-        The Integers
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Number Theory 1.3</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2026-11-23T00:00:00+09:00">23 Nov 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-integers.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT17M" title="1020 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  17 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#construction-of-the-integers" data-excerpt-toc-id="markdown-toc-construction-of-the-integers">Construction of the Integers</a></li>
-</ul>
-
-<h2 data-excerpt-heading="construction-of-the-integers">Construction of the Integers</h2>
-
-<p>The integers are obtained from pairs of nonnegative natural numbers. The pair $(a,b)$ represents a formal difference, and pairs $(a,b)$ and $(c,d)$ represent the same integer when $a+d=c+b$. Arithmetic on these classes extends the arithmetic of $\mathbb{N}_0$.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-integers.html" class="heading flip-title ellipsis" title="The Integers">The Integers</a>
+      <p class="read-more">Continue reading <a href="/mathematics/rational-arithmetic-and-division.html" class="heading flip-title ellipsis" title="Rational Arithmetic">Rational Arithmetic</a>
 </p>
     </footer>
   
@@ -2225,20 +2236,20 @@ for a prerequisite understanding of the concepts.</p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797870895" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797870895" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797870895" defer></script>
-<script src="/assets/js/clap-button.js?v=1797870895" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797870895" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
+<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797870895" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797870895" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797870895" defer></script>
+  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
 
 
 <script type="module">

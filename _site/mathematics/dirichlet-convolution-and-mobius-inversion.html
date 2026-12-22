@@ -25,17 +25,17 @@
 <meta property="og:title" content="Dirichlet Convolution and Möbius Inversion">
 <meta name="author" content="Jiho Jun">
 <meta property="og:locale" content="en">
-<meta name="description" content="Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \[ (f\ast g)(n)=\sum_{ab=n} f(a)g(b) =\sum_{d\mid n} f(d)g(n/d). \] The first sum is over ordered pairs of positive integers.">
-<meta property="og:description" content="Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \[ (f\ast g)(n)=\sum_{ab=n} f(a)g(b) =\sum_{d\mid n} f(d)g(n/d). \] The first sum is over ordered pairs of positive integers.">
+<meta name="description" content="Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \[ (f\ast g)(n)=\sum_{ab=n} f(a)g(b) =\sum_{d\mid n} f(d)g\left(\frac{n}{d}\right). \] The first sum is over ordered pairs of positive integers.">
+<meta property="og:description" content="Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \[ (f\ast g)(n)=\sum_{ab=n} f(a)g(b) =\sum_{d\mid n} f(d)g\left(\frac{n}{d}\right). \] The first sum is over ordered pairs of positive integers.">
 <link rel="canonical" href="http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html">
 <meta property="og:url" content="http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html">
 <meta property="og:site_name" content="Jiho’s Blog">
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2026-12-15T00:00:00+09:00">
+<meta property="article:published_time" content="2026-12-07T00:00:00+09:00">
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="Dirichlet Convolution and Möbius Inversion">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-15T00:00:00+09:00","datePublished":"2026-12-15T00:00:00+09:00","description":"Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \\[ (f\\ast g)(n)=\\sum_{ab=n} f(a)g(b) =\\sum_{d\\mid n} f(d)g(n/d). \\] The first sum is over ordered pairs of positive integers.","headline":"Dirichlet Convolution and Möbius Inversion","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-07T00:00:00+09:00","datePublished":"2026-12-07T00:00:00+09:00","description":"Dirichlet Convolution Dirichlet Convolution For arithmetic functions $f,g$, their Dirichlet convolution is the function \\[ (f\\ast g)(n)=\\sum_{ab=n} f(a)g(b) =\\sum_{d\\mid n} f(d)g\\left(\\frac{n}{d}\\right). \\] The first sum is over ordered pairs of positive integers.","headline":"Dirichlet Convolution and Möbius Inversion","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797870895">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
 
 
 
@@ -139,7 +139,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797870895"></script>
+<script defer src="/assets/js/katex.js?v=1797957341"></script>
 
 
 
@@ -150,7 +150,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797870895" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -197,7 +197,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797870895">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -273,12 +273,12 @@
     </h1>
     
     
-      <p class="post-classification">Number Theory 6.3</p>
+      <p class="post-classification">Number Theory 6.2</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2026-12-15T00:00:00+09:00">15 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-07T00:00:00+09:00">07 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
           <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html" data-applause-pending aria-hidden="true">
@@ -303,9 +303,9 @@
 
 
 
-<time class="readtime" datetime="PT6M" title="407 words">
+<time class="readtime" datetime="PT8M" title="515 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  6 min
+  8 min
 </time>
 
         </span>
@@ -332,6 +332,7 @@
   
     <ul id="markdown-toc">
   <li><a href="#dirichlet-convolution" id="markdown-toc-dirichlet-convolution">Dirichlet Convolution</a></li>
+  <li><a href="#dirichlet-inverses" id="markdown-toc-dirichlet-inverses">Dirichlet Inverses</a></li>
   <li><a href="#the-m%C3%B6bius-function" id="markdown-toc-the-möbius-function">The Möbius Function</a></li>
   <li><a href="#m%C3%B6bius-inversion" id="markdown-toc-möbius-inversion">Möbius Inversion</a></li>
 </ul>
@@ -342,7 +343,7 @@
 
 <p>\[
 (f\ast g)(n)=\sum_{ab=n} f(a)g(b)
-=\sum_{d\mid n} f(d)g(n/d).
+=\sum_{d\mid n} f(d)g\left(\frac{n}{d}\right).
 \]</p>
 
 <p>The first sum is over ordered pairs of positive integers.</p>
@@ -370,38 +371,70 @@
 <strong>Multiplicativity.</strong> If $f,g$ are multiplicative, then $f\ast g$ is multiplicative.</li>
 </ul>
 
-<details>
-  <summary> Proof of the convolution laws </summary>
+<p><em>Proof.</em></p>
 
-  <p>Swapping $a,b$ in the factor-pair sum proves commutativity. Both bracketings in the associativity law give the same sum, over positive triples with $abc=n$:
+<p>Swapping $a,b$ in the factor-pair sum proves commutativity. Both bracketings in the associativity law give the same sum, over positive triples with $abc=n$:
 \[
 \sum_{abc=n} f(a)g(b)h(c).
 \]
 In the sum for $f\ast \varepsilon$, only the factor pair $(n,1)$ contributes, giving the identity.</p>
 
-  <p>For coprime $m,n$, the <a href="/mathematics/divisor-counts-and-divisor-sums.html#divisors-of-a-coprime-product">divisor bijection</a> writes each divisor of $mn$ as $de$ with $d\mid m$, $e\mid n$, uniquely. The factors $d,e$ are coprime, as are $m/d,n/e$. Since $f,g$ are multiplicative, the summand becomes
+<p>For coprime $m,n$, the <a href="/mathematics/multiplicative-arithmetic-functions.html#divisors-of-a-coprime-product">divisor bijection</a> writes each divisor of $mn$ as $de$ with $d\mid m$, $e\mid n$, uniquely. The factors $d,e$ are coprime, as are $\frac{m}{d},\frac{n}{e}$. Since $f,g$ are multiplicative, the summand becomes
 \[
-f(de)g\bigl((m/d)(n/e)\bigr)=f(d)g(m/d)\,f(e)g(n/e).
+f(de)g\left(\frac{m}{d}\frac{n}{e}\right)
+=f(d)g\left(\frac{m}{d}\right)f(e)g\left(\frac{n}{e}\right).
 \]
 Summing over $d,e$ separates the sums, giving $(f\ast g)(mn)=(f\ast g)(m)(f\ast g)(n)$. At $1$ the convolution has value $f(1)g(1)=1$.</p>
 
-</details>
-
 <p>In this notation a divisor sum is convolution with $\mathbf{1}$. In particular, $\tau=\mathbf{1}\ast \mathbf{1}$ and $\sigma_s=I_s\ast \mathbf{1}$.</p>
+
+<h2 id="dirichlet-inverses">Dirichlet Inverses</h2>
+
+<p>If $f$ is multiplicative, there is a unique arithmetic function $g$ with</p>
+
+<p>\[
+f\ast g=\varepsilon.
+\]</p>
+
+<p>This function is the <strong>Dirichlet inverse</strong> of $f$, and it is multiplicative.</p>
+
+<p><em>Proof.</em></p>
+
+<p>Set $g(1)=1$. For each prime $p$, define $g$ successively at its powers by</p>
+
+<p>\[
+g(p^r)=-\sum_{j=1}^{r}f(p^j)g(p^{r-j})
+\qquad(r\ge1).
+\]</p>
+
+<p>The right side uses only smaller exponents. Extend these values multiplicatively by the <a href="/mathematics/multiplicative-arithmetic-functions.html#values-at-prime-powers">prime-power construction</a>. Then $f\ast g$ is multiplicative. At $p^r$ the term $g(p^r)$ cancels the other terms in the convolution by the defining formula, and at $1$ the value is $1$. Thus $f\ast g=\varepsilon$.</p>
+
+<p>If $h$ also satisfies the identity, then $h=h\ast(f\ast g)=(h\ast f)\ast g=\varepsilon\ast g=g$.</p>
 
 <h2 id="the-möbius-function">The Möbius Function</h2>
 
-<p>For $n\in\mathbb{N}$, let $r$ be the number of its distinct prime divisors. The <strong>Möbius function</strong> is</p>
+<p>Write $n=\prod_{i=1}^r p_i^{e_i}$ with distinct primes $p_i$ and $e_i\ge1$. The <strong>Möbius function</strong> $\mu\colon\mathbb{N}\to\lbrace-1,0,1\rbrace$ is</p>
 
 <p>\[
 \mu(n)=
 \begin{cases}
-(-1)^r,&amp;n\text{ is squarefree},\cr
-0,&amp;n\text{ has a prime divisor of exponent at least }2.
+(-1)^r,&amp; e_i=1\text{ for every }1\le i\le r,\cr
+0,&amp; e_i\ge2\text{ for some }1\le i\le r.
 \end{cases}
 \]</p>
 
-<p>The integer $1$ is squarefree with $r=0$, so $\mu(1)=1$. For coprime $a,b$, their prime factorizations have disjoint sets of prime factors. If either contains a square, both $\mu(ab)$ and $\mu(a)\mu(b)$ vanish. Otherwise the numbers of prime factors add, giving $\mu(ab)=\mu(a)\mu(b)$. Thus $\mu$ is multiplicative.</p>
+<p>The first case is the squarefree case. At $n=1$ the factorization is empty, so $r=0$ and $\mu(1)=1$. Equivalently, with the product over the prime divisors of $n$,</p>
+
+<p>\[
+\mu(n)=\prod_{p\mid n}\mu\bigl(p^{v_p(n)}\bigr),\qquad
+\mu(p^e)=
+\begin{cases}
+-1,&amp; e=1,\cr
+0,&amp; e\ge2.
+\end{cases}
+\]</p>
+
+<p>This is the multiplicative extension of the specified prime-power values.</p>
 
 <p>The divisor sum of $\mu$ is</p>
 
@@ -420,7 +453,7 @@ Summing over $d,e$ separates the sums, giving $(f\ast g)(mn)=(f\ast g)(m)(f\ast 
 <p>\[
 F(n)=\sum_{d\mid n} f(d)\ \text{for all }n
 \quad\Longleftrightarrow\quad
-f(n)=\sum_{d\mid n}\mu(d)F(n/d)\ \text{for all }n.
+f(n)=\sum_{d\mid n}\mu(d)F\left(\frac{n}{d}\right)\ \text{for all }n.
 \]</p>
 
 <p><em>Proof.</em></p>
@@ -592,7 +625,7 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     
 
 
-                                                                  <aside class="related related--posts mb4" role="complementary">  <h2 class="hr-bottom">Related Posts</h2>  <ul class="related-posts related-posts--article">                      <li class="h4">  <a href="/mathematics/summatory-divisor-identities.html" class="flip-title">    <span>              [Number Theory 6.5]            Summatory Divisor Identities    </span>  </a>      <time class="faded fine" datetime="2026-12-17T00:00:00+09:00">      17 Dec 2026    </time>  </li>                      <li class="h4">  <a href="/mathematics/the-floor-function-and-factorials.html" class="flip-title">    <span>              [Number Theory 6.4]            The Floor Function and Prime Exponents of Factorials    </span>  </a>      <time class="faded fine" datetime="2026-12-16T00:00:00+09:00">      16 Dec 2026    </time>  </li>                      <li class="h4 related-post--current">  <a href="/mathematics/dirichlet-convolution-and-mobius-inversion.html" class="flip-title" aria-current="page">    <span>              [Number Theory 6.3]            Dirichlet Convolution and Möbius Inversion    </span>  </a>      <time class="faded fine" datetime="2026-12-15T00:00:00+09:00">      15 Dec 2026    </time>  </li>                      <li class="h4">  <a href="/mathematics/divisor-counts-and-divisor-sums.html" class="flip-title">    <span>              [Number Theory 6.2]            Divisor Counts and Divisor Sums    </span>  </a>      <time class="faded fine" datetime="2026-12-14T00:00:00+09:00">      14 Dec 2026    </time>  </li>                      <li class="h4">  <a href="/mathematics/multiplicative-arithmetic-functions.html" class="flip-title">    <span>              [Number Theory 6.1]            Multiplicative Arithmetic Functions    </span>  </a>      <time class="faded fine" datetime="2026-12-13T00:00:00+09:00">      13 Dec 2026    </time>  </li>      </ul></aside>
+                                                                                                                        <aside class="related related--posts mb4" role="complementary">  <h2 class="hr-bottom">Related Posts</h2>  <ul class="related-posts related-posts--article">                      <li class="h4">  <a href="/mathematics/eulers-totient-function.html" class="flip-title">    <span>              [Number Theory 7.1]            Euler's Totient Function    </span>  </a>      <time class="faded fine" datetime="2026-12-09T00:00:00+09:00">      09 Dec 2026    </time>  </li>                      <li class="h4">  <a href="/mathematics/the-floor-function-and-factorials.html" class="flip-title">    <span>              [Number Theory 6.3]            The Floor Function    </span>  </a>      <time class="faded fine" datetime="2026-12-08T00:00:00+09:00">      08 Dec 2026    </time>  </li>                      <li class="h4 related-post--current">  <a href="/mathematics/dirichlet-convolution-and-mobius-inversion.html" class="flip-title" aria-current="page">    <span>              [Number Theory 6.2]            Dirichlet Convolution and Möbius Inversion    </span>  </a>      <time class="faded fine" datetime="2026-12-07T00:00:00+09:00">      07 Dec 2026    </time>  </li>                      <li class="h4">  <a href="/mathematics/multiplicative-arithmetic-functions.html" class="flip-title">    <span>              [Number Theory 6.1]            Multiplicative Functions and Divisor Sums    </span>  </a>      <time class="faded fine" datetime="2026-12-06T00:00:00+09:00">      06 Dec 2026    </time>  </li>                      <li class="h4">  <a href="/mathematics/wilsons-theorem.html" class="flip-title">    <span>              [Number Theory 5.4]            Wilson's Theorem    </span>  </a>      <time class="faded fine" datetime="2026-12-05T00:00:00+09:00">      05 Dec 2026    </time>  </li>      </ul></aside>
 
   
 
@@ -1278,20 +1311,20 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797870895" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797870895" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797870895" defer></script>
-<script src="/assets/js/clap-button.js?v=1797870895" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797870895" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
+<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797870895" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797870895" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797870895" defer></script>
+  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
 
 
 <script type="module">

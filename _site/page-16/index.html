@@ -99,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797870895">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
 
 
 
@@ -140,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797870895"></script>
+<script defer src="/assets/js/katex.js?v=1797957341"></script>
 
 
 
@@ -151,7 +151,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797870895" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -657,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797870895">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -707,6 +707,799 @@
   
 
 
+
+
+  
+
+
+
+
+
+<article id="post-computer-science-dijkstras-algorithm" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/computer-science/dijkstras-algorithm.html" class="flip-title">
+        Dijkstra's Algorithm
+      </a>
+    </h1>
+    
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-17T00:00:00+09:00">17 Jul 2025</time> in <a href="/computer-science/" class="flip-title">Computer Science</a> on <a href="/tag-algorithms/" class="flip-title">Algorithms</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/computer-science/dijkstras-algorithm.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT11M" title="695 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  11 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#introduction" data-excerpt-toc-id="markdown-toc-introduction">Introduction</a></li>
+</ul>
+
+<h2 data-excerpt-heading="introduction">Introduction</h2>
+
+<p><strong>Dijkstra’s algorithm</strong> is a classic algorithm for finding the shortest paths between nodes in a graph,
+which may represent, for example, road networks. It is a greedy algorithm that builds the shortest path tree from the source node to all other nodes in the graph.
+The algorithm maintains a <em>priority queue</em> of nodes to explore, always expanding the node with the smallest known distance from the source.
+Commonly used in routing and navigation systems, Dijkstra’s algorithm is efficient for graphs with non-negative edge weights.</p>
+
+</div>
+
+    
+    
+      
+      
+        <div class="post-preview__visualizer">
+
+<div id="dijkstra-demo" class="dv-root">
+  <style>
+    #dijkstra-demo { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #dijkstra-demo * { box-sizing: border-box; }
+    #dijkstra-demo .dv-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #dijkstra-demo .dv-controls button { appearance: none; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; padding: 0.45rem 0.65rem; border-radius: 6px; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; }
+    #dijkstra-demo .dv-controls button:hover { background: #e6edf5; }
+    #dijkstra-demo .dv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #dijkstra-demo .dv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
+    #dijkstra-demo .dv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #dijkstra-demo .dv-graph svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    #dijkstra-demo .dv-divider { display: none; }
+    #dijkstra-demo .dv-step-title { margin: 0; padding: 0.75rem 0.85rem 0; border-top: 1px solid #d8dee8; font-size: 1em; font-weight: 700; }
+    #dijkstra-demo .dv-step-text { margin: 0; padding: 0.35rem 0.85rem 0.75rem; line-height: 1.65; }
+    #dijkstra-demo .dv-info-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; }
+    #dijkstra-demo .dv-info-block h4 { margin: 0 0 0.5rem 0; font-size: 1em; }
+    #dijkstra-demo .dv-math-line { min-height: 1.8rem; line-height: 1.8; overflow-x: auto; overflow-y: hidden; }
+    #dijkstra-demo .dv-legend { display: grid; gap: 0.35rem; margin-top: 0.25rem; font-size: 0.9em; line-height: 1.55; }
+    #dijkstra-demo .dv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
+    #dijkstra-demo .dv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
+    #dijkstra-demo .dv-swatch-current { background: #fee2e2; border-color: #dc2626; }
+    #dijkstra-demo .dv-swatch-visited { background: #dbeafe; border-color: #2563eb; }
+    #dijkstra-demo .dv-swatch-frontier { background: #fef3c7; border-color: #d97706; }
+    #dijkstra-demo .dv-swatch-normal { background: #f8fafc; border-color: #475569; }
+  </style>
+
+  <div class="dv-controls">
+    <button type="button" data-role="prev">Prev</button>
+    <button type="button" data-role="next">Step</button>
+    <button type="button" data-role="run">Run</button>
+    <button type="button" data-role="reset">Reset</button>
+    <span class="dv-counter">Step <span data-role="counter"></span></span>
+  </div>
+  <div class="dv-graph" data-role="graph"></div>
+  <hr class="dv-divider">
+  <div class="dv-step-title" data-role="step-title"></div>
+  <p class="dv-step-text" data-role="step-desc"></p>
+  <div class="dv-info-grid">
+    <div class="dv-info-block">
+<h4>Priority queue</h4>
+<div class="dv-math-line" data-role="pq-state"></div>
+</div>
+    <div class="dv-info-block">
+<h4>Legend</h4>
+<div class="dv-legend">
+      <div class="dv-legend-item">
+<span class="dv-swatch dv-swatch-current"></span> Current node being processed</div>
+      <div class="dv-legend-item">
+<span class="dv-swatch dv-swatch-visited"></span> Node with finalized shortest distance</div>
+      <div class="dv-legend-item">
+<span class="dv-swatch dv-swatch-frontier"></span> Node currently stored in the priority queue</div>
+      <div class="dv-legend-item">
+<span class="dv-swatch dv-swatch-normal"></span> Unexplored node</div>
+      <div class="dv-legend-item">
+<span style="color:#dc2626;font-weight:700;">━</span> Edge being relaxed in this step</div>
+      <div class="dv-legend-item">
+<span style="color:#2563eb;font-weight:700;">━</span> Current shortest-path tree candidate</div>
+    </div>
+</div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("dijkstra-demo");
+      if (!root) return;
+      function byRole(name) { return root.querySelector('[data-role="' + name + '"]'); }
+      function waitFor(check, timeout, step) {
+        return new Promise(function (resolve, reject) {
+          var start = Date.now();
+          function tick() {
+            var value = check();
+            if (value) return resolve(value);
+            if (Date.now() - start > timeout) return reject(new Error("Timed out while waiting for a required library."));
+            setTimeout(tick, step);
+          }
+          tick();
+        });
+      }
+      function getKatex() {
+        return waitFor(function () { return window.katex && window.katex.renderToString ? window.katex : null; }, 8000, 50);
+      }
+      function getViz() {
+        if (window.__graphvizVizPromise) return window.__graphvizVizPromise;
+        window.__graphvizVizPromise = new Promise(function (resolve, reject) {
+          function ready() {
+            if (window.Viz && window.Viz.instance) {
+              window.Viz.instance().then(resolve).catch(reject);
+              return true;
+            }
+            return false;
+          }
+          if (ready()) return;
+          var script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/@viz-js/viz@3/lib/viz-standalone.js";
+          script.async = true;
+          script.onload = function () { if (!ready()) reject(new Error("Viz.js did not expose Viz.instance.")); };
+          script.onerror = function () { reject(new Error("Failed to load Viz.js.")); };
+          document.head.appendChild(script);
+        });
+        return window.__graphvizVizPromise;
+      }
+      function h(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function q(s) { return '"' + String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n") + '"'; }
+      function math(s) { return katex.renderToString(s, { throwOnError: false, output: "html" }); }
+      function dist(x) { return Number.isFinite(x) ? String(x) : "\\infty"; }
+      function pqTex(pq) {
+        if (!pq.length) return "\\langle\\,\\rangle";
+        return "\\left\\langle " + pq.slice().sort(function(a,b){ return a.dist-b.dist || a.node.localeCompare(b.node); }).map(function(x){ return "(" + x.node + "," + dist(x.dist) + ")"; }).join(",\\;") + " \\right\\rangle";
+      }
+      var nodes = ["A","B","C","D","E"];
+      var edges = [["A","B",4],["A","C",2],["B","C",1],["B","D",5],["C","D",8],["C","E",10],["D","E",2]];
+      var pos = { A:"0,1.7!", B:"1.8,2.4!", C:"1.8,0.8!", D:"3.8,2.0!", E:"4.2,0.6!" };
+      var adj = {};
+      nodes.forEach(function(n){ adj[n] = []; });
+      edges.forEach(function(e){ adj[e[0]].push({node:e[1],weight:e[2]}); adj[e[1]].push({node:e[0],weight:e[2]}); });
+      Object.keys(adj).forEach(function(n){ adj[n].sort(function(a,b){ return a.weight-b.weight || a.node.localeCompare(b.node); }); });
+      function copyState(s) {
+        var t = { dist:{}, parent:{}, visited:{}, pq:[], current:s.current, index:s.index, phase:s.phase, active:s.active ? [s.active[0],s.active[1]] : null, caption:s.caption, desc:s.desc, done:s.done };
+        Object.keys(s.dist).forEach(function(k){ t.dist[k] = s.dist[k]; });
+        Object.keys(s.parent).forEach(function(k){ t.parent[k] = s.parent[k]; });
+        Object.keys(s.visited).forEach(function(k){ t.visited[k] = s.visited[k]; });
+        s.pq.forEach(function(x){ t.pq.push({node:x.node, dist:x.dist}); });
+        return t;
+      }
+      function initial() {
+        var d = {}; nodes.forEach(function(n){ d[n] = Infinity; }); d.A = 0;
+        return { dist:d, parent:{}, visited:{}, pq:[{node:"A",dist:0}], current:null, index:0, phase:"select", active:null, caption:"Initialization", desc:"Initialize Dijkstra's algorithm with source node `A`.", done:false };
+      }
+      function popMin(s) { s.pq.sort(function(a,b){ return a.dist-b.dist || a.node.localeCompare(b.node); }); return s.pq.shift(); }
+      function putPQ(s,node,d) { for (var i=0;i<s.pq.length;i++) if (s.pq[i].node===node) { s.pq[i].dist=d; return; } s.pq.push({node:node,dist:d}); }
+      function same(a,b,c,d) { return (a===c && b===d) || (a===d && b===c); }
+      function treeEdge(s,u,v) { return Object.keys(s.parent).some(function(x){ return same(s.parent[x], x, u, v); }); }
+      function nodeKind(s,n) { if (s.current===n) return "current"; if (s.visited[n]) return "visited"; if (s.pq.some(function(x){ return x.node===n; })) return "frontier"; return "normal"; }
+      function next(s) {
+        var t = copyState(s); t.active = null;
+        if (t.done) return t;
+        if (t.phase === "select") {
+          if (!t.pq.length) { t.done = true; t.caption = "Finished"; t.desc = "The priority queue is empty, so the algorithm terminates."; return t; }
+          var x = popMin(t); t.current = x.node; t.visited[x.node] = true; t.index = 0; t.phase = "relax";
+          t.caption = "Extract minimum"; t.desc = "Remove `" + x.node + "` from the priority queue. Its shortest distance is now finalized."; return t;
+        }
+        var list = adj[t.current];
+        if (t.index >= list.length) { var f = t.current; t.current = null; t.index = 0; t.phase = "select"; t.caption = "Finish processing node"; t.desc = "All outgoing edges of `" + f + "` have been examined."; return t; }
+        var e = list[t.index++]; t.active = [t.current, e.node];
+        if (t.visited[e.node]) { t.caption = "Skip finalized neighbor"; t.desc = "Inspect edge `(" + t.current + "," + e.node + ")`. The neighbor is already finalized."; return t; }
+        var cand = t.dist[t.current] + e.weight;
+        if (cand < t.dist[e.node]) { t.dist[e.node] = cand; t.parent[e.node] = t.current; putPQ(t,e.node,cand); t.caption = "Relax edge"; t.desc = "Inspect edge `(" + t.current + "," + e.node + ")`. The candidate distance improves the current value."; }
+        else { t.caption = "Relax edge"; t.desc = "Inspect edge `(" + t.current + "," + e.node + ")`. The candidate distance is not smaller."; }
+        return t;
+      }
+      function dot(s) {
+        var fill = { normal:"#f8fafc", visited:"#dbeafe", frontier:"#fef3c7", current:"#fee2e2" };
+        var stroke = { normal:"#334155", visited:"#2563eb", frontier:"#d97706", current:"#dc2626" };
+        var out = ['graph G {', 'graph [layout=neato, overlap=false, splines=true, bgcolor="transparent", margin="0.05"];', 'node [shape=circle, style="filled", fontname="Helvetica", fontsize="12", fixedsize=true, width="0.78"];', 'edge [fontname="Helvetica", fontsize="11", color="#64748b", penwidth="1.5"];'];
+        nodes.forEach(function(n){ var k = nodeKind(s,n); out.push(n + ' [label=' + q(n + "\n" + (Number.isFinite(s.dist[n]) ? s.dist[n] : "INF")) + ', pos=' + q(pos[n]) + ', fillcolor=' + q(fill[k]) + ', color=' + q(stroke[k]) + ', penwidth=' + (k === "current" ? '3' : '2') + '];'); });
+        edges.forEach(function(e){ var color = "#64748b", pen = "1.5"; if (s.active && same(s.active[0],s.active[1],e[0],e[1])) { color = "#dc2626"; pen = "4"; } else if (treeEdge(s,e[0],e[1])) { color = "#2563eb"; pen = "3"; } out.push(e[0] + ' -- ' + e[1] + ' [label=' + q(String(e[2])) + ', color=' + q(color) + ', penwidth=' + q(pen) + '];'); });
+        out.push('}'); return out.join("\n");
+      }
+      function draw(s) { var target = byRole("graph"); target.innerHTML = ""; target.appendChild(viz.renderSVGElement(dot(s), { engine: "neato" })); }
+      function stopRun() {
+        if (timer) clearInterval(timer);
+        timer = null;
+        var button = byRole("run");
+        if (button) button.textContent = "Run";
+      }
+      function stepForward() {
+        var s = history[history.length - 1];
+        if (s.done) {
+          stopRun();
+          return false;
+        }
+        history.push(next(s));
+        render();
+        if (history[history.length - 1].done) stopRun();
+        return true;
+      }
+      function toggleRun() {
+        if (timer) {
+          stopRun();
+          return;
+        }
+        if (history.length && history[history.length - 1].done) {
+          history = [initial()];
+          render();
+        }
+        timer = setInterval(stepForward, 850);
+        byRole("run").textContent = "Pause";
+      }
+      function render() {
+        var s = history[history.length - 1];
+        byRole("counter").textContent = String(history.length - 1);
+        byRole("step-title").textContent = "Step " + (history.length - 1) + " - " + s.caption;
+        byRole("step-desc").innerHTML = h(s.desc).replace(/`([^`]+)`/g, "<code>$1</code>");
+        byRole("pq-state").innerHTML = math(pqTex(s.pq));
+        root.querySelector('[data-role="prev"]').disabled = history.length <= 1;
+        root.querySelector('[data-role="next"]').disabled = s.done;
+        byRole("run").textContent = timer ? "Pause" : "Run";
+        draw(s);
+      }
+      function start() {
+        if (root.dataset.initialized === "true") return;
+        root.dataset.initialized = "true";
+        Promise.all([getKatex(), getViz()]).then(function(libs) {
+          katex = libs[0];
+          viz = libs[1];
+          history = [initial()];
+          render();
+          root.querySelector('[data-role="prev"]').addEventListener("click", function() {
+            stopRun();
+            if (history.length > 1) {
+              history.pop();
+              render();
+            }
+          });
+          root.querySelector('[data-role="next"]').addEventListener("click", function() {
+            stopRun();
+            stepForward();
+          });
+          root.querySelector('[data-role="run"]').addEventListener("click", toggleRun);
+          root.querySelector('[data-role="reset"]').addEventListener("click", function() {
+            stopRun();
+            history = [initial()];
+            render();
+          });
+        }).catch(function(err) {
+          byRole("graph").textContent = err && err.message ? err.message : "Failed to initialize visualizer.";
+        });
+      }
+      var katex = null, viz = null, history = [], timer = null;
+      if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+    })();
+  </script>
+</div>
+
+</div>
+      
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/computer-science/dijkstras-algorithm.html" class="heading flip-title ellipsis" title="Dijkstra's Algorithm">Dijkstra's Algorithm</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-exponential-families" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/exponential-families.html" class="flip-title">
+        Exponential Families
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Statistics 3.2</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-07T00:00:00+09:00">07 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/exponential-families.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT4M" title="257 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  4 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#exponential-families" data-excerpt-toc-id="markdown-toc-exponential-families">Exponential Families</a></li>
+</ul>
+
+<h2 data-excerpt-heading="exponential-families">Exponential Families</h2>
+
+<p>An <strong>exponential family</strong> is a class of probability distributions that can be expressed in a specific form.
+The general form of an exponential family distribution is:</p>
+
+<p>\[
+f(x \mid \bs{\theta}) = h(x) \exp\left( \bs{\eta}(\bs{\theta})\cdot\mathbf{T}(x) - A(\bs{\theta}) \right)
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/exponential-families.html" class="heading flip-title ellipsis" title="Exponential Families">Exponential Families</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-common-discrete-and-continuous-distributions" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/common-discrete-and-continuous-distributions.html" class="flip-title">
+        Common Discrete and Continuous Distributions
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Statistics 3.1</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-04T00:00:00+09:00">04 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/common-discrete-and-continuous-distributions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT30M" title="1836 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  30 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li>
+<a href="#common-discrete-distributions" data-excerpt-toc-id="markdown-toc-common-discrete-distributions">Common Discrete Distributions</a>    <ul>
+      <li><a href="#discrete-uniform-distribution" data-excerpt-toc-id="markdown-toc-discrete-uniform-distribution">Discrete Uniform Distribution</a></li>
+      <li><a href="#hypergeometric-distribution" data-excerpt-toc-id="markdown-toc-hypergeometric-distribution">Hypergeometric Distribution</a></li>
+      <li><a href="#bernoulli-distribution" data-excerpt-toc-id="markdown-toc-bernoulli-distribution">Bernoulli Distribution</a></li>
+      <li><a href="#binomial-distribution" data-excerpt-toc-id="markdown-toc-binomial-distribution">Binomial Distribution</a></li>
+      <li><a href="#poisson-distribution" data-excerpt-toc-id="markdown-toc-poisson-distribution">Poisson Distribution</a></li>
+      <li><a href="#negative-binomial-distribution" data-excerpt-toc-id="markdown-toc-negative-binomial-distribution">Negative Binomial Distribution</a></li>
+      <li><a href="#geometric-distribution" data-excerpt-toc-id="markdown-toc-geometric-distribution">Geometric Distribution</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#common-continuous-distributions" data-excerpt-toc-id="markdown-toc-common-continuous-distributions">Common Continuous Distributions</a>    <ul>
+      <li><a href="#continuous-uniform-distribution" data-excerpt-toc-id="markdown-toc-continuous-uniform-distribution">Continuous Uniform Distribution</a></li>
+      <li><a href="#gamma-distribution" data-excerpt-toc-id="markdown-toc-gamma-distribution">Gamma Distribution</a></li>
+      <li><a href="#chi-squared-distribution" data-excerpt-toc-id="markdown-toc-chi-squared-distribution">Chi-Squared Distribution</a></li>
+      <li><a href="#exponential-distribution" data-excerpt-toc-id="markdown-toc-exponential-distribution">Exponential Distribution</a></li>
+      <li>
+<a href="#normal-distribution" data-excerpt-toc-id="markdown-toc-normal-distribution">Normal Distribution</a>        <ul>
+          <li><a href="#standard-normal-distribution" data-excerpt-toc-id="markdown-toc-standard-normal-distribution">Standard Normal Distribution</a></li>
+        </ul>
+      </li>
+      <li><a href="#beta-distribution" data-excerpt-toc-id="markdown-toc-beta-distribution">Beta Distribution</a></li>
+      <li><a href="#cauchy-distribution" data-excerpt-toc-id="markdown-toc-cauchy-distribution">Cauchy Distribution</a></li>
+      <li><a href="#log-normal-distribution" data-excerpt-toc-id="markdown-toc-log-normal-distribution">Log-Normal Distribution</a></li>
+      <li><a href="#laplace-distribution" data-excerpt-toc-id="markdown-toc-laplace-distribution">Laplace Distribution</a></li>
+    </ul>
+  </li>
+  <li>
+<a href="#properties" data-excerpt-toc-id="markdown-toc-properties">Properties</a>    <ul>
+      <li><a href="#poisson-approximation" data-excerpt-toc-id="markdown-toc-poisson-approximation">Poisson Approximation</a></li>
+      <li><a href="#gammapoisson-relation" data-excerpt-toc-id="markdown-toc-gammapoisson-relation">Gamma–Poisson Relation</a></li>
+      <li><a href="#normal-approximation" data-excerpt-toc-id="markdown-toc-normal-approximation">Normal Approximation</a></li>
+    </ul>
+  </li>
+</ul>
+
+<ul>
+  <li>PMFs are only provided on the supports</li>
+  <li>CDFs are defined for all real numbers, but assume that the “real” CDFs are obtained by operating the “Ramp Function”</li>
+</ul>
+
+<p>\[
+R(x) = \min(\max(x, 0), 1) = \begin{cases}
+0 &amp; ; x &lt; 0 \nl
+x &amp; ; 0 \le x \le 1 \nl
+1 &amp; ; x &gt; 1
+\end{cases}
+\]</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/common-discrete-and-continuous-distributions.html" class="heading flip-title ellipsis" title="Common Discrete and Continuous Distributions">Common Discrete and Continuous Distributions</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-skewness-and-kurtosis" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/skewness-and-kurtosis.html" class="flip-title">
+        Skewness and Kurtosis
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Statistics 2.4</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-02T00:00:00+09:00">02 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/skewness-and-kurtosis.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT5M" title="301 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  5 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#skewness" data-excerpt-toc-id="markdown-toc-skewness">Skewness</a></li>
+</ul>
+
+<h2 data-excerpt-heading="skewness">Skewness</h2>
+
+<p><strong>Skewness</strong> $\gamma_1$ is a measure of the asymmetry of the probability distribution of a real-valued random variable. It can be calculated using the formula:</p>
+
+<p>\[
+\gamma_1 = \mathrm{E}\left[\left(\frac{X - \mu}{\sigma}\right)^3\right] = \frac{\mu_3}{\sigma^3}
+\]</p>
+
+<p>where $\mu$ is the mean, $\sigma$ is the standard deviation, and $\mu_3$ is the third central moment of the distribution.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/skewness-and-kurtosis.html" class="heading flip-title ellipsis" title="Skewness and Kurtosis">Skewness and Kurtosis</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-moments-and-moment-generating-functions" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/moments-and-moment-generating-functions.html" class="flip-title">
+        Moments and Moment Generating Functions
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Statistics 2.3</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2025-07-01T00:00:00+09:00">01 Jul 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/moments-and-moment-generating-functions.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT14M" title="886 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  14 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#moments" data-excerpt-toc-id="markdown-toc-moments">Moments</a></li>
+</ul>
+
+<h2 data-excerpt-heading="moments">Moments</h2>
+
+<p>The <strong>$n$-th moment</strong> of a random variable $X$ is defined as the expected value of $X^n$:</p>
+
+<p>\[
+\mu_n^\prime = \mathrm{E}[X^n]
+\]</p>
+
+<p>The <strong>$n$-th central moment</strong> is defined as the expected value of the deviation of $X$ from its mean raised to the $n$-th power:</p>
+
+<p>\[
+\mu_n = \mathrm{E}[(X - \mu)^n]
+\]</p>
+
+<p>where $\mu=\mu_1^\prime = \mathrm{E}[X]$ is the first moment (mean) of $X$.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/moments-and-moment-generating-functions.html" class="heading flip-title ellipsis" title="Moments and Moment Generating Functions">Moments and Moment Generating Functions</a>
+</p>
+    </footer>
+  
+</article>
 
 
   
@@ -1219,514 +2012,6 @@ $X: S \to \mathbb{R}$ is a most common notation for a random variable, where $S$
 </article>
 
 
-  
-
-
-
-
-
-<article id="post-mathematics-conditional-probability-and-independence" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/conditional-probability-and-independence.html" class="flip-title">
-        Conditional Probability and Independence
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Statistics 1.3</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-06-24T00:00:00+09:00">24 Jun 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/conditional-probability-and-independence.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT4M" title="287 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  4 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#conditional-probability" data-excerpt-toc-id="markdown-toc-conditional-probability">Conditional Probability</a></li>
-</ul>
-
-<h2 data-excerpt-heading="conditional-probability">Conditional Probability</h2>
-
-<p>If $A$ and $B$ are two events (where $B$ is not an empty event), the <strong>conditional probability</strong> of $A$ given $B$ is defined as the probability of $A$ occurring under the condition that $B$ has occurred.
-\[
-P(A | B) = \frac{P(A \cap B)}{P(B)}
-\]</p>
-<ul>
-  <li>$ P(A| A) = 1$</li>
-  <li>If $A$ and $B$ are disjoint, $P(A| B) = P(B| A) = 0$</li>
-</ul>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/conditional-probability-and-independence.html" class="heading flip-title ellipsis" title="Conditional Probability and Independence">Conditional Probability and Independence</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-basic-probability-theory" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/basic-probability-theory.html" class="flip-title">
-        Basic Probability Theory
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Statistics 1.2</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-06-23T00:00:00+09:00">23 Jun 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-statistics/" class="flip-title">Statistics</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/basic-probability-theory.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT10M" title="655 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  10 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#axiomatic-foundations-of-probability" data-excerpt-toc-id="markdown-toc-axiomatic-foundations-of-probability">Axiomatic Foundations of Probability</a></li>
-</ul>
-
-<h2 data-excerpt-heading="axiomatic-foundations-of-probability">Axiomatic Foundations of Probability</h2>
-
-<p>When an experiment is performed, the realization of the experiment is an outcome in the sample space.
-If the experiment is repeated, the outcomes may vary.
-The <strong>probability</strong> of an event is a measure of how likely that event is to occur.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/basic-probability-theory.html" class="heading flip-title ellipsis" title="Basic Probability Theory">Basic Probability Theory</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-continuity-of-a-function" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/continuity-of-a-function.html" class="flip-title">
-        Continuity
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 2.3</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-05-26T00:00:00+09:00">26 May 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/continuity-of-a-function.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT20M" title="1210 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  20 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#continuity-at-a-point" data-excerpt-toc-id="markdown-toc-continuity-at-a-point">Continuity at a Point</a></li>
-</ul>
-
-<h2 data-excerpt-heading="continuity-at-a-point">Continuity at a Point</h2>
-
-<p>Let $a$ be a point that is either an interior point or an endpoint of the domain of a function $f$.
-The function $f$ is said to be <strong>continuous at $a$</strong> if</p>
-
-<p>\[
-\lim_{x \to a} f(x) = f(a)
-\]</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/continuity-of-a-function.html" class="heading flip-title ellipsis" title="Continuity">Continuity</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-one-sided-limits" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/one-sided-limits.html" class="flip-title">
-        One-Sided Limits
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 2.2</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-05-22T00:00:00+09:00">22 May 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/one-sided-limits.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT5M" title="325 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#one-sided-limits" data-excerpt-toc-id="markdown-toc-one-sided-limits">One-Sided Limits</a></li>
-</ul>
-
-<h2 data-excerpt-heading="one-sided-limits">One-Sided Limits</h2>
-
-<p>A <strong>one-sided limit</strong> is a limit that only considers the behavior of a function as it approaches a specific point from one side (either the left or the right).
-There are two types of one-sided limits:</p>
-<ul>
-  <li>
-<strong>Left-Hand Limit</strong>: The limit of a function as the input approaches a certain value from the left side(values less than the point).</li>
-  <li>
-<strong>Right-Hand Limit</strong>: The limit of a function as the input approaches a certain value from the right side(values greater than the point).</li>
-</ul>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/one-sided-limits.html" class="heading flip-title ellipsis" title="One-Sided Limits">One-Sided Limits</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-a-limit-of-a-function" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/a-limit-of-a-function.html" class="flip-title">
-        A Limit of a Function
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 2.1</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2025-05-12T00:00:00+09:00">12 May 2025</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/a-limit-of-a-function.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT13M" title="807 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  13 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#definition-of-limit" data-excerpt-toc-id="markdown-toc-definition-of-limit">Definition of Limit</a></li>
-</ul>
-
-<h2 data-excerpt-heading="definition-of-limit">Definition of Limit</h2>
-
-<p>Suppose we are watching the values of a function $f(x)$ as $x$ approaches a number $a$,
-without actually reaching $a$. This is the basic idea of a limit.
-We can define the limit of a function preciselt using the <strong>epsilon-delta definition</strong>.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/a-limit-of-a-function.html" class="heading flip-title ellipsis" title="A Limit of a Function">A Limit of a Function</a>
-</p>
-    </footer>
-  
-</article>
-
-
 
 
   <h2 class="sr-only">Pagination</h2>
@@ -1958,20 +2243,20 @@ We can define the limit of a function preciselt using the <strong>epsilon-delta 
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797870895" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797870895" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797870895" defer></script>
-<script src="/assets/js/clap-button.js?v=1797870895" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797870895" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
+<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797870895" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797870895" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797870895" defer></script>
+  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
 
 
 <script type="module">

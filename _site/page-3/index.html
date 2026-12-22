@@ -99,7 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797870895">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
 
 
 
@@ -140,7 +140,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797870895"></script>
+<script defer src="/assets/js/katex.js?v=1797957341"></script>
 
 
 
@@ -151,7 +151,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797870895" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -657,7 +657,7 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797870895">
+        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
   <form class="post-search__fields" role="search" aria-label="Search posts">
     <label class="post-search__query" for="post-search-query">
       <span class="sr-only">Search query</span>
@@ -715,24 +715,24 @@
 
 
 
-<article id="post-mathematics-base-representations-and-digit-tests" class="page post post-preview">
+<article id="post-mathematics-convergence-tests-for-series" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/base-representations-and-digit-tests.html" class="flip-title">
-        Base Representations and Digit Tests
+      <a href="/mathematics/convergence-tests-for-series.html" class="flip-title">
+        Convergence Tests for Series
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 4.4</p>
+      <p class="post-classification">Calculus 6.3</p>
     
 
     <div class="post-date post-meta">
       
-      <span class="post-meta__summary ellipsis"><time datetime="2026-12-08T00:00:00+09:00">08 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-09T00:00:00+09:00">09 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/base-representations-and-digit-tests.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/convergence-tests-for-series.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -754,9 +754,9 @@
 
 
 
-<time class="readtime" datetime="PT6M" title="401 words">
+<time class="readtime" datetime="PT20M" title="1247 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  6 min
+  20 min
 </time>
 
         </span>
@@ -784,18 +784,14 @@
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#representation-in-a-base" data-excerpt-toc-id="markdown-toc-representation-in-a-base">Representation in a Base</a></li>
+  <li><a href="#the-integral-test" data-excerpt-toc-id="markdown-toc-the-integral-test">The Integral Test</a></li>
 </ul>
 
-<h2 data-excerpt-heading="representation-in-a-base">Representation in a Base</h2>
+<p>Throughout, write $S_N=\sum_{n=1}^{N}a_n$ and, when $S_N\to S$, write $R_N=S-S_N=\sum_{n=N+1}^{\infty}a_n$ for the <strong>remainder</strong>. The hypotheses of each test need only hold from some index onward, since removing finitely many terms preserves convergence.</p>
 
-<p>Fix an integer base $B\ge2$. Every positive integer $n$ can be written uniquely as</p>
+<h2 data-excerpt-heading="the-integral-test">The Integral Test</h2>
 
-<p>\[
-n=\sum_{i=0}^{s} d_i B^i,\qquad 0\le d_i&lt;B,\qquad d_s\ne0.
-\]</p>
-
-<p>The integers $d_i$ are the <strong>digits</strong> of $n$ in base $B$. The representation for $0$ has one digit $0$. Base $2$ is <strong>binary</strong>, and base $10$ is <strong>decimal</strong>.</p>
+<p>Let $f$ be continuous, nonnegative, and nonincreasing on $[m,\infty)$, where $m$ is a positive integer. Suppose that $a_n=f(n)$ for all $n\ge m$. Then $\sum a_n$ and $\int_m^\infty f(x)\,\dd{x}$ either both converge or both diverge.</p>
 
 </div>
 
@@ -805,7 +801,110 @@ n=\sum_{i=0}^{s} d_i B^i,\qquad 0\le d_i&lt;B,\qquad d_s\ne0.
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/base-representations-and-digit-tests.html" class="heading flip-title ellipsis" title="Base Representations and Digit Tests">Base Representations and Digit Tests</a>
+      <p class="read-more">Continue reading <a href="/mathematics/convergence-tests-for-series.html" class="heading flip-title ellipsis" title="Convergence Tests for Series">Convergence Tests for Series</a>
+</p>
+    </footer>
+  
+</article>
+
+
+  
+
+
+
+
+
+<article id="post-mathematics-the-floor-function-and-factorials" class="page post post-preview">
+  <header>
+    <h1 class="post-title flip-project-title">
+      <a href="/mathematics/the-floor-function-and-factorials.html" class="flip-title">
+        The Floor Function
+      </a>
+    </h1>
+    
+    
+      <p class="post-classification">Number Theory 6.3</p>
+    
+
+    <div class="post-date post-meta">
+      
+      <span class="post-meta__summary ellipsis"><time datetime="2026-12-08T00:00:00+09:00">08 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
+      <span class="post-meta__details">
+        
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-floor-function-and-factorials.html" data-applause-pending aria-hidden="true">
+            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
+            <span class="sr-only">Applause count </span><span data-applause-count> </span>
+          </span>
+        
+        <span class="post-meta__reading-time">
+          <span aria-hidden="true">·</span>
+          <!--
+  Calculate the post's reading time, and display the word count in tooltip
+ -->
+
+
+
+<!-- words per minute  -->
+
+
+
+
+
+
+
+
+<time class="readtime" datetime="PT10M" title="630 words">
+  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+  10 min
+</time>
+
+        </span>
+      </span>
+      
+        
+      
+
+    </div>
+
+    
+    
+    
+
+    
+
+
+
+  
+
+
+  </header>
+
+  
+    
+    <div class="post-preview__excerpt">
+<ul hidden>
+  <li><a href="#the-floor-function" data-excerpt-toc-id="markdown-toc-the-floor-function">The Floor Function</a></li>
+</ul>
+
+<h2 data-excerpt-heading="the-floor-function">The Floor Function</h2>
+
+<p>The <strong>floor</strong> of a real number $x$ is the integer $\lfloor x\rfloor$ characterized by</p>
+
+<p>\[
+\lfloor x\rfloor\le x&lt;\lfloor x\rfloor+1.
+\]</p>
+
+<p>Counting multiples with the floor function gives both the prime exponents of a factorial and formulas for sums of divisor functions.</p>
+
+</div>
+
+    
+    
+
+    
+    
+    <footer class="post-preview__footer">
+      <p class="read-more">Continue reading <a href="/mathematics/the-floor-function-and-factorials.html" class="heading flip-title ellipsis" title="The Floor Function">The Floor Function</a>
 </p>
     </footer>
   
@@ -927,16 +1026,16 @@ S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
 
 
 
-<article id="post-mathematics-the-chinese-remainder-theorem" class="page post post-preview">
+<article id="post-mathematics-dirichlet-convolution-and-mobius-inversion" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-chinese-remainder-theorem.html" class="flip-title">
-        Systems of Congruences and the Chinese Remainder Theorem
+      <a href="/mathematics/dirichlet-convolution-and-mobius-inversion.html" class="flip-title">
+        Dirichlet Convolution and Möbius Inversion
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 4.3</p>
+      <p class="post-classification">Number Theory 6.2</p>
     
 
     <div class="post-date post-meta">
@@ -944,7 +1043,7 @@ S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-07T00:00:00+09:00">07 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-chinese-remainder-theorem.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/dirichlet-convolution-and-mobius-inversion.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -966,9 +1065,9 @@ S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
 
 
 
-<time class="readtime" datetime="PT5M" title="353 words">
+<time class="readtime" datetime="PT8M" title="515 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  8 min
 </time>
 
         </span>
@@ -996,18 +1095,19 @@ S_N=\sum_{n=m}^{N}a_n\qquad (N\ge m)
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#the-chinese-remainder-theorem" data-excerpt-toc-id="markdown-toc-the-chinese-remainder-theorem">The Chinese Remainder Theorem</a></li>
+  <li><a href="#dirichlet-convolution" data-excerpt-toc-id="markdown-toc-dirichlet-convolution">Dirichlet Convolution</a></li>
 </ul>
 
-<h2 data-excerpt-heading="the-chinese-remainder-theorem">The Chinese Remainder Theorem</h2>
+<h2 data-excerpt-heading="dirichlet-convolution">Dirichlet Convolution</h2>
 
-<p>Let $m_1,\ldots,m_k$ be pairwise coprime positive integers with $m_i\ge2$, and put $M=\prod_{i=1}^k m_i$. For any integers $a_i$, the system</p>
+<p>For arithmetic functions $f,g$, their <strong>Dirichlet convolution</strong> is the function</p>
 
 <p>\[
-x\equiv a_i\pmod{m_i}\qquad (1\le i\le k)
+(f\ast g)(n)=\sum_{ab=n} f(a)g(b)
+=\sum_{d\mid n} f(d)g\left(\frac{n}{d}\right).
 \]</p>
 
-<p>has exactly one solution class modulo $M$.</p>
+<p>The first sum is over ordered pairs of positive integers.</p>
 
 </div>
 
@@ -1017,7 +1117,7 @@ x\equiv a_i\pmod{m_i}\qquad (1\le i\le k)
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-chinese-remainder-theorem.html" class="heading flip-title ellipsis" title="Systems of Congruences and the Chinese Remainder Theorem">Systems of Congruences and the Chinese Remainder Theorem</a>
+      <p class="read-more">Continue reading <a href="/mathematics/dirichlet-convolution-and-mobius-inversion.html" class="heading flip-title ellipsis" title="Dirichlet Convolution and Möbius Inversion">Dirichlet Convolution and Möbius Inversion</a>
 </p>
     </footer>
   
@@ -1155,16 +1255,16 @@ x\equiv a_i\pmod{m_i}\qquad (1\le i\le k)
 
 
 
-<article id="post-mathematics-linear-congruences-and-modular-inverses" class="page post post-preview">
+<article id="post-mathematics-multiplicative-arithmetic-functions" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/linear-congruences-and-modular-inverses.html" class="flip-title">
-        Linear Congruences and Modular Inverses
+      <a href="/mathematics/multiplicative-arithmetic-functions.html" class="flip-title">
+        Multiplicative Functions and Divisor Sums
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 4.2</p>
+      <p class="post-classification">Number Theory 6.1</p>
     
 
     <div class="post-date post-meta">
@@ -1172,7 +1272,7 @@ x\equiv a_i\pmod{m_i}\qquad (1\le i\le k)
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-06T00:00:00+09:00">06 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/linear-congruences-and-modular-inverses.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/multiplicative-arithmetic-functions.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1194,9 +1294,9 @@ x\equiv a_i\pmod{m_i}\qquad (1\le i\le k)
 
 
 
-<time class="readtime" datetime="PT7M" title="435 words">
+<time class="readtime" datetime="PT12M" title="756 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  7 min
+  12 min
 </time>
 
         </span>
@@ -1224,18 +1324,18 @@ x\equiv a_i\pmod{m_i}\qquad (1\le i\le k)
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#invertible-residue-classes" data-excerpt-toc-id="markdown-toc-invertible-residue-classes">Invertible Residue Classes</a></li>
+  <li><a href="#arithmetic-functions" data-excerpt-toc-id="markdown-toc-arithmetic-functions">Arithmetic Functions</a></li>
 </ul>
 
-<h2 data-excerpt-heading="invertible-residue-classes">Invertible Residue Classes</h2>
+<h2 data-excerpt-heading="arithmetic-functions">Arithmetic Functions</h2>
 
-<p>Let $m\ge2$. An integer $u$ represents a <strong>multiplicative inverse of $a$ modulo $m$</strong> if</p>
+<p>An <strong>arithmetic function</strong> is a complex-valued sequence indexed by the positive integers.</p>
 
 <p>\[
-au\equiv1\pmod m.
+f\colon\mathbb{N}\to\mathbb{C}.
 \]</p>
 
-<p>Such an inverse exists exactly when $\gcd(a,m)=1$, and its residue class is unique. Thus the invertible elements of $\mathbb{Z}/m\mathbb{Z}$ are the classes of integers coprime to $m$.</p>
+<p>Up to this point we have constructed the rational numbers. We use the familiar real and complex numbers and their usual arithmetic as background here. Divisibility singles out functions whose values at prime powers determine all their values. Divisor counts and sums of divisor powers have this property.</p>
 
 </div>
 
@@ -1245,7 +1345,7 @@ au\equiv1\pmod m.
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/linear-congruences-and-modular-inverses.html" class="heading flip-title ellipsis" title="Linear Congruences and Modular Inverses">Linear Congruences and Modular Inverses</a>
+      <p class="read-more">Continue reading <a href="/mathematics/multiplicative-arithmetic-functions.html" class="heading flip-title ellipsis" title="Multiplicative Functions and Divisor Sums">Multiplicative Functions and Divisor Sums</a>
 </p>
     </footer>
   
@@ -1374,16 +1474,16 @@ au\equiv1\pmod m.
 
 
 
-<article id="post-mathematics-congruences-and-residue-classes" class="page post post-preview">
+<article id="post-mathematics-wilsons-theorem" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/congruences-and-residue-classes.html" class="flip-title">
-        Congruences and Residue Classes
+      <a href="/mathematics/wilsons-theorem.html" class="flip-title">
+        Wilson's Theorem
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 4.1</p>
+      <p class="post-classification">Number Theory 5.4</p>
     
 
     <div class="post-date post-meta">
@@ -1391,7 +1491,7 @@ au\equiv1\pmod m.
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-05T00:00:00+09:00">05 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/congruences-and-residue-classes.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/wilsons-theorem.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1413,7 +1513,7 @@ au\equiv1\pmod m.
 
 
 
-<time class="readtime" datetime="PT5M" title="329 words">
+<time class="readtime" datetime="PT5M" title="300 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   5 min
 </time>
@@ -1443,18 +1543,18 @@ au\equiv1\pmod m.
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#congruence-modulo-an-integer" data-excerpt-toc-id="markdown-toc-congruence-modulo-an-integer">Congruence Modulo an Integer</a></li>
+  <li><a href="#wilsons-theorem" data-excerpt-toc-id="markdown-toc-wilsons-theorem">Wilson’s Theorem</a></li>
 </ul>
 
-<h2 data-excerpt-heading="congruence-modulo-an-integer">Congruence Modulo an Integer</h2>
+<h2 data-excerpt-heading="wilsons-theorem">Wilson’s Theorem</h2>
 
-<p>Let $m\in\mathbb{N}$. The integers $a,b$ are <strong>congruent modulo $m$</strong> if</p>
+<p>For every integer $n&gt;1$,</p>
 
 <p>\[
-a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
+n\text{ is prime}\quad\Longleftrightarrow\quad (n-1)!\equiv-1\pmod n.
 \]</p>
 
-<p>Congruence identifies integers with equal remainders. Addition and multiplication descend to the resulting equivalence classes.</p>
+<p>The forward direction follows by pairing nonzero residue classes with their multiplicative inverses. The reverse direction uses a proper divisor of a composite integer.</p>
 
 </div>
 
@@ -1464,7 +1564,7 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/congruences-and-residue-classes.html" class="heading flip-title ellipsis" title="Congruences and Residue Classes">Congruences and Residue Classes</a>
+      <p class="read-more">Continue reading <a href="/mathematics/wilsons-theorem.html" class="heading flip-title ellipsis" title="Wilson's Theorem">Wilson's Theorem</a>
 </p>
     </footer>
   
@@ -1586,16 +1686,16 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
 
 
 
-<article id="post-mathematics-the-infinitude-of-primes-and-the-sieve-of-eratosthenes" class="page post post-preview">
+<article id="post-mathematics-fermat-congruences-and-pseudoprimes" class="page post post-preview">
   <header>
     <h1 class="post-title flip-project-title">
-      <a href="/mathematics/the-infinitude-of-primes-and-the-sieve-of-eratosthenes.html" class="flip-title">
-        The Infinitude of Primes and the Sieve of Eratosthenes
+      <a href="/mathematics/fermat-congruences-and-pseudoprimes.html" class="flip-title">
+        Pseudoprimes and Carmichael Numbers
       </a>
     </h1>
     
     
-      <p class="post-classification">Number Theory 3.4</p>
+      <p class="post-classification">Number Theory 5.3</p>
     
 
     <div class="post-date post-meta">
@@ -1603,7 +1703,7 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
       <span class="post-meta__summary ellipsis"><time datetime="2026-12-04T00:00:00+09:00">04 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-number-theory/" class="flip-title">Number Theory</a></span>
       <span class="post-meta__details">
         
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/the-infinitude-of-primes-and-the-sieve-of-eratosthenes.html" data-applause-pending aria-hidden="true">
+          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/fermat-congruences-and-pseudoprimes.html" data-applause-pending aria-hidden="true">
             <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
             <span class="sr-only">Applause count </span><span data-applause-count> </span>
           </span>
@@ -1625,9 +1725,9 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
 
 
 
-<time class="readtime" datetime="PT5M" title="357 words">
+<time class="readtime" datetime="PT6M" title="389 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  5 min
+  6 min
 </time>
 
         </span>
@@ -1655,12 +1755,18 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
     
     <div class="post-preview__excerpt">
 <ul hidden>
-  <li><a href="#infinitely-many-primes" data-excerpt-toc-id="markdown-toc-infinitely-many-primes">Infinitely Many Primes</a></li>
+  <li><a href="#pseudoprimes" data-excerpt-toc-id="markdown-toc-pseudoprimes">Pseudoprimes</a></li>
 </ul>
 
-<h2 data-excerpt-heading="infinitely-many-primes">Infinitely Many Primes</h2>
+<h2 data-excerpt-heading="pseudoprimes">Pseudoprimes</h2>
 
-<p>Every finite list of primes omits a prime. A prime divisor of one plus their product lies outside the list.</p>
+<p>For $n&gt;1$ and $\gcd(a,n)=1$, consider the congruence</p>
+
+<p>\[
+a^{n-1}\equiv1\pmod n.
+\]</p>
+
+<p><a href="/mathematics/fermats-little-theorem.html">Fermat’s little theorem</a> gives this congruence for every coprime base when $n$ is prime. A composite $n$ satisfying it is a <strong>Fermat pseudoprime to base $a$</strong>.</p>
 
 </div>
 
@@ -1670,124 +1776,7 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
     
     
     <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/the-infinitude-of-primes-and-the-sieve-of-eratosthenes.html" class="heading flip-title ellipsis" title="The Infinitude of Primes and the Sieve of Eratosthenes">The Infinitude of Primes and the Sieve of Eratosthenes</a>
-</p>
-    </footer>
-  
-</article>
-
-
-  
-
-
-
-
-
-<article id="post-mathematics-derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions" class="page post post-preview">
-  <header>
-    <h1 class="post-title flip-project-title">
-      <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" class="flip-title">
-        Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions
-      </a>
-    </h1>
-    
-    
-      <p class="post-classification">Calculus 5.2</p>
-    
-
-    <div class="post-date post-meta">
-      
-      <span class="post-meta__summary ellipsis"><time datetime="2026-12-04T00:00:00+09:00">04 Dec 2026</time> in <a href="/mathematics/" class="flip-title">Mathematics</a> on <a href="/tag-calculus/" class="flip-title">Calculus</a></span>
-      <span class="post-meta__details">
-        
-          <span class="post-meta__applause" data-applause-api="https://applause.chabouis.fr" data-post-url="http://localhost:4000/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" data-applause-pending aria-hidden="true">
-            <i class="fa-solid fa-hands-clapping" aria-hidden="true"></i>
-            <span class="sr-only">Applause count </span><span data-applause-count> </span>
-          </span>
-        
-        <span class="post-meta__reading-time">
-          <span aria-hidden="true">·</span>
-          <!--
-  Calculate the post's reading time, and display the word count in tooltip
- -->
-
-
-
-<!-- words per minute  -->
-
-
-
-
-
-
-
-
-<time class="readtime" datetime="PT12M" title="779 words">
-  <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  12 min
-</time>
-
-        </span>
-      </span>
-      
-        
-      
-
-    </div>
-
-    
-    
-    
-
-    
-
-
-
-  
-
-
-  </header>
-
-  
-    
-    <div class="post-preview__excerpt">
-<ul hidden>
-  <li><a href="#trigonometric-functions" data-excerpt-toc-id="markdown-toc-trigonometric-functions">Trigonometric Functions</a></li>
-  <li>
-<a href="#inverse-trigonometric-functions" data-excerpt-toc-id="markdown-toc-inverse-trigonometric-functions">Inverse Trigonometric Functions</a>    <ul>
-      <li><a href="#branches-and-derivatives" data-excerpt-toc-id="markdown-toc-branches-and-derivatives">Branches and Derivatives</a></li>
-      <li><a href="#integrating-inverse-trigonometric-functions" data-excerpt-toc-id="markdown-toc-integrating-inverse-trigonometric-functions">Integrating Inverse Trigonometric Functions</a></li>
-      <li><a href="#antiderivatives-given-by-inverse-trigonometric-functions" data-excerpt-toc-id="markdown-toc-antiderivatives-given-by-inverse-trigonometric-functions">Antiderivatives Given by Inverse Trigonometric Functions</a></li>
-    </ul>
-  </li>
-  <li>
-<a href="#hyperbolic-functions" data-excerpt-toc-id="markdown-toc-hyperbolic-functions">Hyperbolic Functions</a>    <ul>
-      <li><a href="#definitions-and-identities" data-excerpt-toc-id="markdown-toc-definitions-and-identities">Definitions and Identities</a></li>
-      <li><a href="#derivatives-and-antiderivatives" data-excerpt-toc-id="markdown-toc-derivatives-and-antiderivatives">Derivatives and Antiderivatives</a></li>
-    </ul>
-  </li>
-  <li>
-<a href="#inverse-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-inverse-hyperbolic-functions">Inverse Hyperbolic Functions</a>    <ul>
-      <li><a href="#logarithmic-forms-and-derivatives" data-excerpt-toc-id="markdown-toc-logarithmic-forms-and-derivatives">Logarithmic Forms and Derivatives</a></li>
-      <li><a href="#integrating-inverse-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-integrating-inverse-hyperbolic-functions">Integrating Inverse Hyperbolic Functions</a></li>
-      <li><a href="#antiderivatives-given-by-inverse-hyperbolic-functions" data-excerpt-toc-id="markdown-toc-antiderivatives-given-by-inverse-hyperbolic-functions">Antiderivatives Given by Inverse Hyperbolic Functions</a></li>
-    </ul>
-  </li>
-</ul>
-
-<h2 data-excerpt-heading="trigonometric-functions">Trigonometric Functions</h2>
-
-<p>Each derivative is taken in the interior of the function’s domain. In every antiderivative formula below, $C$ is an arbitrary constant on each connected interval of the integrand’s domain.</p>
-
-</div>
-
-    
-    
-
-    
-    
-    <footer class="post-preview__footer">
-      <p class="read-more">Continue reading <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" class="heading flip-title ellipsis" title="Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions">Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions</a>
+      <p class="read-more">Continue reading <a href="/mathematics/fermat-congruences-and-pseudoprimes.html" class="heading flip-title ellipsis" title="Pseudoprimes and Carmichael Numbers">Pseudoprimes and Carmichael Numbers</a>
 </p>
     </footer>
   
@@ -2025,20 +2014,20 @@ a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797870895" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797870895" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797870895" defer></script>
-<script src="/assets/js/clap-button.js?v=1797870895" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797870895" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
+<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797870895" defer></script>
-
-
-  <script src="/assets/js/post-search.js?v=1797870895" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797870895" defer></script>
+  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+
+
+  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
 
 
 <script type="module">
