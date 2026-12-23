@@ -14,12 +14,12 @@ formulas:
       \[
       \pdv{\rho}{t} + \div(\rho \b{v}) = 0
       \]
-  - name: "Navier–Stokes equation for a compressible Newtonian fluid"
+  - name: "Compressible Navier–Stokes"
     tex: |-
       \[
       \rho \mdv{\b{v}} = -\grad p + \div\left[\eta\left\{\grad \b{v} + (\grad \b{v})^\top - \frac{2}{3}(\div \b{v})\b{I}\right\}\right] + \grad[\zeta(\div \b{v})] + \rho\b{a}
       \]
-  - name: "Bernoulli’s equation along a streamline"
+  - name: "Bernoulli’s equation"
     tex: |-
       \[
       h + \frac{1}{2} v^2 + \Phi = \text{const.}
@@ -34,7 +34,7 @@ formulas:
       \[
       \mathrm{Re} = \frac{ul}{\nu}
       \]
-  - name: "Deep-water gravity wave dispersion"
+  - name: "Deep-water gravity waves"
     tex: |-
       \[
       \omega^2 = gk

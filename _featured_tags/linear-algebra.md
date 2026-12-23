@@ -19,17 +19,17 @@ formulas:
       \[
       \dim V = \dim(\ker T) + \dim(\operatorname{im} T)
       \]
-  - name: "Expansion in an ordered basis"
+  - name: "Basis expansion"
     tex: |-
       \[
       \b{v} = \sum_{i=1}^n a_i \b{v}_i
       \]
-  - name: "Dimension of a sum of subspaces"
+  - name: "Subspace dimension formula"
     tex: |-
       \[
       \dim(U+W) = \dim U + \dim W - \dim(U\cap W)
       \]
-  - name: "Coordinate vector in an ordered basis"
+  - name: "Coordinate vector"
     tex: |-
       \[
       [\b{v}]_{\mathcal{B}} = \begin{bmatrix} a_1 \\ \vdots \\ a_n \end{bmatrix}

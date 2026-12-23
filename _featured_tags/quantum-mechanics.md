@@ -24,7 +24,7 @@ formulas:
       \[
       \comm{\hat{x}}{\hat{p}} = i\hbar
       \]
-  - name: "Born probability for a basis state"
+  - name: "Born rule"
     tex: |-
       \[
       P(a_n) = \abs{\brkt{a_n}{\psi}}^2
@@ -34,7 +34,7 @@ formulas:
       \[
       \sigma_x\sigma_p \ge \frac{\hbar}{2}
       \]
-  - name: "Quantum harmonic oscillator spectrum"
+  - name: "Harmonic oscillator spectrum"
     tex: |-
       \[
       E_n = \hbar\omega\left(n+\frac{1}{2}\right)

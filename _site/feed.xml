@@ -1,856 +1,927 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-24T06:18:09+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>Academic notes by Jiho on mathematics, physics, computer science, and classical music.
-</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Fibonacci Numbers</title><link href="http://localhost:4000/mathematics/fibonacci-numbers.html" rel="alternate" type="text/html" title="Fibonacci Numbers" /><published>2026-12-23T00:00:00+09:00</published><updated>2026-12-23T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/fibonacci-numbers</id><content type="html" xml:base="http://localhost:4000/mathematics/fibonacci-numbers.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-fibonacci-sequence&quot; id=&quot;markdown-toc-the-fibonacci-sequence&quot;&gt;The Fibonacci Sequence&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#a-closed-formula&quot; id=&quot;markdown-toc-a-closed-formula&quot;&gt;A Closed Formula&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#addition-and-cassinis-identity&quot; id=&quot;markdown-toc-addition-and-cassinis-identity&quot;&gt;Addition and Cassini’s Identity&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#greatest-common-divisors&quot; id=&quot;markdown-toc-greatest-common-divisors&quot;&gt;Greatest Common Divisors&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#zeckendorfs-theorem&quot; id=&quot;markdown-toc-zeckendorfs-theorem&quot;&gt;Zeckendorf’s Theorem&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-24T06:47:46+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Jiho’s Blog</title><subtitle>Academic notes by Jiho on mathematics, physics, computer science, and classical music.
+</subtitle><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><entry><title type="html">Fibonacci Numbers</title><link href="http://localhost:4000/mathematics/fibonacci-numbers.html" rel="alternate" type="text/html" title="Fibonacci Numbers" /><published>2026-12-23T00:00:00+09:00</published><updated>2026-12-23T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/fibonacci-numbers</id><content type="html" xml:base="http://localhost:4000/mathematics/fibonacci-numbers.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;the-fibonacci-sequence&quot;&gt;The Fibonacci Sequence&lt;/h2&gt;
+## The Fibonacci Sequence
 
-&lt;p&gt;The &lt;a href=&quot;/mathematics/order-and-induction-on-the-natural-numbers.html#sequences&quot;&gt;sequence&lt;/a&gt; of &lt;strong&gt;Fibonacci numbers&lt;/strong&gt; \(F\colon\mathbb{N}_0\to\mathbb{N}_0\) is defined by&lt;/p&gt;
+The [sequence](/mathematics/order-and-induction-on-the-natural-numbers.html#sequences) of **Fibonacci numbers** $F\colon\mathbb{N}_0\to\mathbb{N}_0$ is defined by
 
-\[F_0=0,\qquad F_1=1,\qquad F_{n+2}=F_{n+1}+F_n
-\qquad(n\in\mathbb{N}_0).\]
+\[
+F_0=0,\qquad F_1=1,\qquad F_{n+2}=F_{n+1}+F_n
+\qquad(n\in\mathbb{N}_0).
+\]
 
-&lt;p&gt;The pair \((F_n,F_{n+1})\) determines the next pair by the rule \((a,b)\mapsto(b,a+b)\). In particular, two successive initial values determine the entire sequence.&lt;/p&gt;
+The pair $(F_n,F_{n+1})$ determines the next pair by the rule $(a,b)\mapsto(b,a+b)$. In particular, two successive initial values determine the entire sequence.
 
 &lt;!--more--&gt;
 
-&lt;p&gt;For \(n\ge1\), \(F_n\) is positive. For \(n\ge2\), the recurrence gives \(F_{n+1}\ge F_n+1\), so the terms with indices at least \(2\) are strictly increasing and unbounded.&lt;/p&gt;
+For $n\ge1$, $F_n$ is positive. For $n\ge2$, the recurrence gives $F_{n+1}\ge F_n+1$, so the terms with indices at least $2$ are strictly increasing and unbounded.
 
-&lt;h2 id=&quot;a-closed-formula&quot;&gt;A Closed Formula&lt;/h2&gt;
+## A Closed Formula
 
-&lt;p&gt;Using the usual real arithmetic, set&lt;/p&gt;
+Using the usual real arithmetic, set
 
-\[\alpha=\frac{1+\sqrt{5}}{2},\qquad
-\beta=\frac{1-\sqrt{5}}{2}.\]
+\[
+\alpha=\frac{1+\sqrt{5}}{2},\qquad
+\beta=\frac{1-\sqrt{5}}{2}.
+\]
 
-&lt;p&gt;Both numbers satisfy \(t^2=t+1\). Thus \(\alpha^n\) and \(\beta^n\) satisfy the same recurrence as \(F_n\). Their difference divided by \(\sqrt5\) has values \(0\) and \(1\) at indices \(0\) and \(1\). By uniqueness of the recurrence, this gives &lt;strong&gt;Binet’s formula&lt;/strong&gt;&lt;/p&gt;
+Both numbers satisfy $t^2=t+1$. Thus $\alpha^n$ and $\beta^n$ satisfy the same recurrence as $F_n$. Their difference divided by $\sqrt5$ has values $0$ and $1$ at indices $0$ and $1$. By uniqueness of the recurrence, this gives **Binet&apos;s formula**
 
-\[F_n=\frac{\alpha^n-\beta^n}{\sqrt{5}}\qquad(n\in\mathbb{N}_0).\]
+\[
+F_n=\frac{\alpha^n-\beta^n}{\sqrt{5}}\qquad(n\in\mathbb{N}_0).
+\]
 
-&lt;h2 id=&quot;addition-and-cassinis-identity&quot;&gt;Addition and Cassini’s Identity&lt;/h2&gt;
+## Addition and Cassini&apos;s Identity
 
-&lt;p&gt;For \(m\ge1\) and \(n\ge0\),&lt;/p&gt;
+For $m\ge1$ and $n\ge0$,
 
-\[F_{m+n}=F_mF_{n+1}+F_{m-1}F_n.\]
+\[
+F_{m+n}=F_mF_{n+1}+F_{m-1}F_n.
+\]
 
-&lt;p&gt;With \(m\) fixed, both sides follow the Fibonacci recurrence as functions of \(n\). At \(n=0\) both are \(F_m\), and at \(n=1\) both are \(F_{m+1}=F_m+F_{m-1}\). This proves the identity.&lt;/p&gt;
+With $m$ fixed, both sides follow the Fibonacci recurrence as functions of $n$. At $n=0$ both are $F_m$, and at $n=1$ both are $F_{m+1}=F_m+F_{m-1}$. This proves the identity.
 
-&lt;p&gt;&lt;strong&gt;Cassini’s identity&lt;/strong&gt; is&lt;/p&gt;
+**Cassini&apos;s identity** is
 
-\[F_{n+1}F_{n-1}-F_n^2=(-1)^n\qquad(n\ge1).\]
+\[
+F_{n+1}F_{n-1}-F_n^2=(-1)^n\qquad(n\ge1).
+\]
 
-&lt;p&gt;If the left side is \(D_n\), then \(D_1=-1\), and the recurrence gives&lt;/p&gt;
+If the left side is $D_n$, then $D_1=-1$, and the recurrence gives
 
-\[D_{n+1}
+\[
+D_{n+1}
 =F_{n+2}F_n-F_{n+1}^2
 =F_n^2-F_{n+1}(F_{n+1}-F_n)
-=-D_n.\]
+=-D_n.
+\]
 
-&lt;p&gt;Induction therefore gives the sign in the identity.&lt;/p&gt;
+Induction therefore gives the sign in the identity.
 
-&lt;h2 id=&quot;greatest-common-divisors&quot;&gt;Greatest Common Divisors&lt;/h2&gt;
+## Greatest Common Divisors
 
-&lt;p&gt;The sequence satisfies&lt;/p&gt;
+The sequence satisfies
 
-\[\gcd(F_m,F_n)=F_{\gcd(m,n)}
-\qquad(m,n\in\mathbb{N}_0).\]
+\[
+\gcd(F_m,F_n)=F_{\gcd(m,n)}
+\qquad(m,n\in\mathbb{N}_0).
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;Consecutive terms are coprime because \(\gcd(F_{j+1},F_j)=\gcd(F_j,F_{j-1})\) for \(j\ge1\), and \(\gcd(F_1,F_0)=1\). For \(m\ge1\), the addition formula gives&lt;/p&gt;
+Consecutive terms are coprime because $\gcd(F_{j+1},F_j)=\gcd(F_j,F_{j-1})$ for $j\ge1$, and $\gcd(F_1,F_0)=1$. For $m\ge1$, the addition formula gives
 
-\[\gcd(F_m,F_{m+n})
+\[
+\gcd(F_m,F_{m+n})
 =\gcd(F_m,F_{m-1}F_n)
-=\gcd(F_m,F_n).\]
+=\gcd(F_m,F_n).
+\]
 
-&lt;p&gt;For the last equality, any common divisor of \(F_m\) and \(F_{m-1}F_n\) is coprime to \(F_{m-1}\), hence divides \(F_n\) by coprime cancellation. The reverse inclusion of common divisors follows by multiplication.&lt;/p&gt;
+For the last equality, any common divisor of $F_m$ and $F_{m-1}F_n$ is coprime to $F_{m-1}$, hence divides $F_n$ by coprime cancellation. The reverse inclusion of common divisors follows by multiplication.
 
-&lt;p&gt;Subtracting the smaller positive index from the larger preserves both the greatest common divisor of the indices and the greatest common divisor of the terms. The sum of the indices decreases, so the process ends at \((d,0)\) up to order, where \(d=\gcd(m,n)\). Since \(\gcd(F_d,F_0)=F_d\), the formula follows, also when an index is initially zero.&lt;/p&gt;
+Subtracting the smaller positive index from the larger preserves both the greatest common divisor of the indices and the greatest common divisor of the terms. The sum of the indices decreases, so the process ends at $(d,0)$ up to order, where $d=\gcd(m,n)$. Since $\gcd(F_d,F_0)=F_d$, the formula follows, also when an index is initially zero.
 
-&lt;p&gt;In particular, \(m\mid n\) with \(m\ge1\) implies \(F_m\mid F_n\). For \(m\ge3\) the reverse implication also holds, since \(F_m=F_{\gcd(m,n)}\) then forces \(\gcd(m,n)=m\).&lt;/p&gt;
+In particular, $m\mid n$ with $m\ge1$ implies $F_m\mid F_n$. For $m\ge3$ the reverse implication also holds, since $F_m=F_{\gcd(m,n)}$ then forces $\gcd(m,n)=m$.
 
-&lt;h2 id=&quot;zeckendorfs-theorem&quot;&gt;Zeckendorf’s Theorem&lt;/h2&gt;
+## Zeckendorf&apos;s Theorem
 
-&lt;p&gt;Each positive integer \(N\) can be written uniquely as a sum of Fibonacci terms with distinct, nonconsecutive indices at least \(2\). In symbols,&lt;/p&gt;
+Each positive integer $N$ can be written uniquely as a sum of Fibonacci terms with distinct, nonconsecutive indices at least $2$. In symbols,
 
-\[N=\sum_{i=1}^r F_{k_i},
+\[
+N=\sum_{i=1}^r F_{k_i},
 \qquad
-k_1\ge2,\qquad k_{i+1}\ge k_i+2.\]
+k_1\ge2,\qquad k_{i+1}\ge k_i+2.
+\]
 
-&lt;p&gt;&lt;em&gt;Proof of existence.&lt;/em&gt;&lt;/p&gt;
+_Proof of existence._
 
-&lt;p&gt;Choose the greatest \(k\ge2\) with \(F_k\le N\). Since \(N&amp;lt;F_{k+1}\), the remainder satisfies&lt;/p&gt;
+Choose the greatest $k\ge2$ with $F_k\le N$. Since $N&lt;F_{k+1}$, the remainder satisfies
 
-\[0\le N-F_k&amp;lt;F_{k+1}-F_k=F_{k-1}.\]
+\[
+0\le N-F_k&lt;F_{k+1}-F_k=F_{k-1}.
+\]
 
-&lt;p&gt;When the remainder is zero, the representation is complete. Otherwise strong induction on \(N\) gives a representation of the positive remainder, and all its indices are at most \(k-2\). Adding \(F_k\) preserves the required gaps.&lt;/p&gt;
+When the remainder is zero, the representation is complete. Otherwise strong induction on $N$ gives a representation of the positive remainder, and all its indices are at most $k-2$. Adding $F_k$ preserves the required gaps.
 
-&lt;p&gt;&lt;em&gt;Proof of uniqueness.&lt;/em&gt;&lt;/p&gt;
+_Proof of uniqueness._
 
-&lt;p&gt;A sum of nonconsecutive terms with indices between \(2\) and \(j\) is at most \(F_{j+1}-1\). This holds for \(j=1\) and \(j=2\). If a sum omits \(F_j\), induction gives the stronger bound \(F_j-1\). If it includes \(F_j\), all other indices are at most \(j-2\), so the bound is \(F_j+F_{j-1}-1=F_{j+1}-1\).&lt;/p&gt;
+A sum of nonconsecutive terms with indices between $2$ and $j$ is at most $F_{j+1}-1$. This holds for $j=1$ and $j=2$. If a sum omits $F_j$, induction gives the stronger bound $F_j-1$. If it includes $F_j$, all other indices are at most $j-2$, so the bound is $F_j+F_{j-1}-1=F_{j+1}-1$.
 
-&lt;p&gt;If two representations differ, let \(k\) be the greatest index present in exactly one of them. Cancel the common terms with greater indices. One remaining sum is at least \(F_k\), while the other uses only indices at most \(k-1\) and is therefore at most \(F_k-1\). This is impossible.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">The Fibonacci Sequence The Fibonacci Sequence The sequence of Fibonacci numbers \(F\colon\mathbb{N}_0\to\mathbb{N}_0\) is defined by \[F_0=0,\qquad F_1=1,\qquad F_{n+2}=F_{n+1}+F_n \qquad(n\in\mathbb{N}_0).\] The pair \((F_n,F_{n+1})\) determines the next pair by the rule \((a,b)\mapsto(b,a+b)\). In particular, two successive initial values determine the entire sequence.</summary></entry><entry><title type="html">Sums of Squares</title><link href="http://localhost:4000/mathematics/sums-of-squares.html" rel="alternate" type="text/html" title="Sums of Squares" /><published>2026-12-22T00:00:00+09:00</published><updated>2026-12-22T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/sums-of-squares</id><content type="html" xml:base="http://localhost:4000/mathematics/sums-of-squares.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#representations-by-squares&quot; id=&quot;markdown-toc-representations-by-squares&quot;&gt;Representations by Squares&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#sums-of-two-squares&quot; id=&quot;markdown-toc-sums-of-two-squares&quot;&gt;Sums of Two Squares&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#which-primes-are-sums-of-two-squares&quot; id=&quot;markdown-toc-which-primes-are-sums-of-two-squares&quot;&gt;Which Primes Are Sums of Two Squares?&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-criterion-for-arbitrary-integers&quot; id=&quot;markdown-toc-the-criterion-for-arbitrary-integers&quot;&gt;The Criterion for Arbitrary Integers&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#sums-of-three-squares&quot; id=&quot;markdown-toc-sums-of-three-squares&quot;&gt;Sums of Three Squares&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#sums-of-four-squares&quot; id=&quot;markdown-toc-sums-of-four-squares&quot;&gt;Sums of Four Squares&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#eulers-product-identity&quot; id=&quot;markdown-toc-eulers-product-identity&quot;&gt;Euler’s Product Identity&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#a-small-multiple-of-an-odd-prime&quot; id=&quot;markdown-toc-a-small-multiple-of-an-odd-prime&quot;&gt;A Small Multiple of an Odd Prime&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#descent-on-the-multiplier&quot; id=&quot;markdown-toc-descent-on-the-multiplier&quot;&gt;Descent on the Multiplier&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+If two representations differ, let $k$ be the greatest index present in exactly one of them. Cancel the common terms with greater indices. One remaining sum is at least $F_k$, while the other uses only indices at most $k-1$ and is therefore at most $F_k-1$. This is impossible.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">The Fibonacci Sequence The Fibonacci Sequence The sequence of Fibonacci numbers \(F\colon\mathbb{N}_0\to\mathbb{N}_0\) is defined by \[F_0=0,\qquad F_1=1,\qquad F_{n+2}=F_{n+1}+F_n \qquad(n\in\mathbb{N}_0).\] The pair \((F_n,F_{n+1})\) determines the next pair by the rule \((a,b)\mapsto(b,a+b)\). In particular, two successive initial values determine the entire sequence.</summary></entry><entry><title type="html">Sums of Squares</title><link href="http://localhost:4000/mathematics/sums-of-squares.html" rel="alternate" type="text/html" title="Sums of Squares" /><published>2026-12-22T00:00:00+09:00</published><updated>2026-12-22T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/sums-of-squares</id><content type="html" xml:base="http://localhost:4000/mathematics/sums-of-squares.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;representations-by-squares&quot;&gt;Representations by Squares&lt;/h2&gt;
+## Representations by Squares
 
-&lt;p&gt;For \(k\ge1\), let&lt;/p&gt;
+For $k\ge1$, let
 
-\[S_k=\left\lbrace \sum_{i=1}^{k} x_i^2\ \middle|\ x_i\in\mathbb{Z}\right\rbrace.\]
+\[
+S_k=\left\lbrace \sum_{i=1}^{k} x_i^2\ \middle|\ x_i\in\mathbb{Z}\right\rbrace.
+\]
 
-&lt;p&gt;Zero coordinates are allowed, so \(S_k\subseteq S_{k+1}\). For two squares there is a criterion in terms of the prime factorization. Four squares suffice for every nonnegative integer.&lt;/p&gt;
+Zero coordinates are allowed, so $S_k\subseteq S_{k+1}$. For two squares there is a criterion in terms of the prime factorization. Four squares suffice for every nonnegative integer.
 
 &lt;!--more--&gt;
 
-&lt;h2 id=&quot;sums-of-two-squares&quot;&gt;Sums of Two Squares&lt;/h2&gt;
+## Sums of Two Squares
 
-&lt;p&gt;&lt;strong&gt;Fermat’s two-square theorem.&lt;/strong&gt; For every \(n&amp;gt;0\),&lt;/p&gt;
+**Fermat&apos;s two-square theorem.** For every $n&gt;0$,
 
-\[n\in S_2
+\[
+n\in S_2
 \quad\Longleftrightarrow\quad
-2\mid v_p(n)\quad\text{for every prime }p\equiv3\pmod4.\]
+2\mid v_p(n)\quad\text{for every prime }p\equiv3\pmod4.
+\]
 
-&lt;h3 id=&quot;which-primes-are-sums-of-two-squares&quot;&gt;Which Primes Are Sums of Two Squares?&lt;/h3&gt;
+### Which Primes Are Sums of Two Squares?
 
-&lt;p&gt;The prime \(2=1^2+1^2\) belongs to \(S_2\). For odd \(p\equiv1\pmod4\), the &lt;a href=&quot;/mathematics/gauss-lemma-and-the-supplementary-laws.html#the-symbol-of-minus-one&quot;&gt;supplementary law for \(-1\)&lt;/a&gt; gives \(u^2\equiv-1\pmod p\) for some \(u\). Let \(r\) be the largest nonnegative integer with \(r^2&amp;lt;p\). Since \(p\) is prime, \((r+1)^2&amp;gt;p\). Thus more than \(p\) pairs \((a,b)\) satisfy \(0\le a,b\le r\).&lt;/p&gt;
+The prime $2=1^2+1^2$ belongs to $S_2$. For odd $p\equiv1\pmod4$, the [supplementary law for $-1$](/mathematics/gauss-lemma-and-the-supplementary-laws.html#the-symbol-of-minus-one) gives $u^2\equiv-1\pmod p$ for some $u$. Let $r$ be the largest nonnegative integer with $r^2&lt;p$. Since $p$ is prime, $(r+1)^2&gt;p$. Thus more than $p$ pairs $(a,b)$ satisfy $0\le a,b\le r$.
 
-&lt;p&gt;Two distinct pairs give the same class \([a-ub]_p\). Subtracting them gives integers \(x,y\), at least one nonzero, with \(\abs{x},\abs{y}\le r\) and \(x\equiv uy\pmod p\). Consequently,&lt;/p&gt;
+Two distinct pairs give the same class $[a-ub]_p$. Subtracting them gives integers $x,y$, at least one nonzero, with $\abs{x},\abs{y}\le r$ and $x\equiv uy\pmod p$. Consequently,
 
-\[x^2+y^2\equiv0\pmod p,\qquad 0&amp;lt;x^2+y^2\le2r^2&amp;lt;2p.\]
+\[
+x^2+y^2\equiv0\pmod p,\qquad 0&lt;x^2+y^2\le2r^2&lt;2p.
+\]
 
-&lt;p&gt;The only multiple of \(p\) in this range is \(p\), so \(p\in S_2\).&lt;/p&gt;
+The only multiple of $p$ in this range is $p$, so $p\in S_2$.
 
-&lt;h3 id=&quot;the-criterion-for-arbitrary-integers&quot;&gt;The Criterion for Arbitrary Integers&lt;/h3&gt;
+### The Criterion for Arbitrary Integers
 
-&lt;p&gt;If \(p\equiv3\pmod4\) divides \(x^2+y^2\), then \(p\mid x\) and \(p\mid y\). Indeed, if \(y\) is invertible modulo \(p\), the unit \([x]_p[y]_p^{-1}\) would square to \(-1\), contrary to the supplementary law. Once \(p\mid y\), the congruence gives \(p\mid x\). If \(n=x^2+y^2&amp;gt;0\), set \(t=v_p(\gcd(x,y))\) and write \(x=p^t x_0\), \(y=p^t y_0\). The remaining sum \(x_0^2+y_0^2\) is coprime to \(p\) by the preceding implication, so \(v_p(n)=2t\).&lt;/p&gt;
+If $p\equiv3\pmod4$ divides $x^2+y^2$, then $p\mid x$ and $p\mid y$. Indeed, if $y$ is invertible modulo $p$, the unit $[x]_p[y]_p^{-1}$ would square to $-1$, contrary to the supplementary law. Once $p\mid y$, the congruence gives $p\mid x$. If $n=x^2+y^2&gt;0$, set $t=v_p(\gcd(x,y))$ and write $x=p^t x_0$, $y=p^t y_0$. The remaining sum $x_0^2+y_0^2$ is coprime to $p$ by the preceding implication, so $v_p(n)=2t$.
 
-&lt;p&gt;Conversely, every even power \(p^{2t}\) is itself a square. The primes \(2\) and \(p\equiv1\pmod4\) belong to \(S_2\), and \(S_2\) is closed under products by the identity&lt;/p&gt;
+Conversely, every even power $p^{2t}$ is itself a square. The primes $2$ and $p\equiv1\pmod4$ belong to $S_2$, and $S_2$ is closed under products by the identity
 
-\[(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2.\]
+\[
+(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2.
+\]
 
-&lt;p&gt;If the displayed prime-exponent criterion holds, every prime power in \(n\) belongs to \(S_2\). Taking their product proves sufficiency, including \(n=1\) as the empty product.&lt;/p&gt;
+If the displayed prime-exponent criterion holds, every prime power in $n$ belongs to $S_2$. Taking their product proves sufficiency, including $n=1$ as the empty product.
 
-&lt;h2 id=&quot;sums-of-three-squares&quot;&gt;Sums of Three Squares&lt;/h2&gt;
+## Sums of Three Squares
 
-&lt;p&gt;&lt;strong&gt;Legendre’s three-square theorem.&lt;/strong&gt; For \(n&amp;gt;0\),&lt;/p&gt;
+**Legendre&apos;s three-square theorem.** For $n&gt;0$,
 
-\[n\in S_3
+\[
+n\in S_3
 \quad\Longleftrightarrow\quad
-n\ne 4^a(8b+7)\quad\text{for all }a,b\in\mathbb{N}_0.\]
+n\ne 4^a(8b+7)\quad\text{for all }a,b\in\mathbb{N}_0.
+\]
 
-&lt;p&gt;The obstruction follows from two congruences. A square modulo \(8\) is \(0\), \(1\), or \(4\). The sum of three such residues cannot be \(7\) modulo \(8\). Also, if a sum of three squares is divisible by \(4\), every coordinate is even, because each square contributes \(0\) or \(1\) modulo \(4\). Dividing the coordinates by \(2\) removes a factor of \(4\) from the sum. Repeating this step rules out every \(4^a(8b+7)\). Legendre’s theorem gives the converse.&lt;/p&gt;
+The obstruction follows from two congruences. A square modulo $8$ is $0$, $1$, or $4$. The sum of three such residues cannot be $7$ modulo $8$. Also, if a sum of three squares is divisible by $4$, every coordinate is even, because each square contributes $0$ or $1$ modulo $4$. Dividing the coordinates by $2$ removes a factor of $4$ from the sum. Repeating this step rules out every $4^a(8b+7)$. Legendre&apos;s theorem gives the converse.
 
-&lt;h2 id=&quot;sums-of-four-squares&quot;&gt;Sums of Four Squares&lt;/h2&gt;
+## Sums of Four Squares
 
-&lt;p&gt;&lt;strong&gt;Lagrange’s four-square theorem.&lt;/strong&gt; Every nonnegative integer belongs to \(S_4\).&lt;/p&gt;
+**Lagrange&apos;s four-square theorem.** Every nonnegative integer belongs to $S_4$.
 
-&lt;h3 id=&quot;eulers-product-identity&quot;&gt;Euler’s Product Identity&lt;/h3&gt;
+### Euler&apos;s Product Identity
 
-&lt;p&gt;Put \(Q(x)=x_0^2+x_1^2+x_2^2+x_3^2\) for \(x=(x_0,x_1,x_2,x_3)\). For integer vectors \(x,y\),&lt;/p&gt;
+Put $Q(x)=x_0^2+x_1^2+x_2^2+x_3^2$ for $x=(x_0,x_1,x_2,x_3)$. For integer vectors $x,y$,
 
-\[\begin{aligned}
-Q(x)Q(y)&amp;amp;=Q(z),\cr
-z_0&amp;amp;=x_0y_0+x_1y_1+x_2y_2+x_3y_3,\cr
-z_1&amp;amp;=x_0y_1-x_1y_0+x_2y_3-x_3y_2,\cr
-z_2&amp;amp;=x_0y_2-x_2y_0+x_3y_1-x_1y_3,\cr
-z_3&amp;amp;=x_0y_3-x_3y_0+x_1y_2-x_2y_1.
-\end{aligned}\]
+\[
+\begin{aligned}
+Q(x)Q(y)&amp;=Q(z),\cr
+z_0&amp;=x_0y_0+x_1y_1+x_2y_2+x_3y_3,\cr
+z_1&amp;=x_0y_1-x_1y_0+x_2y_3-x_3y_2,\cr
+z_2&amp;=x_0y_2-x_2y_0+x_3y_1-x_1y_3,\cr
+z_3&amp;=x_0y_3-x_3y_0+x_1y_2-x_2y_1.
+\end{aligned}
+\]
 
-&lt;p&gt;On expanding \(Q(z)\), the cross terms cancel in pairs, and each term \(x_i^2y_j^2\) occurs once. Thus \(S_4\) is closed under products. It suffices to show that every prime is in \(S_4\), since \(0\) and \(1\) are already in \(S_4\).&lt;/p&gt;
+On expanding $Q(z)$, the cross terms cancel in pairs, and each term $x_i^2y_j^2$ occurs once. Thus $S_4$ is closed under products. It suffices to show that every prime is in $S_4$, since $0$ and $1$ are already in $S_4$.
 
-&lt;h3 id=&quot;a-small-multiple-of-an-odd-prime&quot;&gt;A Small Multiple of an Odd Prime&lt;/h3&gt;
+### A Small Multiple of an Odd Prime
 
-&lt;p&gt;The prime \(2\) is already in \(S_2\). For an odd prime \(p\), put \(h=\frac{p-1}{2}\) and consider the classes of \(a^2\) and of \(-1-b^2\) for \(0\le a,b\le h\). Each set has \(h+1\) members. Indeed, if two integers in this range have equal squares modulo \(p\), their difference or sum is divisible by \(p\), which forces the integers to be equal. The two sets share a class because \(2(h+1)=p+1\). Hence there are \(a,b\) in this range with&lt;/p&gt;
+The prime $2$ is already in $S_2$. For an odd prime $p$, put $h=\frac{p-1}{2}$ and consider the classes of $a^2$ and of $-1-b^2$ for $0\le a,b\le h$. Each set has $h+1$ members. Indeed, if two integers in this range have equal squares modulo $p$, their difference or sum is divisible by $p$, which forces the integers to be equal. The two sets share a class because $2(h+1)=p+1$. Hence there are $a,b$ in this range with
 
-\[1+a^2+b^2=mp,\qquad 1\le m&amp;lt;p.\]
+\[
+1+a^2+b^2=mp,\qquad 1\le m&lt;p.
+\]
 
-&lt;p&gt;Here the left-hand side is positive and at most \(1+2h^2&amp;lt;p^2\). This gives a multiple of \(p\) in \(S_4\) with multiplier less than \(p\).&lt;/p&gt;
+Here the left-hand side is positive and at most $1+2h^2&lt;p^2$. This gives a multiple of $p$ in $S_4$ with multiplier less than $p$.
 
-&lt;h3 id=&quot;descent-on-the-multiplier&quot;&gt;Descent on the Multiplier&lt;/h3&gt;
+### Descent on the Multiplier
 
-&lt;p&gt;Take the least positive \(m\) with \(mp=Q(x)\). We have \(m&amp;lt;p\). If \(m\) is even, the number of odd coordinates of \(x\) is even. Pair the four coordinates so that each pair has the same parity. For each such pair \(u,v\),&lt;/p&gt;
+Take the least positive $m$ with $mp=Q(x)$. We have $m&lt;p$. If $m$ is even, the number of odd coordinates of $x$ is even. Pair the four coordinates so that each pair has the same parity. For each such pair $u,v$,
 
-\[\left(\frac{u+v}{2}\right)^2+\left(\frac{u-v}{2}\right)^2
-=\frac{u^2+v^2}{2}.\]
+\[
+\left(\frac{u+v}{2}\right)^2+\left(\frac{u-v}{2}\right)^2
+=\frac{u^2+v^2}{2}.
+\]
 
-&lt;p&gt;Doing this for both pairs gives a four-square representation of \(\frac{m}{2}p\), contradicting minimality. Thus \(m\) is odd.&lt;/p&gt;
+Doing this for both pairs gives a four-square representation of $\frac{m}{2}p$, contradicting minimality. Thus $m$ is odd.
 
-&lt;p&gt;Suppose \(m&amp;gt;1\). Choose \(y_i\equiv x_i\pmod m\) with \(\abs{y_i}\le\frac{m-1}{2}\) for each coordinate. Then \(Q(y)\equiv0\pmod m\) and \(Q(y)\le(m-1)^2&amp;lt;m^2\). If \(Q(y)=0\), every \(x_i\) is divisible by \(m\), so \(m^2\mid mp\), contrary to \(1&amp;lt;m&amp;lt;p\). Hence \(Q(y)=mk\) with \(1\le k&amp;lt;m\).&lt;/p&gt;
+Suppose $m&gt;1$. Choose $y_i\equiv x_i\pmod m$ with $\abs{y_i}\le\frac{m-1}{2}$ for each coordinate. Then $Q(y)\equiv0\pmod m$ and $Q(y)\le(m-1)^2&lt;m^2$. If $Q(y)=0$, every $x_i$ is divisible by $m$, so $m^2\mid mp$, contrary to $1&lt;m&lt;p$. Hence $Q(y)=mk$ with $1\le k&lt;m$.
 
-&lt;p&gt;Apply Euler’s identity to \(x,y\). The first coordinate \(z_0\) is congruent to \(Q(x)\equiv0\pmod m\), and the other three are zero modulo \(m\) because \(y_i\equiv x_i\pmod m\). Dividing every \(z_i\) by \(m\) gives a four-square representation of \(kp\), since \(Q(z)=(mp)(mk)\). This contradicts the least choice of \(m\). Therefore \(m=1\), so \(p\in S_4\).&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Representations by Squares Representations by Squares For \(k\ge1\), let \[S_k=\left\lbrace \sum_{i=1}^{k} x_i^2\ \middle|\ x_i\in\mathbb{Z}\right\rbrace.\] Zero coordinates are allowed, so \(S_k\subseteq S_{k+1}\). For two squares there is a criterion in terms of the prime factorization. Four squares suffice for every nonnegative integer.</summary></entry><entry><title type="html">Pythagorean Triples</title><link href="http://localhost:4000/mathematics/pythagorean-triples.html" rel="alternate" type="text/html" title="Pythagorean Triples" /><published>2026-12-21T00:00:00+09:00</published><updated>2026-12-21T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/pythagorean-triples</id><content type="html" xml:base="http://localhost:4000/mathematics/pythagorean-triples.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#primitive-pythagorean-triples&quot; id=&quot;markdown-toc-primitive-pythagorean-triples&quot;&gt;Primitive Pythagorean Triples&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#parametrization&quot; id=&quot;markdown-toc-parametrization&quot;&gt;Parametrization&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#fermats-descent&quot; id=&quot;markdown-toc-fermats-descent&quot;&gt;Fermat’s Descent&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#fermats-last-theorem&quot; id=&quot;markdown-toc-fermats-last-theorem&quot;&gt;Fermat’s Last Theorem&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+Apply Euler&apos;s identity to $x,y$. The first coordinate $z_0$ is congruent to $Q(x)\equiv0\pmod m$, and the other three are zero modulo $m$ because $y_i\equiv x_i\pmod m$. Dividing every $z_i$ by $m$ gives a four-square representation of $kp$, since $Q(z)=(mp)(mk)$. This contradicts the least choice of $m$. Therefore $m=1$, so $p\in S_4$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Representations by Squares Representations by Squares For \(k\ge1\), let \[S_k=\left\lbrace \sum_{i=1}^{k} x_i^2\ \middle|\ x_i\in\mathbb{Z}\right\rbrace.\] Zero coordinates are allowed, so \(S_k\subseteq S_{k+1}\). For two squares there is a criterion in terms of the prime factorization. Four squares suffice for every nonnegative integer.</summary></entry><entry><title type="html">Pythagorean Triples</title><link href="http://localhost:4000/mathematics/pythagorean-triples.html" rel="alternate" type="text/html" title="Pythagorean Triples" /><published>2026-12-21T00:00:00+09:00</published><updated>2026-12-21T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/pythagorean-triples</id><content type="html" xml:base="http://localhost:4000/mathematics/pythagorean-triples.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;primitive-pythagorean-triples&quot;&gt;Primitive Pythagorean Triples&lt;/h2&gt;
+## Primitive Pythagorean Triples
 
-&lt;p&gt;A &lt;strong&gt;Pythagorean triple&lt;/strong&gt; is a triple \((x,y,z)\in\mathbb{N}^3\) satisfying \(x^2+y^2=z^2\). It is &lt;strong&gt;primitive&lt;/strong&gt; if \(\gcd(x,y,z)=1\), where \(\gcd(x,y,z)=\gcd(\gcd(x,y),z)\). Every triple is a positive integer multiple of a primitive one.&lt;/p&gt;
+A **Pythagorean triple** is a triple $(x,y,z)\in\mathbb{N}^3$ satisfying $x^2+y^2=z^2$. It is **primitive** if $\gcd(x,y,z)=1$, where $\gcd(x,y,z)=\gcd(\gcd(x,y),z)$. Every triple is a positive integer multiple of a primitive one.
 
 &lt;!--more--&gt;
 
-&lt;p&gt;If a prime divides two coordinates, the equation forces it to divide the square of the third, hence the third coordinate. Thus the coordinates of a primitive triple are pairwise coprime. The squares modulo \(4\) are \(0\) and \(1\), so the two legs cannot both be odd. They cannot both be even by coprimality. Exactly one leg is therefore even, and \(z\) is odd.&lt;/p&gt;
+If a prime divides two coordinates, the equation forces it to divide the square of the third, hence the third coordinate. Thus the coordinates of a primitive triple are pairwise coprime. The squares modulo $4$ are $0$ and $1$, so the two legs cannot both be odd. They cannot both be even by coprimality. Exactly one leg is therefore even, and $z$ is odd.
 
-&lt;h2 id=&quot;parametrization&quot;&gt;Parametrization&lt;/h2&gt;
+## Parametrization
 
-&lt;p&gt;After exchanging the two legs if necessary, every primitive triple is given uniquely by&lt;/p&gt;
+After exchanging the two legs if necessary, every primitive triple is given uniquely by
 
-\[(x,y,z)=(u^2-v^2,\ 2uv,\ u^2+v^2),
+\[
+(x,y,z)=(u^2-v^2,\ 2uv,\ u^2+v^2),
 \qquad
-u&amp;gt;v\ge1,\quad \gcd(u,v)=1,\quad u\not\equiv v\pmod2.\]
+u&gt;v\ge1,\quad \gcd(u,v)=1,\quad u\not\equiv v\pmod2.
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;Put the even leg in the position of \(y\). Since \(x,z\) are odd, set&lt;/p&gt;
+Put the even leg in the position of $y$. Since $x,z$ are odd, set
 
-\[A=\frac{z+x}{2},\qquad B=\frac{z-x}{2},\qquad
-AB=\left(\frac{y}{2}\right)^2.\]
+\[
+A=\frac{z+x}{2},\qquad B=\frac{z-x}{2},\qquad
+AB=\left(\frac{y}{2}\right)^2.
+\]
 
-&lt;p&gt;These are positive integers with \(A&amp;gt;B\). Every common divisor of \(A,B\) divides \(A+B=z\) and \(A-B=x\), so \(\gcd(A,B)=1\). In a coprime product that is a square, each factor is a square by the &lt;a href=&quot;/mathematics/prime-exponents-and-least-common-multiples.html#perfect-powers&quot;&gt;criterion for perfect powers&lt;/a&gt;. Hence \(A=u^2\), \(B=v^2\) with \(u&amp;gt;v\ge1\). The definitions recover \(x\), \(y\), and \(z\) as displayed. The two square roots are unique and coprime, and \(z=u^2+v^2\) is odd, so \(u,v\) have opposite parity.&lt;/p&gt;
+These are positive integers with $A&gt;B$. Every common divisor of $A,B$ divides $A+B=z$ and $A-B=x$, so $\gcd(A,B)=1$. In a coprime product that is a square, each factor is a square by the [criterion for perfect powers](/mathematics/prime-exponents-and-least-common-multiples.html#perfect-powers). Hence $A=u^2$, $B=v^2$ with $u&gt;v\ge1$. The definitions recover $x$, $y$, and $z$ as displayed. The two square roots are unique and coprime, and $z=u^2+v^2$ is odd, so $u,v$ have opposite parity.
 
-&lt;p&gt;Conversely, the displayed formulas give \(x^2+y^2=z^2\) by expansion. Any prime dividing all three coordinates would be odd since \(x,z\) are odd. By adding and subtracting \(x,z\), it would divide \(2u^2\) and \(2v^2\), contrary to \(\gcd(u,v)=1\). Thus the triple is primitive. Scaling by a positive integer gives all remaining triples, since dividing an arbitrary triple by its greatest common divisor preserves the equation.&lt;/p&gt;
+Conversely, the displayed formulas give $x^2+y^2=z^2$ by expansion. Any prime dividing all three coordinates would be odd since $x,z$ are odd. By adding and subtracting $x,z$, it would divide $2u^2$ and $2v^2$, contrary to $\gcd(u,v)=1$. Thus the triple is primitive. Scaling by a positive integer gives all remaining triples, since dividing an arbitrary triple by its greatest common divisor preserves the equation.
 
-&lt;h2 id=&quot;fermats-descent&quot;&gt;Fermat’s Descent&lt;/h2&gt;
+## Fermat&apos;s Descent
 
-&lt;p&gt;The equation&lt;/p&gt;
+The equation
 
-\[x^4+y^4=z^2\]
+\[
+x^4+y^4=z^2
+\]
 
-&lt;p&gt;has no solution in positive integers. The proof is by &lt;strong&gt;infinite descent&lt;/strong&gt;. A solution with the least positive \(z\) would produce another with a smaller value.&lt;/p&gt;
+has no solution in positive integers. The proof is by **infinite descent**. A solution with the least positive $z$ would produce another with a smaller value.
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;Suppose \((x,y,z)\) is such a solution. If \(d=\gcd(x,y)&amp;gt;1\), then \(d^4\mid z^2\), which gives \(d^2\mid z\) by comparing prime exponents. Dividing \(x,y\) by \(d\) and \(z\) by \(d^2\) would contradict minimality. Therefore \(x,y\) are coprime and \((x^2,y^2,z)\) is primitive.&lt;/p&gt;
+Suppose $(x,y,z)$ is such a solution. If $d=\gcd(x,y)&gt;1$, then $d^4\mid z^2$, which gives $d^2\mid z$ by comparing prime exponents. Dividing $x,y$ by $d$ and $z$ by $d^2$ would contradict minimality. Therefore $x,y$ are coprime and $(x^2,y^2,z)$ is primitive.
 
-&lt;p&gt;Take \(y\) even. The parametrization gives coprime integers \(u&amp;gt;v\ge1\) with&lt;/p&gt;
+Take $y$ even. The parametrization gives coprime integers $u&gt;v\ge1$ with
 
-\[x^2=u^2-v^2,\qquad y^2=2uv,\qquad z=u^2+v^2.\]
+\[
+x^2=u^2-v^2,\qquad y^2=2uv,\qquad z=u^2+v^2.
+\]
 
-&lt;p&gt;If \(u\) were even and \(v\) odd, then \(x^2\equiv-1\pmod4\). Thus \(u\) is odd and \(v=2w\) is even. Now \(\left(\frac{y}{2}\right)^2=uw\), and \(\gcd(u,w)=1\). Hence \(u=a^2\) and \(w=b^2\) for positive \(a,b\).&lt;/p&gt;
+If $u$ were even and $v$ odd, then $x^2\equiv-1\pmod4$. Thus $u$ is odd and $v=2w$ is even. Now $\left(\frac{y}{2}\right)^2=uw$, and $\gcd(u,w)=1$. Hence $u=a^2$ and $w=b^2$ for positive $a,b$.
 
-&lt;p&gt;The equation \(x^2+v^2=u^2\) gives another primitive Pythagorean triple with even leg \(v\). Applying the parametrization again, find coprime \(s&amp;gt;t\ge1\) with&lt;/p&gt;
+The equation $x^2+v^2=u^2$ gives another primitive Pythagorean triple with even leg $v$. Applying the parametrization again, find coprime $s&gt;t\ge1$ with
 
-\[v=2st,\qquad u=s^2+t^2.\]
+\[
+v=2st,\qquad u=s^2+t^2.
+\]
 
-&lt;p&gt;Since \(v=2b^2\), the coprime product \(st=b^2\) is a square. Write \(s=c^2\) and \(t=d^2\). Then \(c^4+d^4=a^2\) is a solution with \(a&amp;lt;z\), since \(a^2=u\) and \(u&amp;lt;z\). This contradicts the minimum.&lt;/p&gt;
+Since $v=2b^2$, the coprime product $st=b^2$ is a square. Write $s=c^2$ and $t=d^2$. Then $c^4+d^4=a^2$ is a solution with $a&lt;z$, since $a^2=u$ and $u&lt;z$. This contradicts the minimum.
 
-&lt;h2 id=&quot;fermats-last-theorem&quot;&gt;Fermat’s Last Theorem&lt;/h2&gt;
+## Fermat&apos;s Last Theorem
 
-&lt;p&gt;For every integer \(n&amp;gt;2\), Fermat’s last theorem asserts&lt;/p&gt;
+For every integer $n&gt;2$, Fermat&apos;s last theorem asserts
 
-\[x^n+y^n\ne z^n\qquad(x,y,z\in\mathbb{N}).\]
+\[
+x^n+y^n\ne z^n\qquad(x,y,z\in\mathbb{N}).
+\]
 
-&lt;p&gt;The descent proves the case \(n=4\) by taking the right-hand side as \((z^2)^2\). If \(4\mid n\), a solution at \(n\) would yield one at \(4\) by raising the three variables to the power \(\frac{n}{4}\). Otherwise \(n&amp;gt;2\) has an odd prime divisor \(p\), and the same argument with \(\frac{n}{p}\) reduces to exponent \(p\). This explains why the exponent \(4\) and the odd prime exponents suffice. The theorem in full follows from Wiles’s work with Taylor.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Primitive Pythagorean Triples Primitive Pythagorean Triples A Pythagorean triple is a triple \((x,y,z)\in\mathbb{N}^3\) satisfying \(x^2+y^2=z^2\). It is primitive if \(\gcd(x,y,z)=1\), where \(\gcd(x,y,z)=\gcd(\gcd(x,y),z)\). Every triple is a positive integer multiple of a primitive one.</summary></entry><entry><title type="html">Perfect Numbers and Special Primes</title><link href="http://localhost:4000/mathematics/perfect-numbers-and-special-primes.html" rel="alternate" type="text/html" title="Perfect Numbers and Special Primes" /><published>2026-12-20T00:00:00+09:00</published><updated>2026-12-20T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/perfect-numbers-and-special-primes</id><content type="html" xml:base="http://localhost:4000/mathematics/perfect-numbers-and-special-primes.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#perfect-numbers&quot; id=&quot;markdown-toc-perfect-numbers&quot;&gt;Perfect Numbers&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#mersenne-numbers&quot; id=&quot;markdown-toc-mersenne-numbers&quot;&gt;Mersenne Numbers&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#even-perfect-numbers&quot; id=&quot;markdown-toc-even-perfect-numbers&quot;&gt;Even Perfect Numbers&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#fermat-numbers&quot; id=&quot;markdown-toc-fermat-numbers&quot;&gt;Fermat Numbers&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+The descent proves the case $n=4$ by taking the right-hand side as $(z^2)^2$. If $4\mid n$, a solution at $n$ would yield one at $4$ by raising the three variables to the power $\frac{n}{4}$. Otherwise $n&gt;2$ has an odd prime divisor $p$, and the same argument with $\frac{n}{p}$ reduces to exponent $p$. This explains why the exponent $4$ and the odd prime exponents suffice. The theorem in full follows from Wiles&apos;s work with Taylor.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Primitive Pythagorean Triples Primitive Pythagorean Triples A Pythagorean triple is a triple \((x,y,z)\in\mathbb{N}^3\) satisfying \(x^2+y^2=z^2\). It is primitive if \(\gcd(x,y,z)=1\), where \(\gcd(x,y,z)=\gcd(\gcd(x,y),z)\). Every triple is a positive integer multiple of a primitive one.</summary></entry><entry><title type="html">Perfect Numbers and Special Primes</title><link href="http://localhost:4000/mathematics/perfect-numbers-and-special-primes.html" rel="alternate" type="text/html" title="Perfect Numbers and Special Primes" /><published>2026-12-20T00:00:00+09:00</published><updated>2026-12-20T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/perfect-numbers-and-special-primes</id><content type="html" xml:base="http://localhost:4000/mathematics/perfect-numbers-and-special-primes.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;perfect-numbers&quot;&gt;Perfect Numbers&lt;/h2&gt;
+## Perfect Numbers
 
-&lt;p&gt;A positive integer \(n\) is &lt;strong&gt;perfect&lt;/strong&gt; if the sum of its positive proper divisors equals \(n\). In terms of the &lt;a href=&quot;/mathematics/multiplicative-arithmetic-functions.html#counting-and-summing-divisors&quot;&gt;divisor sum&lt;/a&gt;, this is equivalent to&lt;/p&gt;
+A positive integer $n$ is **perfect** if the sum of its positive proper divisors equals $n$. In terms of the [divisor sum](/mathematics/multiplicative-arithmetic-functions.html#counting-and-summing-divisors), this is equivalent to
 
-\[\sum_{d\mid n,\ d&amp;lt;n}d=n
+\[
+\sum_{d\mid n,\ d&lt;n}d=n
 \quad\Longleftrightarrow\quad
-\sigma_1(n)=2n.\]
+\sigma_1(n)=2n.
+\]
 
-&lt;p&gt;The multiplicativity of \(\sigma_1\) determines the structure of every even perfect number.&lt;/p&gt;
+The multiplicativity of $\sigma_1$ determines the structure of every even perfect number.
 
 &lt;!--more--&gt;
 
-&lt;h2 id=&quot;mersenne-numbers&quot;&gt;Mersenne Numbers&lt;/h2&gt;
+## Mersenne Numbers
 
-&lt;p&gt;The &lt;strong&gt;Mersenne numbers&lt;/strong&gt; are&lt;/p&gt;
+The **Mersenne numbers** are
 
-\[M_n=2^n-1\qquad(n\in\mathbb{N}_0).\]
+\[
+M_n=2^n-1\qquad(n\in\mathbb{N}_0).
+\]
 
-&lt;p&gt;A prime of this form is a &lt;strong&gt;Mersenne prime&lt;/strong&gt;. The exponents inherit a divisibility relation from the Euclidean algorithm:&lt;/p&gt;
+A prime of this form is a **Mersenne prime**. The exponents inherit a divisibility relation from the Euclidean algorithm:
 
-\[\gcd(M_m,M_n)=M_{\gcd(m,n)}\qquad(m,n\in\mathbb{N}_0).\]
+\[
+\gcd(M_m,M_n)=M_{\gcd(m,n)}\qquad(m,n\in\mathbb{N}_0).
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;For \(m&amp;gt;0\), write \(n=mq+r\) with \(0\le r&amp;lt;m\). Since \(2^m\equiv1\pmod{M_m}\), we have \(M_n\equiv M_r\pmod{M_m}\). Hence \(\gcd(M_m,M_n)=\gcd(M_m,M_r)\). Iterating through the &lt;a href=&quot;/mathematics/greatest-common-divisors-and-bezouts-identity.html#the-euclidean-algorithm&quot;&gt;Euclidean algorithm&lt;/a&gt; ends at \(\gcd(M_d,M_0)=M_d\), where \(d=\gcd(m,n)\). The formula also holds when one of the starting indices is zero.&lt;/p&gt;
+For $m&gt;0$, write $n=mq+r$ with $0\le r&lt;m$. Since $2^m\equiv1\pmod{M_m}$, we have $M_n\equiv M_r\pmod{M_m}$. Hence $\gcd(M_m,M_n)=\gcd(M_m,M_r)$. Iterating through the [Euclidean algorithm](/mathematics/greatest-common-divisors-and-bezouts-identity.html#the-euclidean-algorithm) ends at $\gcd(M_d,M_0)=M_d$, where $d=\gcd(m,n)$. The formula also holds when one of the starting indices is zero.
 
-&lt;p&gt;In particular, \(m\mid n\) implies \(M_m\mid M_n\). If \(n=ab\) with \(1&amp;lt;a&amp;lt;n\), then \(1&amp;lt;M_a&amp;lt;M_n\), so \(M_n\) is composite. Thus \(M_n\) can be prime only when \(n\) is prime.&lt;/p&gt;
+In particular, $m\mid n$ implies $M_m\mid M_n$. If $n=ab$ with $1&lt;a&lt;n$, then $1&lt;M_a&lt;M_n$, so $M_n$ is composite. Thus $M_n$ can be prime only when $n$ is prime.
 
-&lt;h2 id=&quot;even-perfect-numbers&quot;&gt;Even Perfect Numbers&lt;/h2&gt;
+## Even Perfect Numbers
 
-&lt;p&gt;&lt;strong&gt;Euclid–Euler theorem.&lt;/strong&gt; An even positive integer \(n\) is perfect if and only if&lt;/p&gt;
+**Euclid–Euler theorem.** An even positive integer $n$ is perfect if and only if
 
-\[n=2^{k-1}(2^k-1)
-\quad\text{for some }k\ge2\text{ with }2^k-1\text{ prime}.\]
+\[
+n=2^{k-1}(2^k-1)
+\quad\text{for some }k\ge2\text{ with }2^k-1\text{ prime}.
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;If \(p=2^k-1\) is prime, then \(p\) is odd. Multiplicativity and the prime-power divisor sum give&lt;/p&gt;
+If $p=2^k-1$ is prime, then $p$ is odd. Multiplicativity and the prime-power divisor sum give
 
-\[\sigma_1(2^{k-1}p)=(2^k-1)(p+1)=2^kp=2(2^{k-1}p).\]
+\[
+\sigma_1(2^{k-1}p)=(2^k-1)(p+1)=2^kp=2(2^{k-1}p).
+\]
 
-&lt;p&gt;Conversely, write an even perfect number as \(n=2^{k-1}m\), with \(k\ge2\) and \(m\) odd. Its divisor-sum identity becomes&lt;/p&gt;
+Conversely, write an even perfect number as $n=2^{k-1}m$, with $k\ge2$ and $m$ odd. Its divisor-sum identity becomes
 
-\[(2^k-1)\sigma_1(m)=2^km.\]
+\[
+(2^k-1)\sigma_1(m)=2^km.
+\]
 
-&lt;p&gt;Since \(2^k-1\) and \(2^k\) are coprime, \(m=(2^k-1)t\) for some positive integer \(t\). The equality gives \(\sigma_1(m)=2^kt=m+t\). If \(t&amp;gt;1\), then \(1\), \(t\), and \(m\) are distinct positive divisors of \(m\), forcing \(\sigma_1(m)\ge1+t+m\). Thus \(t=1\). Now \(m=2^k-1&amp;gt;1\) and \(\sigma_1(m)=m+1\), so \(m\) is prime.&lt;/p&gt;
+Since $2^k-1$ and $2^k$ are coprime, $m=(2^k-1)t$ for some positive integer $t$. The equality gives $\sigma_1(m)=2^kt=m+t$. If $t&gt;1$, then $1$, $t$, and $m$ are distinct positive divisors of $m$, forcing $\sigma_1(m)\ge1+t+m$. Thus $t=1$. Now $m=2^k-1&gt;1$ and $\sigma_1(m)=m+1$, so $m$ is prime.
 
-&lt;h2 id=&quot;fermat-numbers&quot;&gt;Fermat Numbers&lt;/h2&gt;
+## Fermat Numbers
 
-&lt;p&gt;The &lt;strong&gt;Fermat numbers&lt;/strong&gt; are&lt;/p&gt;
+The **Fermat numbers** are
 
-\[F_j=2^{2^j}+1\qquad(j\in\mathbb{N}_0).\]
+\[
+F_j=2^{2^j}+1\qquad(j\in\mathbb{N}_0).
+\]
 
-&lt;p&gt;These are the candidates for primes of the form \(2^n+1\) with \(n\ge1\). Write \(n=2^j q\) with \(q\) odd. If \(q&amp;gt;1\), reduction modulo \(2^{2^j}+1\) gives \(2^n+1\equiv(-1)^q+1=0\). The divisor is strictly between \(1\) and \(2^n+1\), so primality forces \(q=1\).&lt;/p&gt;
+These are the candidates for primes of the form $2^n+1$ with $n\ge1$. Write $n=2^j q$ with $q$ odd. If $q&gt;1$, reduction modulo $2^{2^j}+1$ gives $2^n+1\equiv(-1)^q+1=0$. The divisor is strictly between $1$ and $2^n+1$, so primality forces $q=1$.
 
-&lt;p&gt;The Fermat numbers satisfy&lt;/p&gt;
+The Fermat numbers satisfy
 
-\[\prod_{j=0}^{k-1}F_j=F_k-2\qquad(k\in\mathbb{N}_0).\]
+\[
+\prod_{j=0}^{k-1}F_j=F_k-2\qquad(k\in\mathbb{N}_0).
+\]
 
-&lt;p&gt;For \(k=0\), both sides equal \(1\). The step follows by multiplying by \(F_k\) and using&lt;/p&gt;
+For $k=0$, both sides equal $1$. The step follows by multiplying by $F_k$ and using
 
-\[(F_k-2)F_k
+\[
+(F_k-2)F_k
 =(2^{2^k}-1)(2^{2^k}+1)
-=2^{2^{k+1}}-1=F_{k+1}-2.\]
+=2^{2^{k+1}}-1=F_{k+1}-2.
+\]
 
-&lt;p&gt;For \(i&amp;lt;k\), this implies \(F_k\equiv2\pmod{F_i}\). Since \(F_i\) is odd, \(\gcd(F_i,F_k)=1\).&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Perfect Numbers Perfect Numbers A positive integer \(n\) is perfect if the sum of its positive proper divisors equals \(n\). In terms of the divisor sum, this is equivalent to \[\sum_{d\mid n,\ d&amp;lt;n}d=n \quad\Longleftrightarrow\quad \sigma_1(n)=2n.\] The multiplicativity of \(\sigma_1\) determines the structure of every even perfect number.</summary></entry><entry><title type="html">Square Congruences</title><link href="http://localhost:4000/mathematics/quadratic-congruences-modulo-prime-powers.html" rel="alternate" type="text/html" title="Square Congruences" /><published>2026-12-19T00:00:00+09:00</published><updated>2026-12-19T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/quadratic-congruences-modulo-prime-powers</id><content type="html" xml:base="http://localhost:4000/mathematics/quadratic-congruences-modulo-prime-powers.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#local-square-conditions&quot; id=&quot;markdown-toc-local-square-conditions&quot;&gt;Local Square Conditions&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#odd-prime-powers&quot; id=&quot;markdown-toc-odd-prime-powers&quot;&gt;Odd Prime Powers&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#powers-of-two&quot; id=&quot;markdown-toc-powers-of-two&quot;&gt;Powers of Two&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#counting-roots-for-a-factored-modulus&quot; id=&quot;markdown-toc-counting-roots-for-a-factored-modulus&quot;&gt;Counting Roots for a Factored Modulus&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+For $i&lt;k$, this implies $F_k\equiv2\pmod{F_i}$. Since $F_i$ is odd, $\gcd(F_i,F_k)=1$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Perfect Numbers Perfect Numbers A positive integer \(n\) is perfect if the sum of its positive proper divisors equals \(n\). In terms of the divisor sum, this is equivalent to \[\sum_{d\mid n,\ d&amp;lt;n}d=n \quad\Longleftrightarrow\quad \sigma_1(n)=2n.\] The multiplicativity of \(\sigma_1\) determines the structure of every even perfect number.</summary></entry><entry><title type="html">Square Congruences</title><link href="http://localhost:4000/mathematics/quadratic-congruences-modulo-prime-powers.html" rel="alternate" type="text/html" title="Square Congruences" /><published>2026-12-19T00:00:00+09:00</published><updated>2026-12-19T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/quadratic-congruences-modulo-prime-powers</id><content type="html" xml:base="http://localhost:4000/mathematics/quadratic-congruences-modulo-prime-powers.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;local-square-conditions&quot;&gt;Local Square Conditions&lt;/h2&gt;
+## Local Square Conditions
 
-&lt;p&gt;For \(\gcd(a,n)=1\), the congruence \(x^2\equiv a\pmod n\) concerns only invertible classes. A prime dividing both \(x\) and \(n\) would also divide \(a\). The conditions at the prime powers in the factorization of \(n\) determine the number of square roots modulo \(n\).&lt;/p&gt;
+For $\gcd(a,n)=1$, the congruence $x^2\equiv a\pmod n$ concerns only invertible classes. A prime dividing both $x$ and $n$ would also divide $a$. The conditions at the prime powers in the factorization of $n$ determine the number of square roots modulo $n$.
 
 &lt;!--more--&gt;
 
-&lt;p&gt;Write \(R_a(n)\) for the number of residue classes satisfying \(x^2\equiv a\pmod n\). We use \(R_a(1)=1\), since modulo \(1\) there is one class.&lt;/p&gt;
+Write $R_a(n)$ for the number of residue classes satisfying $x^2\equiv a\pmod n$. We use $R_a(1)=1$, since modulo $1$ there is one class.
 
-&lt;h2 id=&quot;odd-prime-powers&quot;&gt;Odd Prime Powers&lt;/h2&gt;
+## Odd Prime Powers
 
-&lt;p&gt;Let \(p\) be an odd prime and \(p\nmid a\). For every \(e\ge1\),&lt;/p&gt;
+Let $p$ be an odd prime and $p\nmid a$. For every $e\ge1$,
 
-\[R_a(p^e)=1+\left(\frac{a}{p}\right).\]
+\[
+R_a(p^e)=1+\left(\frac{a}{p}\right).
+\]
 
-&lt;p&gt;Thus each root modulo \(p\) has exactly one compatible root class at every higher power \(p^e\).&lt;/p&gt;
+Thus each root modulo $p$ has exactly one compatible root class at every higher power $p^e$.
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;There are two roots modulo \(p\) when \(a\) is a nonzero square and none otherwise. Suppose \(x\) represents a root modulo \(p^r\), and write \(x^2-a=c p^r\). The classes modulo \(p^{r+1}\) reducing to \(x\) have representatives \(x+t p^r\) for \(0\le t&amp;lt;p\). Modulo \(p^{r+1}\),&lt;/p&gt;
+There are two roots modulo $p$ when $a$ is a nonzero square and none otherwise. Suppose $x$ represents a root modulo $p^r$, and write $x^2-a=c p^r$. The classes modulo $p^{r+1}$ reducing to $x$ have representatives $x+t p^r$ for $0\le t&lt;p$. Modulo $p^{r+1}$,
 
-\[(x+t p^r)^2-a\equiv(c+2xt)p^r.\]
+\[
+(x+t p^r)^2-a\equiv(c+2xt)p^r.
+\]
 
-&lt;p&gt;Thus a class above \(x\) is a root exactly when \(c+2xt\equiv0\pmod p\). The coefficient \(2x\) is coprime to \(p\), since \(p\) is odd and \(x^2\equiv a\pmod p\) with \(p\nmid a\). There is exactly one such class of \(t\) by the criterion for a linear congruence. This gives the count at every higher power by induction.&lt;/p&gt;
+Thus a class above $x$ is a root exactly when $c+2xt\equiv0\pmod p$. The coefficient $2x$ is coprime to $p$, since $p$ is odd and $x^2\equiv a\pmod p$ with $p\nmid a$. There is exactly one such class of $t$ by the criterion for a linear congruence. This gives the count at every higher power by induction.
 
-&lt;h2 id=&quot;powers-of-two&quot;&gt;Powers of Two&lt;/h2&gt;
+## Powers of Two
 
-&lt;p&gt;Let \(a\) be odd. The number of root classes is&lt;/p&gt;
+Let $a$ be odd. The number of root classes is
 
-\[\begin{aligned}
-R_a(2)&amp;amp;=1,\cr
-R_a(4)&amp;amp;=
+\[
+\begin{aligned}
+R_a(2)&amp;=1,\cr
+R_a(4)&amp;=
 \begin{cases}
-2,&amp;amp;a\equiv1\pmod4,\cr
-0,&amp;amp;\text{otherwise},
+2,&amp;a\equiv1\pmod4,\cr
+0,&amp;\text{otherwise},
 \end{cases}\cr
-R_a(2^e)&amp;amp;=
+R_a(2^e)&amp;=
 \begin{cases}
-4,&amp;amp;a\equiv1\pmod8,\cr
-0,&amp;amp;\text{otherwise}
+4,&amp;a\equiv1\pmod8,\cr
+0,&amp;\text{otherwise}
 \end{cases}
 \qquad(e\ge3).
-\end{aligned}\]
+\end{aligned}
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;Every root is odd. All odd numbers have square \(1\) modulo \(8\), which settles the counts for moduli \(2\), \(4\), and \(8\). It also gives necessity of \(a\equiv1\pmod8\) for larger powers.&lt;/p&gt;
+Every root is odd. All odd numbers have square $1$ modulo $8$, which settles the counts for moduli $2$, $4$, and $8$. It also gives necessity of $a\equiv1\pmod8$ for larger powers.
 
-&lt;p&gt;Assume \(a\equiv1\pmod8\) and let \(r\ge3\). Pair the root classes modulo \(2^r\) by the shift \(x\mapsto x+2^{r-1}\). This preserves the square modulo \(2^r\) and has no fixed class. Moreover, for odd \(x\),&lt;/p&gt;
+Assume $a\equiv1\pmod8$ and let $r\ge3$. Pair the root classes modulo $2^r$ by the shift $x\mapsto x+2^{r-1}$. This preserves the square modulo $2^r$ and has no fixed class. Moreover, for odd $x$,
 
-\[(x+2^{r-1})^2-x^2
-=2^r x+2^{2r-2}\equiv2^r\pmod{2^{r+1}}.\]
+\[
+(x+2^{r-1})^2-x^2
+=2^r x+2^{2r-2}\equiv2^r\pmod{2^{r+1}}.
+\]
 
-&lt;p&gt;Thus exactly one class of each pair has square \(a\) modulo \(2^{r+1}\). In passing from a class modulo \(2^r\) to the two classes above it modulo \(2^{r+1}\), the two representatives differ by \(2^r\) and their squares agree modulo \(2^{r+1}\). Each pair of roots modulo \(2^r\) therefore gives two roots modulo \(2^{r+1}\). The count stays four.&lt;/p&gt;
+Thus exactly one class of each pair has square $a$ modulo $2^{r+1}$. In passing from a class modulo $2^r$ to the two classes above it modulo $2^{r+1}$, the two representatives differ by $2^r$ and their squares agree modulo $2^{r+1}$. Each pair of roots modulo $2^r$ therefore gives two roots modulo $2^{r+1}$. The count stays four.
 
-&lt;h2 id=&quot;counting-roots-for-a-factored-modulus&quot;&gt;Counting Roots for a Factored Modulus&lt;/h2&gt;
+## Counting Roots for a Factored Modulus
 
-&lt;p&gt;Suppose \(n=2^{e_0}\prod_{i=1}^r p_i^{e_i}\), with distinct odd primes \(p_i\) and \(\gcd(a,n)=1\). Then&lt;/p&gt;
+Suppose $n=2^{e_0}\prod_{i=1}^r p_i^{e_i}$, with distinct odd primes $p_i$ and $\gcd(a,n)=1$. Then
 
-\[R_a(n)=
+\[
+R_a(n)=
 R_a(2^{e_0})\prod_{i=1}^r
-\left(1+\left(\frac{a}{p_i}\right)\right).\]
+\left(1+\left(\frac{a}{p_i}\right)\right).
+\]
 
-&lt;p&gt;The &lt;a href=&quot;/mathematics/the-chinese-remainder-theorem.html#product-of-residue-classes&quot;&gt;Chinese remainder map&lt;/a&gt; preserves squares and is bijective. A class has square \(a\) precisely when each component has square \(a\) in its prime-power modulus. The choices of component classes are independent, so their counts multiply. Thus a root exists exactly when every prime-power count is positive.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Local Square Conditions Local Square Conditions For \(\gcd(a,n)=1\), the congruence \(x^2\equiv a\pmod n\) concerns only invertible classes. A prime dividing both \(x\) and \(n\) would also divide \(a\). The conditions at the prime powers in the factorization of \(n\) determine the number of square roots modulo \(n\).</summary></entry><entry><title type="html">The Jacobi Symbol</title><link href="http://localhost:4000/mathematics/the-jacobi-symbol.html" rel="alternate" type="text/html" title="The Jacobi Symbol" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/the-jacobi-symbol</id><content type="html" xml:base="http://localhost:4000/mathematics/the-jacobi-symbol.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#definition&quot; id=&quot;markdown-toc-definition&quot;&gt;Definition&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#elementary-properties&quot; id=&quot;markdown-toc-elementary-properties&quot;&gt;Elementary Properties&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#reciprocity-and-the-supplementary-laws&quot; id=&quot;markdown-toc-reciprocity-and-the-supplementary-laws&quot;&gt;Reciprocity and the Supplementary Laws&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-local-square-conditions&quot; id=&quot;markdown-toc-the-local-square-conditions&quot;&gt;The Local Square Conditions&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+The [Chinese remainder map](/mathematics/the-chinese-remainder-theorem.html#product-of-residue-classes) preserves squares and is bijective. A class has square $a$ precisely when each component has square $a$ in its prime-power modulus. The choices of component classes are independent, so their counts multiply. Thus a root exists exactly when every prime-power count is positive.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Local Square Conditions Local Square Conditions For \(\gcd(a,n)=1\), the congruence \(x^2\equiv a\pmod n\) concerns only invertible classes. A prime dividing both \(x\) and \(n\) would also divide \(a\). The conditions at the prime powers in the factorization of \(n\) determine the number of square roots modulo \(n\).</summary></entry><entry><title type="html">The Jacobi Symbol</title><link href="http://localhost:4000/mathematics/the-jacobi-symbol.html" rel="alternate" type="text/html" title="The Jacobi Symbol" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/the-jacobi-symbol</id><content type="html" xml:base="http://localhost:4000/mathematics/the-jacobi-symbol.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;definition&quot;&gt;Definition&lt;/h2&gt;
+## Definition
 
-&lt;p&gt;Let \(n\) be a positive odd integer with prime factorization \(n=\prod_{i=1}^r p_i^{e_i}\). For any integer \(a\), the &lt;strong&gt;Jacobi symbol&lt;/strong&gt; is&lt;/p&gt;
+Let $n$ be a positive odd integer with prime factorization $n=\prod_{i=1}^r p_i^{e_i}$. For any integer $a$, the **Jacobi symbol** is
 
-\[\left(\frac{a}{n}\right)
-=\prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},\]
+\[
+\left(\frac{a}{n}\right)
+=\prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},
+\]
 
-&lt;p&gt;where the factors on the right are Legendre symbols. For \(n=1\), the product is empty and equals \(1\).&lt;/p&gt;
+where the factors on the right are Legendre symbols. For $n=1$, the product is empty and equals $1$.
 
 &lt;!--more--&gt;
 
-&lt;p&gt;The definition is independent of the order of the prime factors by unique factorization. With a prime denominator it gives the Legendre symbol itself.&lt;/p&gt;
+The definition is independent of the order of the prime factors by unique factorization. With a prime denominator it gives the Legendre symbol itself.
 
-&lt;h2 id=&quot;elementary-properties&quot;&gt;Elementary Properties&lt;/h2&gt;
+## Elementary Properties
 
-&lt;p&gt;For odd positive denominators \(m,n\),&lt;/p&gt;
+For odd positive denominators $m,n$,
 
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Zero value.&lt;/strong&gt; \(\left(\frac{a}{n}\right)=0\) exactly when \(\gcd(a,n)&amp;gt;1\).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Periodicity.&lt;/strong&gt; If \(a\equiv b\pmod n\), then \(\left(\frac{a}{n}\right)=\left(\frac{b}{n}\right)\).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Numerator product.&lt;/strong&gt; \(\left(\frac{ab}{n}\right)=\left(\frac{a}{n}\right)\left(\frac{b}{n}\right)\).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Denominator product.&lt;/strong&gt; \(\left(\frac{a}{mn}\right)=\left(\frac{a}{m}\right)\left(\frac{a}{n}\right)\).&lt;/li&gt;
-&lt;/ul&gt;
+- **Zero value.** $\left(\frac{a}{n}\right)=0$ exactly when $\gcd(a,n)&gt;1$.
+- **Periodicity.** If $a\equiv b\pmod n$, then $\left(\frac{a}{n}\right)=\left(\frac{b}{n}\right)$.
+- **Numerator product.** $\left(\frac{ab}{n}\right)=\left(\frac{a}{n}\right)\left(\frac{b}{n}\right)$.
+- **Denominator product.** $\left(\frac{a}{mn}\right)=\left(\frac{a}{m}\right)\left(\frac{a}{n}\right)$.
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;A vanishing factor is exactly a Legendre symbol at a prime dividing both \(a\) and \(n\). Congruence modulo \(n\) implies congruence modulo each prime factor, so each factor is periodic. Multiplicativity in the numerator follows from the corresponding Legendre identity. For the product of denominators, the exponents of each prime add, giving the two products even when the denominators have common prime factors.&lt;/p&gt;
+A vanishing factor is exactly a Legendre symbol at a prime dividing both $a$ and $n$. Congruence modulo $n$ implies congruence modulo each prime factor, so each factor is periodic. Multiplicativity in the numerator follows from the corresponding Legendre identity. For the product of denominators, the exponents of each prime add, giving the two products even when the denominators have common prime factors.
 
-&lt;h2 id=&quot;reciprocity-and-the-supplementary-laws&quot;&gt;Reciprocity and the Supplementary Laws&lt;/h2&gt;
+## Reciprocity and the Supplementary Laws
 
-&lt;p&gt;For odd positive coprime \(m,n\),&lt;/p&gt;
+For odd positive coprime $m,n$,
 
-\[\left(\frac{m}{n}\right)\left(\frac{n}{m}\right)
-=(-1)^{\frac{m-1}{2}\frac{n-1}{2}}.\]
+\[
+\left(\frac{m}{n}\right)\left(\frac{n}{m}\right)
+=(-1)^{\frac{m-1}{2}\frac{n-1}{2}}.
+\]
 
-&lt;p&gt;For odd positive \(n\), the supplementary signs are&lt;/p&gt;
+For odd positive $n$, the supplementary signs are
 
-\[\left(\frac{-1}{n}\right)=(-1)^{\frac{n-1}{2}},
+\[
+\left(\frac{-1}{n}\right)=(-1)^{\frac{n-1}{2}},
 \qquad
-\left(\frac{2}{n}\right)=(-1)^{\frac{n^2-1}{8}}.\]
+\left(\frac{2}{n}\right)=(-1)^{\frac{n^2-1}{8}}.
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;For odd integers \(a,b\), the parities satisfy&lt;/p&gt;
+For odd integers $a,b$, the parities satisfy
 
-\[\begin{aligned}
-\frac{ab-1}{2}&amp;amp;\equiv\frac{a-1}{2}+\frac{b-1}{2}\pmod2,\cr
-\frac{a^2b^2-1}{8}&amp;amp;\equiv\frac{a^2-1}{8}+\frac{b^2-1}{8}\pmod2.
-\end{aligned}\]
+\[
+\begin{aligned}
+\frac{ab-1}{2}&amp;\equiv\frac{a-1}{2}+\frac{b-1}{2}\pmod2,\cr
+\frac{a^2b^2-1}{8}&amp;\equiv\frac{a^2-1}{8}+\frac{b^2-1}{8}\pmod2.
+\end{aligned}
+\]
 
-&lt;p&gt;In the first line the difference is \(\frac{(a-1)(b-1)}{2}\), which is even. In the second it is \(\frac{(a^2-1)(b^2-1)}{8}\), which is even because an odd square is \(1\) modulo \(8\). Applying these identities to the factors of \(n\) gives the supplementary signs from the prime case.&lt;/p&gt;
+In the first line the difference is $\frac{(a-1)(b-1)}{2}$, which is even. In the second it is $\frac{(a^2-1)(b^2-1)}{8}$, which is even because an odd square is $1$ modulo $8$. Applying these identities to the factors of $n$ gives the supplementary signs from the prime case.
 
-&lt;p&gt;Write \(m=\prod_i p_i\) and \(n=\prod_j q_j\), listing primes with repetition. Coprimality means that \(p_i\ne q_j\) for every pair. Applying &lt;a href=&quot;/mathematics/quadratic-reciprocity.html#quadratic-reciprocity&quot;&gt;quadratic reciprocity&lt;/a&gt; to each pair gives the sign whose exponent is&lt;/p&gt;
+Write $m=\prod_i p_i$ and $n=\prod_j q_j$, listing primes with repetition. Coprimality means that $p_i\ne q_j$ for every pair. Applying [quadratic reciprocity](/mathematics/quadratic-reciprocity.html#quadratic-reciprocity) to each pair gives the sign whose exponent is
 
-\[\sum_{i,j}\frac{p_i-1}{2}\frac{q_j-1}{2}
+\[
+\sum_{i,j}\frac{p_i-1}{2}\frac{q_j-1}{2}
 =\left(\sum_i\frac{p_i-1}{2}\right)
- \left(\sum_j\frac{q_j-1}{2}\right).\]
+ \left(\sum_j\frac{q_j-1}{2}\right).
+\]
 
-&lt;p&gt;The first parity identity gives the parity of these sums as that of \(\frac{m-1}{2}\) and \(\frac{n-1}{2}\), respectively. This proves the reciprocity formula.&lt;/p&gt;
+The first parity identity gives the parity of these sums as that of $\frac{m-1}{2}$ and $\frac{n-1}{2}$, respectively. This proves the reciprocity formula.
 
-&lt;h2 id=&quot;the-local-square-conditions&quot;&gt;The Local Square Conditions&lt;/h2&gt;
+## The Local Square Conditions
 
-&lt;p&gt;If \(\gcd(a,n)=1\) and \(x^2\equiv a\pmod n\), then \(\left(\frac{a}{p}\right)=1\) at each prime \(p\mid n\), hence \(\left(\frac{a}{n}\right)=1\). The Jacobi symbol records the product of the local signs. The individual Legendre symbols give the separate square conditions at the prime factors.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Definition Definition Let \(n\) be a positive odd integer with prime factorization \(n=\prod_{i=1}^r p_i^{e_i}\). For any integer \(a\), the Jacobi symbol is \[\left(\frac{a}{n}\right) =\prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},\] where the factors on the right are Legendre symbols. For \(n=1\), the product is empty and equals \(1\).</summary></entry><entry><title type="html">Quadratic Reciprocity</title><link href="http://localhost:4000/mathematics/quadratic-reciprocity.html" rel="alternate" type="text/html" title="Quadratic Reciprocity" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/quadratic-reciprocity</id><content type="html" xml:base="http://localhost:4000/mathematics/quadratic-reciprocity.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#quadratic-reciprocity&quot; id=&quot;markdown-toc-quadratic-reciprocity&quot;&gt;Quadratic Reciprocity&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#gausss-lemma-in-terms-of-floors&quot; id=&quot;markdown-toc-gausss-lemma-in-terms-of-floors&quot;&gt;Gauss’s Lemma in Terms of Floors&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#counting-the-integer-points&quot; id=&quot;markdown-toc-counting-the-integer-points&quot;&gt;Counting the Integer Points&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-symbol-of-three&quot; id=&quot;markdown-toc-the-symbol-of-three&quot;&gt;The Symbol of Three&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+If $\gcd(a,n)=1$ and $x^2\equiv a\pmod n$, then $\left(\frac{a}{p}\right)=1$ at each prime $p\mid n$, hence $\left(\frac{a}{n}\right)=1$. The Jacobi symbol records the product of the local signs. The individual Legendre symbols give the separate square conditions at the prime factors.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Definition Definition Let \(n\) be a positive odd integer with prime factorization \(n=\prod_{i=1}^r p_i^{e_i}\). For any integer \(a\), the Jacobi symbol is \[\left(\frac{a}{n}\right) =\prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},\] where the factors on the right are Legendre symbols. For \(n=1\), the product is empty and equals \(1\).</summary></entry><entry><title type="html">Quadratic Reciprocity</title><link href="http://localhost:4000/mathematics/quadratic-reciprocity.html" rel="alternate" type="text/html" title="Quadratic Reciprocity" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/quadratic-reciprocity</id><content type="html" xml:base="http://localhost:4000/mathematics/quadratic-reciprocity.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;quadratic-reciprocity&quot;&gt;Quadratic Reciprocity&lt;/h2&gt;
+## Quadratic Reciprocity
 
-&lt;p&gt;Let \(p,q\) be distinct odd primes. Then&lt;/p&gt;
+Let $p,q$ be distinct odd primes. Then
 
-\[\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)
-=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.\]
+\[
+\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)
+=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.
+\]
 
-&lt;p&gt;The symbols are equal if either prime is congruent to \(1\) modulo \(4\). They have opposite signs if both primes are congruent to \(3\) modulo \(4\).&lt;/p&gt;
+The symbols are equal if either prime is congruent to $1$ modulo $4$. They have opposite signs if both primes are congruent to $3$ modulo $4$.
 
 &lt;!--more--&gt;
 
-&lt;p&gt;The proof expresses the sign in &lt;a href=&quot;/mathematics/gauss-lemma-and-the-supplementary-laws.html#gausss-lemma&quot;&gt;Gauss’s lemma&lt;/a&gt; as the parity of a floor sum. The two floor sums then count complementary sets of integer points.&lt;/p&gt;
+The proof expresses the sign in [Gauss&apos;s lemma](/mathematics/gauss-lemma-and-the-supplementary-laws.html#gausss-lemma) as the parity of a floor sum. The two floor sums then count complementary sets of integer points.
 
-&lt;h2 id=&quot;gausss-lemma-in-terms-of-floors&quot;&gt;Gauss’s Lemma in Terms of Floors&lt;/h2&gt;
+## Gauss&apos;s Lemma in Terms of Floors
 
-&lt;p&gt;For an odd integer \(a\) coprime to the odd prime \(p\), put \(h=\frac{p-1}{2}\). Then&lt;/p&gt;
+For an odd integer $a$ coprime to the odd prime $p$, put $h=\frac{p-1}{2}$. Then
 
-\[\left(\frac{a}{p}\right)
-=(-1)^{\sum_{i=1}^h\left\lfloor\frac{ai}{p}\right\rfloor}.\]
+\[
+\left(\frac{a}{p}\right)
+=(-1)^{\sum_{i=1}^h\left\lfloor\frac{ai}{p}\right\rfloor}.
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;For \(1\le i\le h\), write \(ai=pq_i+r_i\) with \(1\le r_i\le p-1\), so that \(q_i=\left\lfloor\frac{ai}{p}\right\rfloor\). Let \(t_i\) be the signed representative of \(r_i\), and let \(\nu\) count the negative \(t_i\). The identity \(r_i=t_i+p\) holds for negative \(t_i\), and otherwise \(r_i=t_i\). Summing the division equations gives&lt;/p&gt;
+For $1\le i\le h$, write $ai=pq_i+r_i$ with $1\le r_i\le p-1$, so that $q_i=\left\lfloor\frac{ai}{p}\right\rfloor$. Let $t_i$ be the signed representative of $r_i$, and let $\nu$ count the negative $t_i$. The identity $r_i=t_i+p$ holds for negative $t_i$, and otherwise $r_i=t_i$. Summing the division equations gives
 
-\[a\sum_{i=1}^h i
-=p\sum_{i=1}^h q_i+\sum_{i=1}^h t_i+p\nu .\]
+\[
+a\sum_{i=1}^h i
+=p\sum_{i=1}^h q_i+\sum_{i=1}^h t_i+p\nu .
+\]
 
-&lt;p&gt;Reduce this equality modulo \(2\). Both \(a\) and \(p\) are odd. Also, \(t_i\) has the same parity as \(\abs{t_i}\), and the \(\abs{t_i}\) permute \(1,\ldots,h\). Thus \(\sum q_i+\nu\) is even. Gauss’s lemma gives the desired sign.&lt;/p&gt;
+Reduce this equality modulo $2$. Both $a$ and $p$ are odd. Also, $t_i$ has the same parity as $\abs{t_i}$, and the $\abs{t_i}$ permute $1,\ldots,h$. Thus $\sum q_i+\nu$ is even. Gauss&apos;s lemma gives the desired sign.
 
-&lt;h2 id=&quot;counting-the-integer-points&quot;&gt;Counting the Integer Points&lt;/h2&gt;
+## Counting the Integer Points
 
-&lt;p&gt;Put \(h=\frac{p-1}{2}\) and \(k=\frac{q-1}{2}\). Consider the \(hk\) pairs satisfying \(1\le i\le h\) and \(1\le j\le k\). None satisfies \(pj=qi\), since that would imply \(p\mid i\).&lt;/p&gt;
+Put $h=\frac{p-1}{2}$ and $k=\frac{q-1}{2}$. Consider the $hk$ pairs satisfying $1\le i\le h$ and $1\le j\le k$. None satisfies $pj=qi$, since that would imply $p\mid i$.
 
-&lt;p&gt;For fixed \(i\), the number of \(j\) with \(pj&amp;lt;qi\) is \(\left\lfloor\frac{qi}{p}\right\rfloor\). The quotient is nonintegral and is less than \(\frac{q}{2}\), so all counted integers lie in the required range. Likewise, for fixed \(j\), the number of \(i\) with \(qi&amp;lt;pj\) is \(\left\lfloor\frac{pj}{q}\right\rfloor\). The two counts partition the rectangle, giving&lt;/p&gt;
+For fixed $i$, the number of $j$ with $pj&lt;qi$ is $\left\lfloor\frac{qi}{p}\right\rfloor$. The quotient is nonintegral and is less than $\frac{q}{2}$, so all counted integers lie in the required range. Likewise, for fixed $j$, the number of $i$ with $qi&lt;pj$ is $\left\lfloor\frac{pj}{q}\right\rfloor$. The two counts partition the rectangle, giving
 
-\[\sum_{i=1}^h\left\lfloor\frac{qi}{p}\right\rfloor
+\[
+\sum_{i=1}^h\left\lfloor\frac{qi}{p}\right\rfloor
 +\sum_{j=1}^k\left\lfloor\frac{pj}{q}\right\rfloor
-=hk.\]
+=hk.
+\]
 
-&lt;p&gt;The floor formula gives the two Legendre symbols as the signs of these two sums. Their product is \((-1)^{hk}\), as claimed.&lt;/p&gt;
+The floor formula gives the two Legendre symbols as the signs of these two sums. Their product is $(-1)^{hk}$, as claimed.
 
-&lt;h2 id=&quot;the-symbol-of-three&quot;&gt;The Symbol of Three&lt;/h2&gt;
+## The Symbol of Three
 
-&lt;p&gt;For an odd prime \(p\ne3\),&lt;/p&gt;
+For an odd prime $p\ne3$,
 
-\[\left(\frac{3}{p}\right)=
+\[
+\left(\frac{3}{p}\right)=
 \begin{cases}
-1,&amp;amp;p\equiv 1\text{ or }-1\pmod{12},\cr
--1,&amp;amp;p\equiv 5\text{ or }-5\pmod{12}.
-\end{cases}\]
+1,&amp;p\equiv 1\text{ or }-1\pmod{12},\cr
+-1,&amp;p\equiv 5\text{ or }-5\pmod{12}.
+\end{cases}
+\]
 
-&lt;p&gt;Indeed, reciprocity with \(q=3\) gives \(\left(\frac{3}{p}\right)=(-1)^{\frac{p-1}{2}}\left(\frac{p}{3}\right)\). The two units modulo \(3\) have square \(1\), so \(\left(\frac{p}{3}\right)\) is \(1\) for \(p\equiv1\pmod3\) and \(-1\) for \(p\equiv-1\pmod3\). Combining these signs with the sign from \(p\) modulo \(4\) gives the four classes modulo \(12\).&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Quadratic Reciprocity Quadratic Reciprocity Let \(p,q\) be distinct odd primes. Then \[\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) =(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.\] The symbols are equal if either prime is congruent to \(1\) modulo \(4\). They have opposite signs if both primes are congruent to \(3\) modulo \(4\).</summary></entry><entry><title type="html">Gauss’s Lemma</title><link href="http://localhost:4000/mathematics/gauss-lemma-and-the-supplementary-laws.html" rel="alternate" type="text/html" title="Gauss’s Lemma" /><published>2026-12-16T00:00:00+09:00</published><updated>2026-12-16T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/gauss-lemma-and-the-supplementary-laws</id><content type="html" xml:base="http://localhost:4000/mathematics/gauss-lemma-and-the-supplementary-laws.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#signed-representatives&quot; id=&quot;markdown-toc-signed-representatives&quot;&gt;Signed Representatives&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#gausss-lemma&quot; id=&quot;markdown-toc-gausss-lemma&quot;&gt;Gauss’s Lemma&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-supplementary-laws&quot; id=&quot;markdown-toc-the-supplementary-laws&quot;&gt;The Supplementary Laws&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-symbol-of-minus-one&quot; id=&quot;markdown-toc-the-symbol-of-minus-one&quot;&gt;The Symbol of Minus One&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-symbol-of-two&quot; id=&quot;markdown-toc-the-symbol-of-two&quot;&gt;The Symbol of Two&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#primes-in-certain-residue-classes&quot; id=&quot;markdown-toc-primes-in-certain-residue-classes&quot;&gt;Primes in Certain Residue Classes&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#primes-congruent-to-one-modulo-four&quot; id=&quot;markdown-toc-primes-congruent-to-one-modulo-four&quot;&gt;Primes Congruent to One Modulo Four&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#primes-congruent-to-minus-one-modulo-four&quot; id=&quot;markdown-toc-primes-congruent-to-minus-one-modulo-four&quot;&gt;Primes Congruent to Minus One Modulo Four&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#primes-congruent-to-minus-one-modulo-eight&quot; id=&quot;markdown-toc-primes-congruent-to-minus-one-modulo-eight&quot;&gt;Primes Congruent to Minus One Modulo Eight&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#the-class-one-modulo-a-power-of-two&quot; id=&quot;markdown-toc-the-class-one-modulo-a-power-of-two&quot;&gt;The Class One Modulo a Power of Two&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+Indeed, reciprocity with $q=3$ gives $\left(\frac{3}{p}\right)=(-1)^{\frac{p-1}{2}}\left(\frac{p}{3}\right)$. The two units modulo $3$ have square $1$, so $\left(\frac{p}{3}\right)$ is $1$ for $p\equiv1\pmod3$ and $-1$ for $p\equiv-1\pmod3$. Combining these signs with the sign from $p$ modulo $4$ gives the four classes modulo $12$.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Quadratic Reciprocity Quadratic Reciprocity Let \(p,q\) be distinct odd primes. Then \[\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) =(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.\] The symbols are equal if either prime is congruent to \(1\) modulo \(4\). They have opposite signs if both primes are congruent to \(3\) modulo \(4\).</summary></entry><entry><title type="html">Gauss’s Lemma</title><link href="http://localhost:4000/mathematics/gauss-lemma-and-the-supplementary-laws.html" rel="alternate" type="text/html" title="Gauss’s Lemma" /><published>2026-12-16T00:00:00+09:00</published><updated>2026-12-16T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/gauss-lemma-and-the-supplementary-laws</id><content type="html" xml:base="http://localhost:4000/mathematics/gauss-lemma-and-the-supplementary-laws.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;signed-representatives&quot;&gt;Signed Representatives&lt;/h2&gt;
+## Signed Representatives
 
-&lt;p&gt;For an odd prime \(p\), put \(h=\frac{p-1}{2}\). Each class modulo \(p\) has a unique representative in the interval \([-h,h]\). We call it the &lt;strong&gt;signed representative&lt;/strong&gt;. The sign of the product of suitable signed representatives determines a Legendre symbol.&lt;/p&gt;
+For an odd prime $p$, put $h=\frac{p-1}{2}$. Each class modulo $p$ has a unique representative in the interval $[-h,h]$. We call it the **signed representative**. The sign of the product of suitable signed representatives determines a Legendre symbol.
 
 &lt;!--more--&gt;
 
-&lt;p&gt;Let \(a\) be coprime to \(p\), and let \(r_j\) be the signed representative of \(aj\) for \(1\le j\le h\). None of the \(r_j\) is zero. Their absolute values form a permutation of \(1,\ldots,h\).&lt;/p&gt;
+Let $a$ be coprime to $p$, and let $r_j$ be the signed representative of $aj$ for $1\le j\le h$. None of the $r_j$ is zero. Their absolute values form a permutation of $1,\ldots,h$.
 
-&lt;p&gt;Indeed, if \(\abs{r_i}=\abs{r_j}\), then \(ai\equiv aj\) or \(ai\equiv-aj\pmod p\). Cancelling \(a\) gives \(i\equiv j\) or \(i\equiv-j\). The first implies \(i=j\). The second is impossible since \(2\le i+j\le p-1\). Hence the \(h\) absolute values are distinct and lie between \(1\) and \(h\).&lt;/p&gt;
+Indeed, if $\abs{r_i}=\abs{r_j}$, then $ai\equiv aj$ or $ai\equiv-aj\pmod p$. Cancelling $a$ gives $i\equiv j$ or $i\equiv-j$. The first implies $i=j$. The second is impossible since $2\le i+j\le p-1$. Hence the $h$ absolute values are distinct and lie between $1$ and $h$.
 
-&lt;h2 id=&quot;gausss-lemma&quot;&gt;Gauss’s Lemma&lt;/h2&gt;
+## Gauss&apos;s Lemma
 
-&lt;p&gt;For \(p\nmid a\), let \(\nu\) be the number of negative representatives among the \(r_j\) above. Then&lt;/p&gt;
+For $p\nmid a$, let $\nu$ be the number of negative representatives among the $r_j$ above. Then
 
-\[\left(\frac{a}{p}\right)=(-1)^\nu.\]
+\[
+\left(\frac{a}{p}\right)=(-1)^\nu.
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;Multiplying the congruences \(aj\equiv r_j\pmod p\) and using the permutation of absolute values gives&lt;/p&gt;
+Multiplying the congruences $aj\equiv r_j\pmod p$ and using the permutation of absolute values gives
 
-\[a^h h!\equiv\prod_{j=1}^h r_j=(-1)^\nu h!\pmod p.\]
+\[
+a^h h!\equiv\prod_{j=1}^h r_j=(-1)^\nu h!\pmod p.
+\]
 
-&lt;p&gt;The class of \(h!\) is invertible because each factor is coprime to \(p\). Cancelling it gives \(a^h\equiv(-1)^\nu\pmod p\). By &lt;a href=&quot;/mathematics/eulers-criterion-and-the-legendre-symbol.html#eulers-criterion&quot;&gt;Euler’s criterion&lt;/a&gt;, the two signs represent the same residue class. Since \(p\) is odd, the signs are equal.&lt;/p&gt;
+The class of $h!$ is invertible because each factor is coprime to $p$. Cancelling it gives $a^h\equiv(-1)^\nu\pmod p$. By [Euler&apos;s criterion](/mathematics/eulers-criterion-and-the-legendre-symbol.html#eulers-criterion), the two signs represent the same residue class. Since $p$ is odd, the signs are equal.
 
-&lt;h2 id=&quot;the-supplementary-laws&quot;&gt;The Supplementary Laws&lt;/h2&gt;
+## The Supplementary Laws
 
-&lt;p&gt;For every odd prime \(p\),&lt;/p&gt;
+For every odd prime $p$,
 
-\[\left(\frac{-1}{p}\right)=(-1)^{\frac{p-1}{2}},
+\[
+\left(\frac{-1}{p}\right)=(-1)^{\frac{p-1}{2}},
 \qquad
-\left(\frac{2}{p}\right)=(-1)^{\frac{p^2-1}{8}}.\]
+\left(\frac{2}{p}\right)=(-1)^{\frac{p^2-1}{8}}.
+\]
 
-&lt;p&gt;The numerator \(p^2-1=(p-1)(p+1)\) is a multiple of \(8\), so the second exponent is an integer.&lt;/p&gt;
+The numerator $p^2-1=(p-1)(p+1)$ is a multiple of $8$, so the second exponent is an integer.
 
-&lt;h3 id=&quot;the-symbol-of-minus-one&quot;&gt;The Symbol of Minus One&lt;/h3&gt;
+### The Symbol of Minus One
 
-&lt;p&gt;For \(a=-1\), the signed representatives are \(-1,\ldots,-h\), all negative. Gauss’s lemma gives \((-1)^h\), so \(-1\) is a square modulo \(p\) exactly when \(p\equiv1\pmod4\).&lt;/p&gt;
+For $a=-1$, the signed representatives are $-1,\ldots,-h$, all negative. Gauss&apos;s lemma gives $(-1)^h$, so $-1$ is a square modulo $p$ exactly when $p\equiv1\pmod4$.
 
-&lt;h3 id=&quot;the-symbol-of-two&quot;&gt;The Symbol of Two&lt;/h3&gt;
+### The Symbol of Two
 
-&lt;p&gt;For \(a=2\), the integers \(2j\) with \(1\le j\le h\) lie between \(1\) and \(p-1\). Their signed representatives are negative exactly when \(j&amp;gt;\frac{p}{4}\). Thus&lt;/p&gt;
+For $a=2$, the integers $2j$ with $1\le j\le h$ lie between $1$ and $p-1$. Their signed representatives are negative exactly when $j&gt;\frac{p}{4}$. Thus
 
-\[\nu=h-\left\lfloor\frac{p}{4}\right\rfloor.\]
+\[
+\nu=h-\left\lfloor\frac{p}{4}\right\rfloor.
+\]
 
-&lt;p&gt;Write \(p=8q+r\) with \(r\in\lbrace1,3,5,7\rbrace\). The parity of \(\nu\) is the parity of \(\frac{r-1}{2}-\left\lfloor\frac{r}{4}\right\rfloor\). The parity of \(\frac{p^2-1}{8}\) is that of \(\frac{r^2-1}{8}\). For \(r=1,3,5,7\), both expressions have parities \(0,1,1,0\), respectively. Hence Gauss’s lemma gives the stated exponent. In particular, \(2\) is a square exactly when \(p\equiv1\) or \(7\pmod8\).&lt;/p&gt;
+Write $p=8q+r$ with $r\in\lbrace1,3,5,7\rbrace$. The parity of $\nu$ is the parity of $\frac{r-1}{2}-\left\lfloor\frac{r}{4}\right\rfloor$. The parity of $\frac{p^2-1}{8}$ is that of $\frac{r^2-1}{8}$. For $r=1,3,5,7$, both expressions have parities $0,1,1,0$, respectively. Hence Gauss&apos;s lemma gives the stated exponent. In particular, $2$ is a square exactly when $p\equiv1$ or $7\pmod8$.
 
-&lt;h2 id=&quot;primes-in-certain-residue-classes&quot;&gt;Primes in Certain Residue Classes&lt;/h2&gt;
+## Primes in Certain Residue Classes
 
-&lt;p&gt;The supplementary laws constrain the prime divisors of suitable integers. To prove infinitude in a residue class, start with any finite list of its primes and let \(M\) be their product, with \(M=1\) for the empty list.&lt;/p&gt;
+The supplementary laws constrain the prime divisors of suitable integers. To prove infinitude in a residue class, start with any finite list of its primes and let $M$ be their product, with $M=1$ for the empty list.
 
-&lt;h3 id=&quot;primes-congruent-to-one-modulo-four&quot;&gt;Primes Congruent to One Modulo Four&lt;/h3&gt;
+### Primes Congruent to One Modulo Four
 
-&lt;p&gt;Take \(N=(2M)^2+1\). For every prime \(p\mid N\), the class of \(2M\) has square \(-1\) modulo \(p\). Since \(N\) is odd, the first supplementary law gives \(p\equiv1\pmod4\). Each prime in the list divides \(M\), so \(N\) is \(1\) modulo that prime. Thus \(p\) lies outside the list.&lt;/p&gt;
+Take $N=(2M)^2+1$. For every prime $p\mid N$, the class of $2M$ has square $-1$ modulo $p$. Since $N$ is odd, the first supplementary law gives $p\equiv1\pmod4$. Each prime in the list divides $M$, so $N$ is $1$ modulo that prime. Thus $p$ lies outside the list.
 
-&lt;h3 id=&quot;primes-congruent-to-minus-one-modulo-four&quot;&gt;Primes Congruent to Minus One Modulo Four&lt;/h3&gt;
+### Primes Congruent to Minus One Modulo Four
 
-&lt;p&gt;Take \(N=4M-1\). If every prime divisor were \(1\) modulo \(4\), their product with multiplicity would make \(N\equiv1\pmod4\). Hence some prime divisor is \(-1\) modulo \(4\). It lies outside the list because \(N\equiv-1\) modulo each prime dividing \(M\).&lt;/p&gt;
+Take $N=4M-1$. If every prime divisor were $1$ modulo $4$, their product with multiplicity would make $N\equiv1\pmod4$. Hence some prime divisor is $-1$ modulo $4$. It lies outside the list because $N\equiv-1$ modulo each prime dividing $M$.
 
-&lt;h3 id=&quot;primes-congruent-to-minus-one-modulo-eight&quot;&gt;Primes Congruent to Minus One Modulo Eight&lt;/h3&gt;
+### Primes Congruent to Minus One Modulo Eight
 
-&lt;p&gt;Take \(N=8M^2-1\). If \(p\mid N\), then \(2(2M)^2\equiv1\pmod p\). Thus \(2\) is the square of the inverse class of \(2M\). The second supplementary law gives \(p\equiv\pm1\pmod8\). Since \(N\equiv-1\pmod8\), at least one prime divisor has sign \(-1\). This prime again lies outside the list.&lt;/p&gt;
+Take $N=8M^2-1$. If $p\mid N$, then $2(2M)^2\equiv1\pmod p$. Thus $2$ is the square of the inverse class of $2M$. The second supplementary law gives $p\equiv\pm1\pmod8$. Since $N\equiv-1\pmod8$, at least one prime divisor has sign $-1$. This prime again lies outside the list.
 
-&lt;h3 id=&quot;the-class-one-modulo-a-power-of-two&quot;&gt;The Class One Modulo a Power of Two&lt;/h3&gt;
+### The Class One Modulo a Power of Two
 
-&lt;p&gt;For every \(k\ge3\), there are infinitely many primes congruent to \(1\) modulo \(2^k\). For a finite list in that class, put&lt;/p&gt;
+For every $k\ge3$, there are infinitely many primes congruent to $1$ modulo $2^k$. For a finite list in that class, put
 
-\[N=(2M)^{2^{k-1}}+1.\]
+\[
+N=(2M)^{2^{k-1}}+1.
+\]
 
-&lt;p&gt;For any prime \(p\mid N\), the unit \([2M]_p\) raised to \(2^{k-1}\) equals \(-1\), which is distinct from \(1\) since \(p\) is odd. Its order divides \(2^k\) and does not divide \(2^{k-1}\), so the order equals \(2^k\). By &lt;a href=&quot;/mathematics/multiplicative-order.html#the-return-to-the-identity&quot;&gt;divisibility of the order&lt;/a&gt;, \(2^k\mid p-1\). As \(N\equiv1\) modulo each prime in the list, \(p\) is a new prime in that class.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Signed Representatives Signed Representatives For an odd prime \(p\), put \(h=\frac{p-1}{2}\). Each class modulo \(p\) has a unique representative in the interval \([-h,h]\). We call it the signed representative. The sign of the product of suitable signed representatives determines a Legendre symbol.</summary></entry><entry><title type="html">Conic Sections</title><link href="http://localhost:4000/mathematics/conic-sections.html" rel="alternate" type="text/html" title="Conic Sections" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/conic-sections</id><content type="html" xml:base="http://localhost:4000/mathematics/conic-sections.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#plane-sections-of-a-cone&quot; id=&quot;markdown-toc-plane-sections-of-a-cone&quot;&gt;Plane Sections of a Cone&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#cartesian-forms&quot; id=&quot;markdown-toc-cartesian-forms&quot;&gt;Cartesian Forms&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#parabola&quot; id=&quot;markdown-toc-parabola&quot;&gt;Parabola&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#ellipse&quot; id=&quot;markdown-toc-ellipse&quot;&gt;Ellipse&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#hyperbola&quot; id=&quot;markdown-toc-hyperbola&quot;&gt;Hyperbola&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#translations-and-rotations&quot; id=&quot;markdown-toc-translations-and-rotations&quot;&gt;Translations and Rotations&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#reflection-properties&quot; id=&quot;markdown-toc-reflection-properties&quot;&gt;Reflection Properties&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#eccentricity-and-directrices&quot; id=&quot;markdown-toc-eccentricity-and-directrices&quot;&gt;Eccentricity and Directrices&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#polar-forms&quot; id=&quot;markdown-toc-polar-forms&quot;&gt;Polar Forms&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#positive-radii-and-the-two-branches&quot; id=&quot;markdown-toc-positive-radii-and-the-two-branches&quot;&gt;Positive Radii and the Two Branches&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href=&quot;#lines-and-circles&quot; id=&quot;markdown-toc-lines-and-circles&quot;&gt;Lines and Circles&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+For any prime $p\mid N$, the unit $[2M]_p$ raised to $2^{k-1}$ equals $-1$, which is distinct from $1$ since $p$ is odd. Its order divides $2^k$ and does not divide $2^{k-1}$, so the order equals $2^k$. By [divisibility of the order](/mathematics/multiplicative-order.html#the-return-to-the-identity), $2^k\mid p-1$. As $N\equiv1$ modulo each prime in the list, $p$ is a new prime in that class.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Signed Representatives Signed Representatives For an odd prime \(p\), put \(h=\frac{p-1}{2}\). Each class modulo \(p\) has a unique representative in the interval \([-h,h]\). We call it the signed representative. The sign of the product of suitable signed representatives determines a Legendre symbol.</summary></entry><entry><title type="html">Conic Sections</title><link href="http://localhost:4000/mathematics/conic-sections.html" rel="alternate" type="text/html" title="Conic Sections" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/conic-sections</id><content type="html" xml:base="http://localhost:4000/mathematics/conic-sections.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;plane-sections-of-a-cone&quot;&gt;Plane Sections of a Cone&lt;/h2&gt;
+## Plane Sections of a Cone
 
-&lt;p&gt;A &lt;strong&gt;conic section&lt;/strong&gt; is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.&lt;/p&gt;
+A **conic section** is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.
 
 &lt;!--more--&gt;
 
-&lt;details&gt;
-  &lt;summary&gt; Derivation from the cone equation &lt;/summary&gt;
+&lt;details markdown=&quot;1&quot;&gt; &lt;summary&gt; Derivation from the cone equation &lt;/summary&gt;
 
-  &lt;p&gt;Write the cone as \(X^2+Y^2=k^2Z^2\) with \(k&amp;gt;0\). By rotation about its axis, the cutting plane can be written in orthonormal coordinates \((u,v)\) as&lt;/p&gt;
+Write the cone as $X^2+Y^2=k^2Z^2$ with $k&gt;0$. By rotation about its axis, the cutting plane can be written in orthonormal coordinates $(u,v)$ as
 
-\[(X,Y,Z)=(u\cos\alpha-h\sin\alpha,\ v,\ u\sin\alpha+h\cos\alpha),
-\qquad 0\le\alpha\le\frac{\pi}{2}.\]
+\[
+(X,Y,Z)=(u\cos\alpha-h\sin\alpha,\ v,\ u\sin\alpha+h\cos\alpha),
+\qquad 0\le\alpha\le\frac{\pi}{2}.
+\]
 
-  &lt;p&gt;Here \(h\) is the signed distance of the plane from the vertex. Substituting in the cone equation gives&lt;/p&gt;
+Here $h$ is the signed distance of the plane from the vertex. Substituting in the cone equation gives
 
-\[Au^2+v^2-2h(1+k^2)\sin\alpha\cos\alpha\,u
+\[
+Au^2+v^2-2h(1+k^2)\sin\alpha\cos\alpha\,u
 +h^2(\sin^2\alpha-k^2\cos^2\alpha)=0,
-\qquad A=\cos^2\alpha-k^2\sin^2\alpha.\]
+\qquad A=\cos^2\alpha-k^2\sin^2\alpha.
+\]
 
-  &lt;p&gt;If \(A\ne0\), completing the square in \(u\) gives&lt;/p&gt;
+If $A\ne0$, completing the square in $u$ gives
 
-\[A(u-u_0)^2+v^2=\frac{k^2h^2}{A},
-\qquad u_0=\frac{h(1+k^2)\sin\alpha\cos\alpha}{A}.\]
+\[
+A(u-u_0)^2+v^2=\frac{k^2h^2}{A},
+\qquad u_0=\frac{h(1+k^2)\sin\alpha\cos\alpha}{A}.
+\]
 
-  &lt;p&gt;For \(h\ne0\), this is an ellipse when \(A&amp;gt;0\) and a hyperbola when \(A&amp;lt;0\). The ellipse is a circle at \(\alpha=0\). When \(A=0\) and \(h\ne0\), the equation is linear in \(u\) and quadratic in \(v\), giving a parabola. Here \(\tan\alpha=1/k\), so the plane is parallel to a generator in the direction of its tilt. When \(h=0\), the equation reduces to \(Au^2+v^2=0\), giving a point for \(A&amp;gt;0\), a line for \(A=0\), and two intersecting lines for \(A&amp;lt;0\).&lt;/p&gt;
+For $h\ne0$, this is an ellipse when $A&gt;0$ and a hyperbola when $A&lt;0$. The ellipse is a circle at $\alpha=0$. When $A=0$ and $h\ne0$, the equation is linear in $u$ and quadratic in $v$, giving a parabola. Here $\tan\alpha=1/k$, so the plane is parallel to a generator in the direction of its tilt. When $h=0$, the equation reduces to $Au^2+v^2=0$, giving a point for $A&gt;0$, a line for $A=0$, and two intersecting lines for $A&lt;0$.
 
 &lt;/details&gt;
 
-&lt;h2 id=&quot;cartesian-forms&quot;&gt;Cartesian Forms&lt;/h2&gt;
+## Cartesian Forms
 
-&lt;h3 id=&quot;parabola&quot;&gt;Parabola&lt;/h3&gt;
+### Parabola
 
-&lt;p&gt;A &lt;strong&gt;parabola&lt;/strong&gt; is the locus of points equidistant from a fixed point \(F\), the &lt;strong&gt;focus&lt;/strong&gt;, and a fixed line \(D\), the &lt;strong&gt;directrix&lt;/strong&gt;. Choose \(F=(0,p)\) and \(D=\left\{y=-p\right\}\) with \(p\ne0\). For \(P=(x,y)\) the defining condition is&lt;/p&gt;
+A **parabola** is the locus of points equidistant from a fixed point $F$, the **focus**, and a fixed line $D$, the **directrix**. Choose $F=(0,p)$ and $D=\left\{y=-p\right\}$ with $p\ne0$. For $P=(x,y)$ the defining condition is
 
-\[\sqrt{x^2+(y-p)^2}=\abs{y+p}
-\quad\Longleftrightarrow\quad x^2=4py.\]
+\[
+\sqrt{x^2+(y-p)^2}=\abs{y+p}
+\quad\Longleftrightarrow\quad x^2=4py.
+\]
 
-&lt;p&gt;The equivalence follows by squaring the two nonnegative distances. The vertex is \((0,0)\), the axis is the \(y\)-axis, and the focal length is \(\abs{p}\). The sign of \(p\) determines the opening direction. Interchanging the coordinates gives \(y^2=4px\), with focus \((p,0)\) and directrix \(x=-p\).&lt;/p&gt;
+The equivalence follows by squaring the two nonnegative distances. The vertex is $(0,0)$, the axis is the $y$-axis, and the focal length is $\abs{p}$. The sign of $p$ determines the opening direction. Interchanging the coordinates gives $y^2=4px$, with focus $(p,0)$ and directrix $x=-p$.
 
-&lt;h3 id=&quot;ellipse&quot;&gt;Ellipse&lt;/h3&gt;
+### Ellipse
 
-&lt;p&gt;An &lt;strong&gt;ellipse&lt;/strong&gt; is the locus on which the sum of the distances to two foci is constant. Put \(F_\pm=(\pm c,0)\) and let the sum be \(2a\), with \(a&amp;gt;c\ge0\). If \(d_\pm=\norm{P-F_\pm}\), then&lt;/p&gt;
+An **ellipse** is the locus on which the sum of the distances to two foci is constant. Put $F_\pm=(\pm c,0)$ and let the sum be $2a$, with $a&gt;c\ge0$. If $d_\pm=\norm{P-F_\pm}$, then
 
-\[d_- + d_+=2a,\qquad d_-^2-d_+^2=4cx.\]
+\[
+d_- + d_+=2a,\qquad d_-^2-d_+^2=4cx.
+\]
 
-&lt;p&gt;Dividing the difference of squares by the sum gives \(d_\pm=a\mp cx/a\). Squaring \(d_+=a-cx/a\) yields&lt;/p&gt;
+Dividing the difference of squares by the sum gives $d_\pm=a\mp cx/a$. Squaring $d_+=a-cx/a$ yields
 
-\[\left(1-\frac{c^2}{a^2}\right)x^2+y^2=a^2-c^2
+\[
+\left(1-\frac{c^2}{a^2}\right)x^2+y^2=a^2-c^2
 \quad\Longleftrightarrow\quad
-\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad b^2=a^2-c^2.\]
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad b^2=a^2-c^2.
+\]
 
-&lt;p&gt;Conversely, the Cartesian equation gives \(d_\pm^2=(a\mp cx/a)^2\). Since \(\abs{x}\le a\) and \(c&amp;lt;a\), both \(a\mp cx/a\) are positive and the sum of the focal distances is \(2a\).&lt;/p&gt;
+Conversely, the Cartesian equation gives $d_\pm^2=(a\mp cx/a)^2$. Since $\abs{x}\le a$ and $c&lt;a$, both $a\mp cx/a$ are positive and the sum of the focal distances is $2a$.
 
-&lt;p&gt;The center is \((0,0)\). The major axis joins \((\pm a,0)\) and the minor axis joins \((0,\pm b)\), with semiaxes \(a\) and \(b\). When \(c=0\), the foci coincide and the equation becomes \(x^2+y^2=a^2\).&lt;/p&gt;
+The center is $(0,0)$. The major axis joins $(\pm a,0)$ and the minor axis joins $(0,\pm b)$, with semiaxes $a$ and $b$. When $c=0$, the foci coincide and the equation becomes $x^2+y^2=a^2$.
 
-&lt;h3 id=&quot;hyperbola&quot;&gt;Hyperbola&lt;/h3&gt;
+### Hyperbola
 
-&lt;p&gt;A &lt;strong&gt;hyperbola&lt;/strong&gt; is the locus on which the absolute difference of the distances to two foci is constant. Keep \(F_\pm=(\pm c,0)\) and take \(\abs{d_- - d_+}=2a\), with \(0&amp;lt;a&amp;lt;c\). The sign of \(d_- - d_+\) agrees with the sign of \(x\) because \(d_-^2-d_+^2=4cx\). On the right branch,&lt;/p&gt;
+A **hyperbola** is the locus on which the absolute difference of the distances to two foci is constant. Keep $F_\pm=(\pm c,0)$ and take $\abs{d_- - d_+}=2a$, with $0&lt;a&lt;c$. The sign of $d_- - d_+$ agrees with the sign of $x$ because $d_-^2-d_+^2=4cx$. On the right branch,
 
-\[d_- - d_+=2a,\qquad d_- + d_+=\frac{2cx}{a}.\]
+\[
+d_- - d_+=2a,\qquad d_- + d_+=\frac{2cx}{a}.
+\]
 
-&lt;p&gt;Thus \(d_\pm=cx/a\mp a\). Squaring the equation for \(d_+\) gives&lt;/p&gt;
+Thus $d_\pm=cx/a\mp a$. Squaring the equation for $d_+$ gives
 
-\[\left(\frac{c^2}{a^2}-1\right)x^2-y^2=c^2-a^2
+\[
+\left(\frac{c^2}{a^2}-1\right)x^2-y^2=c^2-a^2
 \quad\Longleftrightarrow\quad
-\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad b^2=c^2-a^2.\]
+\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad b^2=c^2-a^2.
+\]
 
-&lt;p&gt;Conversely, the Cartesian equation gives \(\abs{x}\ge a\) and \(d_\pm^2=(a\mp cx/a)^2\). On \(x\ge a\) this gives \(d_- - d_+=2a\). Reflection about the \(y\)-axis gives the left branch, with the same absolute difference.&lt;/p&gt;
+Conversely, the Cartesian equation gives $\abs{x}\ge a$ and $d_\pm^2=(a\mp cx/a)^2$. On $x\ge a$ this gives $d_- - d_+=2a$. Reflection about the $y$-axis gives the left branch, with the same absolute difference.
 
-&lt;p&gt;The vertices \((\pm a,0)\) are the endpoints of the transverse axis. The asymptotes are \(y=\pm(b/a)x\). Indeed, along either branch,&lt;/p&gt;
+The vertices $(\pm a,0)$ are the endpoints of the transverse axis. The asymptotes are $y=\pm(b/a)x$. Indeed, along either branch,
 
-\[\abs{y}-\frac{b}{a}\abs{x}
+\[
+\abs{y}-\frac{b}{a}\abs{x}
 =b\left(\sqrt{\frac{x^2}{a^2}-1}-\frac{\abs{x}}{a}\right)
 =-\frac{b}{\sqrt{x^2/a^2-1}+\abs{x}/a}
-\longrightarrow0\qquad(\abs{x}\to\infty).\]
+\longrightarrow0\qquad(\abs{x}\to\infty).
+\]
 
-&lt;h3 id=&quot;translations-and-rotations&quot;&gt;Translations and Rotations&lt;/h3&gt;
+### Translations and Rotations
 
-&lt;p&gt;To place the center or vertex at \((h,k)\), use \(x-h\) and \(y-k\) in the corresponding centered equation. Interchanging the two coordinates exchanges the horizontal and vertical forms. More generally, in axes rotated through \(\varphi\) about \((h,k)\), the coordinates of a point are&lt;/p&gt;
+To place the center or vertex at $(h,k)$, use $x-h$ and $y-k$ in the corresponding centered equation. Interchanging the two coordinates exchanges the horizontal and vertical forms. More generally, in axes rotated through $\varphi$ about $(h,k)$, the coordinates of a point are
 
-\[u=(x-h)\cos\varphi+(y-k)\sin\varphi,\qquad
-v=-(x-h)\sin\varphi+(y-k)\cos\varphi.\]
+\[
+u=(x-h)\cos\varphi+(y-k)\sin\varphi,\qquad
+v=-(x-h)\sin\varphi+(y-k)\cos\varphi.
+\]
 
-&lt;p&gt;The focal definitions use only distances, so the standard forms apply in these coordinates. For an axis-aligned equation given in expanded form, completing squares recovers the center or vertex.&lt;/p&gt;
+The focal definitions use only distances, so the standard forms apply in these coordinates. For an axis-aligned equation given in expanded form, completing squares recovers the center or vertex.
 
-&lt;h3 id=&quot;reflection-properties&quot;&gt;Reflection Properties&lt;/h3&gt;
+### Reflection Properties
 
-&lt;p&gt;Let \(T\) be a unit tangent and \(u_\pm=(P-F_\pm)/d_\pm\) the unit directions from the foci to \(P\). Differentiating the focal distances along the curve gives \(\odv{d_\pm}{s}=u_\pm\cdot T\), where \(s\) is arc length. Thus \(u_- + u_+\) is normal to an ellipse, and \(u_- - u_+\) is normal to either branch of a hyperbola.&lt;/p&gt;
+Let $T$ be a unit tangent and $u_\pm=(P-F_\pm)/d_\pm$ the unit directions from the foci to $P$. Differentiating the focal distances along the curve gives $\odv{d_\pm}{s}=u_\pm\cdot T$, where $s$ is arc length. Thus $u_- + u_+$ is normal to an ellipse, and $u_- - u_+$ is normal to either branch of a hyperbola.
 
-&lt;p&gt;Two unit directions whose difference is a nonzero normal vector are reflections across the tangent line. On an ellipse, this takes the incoming direction \(u_-\) to \(-u_+\), toward the other focus. On a hyperbola, it takes \(-u_-\) to \(-u_+\), so a ray aimed toward one focus is reflected toward the other.&lt;/p&gt;
+Two unit directions whose difference is a nonzero normal vector are reflections across the tangent line. On an ellipse, this takes the incoming direction $u_-$ to $-u_+$, toward the other focus. On a hyperbola, it takes $-u_-$ to $-u_+$, so a ray aimed toward one focus is reflected toward the other.
 
-&lt;p&gt;For the upward-opening parabola, the focal distance is \(y+p\). Writing \(u=(P-F)/\norm{P-F}\), differentiation gives \((u-(0,1))\cdot T=0\). Thus the downward axial direction \((0,-1)\) reflects to \(-u\), toward the focus.&lt;/p&gt;
+For the upward-opening parabola, the focal distance is $y+p$. Writing $u=(P-F)/\norm{P-F}$, differentiation gives $(u-(0,1))\cdot T=0$. Thus the downward axial direction $(0,-1)$ reflects to $-u$, toward the focus.
 
-&lt;h2 id=&quot;eccentricity-and-directrices&quot;&gt;Eccentricity and Directrices&lt;/h2&gt;
+## Eccentricity and Directrices
 
-&lt;p&gt;For the ellipse and hyperbola, the &lt;strong&gt;eccentricity&lt;/strong&gt; is \(e=c/a\). When \(e&amp;gt;0\), the directrix corresponding to \(F_\pm\) is \(D_\pm=\left\{x=\pm a/e\right\}\). The distance formulas above take the common form&lt;/p&gt;
+For the ellipse and hyperbola, the **eccentricity** is $e=c/a$. When $e&gt;0$, the directrix corresponding to $F_\pm$ is $D_\pm=\left\{x=\pm a/e\right\}$. The distance formulas above take the common form
 
-\[\norm{P-F_\pm}=\abs{a\mp ex}=e\,\operatorname{dist}(P,D_\pm).\]
+\[
+\norm{P-F_\pm}=\abs{a\mp ex}=e\,\operatorname{dist}(P,D_\pm).
+\]
 
-&lt;p&gt;For the right focus, for example, the identity follows from \(e\abs{x-a/e}=\abs{ex-a}\). The parabola satisfies the same focus–directrix relation with \(e=1\). A circle has eccentricity zero by the ellipse formula with \(c=0\).&lt;/p&gt;
+For the right focus, for example, the identity follows from $e\abs{x-a/e}=\abs{ex-a}$. The parabola satisfies the same focus–directrix relation with $e=1$. A circle has eccentricity zero by the ellipse formula with $c=0$.
 
-&lt;p&gt;Conversely, fix a focus \(F\) and a directrix \(D\) at positive distance \(d\) from it, and let \(e&amp;gt;0\). With \(F=(0,0)\) and \(D=\left\{x=d\right\}\), the locus&lt;/p&gt;
+Conversely, fix a focus $F$ and a directrix $D$ at positive distance $d$ from it, and let $e&gt;0$. With $F=(0,0)$ and $D=\left\{x=d\right\}$, the locus
 
-\[\norm{P-F}=e\,\operatorname{dist}(P,D)\]
+\[
+\norm{P-F}=e\,\operatorname{dist}(P,D)
+\]
 
-&lt;p&gt;has equation \(x^2+y^2=e^2(x-d)^2\). For \(e\ne1\), completing the square gives&lt;/p&gt;
+has equation $x^2+y^2=e^2(x-d)^2$. For $e\ne1$, completing the square gives
 
-\[(1-e^2)\left(x+\frac{e^2d}{1-e^2}\right)^2+y^2
-=\frac{e^2d^2}{1-e^2}.\]
+\[
+(1-e^2)\left(x+\frac{e^2d}{1-e^2}\right)^2+y^2
+=\frac{e^2d^2}{1-e^2}.
+\]
 
-&lt;p&gt;It is an ellipse for \(0&amp;lt;e&amp;lt;1\) and a hyperbola for \(e&amp;gt;1\). For \(e=1\), the equation reduces to \(y^2=-2d(x-d/2)\), a parabola. Thus the ratio of the two distances determines the type.&lt;/p&gt;
+It is an ellipse for $0&lt;e&lt;1$ and a hyperbola for $e&gt;1$. For $e=1$, the equation reduces to $y^2=-2d(x-d/2)$, a parabola. Thus the ratio of the two distances determines the type.
 
-&lt;h2 id=&quot;polar-forms&quot;&gt;Polar Forms&lt;/h2&gt;
+## Polar Forms
 
-&lt;p&gt;Place the focus at the pole. Write the directrix as \(x\cos\varphi+y\sin\varphi=d\), where \(d&amp;gt;0\) and \(\varphi\) is the direction of the perpendicular from the focus to the directrix. By the &lt;a href=&quot;/mathematics/polar-coordinates.html#polar-coordinates&quot;&gt;polar conversion formulas&lt;/a&gt;, its distance from \(P=(r\cos\theta,r\sin\theta)\) is \(\abs{d-r\cos(\theta-\varphi)}\). Thus the focus–directrix condition is&lt;/p&gt;
+Place the focus at the pole. Write the directrix as $x\cos\varphi+y\sin\varphi=d$, where $d&gt;0$ and $\varphi$ is the direction of the perpendicular from the focus to the directrix. By the [polar conversion formulas](/mathematics/polar-coordinates.html#polar-coordinates), its distance from $P=(r\cos\theta,r\sin\theta)$ is $\abs{d-r\cos(\theta-\varphi)}$. Thus the focus–directrix condition is
 
-\[\abs{r}=e\abs{d-r\cos(\theta-\varphi)}.\]
+\[
+\abs{r}=e\abs{d-r\cos(\theta-\varphi)}.
+\]
 
-&lt;h3 id=&quot;positive-radii-and-the-two-branches&quot;&gt;Positive Radii and the Two Branches&lt;/h3&gt;
+### Positive Radii and the Two Branches
 
-&lt;p&gt;For \(r\ge0\), on the side of the directrix containing the focus, the equation reduces to \(r=e(d-r\cos(\theta-\varphi))\). Solving gives&lt;/p&gt;
+For $r\ge0$, on the side of the directrix containing the focus, the equation reduces to $r=e(d-r\cos(\theta-\varphi))$. Solving gives
 
-\[r=\frac{\ell}{1+e\cos(\theta-\varphi)},\qquad \ell=ed,\]
+\[
+r=\frac{\ell}{1+e\cos(\theta-\varphi)},\qquad \ell=ed,
+\]
 
-&lt;p&gt;where \(1+e\cos(\theta-\varphi)&amp;gt;0\). On the other side, \(r=e(r\cos(\theta-\varphi)-d)\), so&lt;/p&gt;
+where $1+e\cos(\theta-\varphi)&gt;0$. On the other side, $r=e(r\cos(\theta-\varphi)-d)$, so
 
-\[r=\frac{\ell}{e\cos(\theta-\varphi)-1},
-\qquad e\cos(\theta-\varphi)&amp;gt;1.\]
+\[
+r=\frac{\ell}{e\cos(\theta-\varphi)-1},
+\qquad e\cos(\theta-\varphi)&gt;1.
+\]
 
-&lt;p&gt;The latter inequality is possible only for \(e&amp;gt;1\) and gives the second branch of a hyperbola. Each denominator condition ensures that the point lies on the side of the directrix used in its derivation. Equivalently, allowing signed radii, the first rational formula describes both branches. Replacing a negative pair \((r,\theta)\) by \((-r,\theta+\pi)\) gives the positive-radius formula for the second branch.&lt;/p&gt;
+The latter inequality is possible only for $e&gt;1$ and gives the second branch of a hyperbola. Each denominator condition ensures that the point lies on the side of the directrix used in its derivation. Equivalently, allowing signed radii, the first rational formula describes both branches. Replacing a negative pair $(r,\theta)$ by $(-r,\theta+\pi)$ gives the positive-radius formula for the second branch.
 
-&lt;p&gt;The directrices \(x=\pm d\) give denominators \(1\pm e\cos\theta\) and \(y=\pm d\) give \(1\pm e\sin\theta\). The radius along either ray perpendicular to the focal axis is \(\ell\), the &lt;strong&gt;semilatus rectum&lt;/strong&gt;. In the centered ellipse and hyperbola, moving the pole to a focus gives \(d=\abs{a/e-c}\) and hence \(\ell=b^2/a\). For a parabola with focal length \(\abs{p}\), \(\ell=2\abs{p}\).&lt;/p&gt;
+The directrices $x=\pm d$ give denominators $1\pm e\cos\theta$ and $y=\pm d$ give $1\pm e\sin\theta$. The radius along either ray perpendicular to the focal axis is $\ell$, the **semilatus rectum**. In the centered ellipse and hyperbola, moving the pole to a focus gives $d=\abs{a/e-c}$ and hence $\ell=b^2/a$. For a parabola with focal length $\abs{p}$, $\ell=2\abs{p}$.
 
-&lt;h3 id=&quot;lines-and-circles&quot;&gt;Lines and Circles&lt;/h3&gt;
+### Lines and Circles
 
-&lt;p&gt;Projecting \((r\cos\theta,r\sin\theta)\) onto the unit normal \((\cos\varphi,\sin\varphi)\) gives the polar equation \(r\cos(\theta-\varphi)=d\) of a line.&lt;/p&gt;
+Projecting $(r\cos\theta,r\sin\theta)$ onto the unit normal $(\cos\varphi,\sin\varphi)$ gives the polar equation $r\cos(\theta-\varphi)=d$ of a line.
 
-&lt;p&gt;For a circle of radius \(R\) centered at the point with polar coordinates \((r_0,\theta_0)\), the squared distance from \((r,\theta)\) to that center gives&lt;/p&gt;
+For a circle of radius $R$ centered at the point with polar coordinates $(r_0,\theta_0)$, the squared distance from $(r,\theta)$ to that center gives
 
-\[r^2-2rr_0\cos(\theta-\theta_0)+r_0^2=R^2.\]
+\[
+r^2-2rr_0\cos(\theta-\theta_0)+r_0^2=R^2.
+\]
 
-&lt;p&gt;If the center is the pole, we may take \(r=R\). This also follows from the focus-based polar form by keeping \(\ell=R\) fixed and letting \(e\to0\). If the circle passes through the pole and \(r_0=R&amp;gt;0\), the equation factors as \(r(r-2r_0\cos(\theta-\theta_0))=0\). The circle is traced by \(r=2r_0\cos(\theta-\theta_0)\), including the pole where the cosine vanishes.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Plane Sections of a Cone Plane Sections of a Cone A conic section is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.</summary></entry><entry><title type="html">The Legendre Symbol</title><link href="http://localhost:4000/mathematics/eulers-criterion-and-the-legendre-symbol.html" rel="alternate" type="text/html" title="The Legendre Symbol" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/eulers-criterion-and-the-legendre-symbol</id><content type="html" xml:base="http://localhost:4000/mathematics/eulers-criterion-and-the-legendre-symbol.html">&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#quadratic-residues&quot; id=&quot;markdown-toc-quadratic-residues&quot;&gt;Quadratic Residues&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#counting-the-square-classes&quot; id=&quot;markdown-toc-counting-the-square-classes&quot;&gt;Counting the Square Classes&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#eulers-criterion&quot; id=&quot;markdown-toc-eulers-criterion&quot;&gt;Euler’s Criterion&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#the-legendre-symbol&quot; id=&quot;markdown-toc-the-legendre-symbol&quot;&gt;The Legendre Symbol&lt;/a&gt;    &lt;ul&gt;
-      &lt;li&gt;&lt;a href=&quot;#arithmetic-of-the-symbol&quot; id=&quot;markdown-toc-arithmetic-of-the-symbol&quot;&gt;Arithmetic of the Symbol&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+If the center is the pole, we may take $r=R$. This also follows from the focus-based polar form by keeping $\ell=R$ fixed and letting $e\to0$. If the circle passes through the pole and $r_0=R&gt;0$, the equation factors as $r(r-2r_0\cos(\theta-\theta_0))=0$. The circle is traced by $r=2r_0\cos(\theta-\theta_0)$, including the pole where the cosine vanishes.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="calculus" /><summary type="html">Plane Sections of a Cone Plane Sections of a Cone A conic section is the intersection of a plane with a double right circular cone. For a plane away from the vertex, the section is an ellipse if the plane cuts one half in a bounded curve, a parabola if the plane is parallel to exactly one generator direction, and a hyperbola if the plane cuts both halves. The ellipse is a circle when the plane is perpendicular to the axis. A plane through the vertex gives a degenerate section.</summary></entry><entry><title type="html">The Legendre Symbol</title><link href="http://localhost:4000/mathematics/eulers-criterion-and-the-legendre-symbol.html" rel="alternate" type="text/html" title="The Legendre Symbol" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>http://localhost:4000/mathematics/eulers-criterion-and-the-legendre-symbol</id><content type="html" xml:base="http://localhost:4000/mathematics/eulers-criterion-and-the-legendre-symbol.html">* this unordered seed list will be replaced by the toc
+{:toc}
 
-&lt;h2 id=&quot;quadratic-residues&quot;&gt;Quadratic Residues&lt;/h2&gt;
+## Quadratic Residues
 
-&lt;p&gt;For \(n\ge2\), define the set of square unit classes by&lt;/p&gt;
+For $n\ge2$, define the set of square unit classes by
 
-\[\operatorname{QR}(n)=\lbrace X^2\mid X\in U(n)\rbrace\subseteq U(n).\]
+\[
+\operatorname{QR}(n)=\lbrace X^2\mid X\in U(n)\rbrace\subseteq U(n).
+\]
 
-&lt;p&gt;For an integer \(a\) coprime to \(n\), the two cases are&lt;/p&gt;
+For an integer $a$ coprime to $n$, the two cases are
 
-\[\begin{aligned}
+\[
+\begin{aligned}
 a\text{ is a quadratic residue modulo }n
-&amp;amp;\quad\Longleftrightarrow\quad [a]_n\in\operatorname{QR}(n),\cr
+&amp;\quad\Longleftrightarrow\quad [a]_n\in\operatorname{QR}(n),\cr
 a\text{ is a quadratic nonresidue modulo }n
-&amp;amp;\quad\Longleftrightarrow\quad [a]_n\in U(n)\setminus\operatorname{QR}(n).
-\end{aligned}\]
+&amp;\quad\Longleftrightarrow\quad [a]_n\in U(n)\setminus\operatorname{QR}(n).
+\end{aligned}
+\]
 
-&lt;p&gt;Equivalently, for such an integer \(a\),&lt;/p&gt;
+Equivalently, for such an integer $a$,
 
-\[[a]_n\in\operatorname{QR}(n)
+\[
+[a]_n\in\operatorname{QR}(n)
 \quad\Longleftrightarrow\quad
-\exists x\in\mathbb{Z},\ x^2\equiv a\pmod n.\]
+\exists x\in\mathbb{Z},\ x^2\equiv a\pmod n.
+\]
 
-&lt;p&gt;For an odd prime \(p\), Euler’s criterion distinguishes the two cases by a power of \([a]_p\).&lt;/p&gt;
+For an odd prime $p$, Euler&apos;s criterion distinguishes the two cases by a power of $[a]_p$.
 
 &lt;!--more--&gt;
 
-&lt;h3 id=&quot;counting-the-square-classes&quot;&gt;Counting the Square Classes&lt;/h3&gt;
+### Counting the Square Classes
 
-&lt;p&gt;Let \(p\) be an odd prime. If \(x\) is a nonzero class and \(y^2=x^2\), then \((y-x)(y+x)=0\). Since the classes form a field, \(y=x\) or \(y=-x\). These two classes are distinct because \(p\) is odd and \(x\ne0\). Thus each nonzero square has exactly two square roots. The \(p-1\) nonzero classes consequently give \(\frac{p-1}{2}\) distinct squares, and there are equally many nonsquares.&lt;/p&gt;
+Let $p$ be an odd prime. If $x$ is a nonzero class and $y^2=x^2$, then $(y-x)(y+x)=0$. Since the classes form a field, $y=x$ or $y=-x$. These two classes are distinct because $p$ is odd and $x\ne0$. Thus each nonzero square has exactly two square roots. The $p-1$ nonzero classes consequently give $\frac{p-1}{2}$ distinct squares, and there are equally many nonsquares.
 
-&lt;h2 id=&quot;eulers-criterion&quot;&gt;Euler’s Criterion&lt;/h2&gt;
+## Euler&apos;s Criterion
 
-&lt;p&gt;Put \(h=\frac{p-1}{2}\). For \(p\nmid a\),&lt;/p&gt;
+Put $h=\frac{p-1}{2}$. For $p\nmid a$,
 
-\[a^h\equiv
+\[
+a^h\equiv
 \begin{cases}
-1\pmod p,&amp;amp; a\text{ is a quadratic residue},\cr
--1\pmod p,&amp;amp; a\text{ is a quadratic nonresidue}.
-\end{cases}\]
+1\pmod p,&amp; a\text{ is a quadratic residue},\cr
+-1\pmod p,&amp; a\text{ is a quadratic nonresidue}.
+\end{cases}
+\]
 
-&lt;p&gt;&lt;em&gt;Proof.&lt;/em&gt;&lt;/p&gt;
+_Proof._
 
-&lt;p&gt;Choose a &lt;a href=&quot;/mathematics/primitive-roots-modulo-a-prime.html#primitive-roots&quot;&gt;primitive class&lt;/a&gt; \(G\) modulo \(p\) and write \([a]_p=G^j\). The class \(G^j\) is a square exactly when \(j\) is even. Indeed, the exponents of squares are the classes of \(2r\) modulo \(2h\).&lt;/p&gt;
+Choose a [primitive class](/mathematics/primitive-roots-modulo-a-prime.html#primitive-roots) $G$ modulo $p$ and write $[a]_p=G^j$. The class $G^j$ is a square exactly when $j$ is even. Indeed, the exponents of squares are the classes of $2r$ modulo $2h$.
 
-&lt;p&gt;Now \((G^h)^2=1\), while \(G^h\ne1\) because the order of \(G\) is \(2h\). Of the two roots of \(X^2-1\), the class \(G^h\) must therefore be \(-1\). It follows that \((G^j)^h=(-1)^j\), giving the two cases.&lt;/p&gt;
+Now $(G^h)^2=1$, while $G^h\ne1$ because the order of $G$ is $2h$. Of the two roots of $X^2-1$, the class $G^h$ must therefore be $-1$. It follows that $(G^j)^h=(-1)^j$, giving the two cases.
 
-&lt;h2 id=&quot;the-legendre-symbol&quot;&gt;The Legendre Symbol&lt;/h2&gt;
+## The Legendre Symbol
 
-&lt;p&gt;For an odd prime \(p\) and any integer \(a\), define the &lt;strong&gt;Legendre symbol&lt;/strong&gt; by&lt;/p&gt;
+For an odd prime $p$ and any integer $a$, define the **Legendre symbol** by
 
-\[\left(\frac{a}{p}\right)=
+\[
+\left(\frac{a}{p}\right)=
 \begin{cases}
-0,&amp;amp;p\mid a,\cr
-1,&amp;amp;[a]_p\in\operatorname{QR}(p),\cr
--1,&amp;amp;[a]_p\in U(p)\setminus\operatorname{QR}(p).
-\end{cases}\]
+0,&amp;p\mid a,\cr
+1,&amp;[a]_p\in\operatorname{QR}(p),\cr
+-1,&amp;[a]_p\in U(p)\setminus\operatorname{QR}(p).
+\end{cases}
+\]
 
-&lt;p&gt;Euler’s criterion can now be written in a single congruence:&lt;/p&gt;
+Euler&apos;s criterion can now be written in a single congruence:
 
-\[a^{\frac{p-1}{2}}\equiv\left(\frac{a}{p}\right)\pmod p.\]
+\[
+a^{\frac{p-1}{2}}\equiv\left(\frac{a}{p}\right)\pmod p.
+\]
 
-&lt;p&gt;If \(p\mid a\), both sides are \(0\) modulo \(p\) because \(\frac{p-1}{2}\ge1\).&lt;/p&gt;
+If $p\mid a$, both sides are $0$ modulo $p$ because $\frac{p-1}{2}\ge1$.
 
-&lt;h3 id=&quot;arithmetic-of-the-symbol&quot;&gt;Arithmetic of the Symbol&lt;/h3&gt;
+### Arithmetic of the Symbol
 
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Periodicity.&lt;/strong&gt; If \(a\equiv b\pmod p\), then \(\left(\frac{a}{p}\right)=\left(\frac{b}{p}\right)\).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Multiplicativity.&lt;/strong&gt; \(\left(\frac{ab}{p}\right)=\left(\frac{a}{p}\right)\left(\frac{b}{p}\right)\).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Sum over nonzero classes.&lt;/strong&gt; \(\sum_{a=1}^{p-1}\left(\frac{a}{p}\right)=0\).&lt;/li&gt;
-&lt;/ul&gt;
+- **Periodicity.** If $a\equiv b\pmod p$, then $\left(\frac{a}{p}\right)=\left(\frac{b}{p}\right)$.
+- **Multiplicativity.** $\left(\frac{ab}{p}\right)=\left(\frac{a}{p}\right)\left(\frac{b}{p}\right)$.
+- **Sum over nonzero classes.** $\sum_{a=1}^{p-1}\left(\frac{a}{p}\right)=0$.
 
-&lt;p&gt;Periodicity follows from the definition in terms of residue classes. For multiplicativity, Euler’s criterion gives the equality modulo \(p\) by \((ab)^h=a^hb^h\). The two sides are integers in \(\lbrace-1,0,1\rbrace\), distinct modulo every odd prime, so they are equal. The sum vanishes because the nonzero square and nonsquare classes are equally numerous.&lt;/p&gt;</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Quadratic Residues Quadratic Residues For \(n\ge2\), define the set of square unit classes by \[\operatorname{QR}(n)=\lbrace X^2\mid X\in U(n)\rbrace\subseteq U(n).\] For an integer \(a\) coprime to \(n\), the two cases are \[\begin{aligned} a\text{ is a quadratic residue modulo }n &amp;amp;\quad\Longleftrightarrow\quad [a]_n\in\operatorname{QR}(n),\cr a\text{ is a quadratic nonresidue modulo }n &amp;amp;\quad\Longleftrightarrow\quad [a]_n\in U(n)\setminus\operatorname{QR}(n). \end{aligned}\] Equivalently, for such an integer \(a\), \[[a]_n\in\operatorname{QR}(n) \quad\Longleftrightarrow\quad \exists x\in\mathbb{Z},\ x^2\equiv a\pmod n.\] For an odd prime \(p\), Euler’s criterion distinguishes the two cases by a power of \([a]_p\).</summary></entry></feed>
+Periodicity follows from the definition in terms of residue classes. For multiplicativity, Euler&apos;s criterion gives the equality modulo $p$ by $(ab)^h=a^hb^h$. The two sides are integers in $\lbrace-1,0,1\rbrace$, distinct modulo every odd prime, so they are equal. The sum vanishes because the nonzero square and nonsquare classes are equally numerous.</content><author><name>Jiho Jun</name><email>pianoforte0203@gmail.com</email></author><category term="mathematics" /><category term="number-theory" /><summary type="html">Quadratic Residues Quadratic Residues For \(n\ge2\), define the set of square unit classes by \[\operatorname{QR}(n)=\lbrace X^2\mid X\in U(n)\rbrace\subseteq U(n).\] For an integer \(a\) coprime to \(n\), the two cases are \[\begin{aligned} a\text{ is a quadratic residue modulo }n &amp;amp;\quad\Longleftrightarrow\quad [a]_n\in\operatorname{QR}(n),\cr a\text{ is a quadratic nonresidue modulo }n &amp;amp;\quad\Longleftrightarrow\quad [a]_n\in U(n)\setminus\operatorname{QR}(n). \end{aligned}\] Equivalently, for such an integer \(a\), \[[a]_n\in\operatorname{QR}(n) \quad\Longleftrightarrow\quad \exists x\in\mathbb{Z},\ x^2\equiv a\pmod n.\] For an odd prime \(p\), Euler’s criterion distinguishes the two cases by a power of \([a]_p\).</summary></entry></feed>

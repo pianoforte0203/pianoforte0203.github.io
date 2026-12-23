@@ -331,7 +331,7 @@ Use `|` for a single vertical bar, including inside `\Set{...}` and in function 
 
 ### Tag carousel formulas
 
-Add or edit the `formulas` list in the front matter of `_featured_tags/<tag>.md`. Add as many entries as the subject needs. A single entry renders as a standalone display equation. Two or more entries rotate in list order every ten seconds. Omit the list to hide the formula area. Each `name` labels the slide and appears in the dot tooltip.
+Add or edit the `formulas` list in the front matter of `_featured_tags/<tag>.md`. Add as many entries as the subject needs. A single entry renders as a standalone display equation. Two or more entries rotate in list order every ten seconds. Omit the list to hide the formula area. Each `name` is a short label for the slide and its dot tooltip.
 
 Use `tex: |-` to preserve line breaks and backslashes. Paste a single display equation with its `\[` and `\]` delimiters. Use the same notation and KaTeX macros as the posts for that tag. The template applies `\huge` to each display.
 

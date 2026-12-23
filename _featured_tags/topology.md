@@ -14,12 +14,12 @@ formulas:
       \[
       \emptyset,X \in \mathcal{T}
       \]
-  - name: "Arbitrary unions of open sets"
+  - name: "Arbitrary unions"
     tex: |-
       \[
       S \subseteq \mathcal{T} \quad\Longrightarrow\quad \bigcup S \in \mathcal{T}
       \]
-  - name: "Finite intersections of open sets"
+  - name: "Finite intersections"
     tex: |-
       \[
       U,V \in \mathcal{T} \quad\Longrightarrow\quad U \cap V \in \mathcal{T}

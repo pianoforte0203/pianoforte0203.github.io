@@ -24,12 +24,12 @@ formulas:
       \[
       \dot{q}_i = \pdv{H}{p_i}, \qquad \dot{p}_i = -\pdv{H}{q_i}
       \]
-  - name: "Virial theorem for bounded motion"
+  - name: "Virial theorem (bounded motion)"
     tex: |-
       \[
       2\overline{T} = -\overline{\sum_i \b{F}_i\cdot\b{r}_i}
       \]
-  - name: "Kepler’s third law for two masses"
+  - name: "Kepler’s third law"
     tex: |-
       \[
       \tau^2 = \frac{4\pi^2 a^3}{G(m_1+m_2)}

@@ -29,7 +29,7 @@ formulas:
       \[
       \sum_{d\mid n}\varphi(d) = n
       \]
-  - name: "Fibonacci greatest common divisors"
+  - name: "Fibonacci GCD identity"
     tex: |-
       \[
       \gcd(F_m,F_n) = F_{\gcd(m,n)}
@@ -37,6 +37,6 @@ formulas:
   - name: "Binomial theorem"
     tex: |-
       \[
-      (a+b)^n = \sum_{k=0}^n \binom{n}{k} a^{n-k}b^k
+      (a+b)^n = \sum_{k=0}^n {}_nC_k\,a^{n-k}b^k
       \]
 ---

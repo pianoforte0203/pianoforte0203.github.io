@@ -29,7 +29,7 @@ formulas:
       \[
       \mathrm{E}[X] = \mathrm{E}[\mathrm{E}[X \mid Y]]
       \]
-  - name: "Pearson correlation coefficient"
+  - name: "Pearson correlation"
     tex: |-
       \[
       \rho_{X,Y} = \frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}

@@ -34,7 +34,7 @@ formulas:
       \[
       \b{F} = q(\b{E}+\b{v}\times\b{B})
       \]
-  - name: "Poynting vector in vacuum"
+  - name: "Vacuum Poynting vector"
     tex: |-
       \[
       \b{S} = \frac{1}{\mu_0}\b{E}\times\b{B}
