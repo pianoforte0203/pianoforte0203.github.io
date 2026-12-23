@@ -13,9 +13,9 @@ tags: statistics
 
 A **location--scale family** is a class of probability distributions that can be expressed in the form:
 
-\\[
+\[
 \frac{1}{\sigma} f\left( \frac{x - \mu}{\sigma} \right)
-\\]
+\]
 
 where $\mu$ is the _location parameter_ and $\sigma > 0$ is the _scale parameter_.
 The location parameter $\mu$ shifts the distribution along the x-axis, while the scale parameter $\sigma$ stretches or compresses the distribution.

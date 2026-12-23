@@ -13,17 +13,17 @@ tags: number-theory
 
 For $n\ge2$, let
 
-\\[
-U(n)=\lbrace [a]\_n\mid a\in\mathbb{Z},\ \gcd(a,n)=1\rbrace
-\\]
+\[
+U(n)=\lbrace [a]_n\mid a\in\mathbb{Z},\ \gcd(a,n)=1\rbrace
+\]
 
 be the [set of invertible residue classes](/mathematics/linear-congruences-and-modular-inverses.html#invertible-residue-classes). Its identity is the class of $1$, which we write simply as $1$ in equations between classes. The **order** of $A\in U(n)$ is
 
-\\[
+\[
 \operatorname{ord}_n(A)=\min\lbrace d\in\mathbb{N}\mid A^d=1\rbrace.
-\\]
+\]
 
-For a unit $A=[a]\_n$, we also write $\operatorname{ord}\_n(a)$ for its order. The order determines when a power of $A$ returns to $1$ and when two powers of $A$ coincide.
+For a unit $A=[a]_n$, we also write $\operatorname{ord}_n(a)$ for its order. The order determines when a power of $A$ returns to $1$ and when two powers of $A$ coincide.
 
 <!--more-->
 
@@ -31,7 +31,7 @@ The minimum exists because [Euler's theorem](/mathematics/eulers-theorem.html) g
 
 ## The Return to the Identity
 
-Let $d=\operatorname{ord}\_n(A)$. For all integers $k,\ell$,
+Let $d=\operatorname{ord}_n(A)$. For all integers $k,\ell$,
 
 - **Return to the identity.** $A^k=1$ if and only if $d\mid k$.
 - **Equality of powers.** $A^k=A^\ell$ if and only if $k\equiv\ell\pmod d$.
@@ -47,35 +47,35 @@ Consequently, the set of all powers of $A$ consists of the $d$ distinct classes 
 
 ## The Order of a Power
 
-For $r\in\mathbb{Z}$ and $d=\operatorname{ord}\_n(A)$,
+For $r\in\mathbb{Z}$ and $d=\operatorname{ord}_n(A)$,
 
-\\[
+\[
 \operatorname{ord}_n(A^r)=\frac{d}{\gcd(d,r)}.
-\\]
+\]
 
 _Proof._
 
 Let $g=\gcd(d,r)$ and write $d=gd_0$ and $r=gr_0$. For a positive integer $k$,
 
-\\[
+\[
 (A^r)^k=1
 \quad\Longleftrightarrow\quad
 d\mid rk
 \quad\Longleftrightarrow\quad
 d_0\mid r_0k.
-\\]
+\]
 
-Since $\gcd(d\_0,r\_0)=1$, coprime cancellation makes the last condition equivalent to $d\_0\mid k$. Its least positive solution is $d\_0$.
+Since $\gcd(d_0,r_0)=1$, coprime cancellation makes the last condition equivalent to $d_0\mid k$. Its least positive solution is $d_0$.
 
 ## Orders of Products
 
 Let $A,B\in U(n)$ have orders $s$ and $t$. Then
 
-\\[
+\[
 \operatorname{ord}_n(AB)\mid\operatorname{lcm}(s,t).
-\\]
+\]
 
-If $\gcd(s,t)=1$, then $\operatorname{ord}\_n(AB)=st$.
+If $\gcd(s,t)=1$, then $\operatorname{ord}_n(AB)=st$.
 
 _Proof._
 
@@ -87,9 +87,9 @@ Suppose $s,t$ are coprime and $(AB)^k=1$. Raising to power $t$ gives $A^{kt}=1$,
 
 Let $u,v\ge2$ be coprime. Under the [Chinese remainder map](/mathematics/the-chinese-remainder-theorem.html#product-of-residue-classes), let $A\in U(uv)$ correspond to the pair $(B,C)$ of units modulo $u$ and $v$. If $B$ and $C$ have orders $r$ and $s$, respectively, then
 
-\\[
+\[
 \operatorname{ord}_{uv}(A)=\operatorname{lcm}(r,s).
-\\]
+\]
 
 _Proof._
 

@@ -46,44 +46,44 @@ The set of all n-tuples of elements of $F$ is denoted by $F^n$.
 Two $n$-tuples $(a_1,\cdots,a_n)$ and $(b_1,\cdots,b_n)$ are equal if and only if $a_i=b_i$ for all $i=1,\cdots,n$.
 There are several ways to express an $n$-tuple, but the most common way is to write it as a column vector:
 
-\\[
+\[
 \begin{bmatrix}
 a_1 \nl \vdots \nl a_n
 \end{bmatrix}
-\\]
+\]
 
 or as a row vector:
 
-\\[
+\[
 \begin{bmatrix}
 a_1 & \cdots & a_n
 \end{bmatrix}
-\\]
+\]
 
 Also, we can express a $mn$-tuple as an $m\times n$ **matrix** as follows:
 
-\\[
+\[
 \begin{bmatrix}
 a_{11} & \cdots & a_{1n} \nl
 \vdots & \ddots & \vdots \nl
 a_{m1} & \cdots & a_{mn}
 \end{bmatrix}
-\\]
+\]
 
 The entries $a_{i1},\cdots,a_{in}$ of the $i$-th row of the matrix, and the entries $a_{1j},\cdots,a_{mj}$ of the $j$-th column of the matrix,
 are called the **row vectors** and **column vectors** of the matrix, respectively.
 We call the entries $a_{ij}$ with $i=j$ the **diagonal entries** of the matrix, and the other entries the _off-diagonal entries_.
 If the number of rows and columns of a matrix are equal, then the matrix is called a **square matrix**.
-The set of all $m\times n$ matrices with entries in $F$ is denoted by $\mathcal{M}\_{m\times n}(F)$.
-For square matrices, we simply write $\mathcal{M}\_n(F)$ instead of $\mathcal{M}\_{n\times n}(F)$.
+The set of all $m\times n$ matrices with entries in $F$ is denoted by $\mathcal{M}_{m\times n}(F)$.
+For square matrices, we simply write $\mathcal{M}_n(F)$ instead of $\mathcal{M}_{n\times n}(F)$.
 The matrix whose entries are all zero is called the **zero matrix** and is denoted by $O$.
 
 Column vectors and row vectors can be regarded as matrices with one column and one row, respectively.
-$\mathcal{M}\_{m\times n}(F)$ can be regarded as a vector space over $F$ with matrix addition and scalar multiplication defined as follows.
-For $A,B\in \mathcal{M}\_{m\times n}(F)$ and $c\in F$,
+$\mathcal{M}_{m\times n}(F)$ can be regarded as a vector space over $F$ with matrix addition and scalar multiplication defined as follows.
+For $A,B\in \mathcal{M}_{m\times n}(F)$ and $c\in F$,
 
-* $(A+B)\_{ij}=A\_{ij}+B\_{ij}$
-* $(cA)\_{ij}=cA\_{ij}$
+* $(A+B)_{ij}=A_{ij}+B_{ij}$
+* $(cA)_{ij}=cA_{ij}$
 
 for $i=1,\cdots,m$ and $j=1,\cdots,n$.
 
@@ -91,18 +91,18 @@ for $i=1,\cdots,m$ and $j=1,\cdots,n$.
 
 For a vector space $V$ and $\b{x},\b{y},\b{z}\in V$, the following holds:
 
-\\[
+\[
 \b{x}+\b{z} = \b{y}+\b{z} \;\implies\; \b{x}=\b{y}
-\\]
+\]
 
 <details markdown="1">
 <summary>Proof</summary>
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 \b{x} &= \b{x}+\b{0} = \b{x}+(\b{z}+(-\b{z})) = (\b{x}+\b{z})+(-\b{z}) \nl
 & = (\b{y}+\b{z})+(-\b{z}) = \b{y}+(\b{z}+(-\b{z})) = \b{y}+\b{0} = \b{y}
-\end{align\*}
-\\]
+\end{align*}
+\]
 </details>
 
 From the property above, we can conclude that the identity element of vector addition (i.e. the zero vector) is unique, and the inverse element of vector addition (i.e. the negative of a vector) is also unique.

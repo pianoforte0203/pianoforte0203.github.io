@@ -15,23 +15,23 @@ tags: algorithms
 The essential condition is monotonicity.
 For a predicate
 
-\\[
+\[
 P:D\to\{\operatorname{false},\operatorname{true}\},
-\\]
+\]
 
 <!--more-->
 
 on a totally ordered domain $D$, binary search applies when the truth values have one of the forms
 
-\\[
+\[
 F,F,\ldots,F,T,T,\ldots,T
-\\]
+\]
 
 or
 
-\\[
+\[
 T,T,\ldots,T,F,F,\ldots,F.
-\\]
+\]
 
 There are two common kinds of binary search:
 
@@ -46,18 +46,18 @@ The second one searches for the boundary of a feasible region.
 **Binary search on arrays.**
 Let
 
-\\[
+\[
 A=[a_0,a_1,\ldots,a_{N-1}]
-\\]
+\]
 
 be sorted in nondecreasing order.
 The most direct operation is searching for an exact value $x$.
 Maintain an inclusive interval $[l:r]$ of possible positions.
 At each step, set
 
-\\[
+\[
 m=\left\lfloor\frac{l+r}{2}\right\rfloor.
-\\]
+\]
 
 If $a_m=x$, the value is found.
 If $a_m<x$, then every index $\le m$ can be discarded.
@@ -67,38 +67,38 @@ This gives the ordinary exact-value binary search.
 However, in many cases we want a boundary rather than just existence.
 For lower bound, define
 
-\\[
+\[
 P(i)\iff a_i\ge x.
-\\]
+\]
 
 Since $A$ is sorted, $P$ is monotone:
 
-\\[
+\[
 F,F,\ldots,F,T,T,\ldots,T.
-\\]
+\]
 
 The first true index is the first position whose value is at least $x$.
 This is `lower_bound`.
 For upper bound, define
 
-\\[
+\[
 Q(i)\iff a_i>x.
-\\]
+\]
 
 The first true index of $Q$ is the first position whose value is greater than $x$.
 This is `upper_bound`.
 
 For boundary search, it is convenient to use sentinels:
 
-\\[
+\[
 l=-1,\qquad r=N.
-\\]
+\]
 
 The invariant is
 
-\\[
+\[
 P(l)=F,\qquad P(r)=T,
-\\]
+\]
 
 where $P(-1)=F$ and $P(N)=T$ are formal sentinel values.
 If $P(m)=T$, set $r=m$.
@@ -114,40 +114,40 @@ Now suppose that the answer is a real number $x$.
 We cannot usually test equality with the exact answer.
 Instead, define a monotone feasibility predicate
 
-\\[
+\[
 \operatorname{ok}(x).
-\\]
+\]
 
 For a minimization problem, the usual form is
 
-\\[
+\[
 \operatorname{ok}(x)=
 \begin{cases}
 F & \text{if } x \text{ is too small}, \\\\
 T & \text{if } x \text{ is feasible}.
 \end{cases}
-\\]
+\]
 
 Then binary search finds the smallest feasible value up to an error bound.
 Maintain $L$ and $R$ such that
 
-\\[
+\[
 \operatorname{ok}(L)=F,\qquad \operatorname{ok}(R)=T.
-\\]
+\]
 
 At each step, set
 
-\\[
+\[
 M=\frac{L+R}{2}.
-\\]
+\]
 
 If $\operatorname{ok}(M)$ is true, set $R=M$.
 Otherwise set $L=M$.
 The process stops when
 
-\\[
+\[
 R-L\le\varepsilon.
-\\]
+\]
 
 For maximization, the predicate is often true first and false later.
 Then one may either reverse the predicate or maintain the opposite invariant.
@@ -166,16 +166,16 @@ _Proof._
 Initially, $l=-1$ and $r=N$.
 By the sentinel convention,
 
-\\[
+\[
 P(l)=F,\qquad P(r)=T.
-\\]
+\]
 
 Assume that this invariant holds before an iteration.
 Let
 
-\\[
+\[
 m=\left\lfloor\frac{l+r}{2}\right\rfloor.
-\\]
+\]
 
 If $P(m)=T$, then the first true position cannot be larger than $m$, so setting $r=m$ preserves the invariant.
 If $P(m)=F$, then the first true position must be larger than $m$, so setting $l=m$ preserves the invariant.
@@ -203,29 +203,29 @@ Thus the returned endpoint is within the prescribed error once the interval leng
 
 For an array of size $N$, exact search and boundary search both take
 
-\\[
+\[
 O(\log N)
-\\]
+\]
 
 comparisons.
 
 If one feasibility check takes $O(T)$ time and the integer answer range has length $R-L+1$, binary search on the answer takes
 
-\\[
+\[
 O(T\log(R-L+1)).
-\\]
+\]
 
 For real-valued search, after $k$ iterations the interval length is
 
-\\[
+\[
 \frac{R-L}{2^k}.
-\\]
+\]
 
 To make this at most $\varepsilon$, it is enough to take
 
-\\[
+\[
 k=\left\lceil \log_2\frac{R-L}{\varepsilon}\right\rceil
-\\]
+\]
 
 iterations.
 The memory usage is $O(1)$.

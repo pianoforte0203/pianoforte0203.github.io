@@ -19,9 +19,9 @@ The only difference is that nodes are created only when they are first needed.
 
 This is useful when the coordinate domain is very large, for example
 
-\\[
+\[
 [1:10^9],
-\\]
+\]
 
 but only a small number of positions are actually updated.
 Coordinate compression is often enough for offline problems.
@@ -33,9 +33,9 @@ As in the ordinary segment tree, let $(M,\ast,e)$ be a monoid.
 Each node stores a value of type `Node`, representing an element of $M$.
 For a node $v$ representing $[l:r]$, the invariant is
 
-\\[
+\[
 T_v=T_{\operatorname{left}(v)}\ast T_{\operatorname{right}(v)}.
-\\]
+\]
 
 If a child is not allocated, its value is interpreted as the identity element $e$.
 Thus an unallocated subtree means that no update has ever changed that interval from the default identity value.
@@ -43,21 +43,21 @@ This is the essential sparse assumption.
 
 The left child of $[l:r]$ represents
 
-\\[
+\[
 [l:m],
-\\]
+\]
 
 and the right child represents
 
-\\[
+\[
 [m+1:r],
-\\]
+\]
 
 where
 
-\\[
+\[
 m=\left\lfloor\frac{l+r}{2}\right\rfloor.
-\\]
+\]
 
 A point assignment works as follows.
 Starting from the root interval $[L:R]$, recursively descend to the unique leaf containing the index.
@@ -83,37 +83,37 @@ Point updates create only the nodes on the necessary root-to-leaf path, while ra
 
 Let
 
-\\[
+\[
 U=R-L+1
-\\]
+\]
 
 be the size of the coordinate universe.
 The implicit tree has height
 
-\\[
+\[
 O(\log U).
-\\]
+\]
 
 If one merge takes $O(T)$ time, then a point update takes
 
-\\[
+\[
 O(T\log U)
-\\]
+\]
 
 time, because it creates and recomputes at most one node on each level.
 A range query also takes
 
-\\[
+\[
 O(T\log U)
-\\]
+\]
 
 time for the same canonical decomposition reason as an ordinary segment tree.
 
 After $Q$ point updates, the number of allocated nodes is
 
-\\[
+\[
 O(Q\log U),
-\\]
+\]
 
 so the memory usage is $O(Q\log U)$ instead of $O(U)$.
 

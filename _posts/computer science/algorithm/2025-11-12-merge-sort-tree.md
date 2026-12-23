@@ -24,9 +24,9 @@ Each node in the merge sort tree is a _multiset_ (or sorted array), and the merg
 
 - For the query function $F$, multisets $S_1,S_2$, and a query result combiner function $G(\cdot,\cdot)$,
 
-\\[
+\[
 F(S_1 \cup S_2) = G(F(S_1), F(S_2))
-\\]
+\]
 
 This means that the result of the query on the union of two multisets can be computed by combining the results of the queries on each individual multiset,
 and $F$ only depends on the order statistics of the array.

@@ -25,9 +25,9 @@ This allows the use of mathematical tools such as calculus and differential equa
 The mathematical description of the state of an **ideal fluid** is determined by means of 5 independent variables:
 viz., 3 components of the velocity vector and of any two thermodynamic quantities. We usually choose the density and the pressure.
 
-\\[
+\[
 \rho(\b{r}, t), \quad p(\b{r}, t), \quad \b{v}(\b{r}, t)
-\\]
+\]
 
 ## Eulerian and Lagrangian Descriptions
 
@@ -44,19 +44,19 @@ Basically, partial derivatives by time only describe the change of a property at
 Suppose that the velocity field of a fluid is given by $\b{v}(\b{r}, t)$.
 Since any fluid property $f(\b{r}, t)$ depends on both position and time, the total derivative with respect to time can be expressed as:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 \odv{}{t} &= \pdv{}{t} + \odv{x}{t} \pdv{}{x} + \odv{y}{t} \pdv{}{y} + \odv{z}{t} \pdv{}{z} \nl
 &= \pdv{}{t} + \odv{\b{r}}{t} \cdot \nabla \nl
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 which is trivial by the chain rule. So if we consider a fluid particle moving with the flow, its position changes according to the velocity field,
 and so we define the material derivative as:
 
-\\[
+\[
 \mdv{} = \pdv{}{t} + \b{v} \cdot \nabla
-\\]
+\]
 
 We call the region of the fluid which we are interested in the **control volume**.
 The material derivative is also applicable to the control volume itself, which is moving with the fluid flow.
@@ -67,16 +67,16 @@ This is particularly useful in fluid mechanics, where we often want to analyze t
 The **Reynolds Transport Theorem** is an n-dimensional generalization of the Leibniz integration rule.
 It is mathematically expressed as:
 
-\\[
+\[
 \odv{}{t} \int_{\Omega(t)} \b{f} \dd{V} = \int_{\Omega(t)} \pdv{\b{f}}{t} \dd{V} + \int_{\partial \Omega(t)} \b{f} (\b{v} \cdot \dd{\b{A}})
-\\]
+\]
 
 where $\Omega(t)$ is a time-dependent region, $\partial \Omega(t)$ is its boundary, $\b{f}$ an any mathematical object, and $\b{v}$ the velocity of the boundary, $\dd{\b{A}}$ the outward-oriented surface element.
 By the divergence theorem, we can rewrite the surface integral as a volume integral:
 
-\\[
-\odv{}{t} \int_{\Omega(t)} \b{f} \dd{V} = \int_{\Omega(t)} \left\[ \pdv{\b{f}}{t} + \div (\b{f} \otimes \b{v}) \right\] \dd{V}
-\\]
+\[
+\odv{}{t} \int_{\Omega(t)} \b{f} \dd{V} = \int_{\Omega(t)} \left[ \pdv{\b{f}}{t} + \div (\b{f} \otimes \b{v}) \right] \dd{V}
+\]
 
 where $\otimes$ is the tensor product. This theorem is particularly useful in fluid mechanics,
 as it allows us to apply the arguments of classical mechanics to a control volume that is moving and deforming with the fluid flow,

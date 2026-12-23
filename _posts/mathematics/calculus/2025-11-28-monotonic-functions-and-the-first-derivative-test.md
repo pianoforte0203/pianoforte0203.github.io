@@ -24,9 +24,9 @@ Formally, suppose $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$.
 Let $x_1, x_2 \in [a,b]$ be two distinct points with $x_1 < x_2$.
 The Mean Value Theorem implies that:
 
-\\[
+\[
 f(x_2) - f(x_1) = f^\prime(c) (x_2 - x_1)
-\\]
+\]
 
 for some $c \in (x_1, x_2)$. By the sign of $f^\prime$, we can conclude the statement.
 

@@ -1,45 +1,45 @@
 {% assign viz_id = include.id | default: "segment-tree-demo" %}
-<div id="{{ viz_id }}" class="stv-root">
+<div id="{{ viz_id }}" class="algorithm-visualizer stv-root">
   <style>
-    #{{ viz_id }} { width: 100%; max-width: 780px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #{{ viz_id }} { width: 100%; max-width: 780px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-text); overflow: hidden; }
     #{{ viz_id }} * { box-sizing: border-box; }
     #{{ viz_id }} .stv-stack { display: grid; gap: 0; }
-    #{{ viz_id }} .stv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
-    #{{ viz_id }} .stv-graph svg { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
-    #{{ viz_id }} .stv-status-text { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #f8fafc; color: #1f2937; line-height: 1.65; }
+    #{{ viz_id }} .stv-graph { width: 100%; padding: 0.75rem; background: var(--viz-paper); overflow-x: auto; overscroll-behavior-inline: contain; }
+    #{{ viz_id }} .stv-graph svg { display: block; width: 100%; min-width: 35rem; max-width: 780px; height: auto; margin: 0 auto; }
+    #{{ viz_id }} .stv-status-text { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-surface); color: var(--viz-text); line-height: 1.65; }
     #{{ viz_id }} .stv-status-text p { margin: 0; }
     #{{ viz_id }} .stv-status-text code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
-    #{{ viz_id }} .stv-controls-shell { padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #{{ viz_id }} .stv-controls-shell { padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
     #{{ viz_id }} .stv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     #{{ viz_id }} .stv-controls > * { flex: 0 0 auto; margin: 0; vertical-align: middle; }
     #{{ viz_id }} .stv-controls input[type="number"], #{{ viz_id }} .stv-controls button { min-height: 2rem; border-radius: 6px; font: inherit; font-size: 0.85rem; line-height: 1; box-sizing: border-box; }
-    #{{ viz_id }} .stv-controls input[type="number"] { width: 4.6rem; min-width: 0; border: 1px solid #b9c5d6; background: #fff; color: #1f2937; padding: 0 0.5rem; outline: none; appearance: textfield; }
-    #{{ viz_id }} .stv-controls input[type="number"]:focus { border-color: #64748b; box-shadow: 0 0 0 3px rgba(100,116,139,0.18); }
-    #{{ viz_id }} .stv-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; padding: 0.45rem 0.65rem; cursor: pointer; white-space: nowrap; }
-    #{{ viz_id }} .stv-controls button:hover { background: #e6edf5; }
+    #{{ viz_id }} .stv-controls input[type="number"] { width: 4.6rem; min-width: 0; border: 1px solid var(--viz-control-border); background: var(--viz-paper); color: var(--viz-text); padding: 0 0.5rem; outline: none; appearance: textfield; }
+    #{{ viz_id }} .stv-controls input[type="number"]:focus { border-color: var(--viz-line); box-shadow: 0 0 0 3px rgba(100,116,139,0.18); }
+    #{{ viz_id }} .stv-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--viz-control-border); background: var(--viz-paper); color: var(--viz-text); padding: 0.45rem 0.65rem; cursor: pointer; white-space: nowrap; }
+    #{{ viz_id }} .stv-controls button:hover { background: var(--viz-hover); }
     #{{ viz_id }} .stv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #{{ viz_id }} .stv-edge { stroke: #64748b; stroke-width: 2; }
-    #{{ viz_id }} .stv-node rect { fill: #f8fafc; stroke: #475569; stroke-width: 2; rx: 7; ry: 7; }
-    #{{ viz_id }} .stv-node-touched rect { fill: #fef3c7; stroke: #d97706; stroke-width: 2.2; }
-    #{{ viz_id }} .stv-node-selected rect { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
-    #{{ viz_id }} .stv-node-current rect { fill: #fee2e2; stroke: #dc2626; stroke-width: 3; }
+    #{{ viz_id }} .stv-edge { stroke: var(--viz-line); stroke-width: 2; }
+    #{{ viz_id }} .stv-node rect { fill: var(--viz-surface); stroke: var(--viz-muted); stroke-width: 2; rx: 7; ry: 7; }
+    #{{ viz_id }} .stv-node-touched rect { fill: var(--viz-amber-fill); stroke: var(--viz-amber); stroke-width: 2.2; }
+    #{{ viz_id }} .stv-node-selected rect { fill: var(--viz-blue-fill); stroke: var(--viz-blue); stroke-width: 2.5; }
+    #{{ viz_id }} .stv-node-current rect { fill: var(--viz-red-fill); stroke: var(--viz-red); stroke-width: 3; }
     #{{ viz_id }} .stv-node text,
-    #{{ viz_id }} .stv-array-cell text { fill: #111827; font-family: Helvetica, Arial, sans-serif; text-anchor: middle; pointer-events: none; }
+    #{{ viz_id }} .stv-array-cell text { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; text-anchor: middle; pointer-events: none; }
     #{{ viz_id }} .stv-node .stv-node-index { font-size: 12px; font-weight: 700; }
     #{{ viz_id }} .stv-node .stv-node-interval { font-size: 11px; }
     #{{ viz_id }} .stv-node .stv-node-value { font-size: 11px; }
-    #{{ viz_id }} .stv-array-cell rect { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.6; rx: 5; ry: 5; }
-    #{{ viz_id }} .stv-array-cell-focus rect { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.2; }
-    #{{ viz_id }} .stv-array-cell-range rect { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+    #{{ viz_id }} .stv-array-cell rect { fill: var(--viz-surface); stroke: var(--viz-soft-line); stroke-width: 1.6; rx: 5; ry: 5; }
+    #{{ viz_id }} .stv-array-cell-focus rect { fill: var(--viz-red-fill); stroke: var(--viz-red); stroke-width: 2.2; }
+    #{{ viz_id }} .stv-array-cell-range rect { fill: var(--viz-blue-fill); stroke: var(--viz-blue); stroke-width: 2; }
     #{{ viz_id }} .stv-array-cell .stv-array-value { font-size: 14px; font-weight: 700; dominant-baseline: central; }
     #{{ viz_id }} .stv-array-cell .stv-array-index { font-size: 11px; dominant-baseline: central; opacity: 0.8; }
-    #{{ viz_id }} .stv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; font-size: 0.9em; line-height: 1.55; }
+    #{{ viz_id }} .stv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-paper); font-size: 0.9em; line-height: 1.55; }
     #{{ viz_id }} .stv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
     #{{ viz_id }} .stv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
-    #{{ viz_id }} .stv-swatch-current { background: #fee2e2; border-color: #dc2626; }
-    #{{ viz_id }} .stv-swatch-selected { background: #dbeafe; border-color: #2563eb; }
-    #{{ viz_id }} .stv-swatch-touched { background: #fef3c7; border-color: #d97706; }
-    #{{ viz_id }} .stv-swatch-normal { background: #f8fafc; border-color: #475569; }
+    #{{ viz_id }} .stv-swatch-current { background: var(--viz-red-fill); border-color: var(--viz-red); }
+    #{{ viz_id }} .stv-swatch-selected { background: var(--viz-blue-fill); border-color: var(--viz-blue); }
+    #{{ viz_id }} .stv-swatch-touched { background: var(--viz-amber-fill); border-color: var(--viz-amber); }
+    #{{ viz_id }} .stv-swatch-normal { background: var(--viz-surface); border-color: var(--viz-muted); }
   </style>
 
   <div class="stv-stack">
@@ -55,7 +55,7 @@
         <button type="button" data-role="reset-btn">Reset</button>
       </div>
     </div>
-    <div class="stv-graph" data-role="graph"></div>
+    <div class="stv-graph" data-visualizer-scroll tabindex="0" role="region" aria-label="Segment tree diagram" data-role="graph"></div>
     <div class="stv-status-text" data-role="status-text"></div>
     <div class="stv-legend">
       <div class="stv-legend-item"><span class="stv-swatch stv-swatch-current"></span> Leaf changed by the active update</div>

@@ -29,7 +29,7 @@ It's sometimes denoted as $W \le V$ when $W$ is a subspace of $V$, but these are
 explicitly specifying their meaning first. Especially, if $W$ is a proper subspace of $V$, we can write $W < V$.
 
 As a corollary, all vector spaces are equipped with at least two linear subspaces: 
- - The zero subspace $\\{\b{0}\\}$
+ - The zero subspace $\{\b{0}\}$
  - The vector space itself
  
 These are called the **trivial subspaces** of the vector space.
@@ -46,11 +46,11 @@ Since $W$ satisfies the three conditions of being a subspace, $W$ is a subspace 
 
 ### Transpose
 
-The **transpose** of a matrix $A \in \mathcal{M}\_{m\times n}(F)$ is the matrix $A^\top \in \mathcal{M}\_{n\times m}(F)$ obtained by interchanging the rows and columns of $A$.
+The **transpose** of a matrix $A \in \mathcal{M}_{m\times n}(F)$ is the matrix $A^\top \in \mathcal{M}_{n\times m}(F)$ obtained by interchanging the rows and columns of $A$.
 
-\\[
-\left( A^\top \right)\_{ij} = A\_{ji}
-\\]
+\[
+\left( A^\top \right)_{ij} = A_{ji}
+\]
 
 for $1 \le i \le n$ and $1 \le j \le m$. The following properties hold:
 
@@ -69,11 +69,11 @@ We often denote them as $\mathrm{Sym}_n(F)$ and $\mathrm{Skew}_n(F)$, respective
 
 ### Triangular and diagonal matrices
 
-A square matrix $A$ is called **upper triangular** if all entries below the main diagonal are zero, i.e., $A\_{ij} = 0$ for $i > j$.
-It is called **lower triangular** if all entries above the main diagonal are zero, i.e., $A\_{ij} = 0$ for $i < j$.
+A square matrix $A$ is called **upper triangular** if all entries below the main diagonal are zero, i.e., $A_{ij} = 0$ for $i > j$.
+It is called **lower triangular** if all entries above the main diagonal are zero, i.e., $A_{ij} = 0$ for $i < j$.
 The set of all upper or lower triangular $n \times n$ matrices over $F$ also forms a linear subspace of $\mathcal{M}_{n\times n}(F)$.
 
-A square matrix $M$ is called **diagonal matrix** if all of its non-diagonal entries are zero, i.e., $M\_{ij} = 0$ for $i \neq j$.
+A square matrix $M$ is called **diagonal matrix** if all of its non-diagonal entries are zero, i.e., $M_{ij} = 0$ for $i \neq j$.
 The set of all diagonal $n \times n$ matrices over $F$ forms a linear subspace of $\mathcal{M}_{n\times n}(F)$.
 Diagonal matrices are symmetric, but not all symmetric matrices are diagonal.
 
@@ -81,9 +81,9 @@ Diagonal matrices are symmetric, but not all symmetric matrices are diagonal.
 
 The **trace** of a $n \times n$ square matrix $A$ is the sum of its diagonal entries, denoted as:
 
-\\[
-\tr(A) = \sum_{i=1}^n A\_{ii}
-\\]
+\[
+\tr(A) = \sum_{i=1}^n A_{ii}
+\]
 
 Trace is a linear functional on $\mathcal{M}_{n\times n}(F)$.
 
@@ -93,38 +93,38 @@ Trace is a linear functional on $\mathcal{M}_{n\times n}(F)$.
 
 Given two nonempty subsets $S_1,S_2 \subset V$, the **sum** of $S_1$ and $S_2$ is defined as:
 
-\\[
-S_1 + S_2 = \Set{ \b{v}_1 + \b{v}_2 \| \b{v}_1 \in S_1, \b{v}_2 \in S_2 }
-\\]
+\[
+S_1 + S_2 = \Set{ \b{v}_1 + \b{v}_2 | \b{v}_1 \in S_1, \b{v}_2 \in S_2 }
+\]
 
-For the family of subsets $\mathcal{F} = \Set{ S_i \| i \in I }$, the sum can be notated as:
+For the family of subsets $\mathcal{F} = \Set{ S_i | i \in I }$, the sum can be notated as:
 
-\\[
+\[
 \sum \mathcal{F} = \sum_{i \in I} S_i
-\\]
+\]
 
-If $S_1$ and $S_2$ are linear subspaces of $V$ such that $S_1 \cap S_2 = \\{\b{0}\\}$ and $S_1 + S_2 = V$,
+If $S_1$ and $S_2$ are linear subspaces of $V$ such that $S_1 \cap S_2 = \{\b{0}\}$ and $S_1 + S_2 = V$,
 then $V$ is called the **direct sum** of $S_1$ and $S_2$, denoted as:
 
-\\[
+\[
 V = S_1 \oplus S_2
-\\]
+\]
 
-For the family of subspaces $\mathcal{F} = \Set{ S_i \| i \in I }$, the direct sum can be notated as:
+For the family of subspaces $\mathcal{F} = \Set{ S_i | i \in I }$, the direct sum can be notated as:
 
-\\[
+\[
 \bigoplus \mathcal{F} = \bigoplus_{i \in I} S_i
-\\]
+\]
 
 It is defined if and only if for every $i \in I$,
 
-\\[
-S_i \cap \left( \sum_{j \in I, j \neq i} S_j \right) = \\{\b{0}\\}
-\\]
+\[
+S_i \cap \left( \sum_{j \in I, j \neq i} S_j \right) = \{\b{0}\}
+\]
 
 This condition is equivalent to the following condition: for every $\b{v} \in \sum \mathcal{F}$,
 
-* there exist unique $\b{s}\_i \in S_i$ for $i \in I$ such that $\b{v} = \sum\_{i \in I} \b{s}_i$
+* there exist unique $\b{s}_i \in S_i$ for $i \in I$ such that $\b{v} = \sum_{i \in I} \b{s}_i$
 
 and it is also equivalent to the following condition:
 
@@ -150,24 +150,24 @@ Its proof requires the knowledge of the basis of a vector space, so it will be c
 The direct sum defined above is occasionally called the **internal direct sum** to distinguish it from the **external direct sum**.
 Given vector spaces $V_1,\dots,V_n$ over $F$, the external direct sum of $V_1,\dots,V_n$ is the vector space defined as:
 
-\\[
-V_1 \boxplus \cdots \boxplus V_n = \Set{ (\b{v}_1,\dots,\b{v}_n) \| \b{v}_i \in V_i, 1 \le i \le n }
-\\]
+\[
+V_1 \boxplus \cdots \boxplus V_n = \Set{ (\b{v}_1,\dots,\b{v}_n) | \b{v}_i \in V_i, 1 \le i \le n }
+\]
 
 with componentwise addition and scalar multiplication.
-In common, for the family of vector spaces $\mathcal{F} = \Set{ V_i \| i \in I }$, the external direct sum can be defined as:
+In common, for the family of vector spaces $\mathcal{F} = \Set{ V_i | i \in I }$, the external direct sum can be defined as:
 
-\\[
+\[
 \bigoplus {}^\text{ext} \mathcal{F} = \bigoplus_{i \in I} {}^\text{ext} V_i
-= \Set{ f : I \to \bigcup_{i \in I} V_i \| f(i) \in V_i, \abs{ \supp f } < \infty }
-\\]
+= \Set{ f : I \to \bigcup_{i \in I} V_i | f(i) \in V_i, \abs{ \supp f } < \infty }
+\]
 
 _Direct product_ or _cartesian product_ is a more general construction that doesn't require the finiteness condition on the support of $f$.
 
-\\[
+\[
 \prod \mathcal{F} = \prod_{i \in I} V_i
-= \Set{ f : I \to \bigcup_{i \in I} V_i \| f(i) \in V_i }
-\\]
+= \Set{ f : I \to \bigcup_{i \in I} V_i | f(i) \in V_i }
+\]
 
 For finite family of vector spaces, the external direct sum and the cartesian product are identical, but for infinite family of vector spaces, the external direct sum is a proper subspace of the cartesian product.
 
@@ -175,17 +175,17 @@ For finite family of vector spaces, the external direct sum and the cartesian pr
 
 Given a linear subspace $W$ of $V$ and a vector $\b{v} \in V$, the **coset** of $W$ containing $\b{v}$ is defined as:
 
-\\[
-\\{ \b{v} \\} + W = \Set{ \b{v} + \b{w} \| \b{w} \in W }
-\\]
+\[
+\{ \b{v} \} + W = \Set{ \b{v} + \b{w} | \b{w} \in W }
+\]
 
-It is customary to denote this coset by $\b{v} + W$ instead of $\\{ \b{v} \\} + W$.
-Addition and scalar multiplication on the set of cosets $ S = \Set{ \b{v} + W \| \b{v} \in V } $ can be defined properly,
+It is customary to denote this coset by $\b{v} + W$ instead of $\{ \b{v} \} + W$.
+Addition and scalar multiplication on the set of cosets $ S = \Set{ \b{v} + W | \b{v} \in V } $ can be defined properly,
 so that $S$ forms a vector space over $F$, called the **quotient space** of $V$ by $W$, denoted as $V/W$.
 
-\\[
-V/W = \\{ \b{v} + W \| \b{v} \in V \\}
-\\]
+\[
+V/W = \{ \b{v} + W \mid \b{v} \in V \}
+\]
 
 If $V = W \oplus U$ for some linear subspace $U$ of $V$, then we can show that $V/W$ is isomorphic to $U$.
 We will cover the concept of isomorphism later, but for now, we can understand that $V/W$ and $U$ are "the same" vector space in the sense that they have the same structure as vector spaces.

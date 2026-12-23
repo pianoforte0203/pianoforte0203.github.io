@@ -91,6 +91,6 @@ one may define a complex scalar function $\Psi(\b{r})$, known as a **wavefunctio
 
 Let's re-write the properties of state vectors with wavefunctions.
 * $ \dps \brkt{\phi}{\psi} = \int \phi(\b{r})^\ast \psi(\b{r}) \,\d^3\b{r} $
-* $ \dps \brkt{\psi}{\psi} = \int \| \psi(\b{r}) \|^2 \,\d^3\b{r} \enspace$ ($1$ if _normalized_)
+* $ \dps \brkt{\psi}{\psi} = \int \abs{\psi(\b{r})}^2 \,\d^3\b{r} \enspace$ ($1$ if _normalized_)
 
 We'll talk about _momentum space_ later.

@@ -18,9 +18,9 @@ It is the natural extension of the ordinary segment tree from intervals to recta
 
 For example, in two dimensions, the data structure supports queries over rectangles
 
-\\[
+\[
 [x_1:x_2]\times[y_1:y_2].
-\\]
+\]
 
 The algebraic part is unchanged.
 Each node stores an element of a monoid $(M,\ast,e)$, and query answers are obtained by merging canonical disjoint regions.
@@ -29,11 +29,11 @@ Each node stores an element of a monoid $(M,\ast,e)$, and query answers are obta
 
 Consider a two-dimensional array
 
-\\[
+\[
 A_{i,j}\in M
 \qquad
 (1\le i\le N,\ 1\le j\le M).
-\\]
+\]
 
 A two-dimensional segment tree may be viewed as:
 
@@ -43,23 +43,23 @@ A two-dimensional segment tree may be viewed as:
 An outer node $v$ represents an interval $I_v$ of $x$-coordinates.
 Its inner tree stores aggregates over rectangles of the form
 
-\\[
+\[
 I_v\times J,
-\\]
+\]
 
 where $J$ is an interval of $y$-coordinates.
 Thus an inner node represents
 
-\\[
+\[
 \prod_{i\in I_v,\ j\in J} A_{i,j}.
-\\]
+\]
 
 The build process is also recursive.
 At an outer leaf $x=i$, the inner tree is built from the row
 
-\\[
+\[
 A_{i,1},A_{i,2},\ldots,A_{i,M}.
-\\]
+\]
 
 At an outer internal node, the inner tree is obtained by merging the corresponding inner trees of the two children pointwise.
 
@@ -85,32 +85,32 @@ A rectangle query is decomposed into canonical $x$-intervals and canonical $y$-i
 Assume that every dimension has size at most $N$ and one merge takes $O(T)$ time.
 For a dense $d$-dimensional segment tree, the memory usage is
 
-\\[
+\[
 O(N^d).
-\\]
+\]
 
 A point update and an orthogonal range query both take
 
-\\[
+\[
 O(T\log^d N)
-\\]
+\]
 
 time.
 
 For two dimensions with sizes $N$ and $M$, this becomes
 
-\\[
+\[
 O(T\log N\log M)
-\\]
+\]
 
 per update or query.
 
 In sparse problems, one often compresses the coordinates inside each outer node.
 Then the memory becomes
 
-\\[
+\[
 O(K\log N)
-\\]
+\]
 
 for $K$ stored points in the two-dimensional static-coordinate case, because each point appears in $O(\log N)$ outer nodes.
 

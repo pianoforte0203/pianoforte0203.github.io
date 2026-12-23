@@ -17,6 +17,10 @@
 layout: page
 ---
 
+{% if page.formulas.size > 0 %}
+  {% include components/tag-formulas.html formulas=page.formulas %}
+{% endif %}
+
 {{ content }}
 
 {% assign posts = site.tags[page.slug] %}

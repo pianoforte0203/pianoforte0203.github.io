@@ -2,22 +2,47 @@ const renderedMath = new WeakSet();
 
 function render_KaTeX() {
     const main = document.getElementById("_main");
-    if (!main || renderedMath.has(main) || typeof renderMathInElement !== "function") return;
-    renderMathInElement(main, {
+    if (!main || renderedMath.has(main)) return;
+    if (renderBlogMath(main)) renderedMath.add(main);
+}
+
+function renderBlogMath(element) {
+    if (typeof renderMathInElement !== "function") return false;
+    renderMathInElement(element, {
+        ...blogMathOptions(true),
         delimiters: [
             {left: '$$', right: '$$', display: true},
             {left: '$', right: '$', display: false},
             {left: '\\(', right: '\\)', display: false},
             {left: '\\[', right: '\\]', display: true}
         ],
-        ignoredClasses: ['katex'],
-        throwOnError : false,
-        trust: (context) => ['\\htmlId', '\\href'].includes(context.command),
+        ignoredClasses: ['katex']
+    });
+    return true;
+}
+
+function renderBlogFormula(element, tex, displayMode = false, macros) {
+    if (typeof katex === "undefined") return false;
+    try {
+        const options = blogMathOptions(false);
+        if (macros) options.macros = macros;
+        katex.render(tex, element, { ...options, displayMode, throwOnError: true });
+        return true;
+    } catch (error) {
+        if (!(error instanceof katex.ParseError)) throw error;
+        return false;
+    }
+}
+
+function blogMathOptions(allowReferences) {
+    return {
+        throwOnError: false,
+        trust: (context) => allowReferences && ['\\htmlId', '\\href'].includes(context.command),
         macros: {
             /* References */
-            "\\eqref": "\\href{###1}{(\\text{#1})}",
-            "\\ref": "\\href{###1}{\\text{#1}}",
-            "\\label": "\\htmlId{#1}{}",
+            "\\eqref": allowReferences ? "\\href{###1}{(\\text{#1})}" : "(\\text{#1})",
+            "\\ref": allowReferences ? "\\href{###1}{\\text{#1}}" : "\\text{#1}",
+            "\\label": allowReferences ? "\\htmlId{#1}{}" : "\\vphantom{\\smash{#1}}",
 
             /* Environments */
             "\\nl": "\\newline",
@@ -83,8 +108,7 @@ function render_KaTeX() {
             /* Units */
             "\\eV": "\\text{eV}"
         }
-    });
-    renderedMath.add(main);
+    };
 }
 
 document.addEventListener("DOMContentLoaded", render_KaTeX);

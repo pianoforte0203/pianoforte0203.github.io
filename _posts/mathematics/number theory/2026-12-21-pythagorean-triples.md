@@ -21,20 +21,20 @@ If a prime divides two coordinates, the equation forces it to divide the square 
 
 After exchanging the two legs if necessary, every primitive triple is given uniquely by
 
-\\[
+\[
 (x,y,z)=(u^2-v^2,\ 2uv,\ u^2+v^2),
 \qquad
 u>v\ge1,\quad \gcd(u,v)=1,\quad u\not\equiv v\pmod2.
-\\]
+\]
 
 _Proof._
 
 Put the even leg in the position of $y$. Since $x,z$ are odd, set
 
-\\[
+\[
 A=\frac{z+x}{2},\qquad B=\frac{z-x}{2},\qquad
 AB=\left(\frac{y}{2}\right)^2.
-\\]
+\]
 
 These are positive integers with $A>B$. Every common divisor of $A,B$ divides $A+B=z$ and $A-B=x$, so $\gcd(A,B)=1$. In a coprime product that is a square, each factor is a square by the [criterion for perfect powers](/mathematics/prime-exponents-and-least-common-multiples.html#perfect-powers). Hence $A=u^2$, $B=v^2$ with $u>v\ge1$. The definitions recover $x$, $y$, and $z$ as displayed. The two square roots are unique and coprime, and $z=u^2+v^2$ is odd, so $u,v$ have opposite parity.
 
@@ -44,9 +44,9 @@ Conversely, the displayed formulas give $x^2+y^2=z^2$ by expansion. Any prime di
 
 The equation
 
-\\[
+\[
 x^4+y^4=z^2
-\\]
+\]
 
 has no solution in positive integers. The proof is by **infinite descent**. A solution with the least positive $z$ would produce another with a smaller value.
 
@@ -56,17 +56,17 @@ Suppose $(x,y,z)$ is such a solution. If $d=\gcd(x,y)>1$, then $d^4\mid z^2$, wh
 
 Take $y$ even. The parametrization gives coprime integers $u>v\ge1$ with
 
-\\[
+\[
 x^2=u^2-v^2,\qquad y^2=2uv,\qquad z=u^2+v^2.
-\\]
+\]
 
 If $u$ were even and $v$ odd, then $x^2\equiv-1\pmod4$. Thus $u$ is odd and $v=2w$ is even. Now $\left(\frac{y}{2}\right)^2=uw$, and $\gcd(u,w)=1$. Hence $u=a^2$ and $w=b^2$ for positive $a,b$.
 
 The equation $x^2+v^2=u^2$ gives another primitive Pythagorean triple with even leg $v$. Applying the parametrization again, find coprime $s>t\ge1$ with
 
-\\[
+\[
 v=2st,\qquad u=s^2+t^2.
-\\]
+\]
 
 Since $v=2b^2$, the coprime product $st=b^2$ is a square. Write $s=c^2$ and $t=d^2$. Then $c^4+d^4=a^2$ is a solution with $a<z$, since $a^2=u$ and $u<z$. This contradicts the minimum.
 
@@ -74,8 +74,8 @@ Since $v=2b^2$, the coprime product $st=b^2$ is a square. Write $s=c^2$ and $t=d
 
 For every integer $n>2$, Fermat's last theorem asserts
 
-\\[
+\[
 x^n+y^n\ne z^n\qquad(x,y,z\in\mathbb{N}).
-\\]
+\]
 
 The descent proves the case $n=4$ by taking the right-hand side as $(z^2)^2$. If $4\mid n$, a solution at $n$ would yield one at $4$ by raising the three variables to the power $\frac{n}{4}$. Otherwise $n>2$ has an odd prime divisor $p$, and the same argument with $\frac{n}{p}$ reduces to exponent $p$. This explains why the exponent $4$ and the odd prime exponents suffice. The theorem in full follows from Wiles's work with Taylor.

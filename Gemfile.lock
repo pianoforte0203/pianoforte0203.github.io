@@ -1,3 +1,9 @@
+PATH
+  remote: _build/jiho-tex-markdown
+  specs:
+    jiho-tex-markdown (0.1.0)
+      kramdown-parser-gfm (~> 1.1)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -280,6 +286,7 @@ DEPENDENCIES
   jekyll-include-cache
   jekyll-paginate
   jekyll-spaceship
+  jiho-tex-markdown!
   tzinfo-data
   wdm
   webrick (~> 1.7)

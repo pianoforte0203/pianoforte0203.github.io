@@ -16,17 +16,17 @@ in a phase space. Formally $X$ contains the velocity field, and possibly
 temperature or other fields, subject to the constraints and boundary
 conditions. The Navier-Stokes equation defines an evolution
 
-\\[
+\[
 X(t)=S_tX(0).
-\\]
+\]
 
 <!--more-->
 
 An invariant set $\mathcal{A}$ is called an attractor if
 
-\\[
+\[
 S_t\mathcal{A}=\mathcal{A}
-\\]
+\]
 
 and if all states in some neighborhood of $\mathcal{A}$ approach it as
 $t\to\infty$. In hydrodynamics this is natural because viscosity dissipates
@@ -50,30 +50,30 @@ folded back by dissipation.
 Let $X(t)$ and $X(t)+\delta X(t)$ be two nearby trajectories. Linearizing the
 evolution about $X(t)$ gives
 
-\\[
+\[
 \delta X(t)=DS_t(X(0))\delta X(0).
-\\]
+\]
 
 The largest Lyapunov exponent is defined by
 
-\\[
+\[
 \lambda_1
 =\lim_{t\to\infty}
 \frac{1}{t}
 \log\frac{\|\delta X(t)\|}{\|\delta X(0)\|},
-\\]
+\]
 
 for a generic small perturbation direction. If
 
-\\[
+\[
 \lambda_1>0,
-\\]
+\]
 
 then nearby trajectories separate exponentially:
 
-\\[
+\[
 \|\delta X(t)\|\sim \|\delta X(0)\|e^{\lambda_1t}.
-\\]
+\]
 
 This is sensitive dependence on initial conditions. The motion is still
 deterministic, but long-time prediction from finite-precision initial data is
@@ -81,16 +81,16 @@ impossible.
 
 For a full spectrum of Lyapunov exponents
 
-\\[
+\[
 \lambda_1\ge\lambda_2\ge\cdots,
-\\]
+\]
 
 a dissipative system has negative total volume growth in phase space. In a
 finite-dimensional truncation this means
 
-\\[
+\[
 \sum_i\lambda_i<0.
-\\]
+\]
 
 Thus a strange attractor has both stretching and contraction: some directions
 expand, while the total phase volume contracts. The combination produces
@@ -104,9 +104,9 @@ motion bounded. Repetition creates fine-scale structure.
 
 For a Poincare map $P$, a strange attractor is an invariant set satisfying
 
-\\[
+\[
 P(\mathcal{A})=\mathcal{A},
-\\]
+\]
 
 but the map on $\mathcal{A}$ is not equivalent to a rigid rotation on a
 circle or torus. The dynamics may have infinitely many unstable periodic
@@ -125,16 +125,16 @@ The dimension of a strange attractor need not be an integer. One practical
 estimate is the Kaplan-Yorke dimension. Suppose the Lyapunov exponents are
 ordered and let $m$ be the largest integer such that
 
-\\[
+\[
 \sum_{i=1}^m\lambda_i\ge0.
-\\]
+\]
 
 Then
 
-\\[
+\[
 D_{\mathrm{KY}}
 =m+\frac{\sum_{i=1}^m\lambda_i}{|\lambda_{m+1}|}.
-\\]
+\]
 
 This number measures how many effective degrees of freedom are active on the
 attractor. In a hydrodynamic problem the actual phase space is very large,
@@ -151,13 +151,13 @@ The Lorenz system is not the full Navier-Stokes equation, but it is a
 classical low-dimensional model obtained from a truncation of thermal
 convection. It has the form
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 \dot X&=\sigma(Y-X), \nl
 \dot Y&=rX-Y-XZ, \nl
 \dot Z&=XY-bZ.
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 Here $r$ is proportional to the Rayleigh number, and $\sigma,b$ are positive
 parameters. For certain parameter values the system has a strange attractor.

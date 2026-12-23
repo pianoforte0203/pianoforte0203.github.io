@@ -1,4 +1,4 @@
-<div id="graham-scan-visualizer" class="ghv-panel">
+<div id="graham-scan-visualizer" class="algorithm-visualizer ghv-panel">
   <div class="ghv-toolbar">
     <button type="button" data-action="prev">Prev</button>
     <button type="button" data-action="step">Step</button>
@@ -15,9 +15,9 @@
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -27,15 +27,15 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .ghv-toolbar button {
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -44,12 +44,12 @@
   }
 
   .ghv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .ghv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -58,7 +58,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
-    background: #ffffff;
+    background: var(--viz-paper);
     cursor: crosshair;
   }
 </style>
@@ -70,6 +70,8 @@
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const buttons = root.querySelectorAll("button[data-action]");
 
@@ -200,7 +202,7 @@
     ctx.arc(sx(p), sy(p), radius, 0, Math.PI * 2);
     ctx.fillStyle = fill;
     ctx.fill();
-    ctx.strokeStyle = "#ffffff";
+    ctx.strokeStyle = themeColor("paper");
     ctx.lineWidth = 1.4;
     ctx.stroke();
   }
@@ -216,18 +218,19 @@
     ctx.stroke();
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     if (!states.length) buildStates();
     const state = states[step];
     const rect = canvas.getBoundingClientRect();
     computeView(points);
     ctx.clearRect(0, 0, rect.width, rect.height);
 
-    for (const p of points) drawPoint(p, "#64748b", 4.1);
-    if (state.pivot) drawPoint(state.pivot, "#7c3aed", 6);
+    for (const p of points) drawPoint(p, themeColor("line"), 4.1);
+    if (state.pivot) drawPoint(state.pivot, themeColor("violet"), 6);
 
     if (state.pivot && state.ordered.length > 1) {
-      ctx.strokeStyle = "rgba(124, 58, 237, 0.22)";
+      ctx.strokeStyle = themeColor("violet-guide");
       ctx.lineWidth = 1.2;
       for (const p of state.ordered.slice(1)) {
         ctx.beginPath();
@@ -237,10 +240,11 @@
       }
     }
 
-    drawChain(state.hull, state.phase === "hull" ? "#0f172a" : "#059669", 3, state.phase === "hull");
-    if (state.removed) drawPoint(state.removed, "#dc2626", 6);
-    if (state.candidate) drawPoint(state.candidate, "#2563eb", 6);
+    drawChain(state.hull, state.phase === "hull" ? themeColor("ink") : themeColor("green"), 3, state.phase === "hull");
+    if (state.removed) drawPoint(state.removed, themeColor("red"), 6);
+    if (state.candidate) drawPoint(state.candidate, themeColor("blue"), 6);
 
+    if (colorsOnly) return;
     status.textContent = (step + 1) + " / " + states.length + "  " + state.phase;
   }
 
@@ -301,6 +305,7 @@
   });
 
   buildStates();
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();

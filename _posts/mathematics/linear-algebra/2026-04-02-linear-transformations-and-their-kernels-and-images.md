@@ -20,12 +20,12 @@ Let $V$ and $W$ be vector spaces over a field $F$. A function $T: V \to W$ is ca
 Then we naturally have the following properties:
 
 - $T(\mathbf{0}_V) = \mathbf{0}_W$
-- $T\left( \sum\_{i=1}^n c_i \mathbf{v}\_i \right) = \sum\_{i=1}^n c_i T(\mathbf{v}\_i)$ for any finite collection of vectors $\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n$ in $V$ and scalars $c_1, c_2, \ldots, c_n$ in $F$.
+- $T\left( \sum_{i=1}^n c_i \mathbf{v}_i \right) = \sum_{i=1}^n c_i T(\mathbf{v}_i)$ for any finite collection of vectors $\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n$ in $V$ and scalars $c_1, c_2, \ldots, c_n$ in $F$.
 
 We have so many examples of linear transformations, such as rotations, reflections, projections, and scaling transformations in geometry, as well as differentiation and integration in calculus.
 Especially, we define the following special linear transformations:
 - **identity transformation**: $\iota_V: V \to V$ defined by $\iota_V(\mathbf{v}) = \mathbf{v}$ for all $\mathbf{v} \in V$.
-- **zero transformation**: $0\_{V,W}: V \to W$ defined by $0\_{V,W}(\mathbf{v}) = \mathbf{0}_W$ for all $\mathbf{v} \in V$.
+- **zero transformation**: $0_{V,W}: V \to W$ defined by $0_{V,W}(\mathbf{v}) = \mathbf{0}_W$ for all $\mathbf{v} \in V$.
 
 ### Vector Space of Linear Transformations
 
@@ -36,7 +36,7 @@ For $T_1, T_2 \in \mathcal{L}(V, W)$ and $c \in F$, we define:
 - $(cT_1)(\mathbf{v}) = c(T_1(\mathbf{v}))$
 
 With these operations, $\mathcal{L}(V, W)$ forms a _vector space_ over $F$ where
-the zero vector in $\mathcal{L}(V, W)$ is the zero transformation $0\_{V,W}$, and the additive inverse of a linear transformation $T$ is given by $-T$.
+the zero vector in $\mathcal{L}(V, W)$ is the zero transformation $0_{V,W}$, and the additive inverse of a linear transformation $T$ is given by $-T$.
 
 A linear transformation from $V$ to $V$ is called a **linear operator** on $V$, and the set of all linear operators on $V$ is denoted by $\mathcal{L}(V) = \mathcal{L}(V, V)$.
 Especially, linear operators on a real vector space is called a _real operator_ and linear operators on a complex vector space is called a _complex operator_.

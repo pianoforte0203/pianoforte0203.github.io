@@ -23,7 +23,7 @@ timezone: Asia/Seoul
 # A short description (~150 chars) of the page used for the meta description tag.
 # Can use markdown, but no more than one paragraph (enforced by `>`)
 description:           >
-  noting down my thoughts and experiences
+  Academic notes by Jiho on mathematics, physics, computer science, and classical music.
 
 # A shorter description for the sidebar.
 tagline:               >
@@ -179,6 +179,7 @@ defaults:
         type:          WebPage
 
 kramdown:
+  input:               NotebookGFM
   math_engine:
   math_engine_opts:    {}
   footnote_backlink:   '&#x21a9;&#xfe0e;'

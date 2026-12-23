@@ -18,22 +18,22 @@ It is used after computing the [convex hull](/computer-science/convex-hull-algor
 
 Let
 
-\\[
-H=(\b{p}\_0,\b{p}\_1,\ldots,\b{p}_{m-1})
-\\]
+\[
+H=(\b{p}_0,\b{p}_1,\ldots,\b{p}_{m-1})
+\]
 
 be the vertices of a convex polygon in counterclockwise order.
 For an edge
 
-\\[
-\b{e}\_i=\b{p}_{i+1}-\b{p}_i,
-\\]
+\[
+\b{e}_i=\b{p}_{i+1}-\b{p}_i,
+\]
 
 where indices are taken modulo $m$, a point $\b{p}_j$ is antipodal to the edge if it maximizes the signed area
 
-\\[
-\left\[ \b{e}_i \times (\b{p}_j-\b{p}_i) \right\]_z.
-\\]
+\[
+\left[ \b{e}_i \times (\b{p}_j-\b{p}_i) \right]_z.
+\]
 
 Geometrically, this means that the line through $\b{p}_j$ parallel to the edge is a supporting line farthest from the edge.
 Rotating calipers tracks this antipodal index while the edge direction rotates along the polygon.
@@ -42,22 +42,22 @@ Rotating calipers tracks this antipodal index while the edge direction rotates a
 
 For each edge $i$, define
 
-\\[
-A_i(j)=\left\[ (\b{p}_{i+1}-\b{p}_i)\times(\b{p}_j-\b{p}_i) \right\]_z.
-\\]
+\[
+A_i(j)=\left[ (\b{p}_{i+1}-\b{p}_i)\times(\b{p}_j-\b{p}_i) \right]_z.
+\]
 
 Since $H$ is convex and counterclockwise, $A_i(j)$ is unimodal as $j$ moves cyclically around the polygon.
 Therefore the antipodal index for edge $i$ can be found by moving $j$ forward while
 
-\\[
+\[
 A_i(j+1)>A_i(j).
-\\]
+\]
 
 When the edge changes from $i$ to $i+1$, the antipodal index never needs to move backward.
 Thus all antipodal pairs can be scanned with two pointers.
 
 For the diameter problem, we use the fact that a farthest pair of vertices is an antipodal pair.
-During the scan, whenever $j$ is antipodal to edge $(\b{p}\_i,\b{p}\_{i+1})$, we check the distances from $\b{p}\_j$ to $\b{p}\_i$ and $\b{p}\_{i+1}$.
+During the scan, whenever $j$ is antipodal to edge $(\b{p}_i,\b{p}_{i+1})$, we check the distances from $\b{p}_j$ to $\b{p}_i$ and $\b{p}_{i+1}$.
 The maximum of these values is the squared diameter.
 
 The visualizer below shows the edge, the antipodal vertex, and the best segment found so far.
@@ -74,18 +74,18 @@ _Proof._
 Fix an edge $i$.
 The value $A_i(j)$ is twice the signed area of the triangle
 
-\\[
-(\b{p}\_i,\b{p}_{i+1},\b{p}_j).
-\\]
+\[
+(\b{p}_i,\b{p}_{i+1},\b{p}_j).
+\]
 
 Equivalently, it is the edge length multiplied by the perpendicular distance from $\b{p}_j$ to the line through the edge.
 As $j$ moves around a convex polygon, this distance increases until the farthest supporting line is reached, and then decreases.
 Thus $A_i(j)$ is unimodal.
 The while loop
 
-\\[
+\[
 A_i(j+1)>A_i(j)
-\\]
+\]
 
 stops exactly when $j$ is a maximizer of $A_i$.
 
@@ -116,17 +116,17 @@ The edge index $i$ makes one full traversal of the polygon.
 The antipodal index $j$ also advances at most one full traversal.
 Therefore the rotating calipers scan takes
 
-\\[
+\[
 O(m)
-\\]
+\]
 
 time and $O(1)$ additional memory.
 
 If the convex hull must be computed from $N$ input points first, the total complexity is
 
-\\[
+\[
 O(N\log N).
-\\]
+\]
 
 ## Code
 

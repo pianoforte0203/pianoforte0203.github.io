@@ -18,9 +18,9 @@ A **function** $f$ is a rule that assigns to each element $x$ in a set $D$ exact
 The notation $f(x)=y$ indicates that $y$ is the image of $x$ under the function $f$. The set of all images of elements in the domain is called the **range** of the function, and is denoted by $Y=f(D)$.
 The following is the most common representation of a function:
 
-\\[
+\[
 f: X \to Y : x \mapsto f(x)
-\\]
+\]
 
 ![image](https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Codomain2.SVG/1280px-Codomain2.SVG.png)
 {:.centered}
@@ -37,9 +37,9 @@ If the domain is not stated eplicitly, it is assumed to be the largest set for w
 If $y=f(x)$, then the graph of the function is the set of all points $(x,y)$ in the Cartesian plane such that $y$ is the image of $x$ under the function $f$. The graph of a function is a visual representation of the relationship between the domain and range of the function.
 Graph can be represented in set notation:
 
-\\[
-G(f) = \set{ (x,f(x)) | x \in D \} \subset X\times Y
-\\]
+\[
+G(f) = \set{ (x,f(x)) | x \in D } \subset X\times Y
+\]
 
 ![image](https://visionbook.mit.edu/figures/Image_processing_sampling/sinc_function.png)
 {:.centered}

@@ -309,7 +309,7 @@ For old 2023 posts, the style is sometimes shorter and more intuitive. For newer
 
 ## Math rendering and LaTeX style
 
-The site uses KaTeX auto-render through `assets/js/katex.js`.
+Jekyll recognizes TeX before rendering Markdown, and KaTeX typesets it in the browser.
 
 Use inline math:
 
@@ -317,15 +317,37 @@ Use inline math:
 $f(x)=y$
 ```
 
-Use display math with the existing KaTeX delimiters used in posts:
+Use one backslash in each display delimiter, `\[` and `\]`. Standalone display environments also work.
 
 ```markdown
-\\[
+\[
 ...
-\\]
+\]
 ```
 
-Do not use raw HTML for math.
+Write standard TeX inside formulas. Use `a_i` for a subscript, `\{x\}` for visible braces, and `\begin{align*}` for an unnumbered aligned display. Keep intentional TeX escapes such as `\_` for a literal underscore and `\\` for an equation row break. Do not use raw HTML for math.
+
+Use `|` for a single vertical bar, including inside `\Set{...}` and in function restrictions. Use `\mid` for conditional probability and ordinary divisibility, and `\|` for an intentional double bar such as a norm or exact divisibility.
+
+### Tag carousel formulas
+
+Add or edit the `formulas` list in the front matter of `_featured_tags/<tag>.md`. Add as many entries as the subject needs. A single entry renders as a standalone display equation. Two or more entries rotate in list order every ten seconds. Omit the list to hide the formula area. Each `name` labels the slide and appears in the dot tooltip.
+
+Use `tex: |-` to preserve line breaks and backslashes. Paste a single display equation with its `\[` and `\]` delimiters. Use the same notation and KaTeX macros as the posts for that tag. The template applies `\huge` to each display.
+
+```yaml
+formulas:
+  - name: "Fundamental theorem of calculus"
+    tex: |-
+      \[
+      \odv{}{x}\int_a^x f(t)\dd{t}=f(x)
+      \]
+  - name: "Chain rule"
+    tex: |-
+      \[
+      (f \circ g)'(x) = f'(g(x)) \cdot g'(x)
+      \]
+```
 
 ### Custom KaTeX macros
 
@@ -400,7 +422,7 @@ Physics and quantum macros:
 Posts also contain recurring idioms such as:
 
 ```latex
-\Set{ ... \| ... }
+\Set{ ... | ... }
 \set{ ... }
 \sub
 \R
@@ -423,12 +445,12 @@ Match nearby posts in the same series. Do not normalize one style across the rep
 The author's display equations often use `\nl` and `\nt` instead of raw `\\`:
 
 ```latex
-\\[
-\begin{align\\*}
+\[
+\begin{align*}
 A &= B \nl
   &= C
-\end{align\\*}
-\\]
+\end{align*}
+\]
 ```
 
 Use this style when writing long aligned derivations, especially in physics and advanced math posts.
@@ -440,7 +462,7 @@ The repository uses a mixture of:
 ```latex
 [1:N]
 [l:r]
-\Set{ x \mid P(x) }
+\Set{ x | P(x) }
 \set{A_i}_{i \in I}
 ```
 

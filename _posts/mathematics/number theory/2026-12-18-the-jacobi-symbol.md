@@ -11,12 +11,12 @@ tags: number-theory
 
 ## Definition
 
-Let $n$ be a positive odd integer with prime factorization $n=\prod\_{i=1}^r p\_i^{e_i}$. For any integer $a$, the **Jacobi symbol** is
+Let $n$ be a positive odd integer with prime factorization $n=\prod_{i=1}^r p_i^{e_i}$. For any integer $a$, the **Jacobi symbol** is
 
-\\[
+\[
 \left(\frac{a}{n}\right)
 =\prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},
-\\]
+\]
 
 where the factors on the right are Legendre symbols. For $n=1$, the product is empty and equals $1$.
 
@@ -41,39 +41,39 @@ A vanishing factor is exactly a Legendre symbol at a prime dividing both $a$ and
 
 For odd positive coprime $m,n$,
 
-\\[
+\[
 \left(\frac{m}{n}\right)\left(\frac{n}{m}\right)
 =(-1)^{\frac{m-1}{2}\frac{n-1}{2}}.
-\\]
+\]
 
 For odd positive $n$, the supplementary signs are
 
-\\[
+\[
 \left(\frac{-1}{n}\right)=(-1)^{\frac{n-1}{2}},
 \qquad
 \left(\frac{2}{n}\right)=(-1)^{\frac{n^2-1}{8}}.
-\\]
+\]
 
 _Proof._
 
 For odd integers $a,b$, the parities satisfy
 
-\\[
+\[
 \begin{aligned}
 \frac{ab-1}{2}&\equiv\frac{a-1}{2}+\frac{b-1}{2}\pmod2,\cr
 \frac{a^2b^2-1}{8}&\equiv\frac{a^2-1}{8}+\frac{b^2-1}{8}\pmod2.
 \end{aligned}
-\\]
+\]
 
 In the first line the difference is $\frac{(a-1)(b-1)}{2}$, which is even. In the second it is $\frac{(a^2-1)(b^2-1)}{8}$, which is even because an odd square is $1$ modulo $8$. Applying these identities to the factors of $n$ gives the supplementary signs from the prime case.
 
-Write $m=\prod\_i p\_i$ and $n=\prod\_j q\_j$, listing primes with repetition. Coprimality means that $p\_i\ne q\_j$ for every pair. Applying [quadratic reciprocity](/mathematics/quadratic-reciprocity.html#quadratic-reciprocity) to each pair gives the sign whose exponent is
+Write $m=\prod_i p_i$ and $n=\prod_j q_j$, listing primes with repetition. Coprimality means that $p_i\ne q_j$ for every pair. Applying [quadratic reciprocity](/mathematics/quadratic-reciprocity.html#quadratic-reciprocity) to each pair gives the sign whose exponent is
 
-\\[
+\[
 \sum_{i,j}\frac{p_i-1}{2}\frac{q_j-1}{2}
 =\left(\sum_i\frac{p_i-1}{2}\right)
  \left(\sum_j\frac{q_j-1}{2}\right).
-\\]
+\]
 
 The first parity identity gives the parity of these sums as that of $\frac{m-1}{2}$ and $\frac{n-1}{2}$, respectively. This proves the reciprocity formula.
 

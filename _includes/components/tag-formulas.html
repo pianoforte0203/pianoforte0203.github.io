@@ -1,0 +1,39 @@
+{% comment %}Preserve TeX line breaks through production HTML compression.{% endcomment %}
+{% capture formula_line_break %}
+{% endcapture %}
+<section class="tag-formulas" data-tag-formulas aria-label="Representative formulas"{% if include.formulas.size > 1 %} aria-roledescription="carousel"{% endif %}>
+  <div class="tag-formulas__stage" id="tag-formulas-stage">
+    {% for formula in include.formulas %}
+      {% assign tex = formula.tex | strip %}
+      {% assign delimiter = tex | slice: 0, 2 %}
+      {% assign escaped_tex = tex | escape | replace: formula_line_break, '&#10;' %}
+      <div class="tag-formulas__slide" role="group" aria-label="{{ formula.name | escape }}"
+           data-formula-slide{% if forloop.first %} data-active{% else %} aria-hidden="true" inert{% endif %}>
+        {%- if delimiter == '\[' or delimiter == '$$' -%}
+          {{ delimiter }}\huge {{ escaped_tex | remove_first: delimiter }}
+        {%- else -%}
+          \[\huge {{ escaped_tex }}\]
+        {%- endif -%}
+      </div>
+    {% endfor %}
+  </div>
+  {% if include.formulas.size > 1 %}
+    <div class="tag-formulas__controls" data-formula-controls hidden>
+      <button type="button" class="tag-formulas__toggle" data-formula-toggle aria-label="Pause formula rotation" aria-controls="tag-formulas-stage">
+        <span class="fa-solid fa-pause" aria-hidden="true"></span>
+      </button>
+      <div class="tag-formulas__dots" role="group" aria-label="Choose a formula">
+        {% for formula in include.formulas %}
+          <button type="button" class="tag-formulas__dot" data-formula-dot aria-label="{{ formula.name | escape }}"
+            aria-controls="tag-formulas-stage" aria-pressed="{{ forloop.first }}">
+            <span class="tag-formulas__track" aria-hidden="true">
+              <span class="tag-formulas__progress" data-formula-progress></span>
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+      <span class="tag-formulas__tooltip" data-formula-tooltip aria-hidden="true" hidden></span>
+    </div>
+    <span class="sr-only" data-formula-status aria-live="polite" aria-atomic="true"></span>
+  {% endif %}
+</section>

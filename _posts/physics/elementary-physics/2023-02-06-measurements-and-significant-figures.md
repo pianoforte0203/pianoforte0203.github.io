@@ -64,8 +64,8 @@ using a ruler with a minimum scale of $1\,\text{cm}$.
 The measurement has three significant figures in the first dimension and four significant figures in the second dimension.
 When calculating the area of the table, we multiply the two measurements:
 
-\\[
+\[
 \text{Area} = 82.5\,\text{cm} \times 124.3\,\text{cm} = 10254.75\,\text{cm}^2 \approx 1.03 \times 10^4\,\text{cm}^2
-\\]
+\]
 
 Since the first measurement has three significant figures, we rounded the result to three significant figures.

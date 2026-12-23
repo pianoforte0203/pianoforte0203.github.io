@@ -1,6 +1,4 @@
 {% assign post = page %}
-{% assign series_index = nil %}
-
 {% if page.related_posts %}
   {% if major >= 4 and minor >= 1 %}
     {% assign related_posts = site.posts | where_exp:"post", "page.related_posts contains post.path or page.related_posts contains post.url" %}
@@ -12,27 +10,11 @@
 {% elsif site.hydejack.use_lsi or site.use_lsi %}
   {% assign related_posts = site.related_posts %}
 {% elsif post.tags.first %}
-  {% assign list_posts = site.tags[post.tags.first] %}
-  {% for item in list_posts %}
-    {% if item.url == page.url %}
-      {% assign series_index = forloop.index0 %}
-      {% break %}
-    {% endif %}
-  {% endfor %}
-  {% if series_index %}
-    {% assign start = series_index | minus: 2 | at_least: 0 %}
-    {% assign count = series_index | plus: 3 | minus: start %}
-    {% assign related_posts = list_posts | slice: start, count %}
-  {% else %}
-    {% assign related_posts = list_posts %}
-  {% endif %}
+  {% assign related_posts = site.tags[post.tags.first] %}
 {% elsif post.categories.first %}
-  {% assign related_posts = site.categories[post.categories.first] | where_exp:"post", "post.url != page.url" %}
+  {% assign related_posts = site.categories[post.categories.first] %}
 {% else %}
   {% assign related_posts = site.related_posts %}
 {% endif %}
 
-{% unless series_index %}
-  {% assign related_posts = related_posts | where_exp: 'item', 'item.url != page.url' | slice: 0, 5 | unshift: page %}
-{% endunless %}
 {% include components/related-post-list.html posts=related_posts %}

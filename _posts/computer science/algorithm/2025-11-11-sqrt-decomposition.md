@@ -57,9 +57,9 @@ It is necessary to compute the aggregate value for each block.
 
 In the worst case, we should iterate through all blocks to compute the aggregate value for the range.
 
-\\[
+\[
 O\left( \frac{N}{B} + 2B \right) = O\left(\sqrt{N}\right)
-\\]
+\]
 
 \3. **Update**: $O\left(\sqrt{N}\right)$
 

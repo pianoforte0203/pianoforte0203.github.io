@@ -22,9 +22,9 @@ The distinction leads to a description of every positive integer as a finite pro
 
 Equivalently, $n$ is composite if and only if it has a factorization
 
-\\[
+\[
 n=ab,\qquad 1<a,b<n.
-\\]
+\]
 
 A proper divisor $a>1$ gives an exact positive integer quotient $b$ by [integer division](/mathematics/divisibility.html#exact-integer-quotients). Since $a<n$, the quotient is greater than $1$, and $a>1$ gives $b<n$. The reverse implication uses $a$ as a proper divisor.
 
@@ -32,9 +32,9 @@ A proper divisor $a>1$ gives an exact positive integer quotient $b$ by [integer 
 
 Let $p$ be prime and $a,b\in\mathbb{Z}$. Then
 
-\\[
+\[
 p\mid ab\quad\Longrightarrow\quad p\mid a\ \lor\ p\mid b.
-\\]
+\]
 
 More generally, if a prime divides a nonempty finite product, it divides a factor of the product.
 

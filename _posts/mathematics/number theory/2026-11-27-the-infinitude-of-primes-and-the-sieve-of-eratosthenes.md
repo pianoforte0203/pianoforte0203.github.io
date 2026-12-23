@@ -17,11 +17,11 @@ Every finite list of primes omits a prime. A prime divisor of one plus their pro
 
 _Proof._
 
-For a finite list $p\_1,\ldots,p\_k$, set
-\\[
+For a finite list $p_1,\ldots,p_k$, set
+\[
 M=1+\prod_{i=1}^k p_i.
-\\]
-We have $M>1$, so [prime factorization](/mathematics/prime-factorization.html#the-fundamental-theorem-of-arithmetic) gives a prime divisor of $M$. Each $p\_i$ divides $M-1$. If it also divided $M$, it would divide $M-(M-1)=1$, which contradicts $p\_i>1$. Thus the prime divisor of $M$ is absent from the list.
+\]
+We have $M>1$, so [prime factorization](/mathematics/prime-factorization.html#the-fundamental-theorem-of-arithmetic) gives a prime divisor of $M$. Each $p_i$ divides $M-1$. If it also divided $M$, it would divide $M-(M-1)=1$, which contradicts $p_i>1$. Thus the prime divisor of $M$ is absent from the list.
 
 For a fixed bound $N$, the set of positive integers at most $N$ is finite, so it contains only finitely many primes. The statement above therefore implies that primes are unbounded.
 
@@ -29,9 +29,9 @@ For a fixed bound $N$, the set of positive integers at most $N$ is finite, so it
 
 If $n>1$ is composite, its least prime divisor $p$ satisfies
 
-\\[
+\[
 p^2\le n.
-\\]
+\]
 
 _Proof._
 
@@ -43,9 +43,9 @@ Let $N\ge2$. To list the primes at most $N$, use the following procedure.
 
 1. Start with the unmarked integers $2,\ldots,N$ and visit them in increasing order.
 2. At an unmarked entry $p$ with $p^2\le N$, mark
-   \\[
+   \[
    p^2,\ p^2+p,\ p^2+2p,\ \ldots
-   \\]
+   \]
    through the last multiple at most $N$.
 3. Stop when the next unmarked entry has square greater than $N$, or when the entries are exhausted. The unmarked entries are exactly the primes at most $N$.
 

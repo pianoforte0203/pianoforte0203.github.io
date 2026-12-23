@@ -27,6 +27,9 @@ jobs:
           ruby-version: '3.1'
           bundler-cache: true
 
+      - name: Test feed excerpt rendering
+        run: bundle exec ruby _build/tests/feed_excerpt_test.rb
+
       - name: Build with Jekyll
         env:
           JEKYLL_ENV: production

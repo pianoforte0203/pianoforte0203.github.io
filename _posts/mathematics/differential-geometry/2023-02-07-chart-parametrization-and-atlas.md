@@ -33,7 +33,7 @@ These terms are very intuitive.
 Also, we can think of a set which contains the pair of each neighborhood and chart 
 in order to represent the whole manifold.
 
-* $ \dps \mathcal{A} \coloneqq \Set{(U_\alpha,\varphi_\alpha) \| \bigcup_{\alpha\in \Lambda} U_\alpha=M} $
+* $ \dps \mathcal{A} \coloneqq \Set{(U_\alpha,\varphi_\alpha) | \bigcup_{\alpha\in \Lambda} U_\alpha=M} $
 
 The set $\mathcal{A}$ is called an **atlas** of the topological manifold $M$.
 If given the atlas, the topological manifold is called a ***'manifold'***.

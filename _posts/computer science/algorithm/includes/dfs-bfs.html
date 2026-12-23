@@ -1,10 +1,10 @@
 {% assign viz_id = include.id | default: "dfs-bfs-demo" %}
 {% assign viz_mode = include.mode | default: "both" %}
-<div id="{{ viz_id }}" class="dbv-root">
+<div id="{{ viz_id }}" class="algorithm-visualizer dbv-root">
   <style>
-    #{{ viz_id }} { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #{{ viz_id }} { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-text); overflow: hidden; }
     #{{ viz_id }} * { box-sizing: border-box; }
-    #{{ viz_id }} .dbv-controls-shell { padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #{{ viz_id }} .dbv-controls-shell { padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
     #{{ viz_id }} .dbv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0; }
     #{{ viz_id }} .dbv-controls button {
       appearance: none;
@@ -12,9 +12,9 @@
       align-items: center;
       justify-content: center;
       min-height: 2rem;
-      border: 1px solid #b9c5d6;
-      background: #ffffff;
-      color: #1f2937;
+      border: 1px solid var(--viz-control-border);
+      background: var(--viz-paper);
+      color: var(--viz-text);
       padding: 0.45rem 0.65rem;
       border-radius: 6px;
       font: inherit;
@@ -23,35 +23,35 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    #{{ viz_id }} .dbv-controls button:hover { background: #e6edf5; }
+    #{{ viz_id }} .dbv-controls button:hover { background: var(--viz-hover); }
     #{{ viz_id }} .dbv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #{{ viz_id }} .dbv-controls button.is-active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
-    #{{ viz_id }} .dbv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
-    #{{ viz_id }} .dbv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #{{ viz_id }} .dbv-controls button.is-active { background: var(--viz-blue-fill); border-color: var(--viz-blue); color: var(--viz-blue-ink); }
+    #{{ viz_id }} .dbv-counter { margin-left: auto; color: var(--viz-muted); font-size: 0.85rem; white-space: nowrap; }
+    #{{ viz_id }} .dbv-graph { width: 100%; padding: 0.75rem; background: var(--viz-paper); overflow: hidden; }
     #{{ viz_id }} .dbv-graph svg { display: block; width: min(100%, 620px); height: auto; margin: 0 auto; }
-    #{{ viz_id }} .dbv-edge { stroke: #64748b; stroke-width: 2.2; }
-    #{{ viz_id }} .dbv-edge-tree { stroke: #2563eb; stroke-width: 4; }
-    #{{ viz_id }} .dbv-edge-active { stroke: #dc2626; stroke-width: 5; }
-    #{{ viz_id }} .dbv-node circle { fill: #f8fafc; stroke: #475569; stroke-width: 2.5; }
-    #{{ viz_id }} .dbv-node-visited circle { fill: #dbeafe; stroke: #2563eb; }
-    #{{ viz_id }} .dbv-node-frontier circle { fill: #fef3c7; stroke: #d97706; }
-    #{{ viz_id }} .dbv-node-current circle { fill: #fee2e2; stroke: #dc2626; stroke-width: 4; }
-    #{{ viz_id }} .dbv-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #{{ viz_id }} .dbv-edge { stroke: var(--viz-line); stroke-width: 2.2; }
+    #{{ viz_id }} .dbv-edge-tree { stroke: var(--viz-blue); stroke-width: 4; }
+    #{{ viz_id }} .dbv-edge-active { stroke: var(--viz-red); stroke-width: 5; }
+    #{{ viz_id }} .dbv-node circle { fill: var(--viz-surface); stroke: var(--viz-muted); stroke-width: 2.5; }
+    #{{ viz_id }} .dbv-node-visited circle { fill: var(--viz-blue-fill); stroke: var(--viz-blue); }
+    #{{ viz_id }} .dbv-node-frontier circle { fill: var(--viz-amber-fill); stroke: var(--viz-amber); }
+    #{{ viz_id }} .dbv-node-current circle { fill: var(--viz-red-fill); stroke: var(--viz-red); stroke-width: 4; }
+    #{{ viz_id }} .dbv-node text { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
     #{{ viz_id }} .dbv-divider { display: none; }
-    #{{ viz_id }} .dbv-step-title { margin: 0; padding: 0.75rem 0.85rem 0; border-top: 1px solid #d8dee8; font-size: 1em; font-weight: 700; }
+    #{{ viz_id }} .dbv-step-title { margin: 0; padding: 0.75rem 0.85rem 0; border-top: 1px solid var(--viz-border); font-size: 1em; font-weight: 700; }
     #{{ viz_id }} .dbv-step-text { margin: 0; padding: 0.35rem 0.85rem 0.75rem; line-height: 1.65; }
     #{{ viz_id }} .dbv-step-text code,
     #{{ viz_id }} .dbv-info-line code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148, 163, 184, 0.14); font-family: var(--code-font-family); font-size: 0.94em; }
-    #{{ viz_id }} .dbv-info-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; }
+    #{{ viz_id }} .dbv-info-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-paper); }
     #{{ viz_id }} .dbv-info-block h4 { margin: 0 0 0.5rem 0; font-size: 1em; }
     #{{ viz_id }} .dbv-info-line { min-height: 1.8rem; line-height: 1.8; overflow-x: auto; overflow-y: hidden; white-space: nowrap; }
     #{{ viz_id }} .dbv-legend { display: grid; gap: 0.35rem; margin-top: 0.25rem; font-size: 0.9em; line-height: 1.55; }
     #{{ viz_id }} .dbv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
     #{{ viz_id }} .dbv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
-    #{{ viz_id }} .dbv-swatch-current { background: #fee2e2; border-color: #dc2626; }
-    #{{ viz_id }} .dbv-swatch-frontier { background: #fef3c7; border-color: #d97706; }
-    #{{ viz_id }} .dbv-swatch-visited { background: #dbeafe; border-color: #2563eb; }
-    #{{ viz_id }} .dbv-swatch-normal { background: #f8fafc; border-color: #475569; }
+    #{{ viz_id }} .dbv-swatch-current { background: var(--viz-red-fill); border-color: var(--viz-red); }
+    #{{ viz_id }} .dbv-swatch-frontier { background: var(--viz-amber-fill); border-color: var(--viz-amber); }
+    #{{ viz_id }} .dbv-swatch-visited { background: var(--viz-blue-fill); border-color: var(--viz-blue); }
+    #{{ viz_id }} .dbv-swatch-normal { background: var(--viz-surface); border-color: var(--viz-muted); }
   </style>
 
   <div class="dbv-controls-shell">

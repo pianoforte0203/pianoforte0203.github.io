@@ -47,9 +47,9 @@ The range in the table is the chosen branch of the original function. Each deriv
 
 Apply the [derivative rule for inverse functions](/mathematics/inverse-functions-and-their-derivatives.html#derivatives-of-inverse-functions) on the interior of each branch. For $y=\sin^{-1}x$, we have $\sin y=x$ and $\cos y>0$ there, so
 
-\\[
+\[
 \odv{y}{x}=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}.
-\\]
+\]
 
 For $y=\sec^{-1}x$, the chosen branch gives $\sec y$ and $\tan y$ the same sign wherever $\abs{x}>1$. Thus $\sec y\tan y=\abs{x}\sqrt{x^2-1}$, which accounts for the absolute value in the derivative.
 
@@ -57,17 +57,17 @@ For $y=\sec^{-1}x$, the chosen branch gives $\sec y$ and $\tan y$ the same sign 
 
 By [integration by parts](/mathematics/integration-by-substitution.html#integration-by-parts), taking $u=F(x)$ and $\d v=\d x$ gives
 
-\\[
+\[
 \int F(x)\dd{x}=xF(x)-\int xF^\prime(x)\dd{x}.
-\\]
+\]
 
 For $F(x)=\sin^{-1}x$, the remaining integral is $\int x/\sqrt{1-x^2}\dd{x}=-\sqrt{1-x^2}+C$. For the inverse secant and cosecant, the relevant identity is
 
-\\[
+\[
 \odv{}{x}\ln\bigl(\abs{x}+\sqrt{x^2-1}\bigr)
 =\frac{x}{\abs{x}\sqrt{x^2-1}}
 \qquad(\abs{x}>1).
-\\]
+\]
 
 | $F(x)$ | $\dps\int F(x)\dd{x}$ |
 |:--:|:--:|
@@ -98,39 +98,39 @@ If the last integrand has $x$ in place of $\abs{x}$, an antiderivative is $\sec^
 
 Define the **hyperbolic sine** and **hyperbolic cosine** by
 
-\\[
+\[
 \sinh x=\frac{e^x-e^{-x}}{2},\qquad
 \cosh x=\frac{e^x+e^{-x}}{2}.
-\\]
+\]
 
 The other hyperbolic functions are given by
 
-\\[
+\[
 \tanh x=\frac{\sinh x}{\cosh x},\qquad
 \sech x=\frac{1}{\cosh x},
-\\]
+\]
 
-\\[
+\[
 \coth x=\frac{\cosh x}{\sinh x},\qquad
 \csch x=\frac{1}{\sinh x}\qquad(x\ne0).
-\\]
+\]
 
 From the exponential definitions,
 
-\\[
+\[
 \cosh^2 x-\sinh^2 x=1,\qquad
 1-\tanh^2 x=\sech^2 x.
-\\]
+\]
 
 In particular, $(\cosh t,\sinh t)$ parametrizes the right branch of the unit hyperbola. The exponential law also gives
 
-\\[
+\[
 \sinh(x+y)=\sinh x\cosh y+\cosh x\sinh y,
-\\]
+\]
 
-\\[
+\[
 \cosh(x+y)=\cosh x\cosh y+\sinh x\sinh y.
-\\]
+\]
 
 ### Derivatives and Antiderivatives
 
@@ -170,11 +170,11 @@ For $y=\sinh^{-1}x$, the equation $e^{2y}-2xe^y-1=0$ gives $e^y=x+\sqrt{x^2+1}$,
 
 Use the same integration by parts formula. In particular, for $F(x)=\csch^{-1}x$,
 
-\\[
+\[
 xF^\prime(x)=-\frac{x}{\abs{x}\sqrt{1+x^2}}
 =-\odv{}{x}\sinh^{-1}(\abs{x})
 \qquad(x\ne0).
-\\]
+\]
 
 | $F(x)$ | $\dps\int F(x)\dd{x}$ |
 |:--:|:--:|

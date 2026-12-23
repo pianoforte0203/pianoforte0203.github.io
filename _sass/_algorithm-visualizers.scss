@@ -1,0 +1,107 @@
+@property --visualizer-darkness {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+$visualizer-palette: (
+  "surface": ("#f8fafc", "#202b34"),
+  "toolbar": ("#eef3f8", "#2b3945"),
+  "paper": ("#ffffff", "#18232c"),
+  "hover": ("#e6edf5", "#394b5a"),
+  "border": ("#d8dee8", "#495d6c"),
+  "control-border": ("#b9c5d6", "#647c8f"),
+  "grid": ("#e2e8f0", "#405362"),
+  "neutral-fill": ("#f1f5f9", "#2d3b47"),
+  "faint-line": ("#cbd5e1", "#566d7f"),
+  "soft-line": ("#94a3b8", "#899faf"),
+  "line": ("#64748b", "#aebfce"),
+  "muted": ("#475569", "#c0ced9"),
+  "secondary": ("#334155", "#cbd8e2"),
+  "text": ("#1f2937", "#e1ebf3"),
+  "label": ("#111827", "#ecf4fb"),
+  "ink": ("#0f172a", "#f5f9fc"),
+  "blue": ("#2563eb", "#84b8ff"),
+  "blue-ink": ("#1d4ed8", "#b2d0ff"),
+  "blue-fill": ("#dbeafe", "#253e60"),
+  "blue-selection": ("#bfdbfe", "#304e73"),
+  "blue-emphasis": ("#93c5fd", "#395985"),
+  "red": ("#dc2626", "#ff929b"),
+  "red-fill": ("#fee2e2", "#512e3a"),
+  "red-selection": ("#fecaca", "#613743"),
+  "red-emphasis": ("#fca5a5", "#69404d"),
+  "amber": ("#d97706", "#ffc169"),
+  "amber-ink": ("#92400e", "#ffda9c"),
+  "amber-fill": ("#fef3c7", "#51402a"),
+  "yellow": ("#f59e0b", "#ffd285"),
+  "orange": ("#f97316", "#ffb178"),
+  "orange-fill": ("#fdba74", "#61452f"),
+  "green": ("#059669", "#6de1b7"),
+  "green-ink": ("#047857", "#91eccd"),
+  "teal-ink": ("#065f46", "#a6f2d9"),
+  "green-fill": ("#d1fae5", "#23493f"),
+  "green-selection": ("#86efac", "#345844"),
+  "violet": ("#7c3aed", "#c4a8ff"),
+  "violet-fill": ("#c4b5fd", "#4e406d")
+);
+
+.algorithm-visualizer {
+  --visualizer-darkness: 0%;
+
+  @each $name, $colors in $visualizer-palette {
+    --viz-#{$name}: #{nth($colors, 1)};
+    --viz-#{$name}: color-mix(in srgb, #{nth($colors, 1)}, #{nth($colors, 2)} var(--visualizer-darkness));
+  }
+
+  --viz-blue-guide: color-mix(in srgb, var(--viz-blue) 55%, transparent);
+  --viz-red-guide: color-mix(in srgb, var(--viz-red) 55%, transparent);
+  --viz-violet-guide: color-mix(in srgb, var(--viz-violet) 22%, transparent);
+  --viz-neutral-guide: color-mix(in srgb, var(--viz-soft-line) 14%, transparent);
+
+  box-sizing: border-box;
+}
+
+.algorithm-visualizer [data-visualizer-scroll]:focus-visible {
+  outline: 2px solid var(--viz-blue);
+  outline-offset: -2px;
+}
+
+body.dark-mode .algorithm-visualizer {
+  --visualizer-darkness: 100%;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .algorithm-visualizer {
+    --visualizer-darkness: 100%;
+    color-scheme: dark;
+  }
+}
+
+:where(.theme-fading) .algorithm-visualizer {
+  transition: --visualizer-darkness var(--theme-fade-timing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.theme-fading) .algorithm-visualizer {
+    transition: none;
+  }
+}
+
+// SVG presentation attributes are produced by both the in-page drawings and Graphviz.
+@each $name, $colors in $visualizer-palette {
+  $light: nth($colors, 1);
+  .algorithm-visualizer svg [fill="#{$light}" i] { fill: var(--viz-#{$name}); }
+  .algorithm-visualizer svg [stroke="#{$light}" i] { stroke: var(--viz-#{$name}); }
+}
+
+.algorithm-visualizer svg [fill="#fff" i],
+.algorithm-visualizer svg [fill="white"] {
+  fill: var(--viz-paper);
+}
+
+.algorithm-visualizer svg text:not([fill]),
+.algorithm-visualizer svg text[fill="black"],
+.algorithm-visualizer svg text[fill="#000000"] {
+  fill: var(--viz-label);
+}

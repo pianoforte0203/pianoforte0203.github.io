@@ -13,9 +13,9 @@ tags: statistics
 
 **Skewness** $\gamma_1$ is a measure of the asymmetry of the probability distribution of a real-valued random variable. It can be calculated using the formula:
 
-\\[
-\gamma_1 = \mathrm{E}\left\[\left(\frac{X - \mu}{\sigma}\right)^3\right\] = \frac{\mu_3}{\sigma^3}
-\\]
+\[
+\gamma_1 = \mathrm{E}\left[\left(\frac{X - \mu}{\sigma}\right)^3\right] = \frac{\mu_3}{\sigma^3}
+\]
 
 where $\mu$ is the mean, $\sigma$ is the standard deviation, and $\mu_3$ is the third central moment of the distribution.
 
@@ -37,9 +37,9 @@ Distributions with negative and positive skewness
 
 **Kurtosis** $\gamma_2$ is a measure of the "tailedness" of the probability distribution of a real-valued random variable. It can be calculated using the formula:
 
-\\[
-\gamma_2 = \mathrm{E}\left\[\left(\frac{X - \mu}{\sigma}\right)^4\right\] - 3 = \frac{\mu_4}{\sigma^4} - 3
-\\]
+\[
+\gamma_2 = \mathrm{E}\left[\left(\frac{X - \mu}{\sigma}\right)^4\right] - 3 = \frac{\mu_4}{\sigma^4} - 3
+\]
 
 where $\mu_4$ is the fourth central moment of the distribution.
 Usually, the value with 3 subtracted is used, so that a normal distribution has a kurtosis of 0,

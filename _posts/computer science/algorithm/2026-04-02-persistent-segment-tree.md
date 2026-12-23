@@ -30,15 +30,15 @@ This technique is called **path copying**.
 Let `root[t]` be the root of version $t$.
 Each root represents a complete segment tree for an array
 
-\\[
+\[
 A^{(t)}=[a^{(t)}_1,\ldots,a^{(t)}_N].
-\\]
+\]
 
 For every node $v$ representing an interval $I_v$, the stored value satisfies the ordinary segment tree invariant
 
-\\[
+\[
 T_v=\prod_{i\in I_v} a_i
-\\]
+\]
 
 with respect to the monoid operation $\ast$.
 
@@ -63,24 +63,24 @@ It uses symbolic node values because the essential idea is structural: which nod
 Let $N$ be the array size and let one merge operation take $O(T)$ time.
 A point update copies one node per level, so it takes
 
-\\[
+\[
 O(T\log N)
-\\]
+\]
 
 time and creates $O(\log N)$ new nodes.
 A range query on any version is an ordinary segment tree query from the chosen root, so it takes
 
-\\[
+\[
 O(T\log N)
-\\]
+\]
 
 time.
 
 After building the initial tree and applying $Q$ updates, the total memory usage is
 
-\\[
+\[
 O(N+Q\log N).
-\\]
+\]
 
 ## Code
 

@@ -46,4 +46,4 @@ with $C^k$ condition instead of the differentiability condition.
 
 In addition, we can define _local diffeomorphism_ when the domain is restricted.
 * $ x\in M,\; V\in\mathcal{N}_x,\; W=f(V) $
-* $ f\|_V : V \to W $ : a local diffeomorphism at $x$
+* $ f|_V : V \to W $ : a local diffeomorphism at $x$

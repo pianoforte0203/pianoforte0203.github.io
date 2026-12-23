@@ -45,18 +45,18 @@ This means, after computing $f([l_1,r_1])$, we can compute $f([l_2,r_2])$ by app
 $U_{\rm l}$ or $D_{\rm l}$ $\abs{l_2-l_1}$ times and $U_{\rm r}$ or $D_{\rm r}$ $\abs{r_2-r_1}$ times.
 For the whole set of $Q$ queries, we should minimize the sum of the shifts:
 
-\\[
+\[
 \sum_{q=1}^{Q-1} \abs{l_q-l_{q+1}} + \abs{r_q-r_{q+1}}
-\\]
+\]
 
 and this can be done by a "proper" sorting of the queries explained above.
 
-\\[
+\[
 (l_1,r_1) < (l_2,r_2) \;\Leftrightarrow\; \begin{cases}
 \dps \left\lfloor \frac{l_1}{B} \right\rfloor < \left\lfloor \frac{l_2}{B} \right\rfloor &\nl
 r_1 < r_2 & \text{if } \dps \left\lfloor \frac{l_1}{B} \right\rfloor = \left\lfloor \frac{l_2}{B} \right\rfloor
 \end{cases}
-\\]
+\]
 
 where $B = \left\lceil \sqrt{N} \right\rceil$ is the block size.
 
@@ -87,16 +87,16 @@ Therefore, the overall time complexity is $O\left( (N+Q) \sqrt{N} S(N) \right)$.
 
 Thus, the overall time complexity is:
 
-\\[
+\[
 O\left( Q\log Q + (N+Q) \sqrt{N} S(N) + Q T(N) \right)
-\\]
+\]
 
 We usually use Mo's Algorithm for problems with $S(N) \approx O(1), T(N) \le O\left( \sqrt{N} \right)$
 so that the overall time complexity becomes:
 
-\\[
+\[
 O\left( (N+Q) \sqrt{N} \right)
-\\]
+\]
 
 ## Code
 

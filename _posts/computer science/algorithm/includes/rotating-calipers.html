@@ -1,4 +1,4 @@
-<div id="rotating-calipers-visualizer" class="rcv-panel">
+<div id="rotating-calipers-visualizer" class="algorithm-visualizer rcv-panel">
   <div class="rcv-toolbar">
     <button type="button" data-action="prev">Prev</button>
     <button type="button" data-action="step">Step</button>
@@ -15,9 +15,9 @@
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -27,15 +27,15 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .rcv-toolbar button {
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -44,12 +44,12 @@
   }
 
   .rcv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .rcv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -58,7 +58,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
-    background: #ffffff;
+    background: var(--viz-paper);
     cursor: crosshair;
   }
 </style>
@@ -70,6 +70,8 @@
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const buttons = root.querySelectorAll("button[data-action]");
 
@@ -264,7 +266,7 @@
     ctx.arc(sx(p), sy(p), radius, 0, Math.PI * 2);
     ctx.fillStyle = fill;
     ctx.fill();
-    ctx.strokeStyle = "#ffffff";
+    ctx.strokeStyle = themeColor("paper");
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -297,8 +299,8 @@
 
   function drawPolygon(poly) {
     if (!poly.length) return;
-    ctx.fillStyle = "rgba(148, 163, 184, 0.14)";
-    ctx.strokeStyle = "#334155";
+    ctx.fillStyle = themeColor("neutral-guide");
+    ctx.strokeStyle = themeColor("secondary");
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(sx(poly[0]), sy(poly[0]));
@@ -308,31 +310,33 @@
     ctx.stroke();
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     if (!states.length) buildStates();
     const state = states[Math.min(step, states.length - 1)];
     const rect = canvas.getBoundingClientRect();
     computeView(points);
     ctx.clearRect(0, 0, rect.width, rect.height);
 
-    for (const p of points) drawPoint(p, "#94a3b8", 3.7);
+    for (const p of points) drawPoint(p, themeColor("soft-line"), 3.7);
     drawPolygon(hull);
 
     if (hull.length >= 2 && state.i !== undefined && state.j !== undefined) {
       const n = hull.length;
       const ni = (state.i + 1) % n;
       const edge = sub(hull[ni], hull[state.i]);
-      drawLineThrough(hull[state.i], edge, "rgba(220, 38, 38, 0.55)");
-      drawLineThrough(hull[state.j], edge, "rgba(37, 99, 235, 0.55)");
-      drawSegment(hull[state.i], hull[ni], "#dc2626", 4);
-      drawPoint(hull[state.j], "#2563eb", 6);
-      if (state.next !== null && state.next !== undefined) drawPoint(hull[state.next], "#f59e0b", 5.5);
+      drawLineThrough(hull[state.i], edge, themeColor("red-guide"));
+      drawLineThrough(hull[state.j], edge, themeColor("blue-guide"));
+      drawSegment(hull[state.i], hull[ni], themeColor("red"), 4);
+      drawPoint(hull[state.j], themeColor("blue"), 6);
+      if (state.next !== null && state.next !== undefined) drawPoint(hull[state.next], themeColor("yellow"), 5.5);
     }
 
-    if (state.best) drawSegment(state.best[0], state.best[1], "#059669", 3.5);
-    for (const p of hull) drawPoint(p, "#0f172a", 4.5);
+    if (state.best) drawSegment(state.best[0], state.best[1], themeColor("green"), 3.5);
+    for (const p of hull) drawPoint(p, themeColor("ink"), 4.5);
 
     const best = state.bestDist ? Math.sqrt(state.bestDist).toFixed(2) : "0.00";
+    if (colorsOnly) return;
     status.textContent = (step + 1) + " / " + states.length + "  " + state.phase + "  d=" + best;
   }
 
@@ -397,6 +401,7 @@
   });
 
   buildStates();
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();

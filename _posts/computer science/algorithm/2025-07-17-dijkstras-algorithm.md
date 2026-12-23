@@ -45,21 +45,21 @@ Since $d(s)=0=\mathrm{dist}(s,s)$, the claim is true.
 Now suppose the claim is true for all previously visited vertices, and let $u$ be the next visited vertex.
 Since $u$ is extracted from the priority queue first,
 
-\\[
+\[
 d(u)=\min_{v\notin S} d(v)
-\\]
+\]
 
 Assume that $d(u)>\mathrm{dist}(s,u)$.
 Take a shortest path from $s$ to $u$, and let $x$ be the first vertex on this path with $x\notin S$.
 Let $y$ be the vertex right before $x$ on the path. Then $y\in S$. By the induction hypothesis, $d(y)=\mathrm{dist}(s,y)$.
 When $y$ was processed, the edge $(y,x)$ was relaxed, so we have:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 d(x) & \le d(y)+w(y,x)
 & = \mathrm{dist}(s,y)+w(y,x) = \mathrm{dist}(s,x)
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 since any subpath of a shortest path is also a shortest path.
 It is trivial that $d(x)\ge \mathrm{dist}(s,x)$, so $d(x)=\mathrm{dist}(s,x)$.
@@ -68,9 +68,9 @@ Hence $d(x)\le \mathrm{dist}(s,u)$.
 
 But $u$ was chosen as the minimum-distance unvisited vertex, so we have:
 
-\\[
+\[
 d(u)\le d(x)\le \mathrm{dist}(s,u)
-\\]
+\]
 
 which contradicts $d(u)>\mathrm{dist}(s,u)$. So $d(u)=\mathrm{dist}(s,u)$.
 Thus, the claim is true for every visited vertex.

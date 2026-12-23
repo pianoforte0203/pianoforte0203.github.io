@@ -6,13 +6,70 @@ sitemap: false
   {%- assign posts = site.posts | where_exp: 'post', 'post.sitemap != false' -%}
   {%- assign date_format = site.data.strings.date_formats.post | default: '%d %b %Y' -%}
   {%- for post in posts -%}
-    {%- assign sections = post.content | split: '<!-- feed-visualizer:start -->' -%}
-    {%- capture searchable_content -%}
-      {{ sections.first }}
-      {%- for section in sections offset:1 -%}
-        {{ section | split: '<!-- feed-visualizer:end -->' | last }}
+    {%- assign visualizer_parts = post.content | split: '<!-- feed-visualizer:start -->' -%}
+    {%- capture post_html -%}
+      {{ visualizer_parts.first }}
+      {%- for part in visualizer_parts offset:1 -%}
+        {{ part | split: '<!-- feed-visualizer:end -->' | last }}
       {%- endfor -%}
     {%- endcapture -%}
+
+    {%- comment -%}Kramdown leaves the outer ToC closing tag unindented.{%- endcomment -%}
+    {%- capture toc_end %}
+</ul>{% endcapture -%}
+    {%- assign toc_parts = post_html | split: '<ul id="markdown-toc">' -%}
+    {%- if toc_parts.size > 1 and toc_parts.last contains toc_end -%}
+      {%- assign toc = toc_parts.last | split: toc_end | first -%}
+      {%- assign after_toc = toc_parts.last | remove_first: toc | remove_first: toc_end -%}
+      {%- assign post_html = toc_parts.first | append: after_toc -%}
+    {%- endif -%}
+
+    {%- assign code_parts = post_html | split: '<pre' -%}
+    {%- capture prose_html -%}
+      {{ code_parts.first }}
+      {%- for part in code_parts offset:1 -%}
+        {%- if part contains '</pre>' -%}
+          {%- assign code = part | split: '</pre>' | first -%}
+          {{ part | remove_first: code | remove_first: '</pre>' }}
+        {%- else -%}
+          {{ '<pre' | append: part }}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- assign heading_parts = prose_html
+      | replace: '<h2 ', '<search-heading ' | replace: '</h2>', '</search-heading>'
+      | replace: '<h3 ', '<search-heading ' | replace: '</h3>', '</search-heading>'
+      | replace: '<h4 ', '<search-heading ' | replace: '</h4>', '</search-heading>'
+      | replace: '<h5 ', '<search-heading ' | replace: '</h5>', '</search-heading>'
+      | replace: '<h6 ', '<search-heading ' | replace: '</h6>', '</search-heading>'
+      | split: '<search-heading ' -%}
+    {%- capture headings_json -%}
+      {%- for part in heading_parts offset:1 -%}
+        {%- assign heading = part | split: '</search-heading>' | first -%}
+        {%- assign attributes = heading | split: '>' | first | prepend: ' ' -%}
+        {%- unless attributes contains ' id="' -%}{%- continue -%}{%- endunless -%}
+        {%- assign id = attributes | split: ' id="' | last | split: '"' | first -%}
+        {%- assign text = heading | prepend: ' ' | remove_first: attributes | remove_first: '>' | strip_html | normalize_whitespace -%}
+        {%- if id != '' and text != '' -%}
+          ,{"id":{{ id | jsonify }},"title":{{ text | jsonify }}}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- assign judge_links = post_html
+      | replace: 'href="https://www.acmicpc.net/problem/', 'href="https://acmicpc.net/problem/'
+      | split: 'href="https://acmicpc.net/problem/' -%}
+    {%- assign problem_numbers = '' | split: ',' -%}
+    {%- for link in judge_links offset:1 -%}
+      {%- assign number = link | split: '"' | first | split: '?' | first | split: '#' | first | split: '/' | first -%}
+      {%- assign numeric = number | plus: 0 | append: '' -%}
+      {%- if number == numeric and numeric != '0' -%}
+        {%- assign problem_numbers = problem_numbers | push: number -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- assign aliases = site.data.search_aliases[post.url] -%}
     {%- capture topics -%}
       {%- include components/tag-list.html tags=post.categories meta=site.featured_categories separator=', ' -%}
       {%- if post.categories.size > 0 and post.tags.size > 0 -%}{{ ' / ' }}{%- endif -%}
@@ -20,8 +77,13 @@ sitemap: false
     {%- endcapture -%}
     {
       "title": {{ post.title | strip_html | jsonify }},
-      "content": {{ searchable_content | replace: '<br />', ' ' | strip_html | normalize_whitespace | jsonify }},
+      "content": {{ prose_html | replace: '<br />', ' ' | strip_html | jsonify }},
+      "sections": [{{ headings_json | remove_first: ',' }}],
+      "problems": {{ problem_numbers | uniq | jsonify }},
+      "aliases": {{ aliases | jsonify }},
       "topics": {{ topics | strip_html | normalize_whitespace | jsonify }},
+      "categories": {{ post.categories | jsonify }},
+      "tags": {{ post.tags | jsonify }},
       {%- unless site.hydejack.hide_dates %}
       "date": {{ post.date | date: date_format | jsonify }},
       "datetime": {{ post.date | date_to_xmlschema | jsonify }},

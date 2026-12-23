@@ -20,24 +20,24 @@ from **「Modern Quantum Mechanics」**: _Sakurai, J. J._
 
 **Generalized Ehrenfest's theorem**:
 
-\\[ \odv{ }{t}\expct{\hat{Q}} = \frac{i}{\hbar}\expct{\comm{ \hat{H} }{ \hat{Q} }} +
-\Expct{\pdv{\hat{Q}}{t}}  \\]
+\[ \odv{ }{t}\expct{\hat{Q}} = \frac{i}{\hbar}\expct{\comm{ \hat{H} }{ \hat{Q} }} +
+\Expct{\pdv{\hat{Q}}{t}}  \]
 
 The equation is the same as the _Heisenberg image_, but let's derive it from the _Schrödinger image_.
 
 <!--more-->
 
-\\[ \begin{align\*}
+\[ \begin{align*}
 \odv{ }{t}\expct{\hat{Q}} &= \odv{ }{t}\brktop{\psi}{\hat{Q}}{\psi} \nl
 &= \Brktop{\pdv{\psi}{t}}{\hat{Q}}{\psi} + \Brktop{\psi}{\pdv{\hat{Q}}{t}}{\psi} + \Brktop{\psi}{\hat{Q}}{\pdv{\psi}{t}}
-\end{align\*} \\]
+\end{align*} \]
 
 Using the Schrödinger equation $\dps i\hbar\pdv{ }{t}\ket{\psi}=\hat{H}\ket{\psi}$,
 
-\\[ \odv{ }{t}\expct{\hat{Q}} = -\frac{1}{i\hbar}\brkt{ \hat{H}\psi }{ \hat{Q}\psi } + \Expct{\pdv{\hat{Q}}{t}} + \frac{1}{i\hbar}\brkt{ \psi }{ \hat{Q}\hat{H}\psi } \\]
+\[ \odv{ }{t}\expct{\hat{Q}} = -\frac{1}{i\hbar}\brkt{ \hat{H}\psi }{ \hat{Q}\psi } + \Expct{\pdv{\hat{Q}}{t}} + \frac{1}{i\hbar}\brkt{ \psi }{ \hat{Q}\hat{H}\psi } \]
 
-\\[ \therefore \odv{ }{t}\expct{\hat{Q}} = \frac{i}{\hbar}\expct{\comm{ \hat{H} }{ \hat{Q} }} +
-\Expct{\pdv{\hat{Q}}{t}} \\]
+\[ \therefore \odv{ }{t}\expct{\hat{Q}} = \frac{i}{\hbar}\expct{\comm{ \hat{H} }{ \hat{Q} }} +
+\Expct{\pdv{\hat{Q}}{t}} \]
 
 ### Examples
 

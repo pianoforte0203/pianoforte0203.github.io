@@ -1,29 +1,29 @@
 {% assign viz_id = include.id | default: "lca-demo" %}
-<div id="{{ viz_id }}" class="lcav-root">
+<div id="{{ viz_id }}" class="algorithm-visualizer lcav-root">
   <style>
-    #{{ viz_id }} { width: 100%; max-width: 900px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #{{ viz_id }} { width: 100%; max-width: 900px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-text); overflow: hidden; }
     #{{ viz_id }} * { box-sizing: border-box; }
-    #{{ viz_id }} .lcav-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
-    #{{ viz_id }} input, #{{ viz_id }} button { min-height: 2rem; border: 1px solid #b9c5d6; border-radius: 6px; background: #fff; color: #1f2937; font: inherit; font-size: 0.85rem; line-height: 1; }
+    #{{ viz_id }} .lcav-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
+    #{{ viz_id }} input, #{{ viz_id }} button { min-height: 2rem; border: 1px solid var(--viz-control-border); border-radius: 6px; background: var(--viz-paper); color: var(--viz-text); font: inherit; font-size: 0.85rem; line-height: 1; }
     #{{ viz_id }} input { width: 4.4rem; padding: 0 0.5rem; }
     #{{ viz_id }} button { padding: 0.45rem 0.65rem; cursor: pointer; }
-    #{{ viz_id }} button:hover { background: #e6edf5; }
+    #{{ viz_id }} button:hover { background: var(--viz-hover); }
     #{{ viz_id }} button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #{{ viz_id }} .lcav-status { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
-    #{{ viz_id }} .lcav-graph { width: 100%; padding: 0.75rem; background: #fff; overflow: hidden; }
-    #{{ viz_id }} .lcav-graph svg { display: block; width: 100%; height: auto; margin: 0 auto; }
-    #{{ viz_id }} .lcav-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
+    #{{ viz_id }} .lcav-status { margin-left: auto; color: var(--viz-muted); font-size: 0.85rem; white-space: nowrap; }
+    #{{ viz_id }} .lcav-graph { width: 100%; padding: 0.75rem; background: var(--viz-paper); overflow-x: auto; overscroll-behavior-inline: contain; }
+    #{{ viz_id }} .lcav-graph svg { display: block; width: 100%; min-width: 30rem; height: auto; margin: 0 auto; }
+    #{{ viz_id }} .lcav-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); line-height: 1.65; }
     #{{ viz_id }} .lcav-info-line { overflow-x: auto; white-space: nowrap; }
     #{{ viz_id }} code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
-    #{{ viz_id }} .lcav-edge { stroke: #94a3b8; stroke-width: 2; }
-    #{{ viz_id }} .lcav-edge-active { stroke: #2563eb; stroke-width: 4; }
-    #{{ viz_id }} .lcav-node circle { fill: #f8fafc; stroke: #475569; stroke-width: 2.2; }
-    #{{ viz_id }} .lcav-node-current circle { fill: #fee2e2; stroke: #dc2626; stroke-width: 3.5; }
-    #{{ viz_id }} .lcav-node-jump circle { fill: #fef3c7; stroke: #d97706; stroke-width: 3; }
-    #{{ viz_id }} .lcav-node-answer circle { fill: #dbeafe; stroke: #2563eb; stroke-width: 4; }
-    #{{ viz_id }} .lcav-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; text-anchor: middle; pointer-events: none; }
+    #{{ viz_id }} .lcav-edge { stroke: var(--viz-soft-line); stroke-width: 2; }
+    #{{ viz_id }} .lcav-edge-active { stroke: var(--viz-blue); stroke-width: 4; }
+    #{{ viz_id }} .lcav-node circle { fill: var(--viz-surface); stroke: var(--viz-muted); stroke-width: 2.2; }
+    #{{ viz_id }} .lcav-node-current circle { fill: var(--viz-red-fill); stroke: var(--viz-red); stroke-width: 3.5; }
+    #{{ viz_id }} .lcav-node-jump circle { fill: var(--viz-amber-fill); stroke: var(--viz-amber); stroke-width: 3; }
+    #{{ viz_id }} .lcav-node-answer circle { fill: var(--viz-blue-fill); stroke: var(--viz-blue); stroke-width: 4; }
+    #{{ viz_id }} .lcav-node text { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; text-anchor: middle; pointer-events: none; }
     #{{ viz_id }} .lcav-name { font-size: 18px; font-weight: 700; dominant-baseline: central; }
-    #{{ viz_id }} .lcav-depth { font-size: 12px; dominant-baseline: central; fill: #64748b; }
+    #{{ viz_id }} .lcav-depth { font-size: 12px; dominant-baseline: central; fill: var(--viz-line); }
   </style>
 
   <div class="lcav-controls">
@@ -35,7 +35,7 @@
     <button type="button" data-role="reset">Reset</button>
     <span class="lcav-status" data-role="status"></span>
   </div>
-  <div class="lcav-graph" data-role="graph"></div>
+  <div class="lcav-graph" data-visualizer-scroll tabindex="0" role="region" aria-label="Lowest common ancestor tree diagram" data-role="graph"></div>
   <div class="lcav-info">
     <div class="lcav-info-line"><strong>Current pair:</strong> <span data-role="pair"></span></div>
     <div class="lcav-info-line"><strong>Operation:</strong> <span data-role="desc"></span></div>

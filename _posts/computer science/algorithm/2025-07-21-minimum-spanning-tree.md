@@ -33,9 +33,9 @@ Kruskal's Algorithm is a greedy algorithm that finds the MST by adding edges in 
 The interactive demo below shows Kruskal's algorithm on a fixed weighted graph.
 The edges are considered in the following order:
 
-\\[
+\[
 (C,D,3),(B,D,4),(B,C,5),(A,B,6),(A,D,8),(A,C,10)
-\\]
+\]
 
 <!-- feed-visualizer:start -->
 {% include_relative includes/minimum-spanning-tree-kruskal.html %}
@@ -66,17 +66,17 @@ Because no edge of $A$ crosses the cut, we have $f\notin A$.
 By the choice of $e$, we have $w(e)\le w(f)$.
 Define
 
-\\[
+\[
 T^\prime = T - \Set{f} + \Set{e}
-\\]
+\]
 
 Removing $f$ from the cycle and keeping $e$ preserves connectivity and removes the only cycle,
 so $T^\prime$ is a spanning tree.
 Moreover,
 
-\\[
+\[
 w(T^\prime)=w(T)-w(f)+w(e)\le w(T)
-\\]
+\]
 
 Since $T$ is an MST, $T^\prime$ must also be an MST.
 Also $A\subseteq T^\prime$ because $f\notin A$, and $e\in T^\prime$.
@@ -119,9 +119,9 @@ Therefore Kruskal's algorithm returns an MST.
 Let $n=\abs{V}$ and $m=\abs{E}$.
 Sorting all edges takes
 
-\\[
+\[
 O(m\log m)
-\\]
+\]
 
 time.
 After sorting, the algorithm processes each edge once.
@@ -130,15 +130,15 @@ Using disjoint-set forest with path compression and union by rank,
 each operation takes amortized $O(\alpha(n))$ time, where $\alpha$ is the inverse Ackermann function.
 Therefore, the total time after sorting is
 
-\\[
+\[
 O(m\alpha(n))
-\\]
+\]
 
 and the total time complexity is
 
-\\[
+\[
 O(m\log m+m\alpha(n))=O(m\log m)
-\\]
+\]
 
 Since $m\le n^2$, we also have $\log m=O(\log n)$, so this is often written as $O(m\log n)$.
 The space complexity is $O(n+m)$ if the edge list is stored explicitly.
@@ -201,9 +201,9 @@ At every step, the algorithm chooses the minimum-weight edge crossing from the c
 
 For this graph, it accepts
 
-\\[
+\[
 (A,B,6),(B,D,4),(C,D,3)
-\\]
+\]
 
 and again obtains an MST of total weight $13$.
 
@@ -228,9 +228,9 @@ Since $A$ is promising, the safe-edge lemma implies that $A\cup\Set{e}$ is promi
 Also, $e$ connects the existing tree to exactly one new vertex.
 Therefore
 
-\\[
+\[
 S^\prime = S\cup\Set{v}, \quad A^\prime = A\cup\Set{e}
-\\]
+\]
 
 is still connected and acyclic, so $(S^\prime,A^\prime)$ is a tree.
 Thus both induction statements are preserved.
@@ -255,9 +255,9 @@ Each heap operation costs $O(\log m)$ time.
 Since $m\le n^2$ in a simple graph, we have $\log m=O(\log n)$.
 Therefore the total running time is
 
-\\[
+\[
 O(m\log m)=O(m\log n)
-\\]
+\]
 
 The space complexity is $O(n+m)$ for the adjacency list, the visited array, and the priority queue.
 

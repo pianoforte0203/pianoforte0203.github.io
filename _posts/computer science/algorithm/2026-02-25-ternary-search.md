@@ -14,9 +14,9 @@ tags: algorithms
 **Ternary search** is an algorithm for optimizing a unimodal function.
 Let $D$ be an ordered domain and let
 
-\\[
+\[
 f:D\to \mathbb{R}.
-\\]
+\]
 
 For a maximum problem, $f$ is unimodal if there exists a point $p$ such that $f$ is nondecreasing before $p$ and nonincreasing after $p$.
 Equivalently, the values have only one peak region.
@@ -33,19 +33,19 @@ Instead, it uses the fact that one side of the search interval cannot contain th
 Suppose first that $f$ is unimodal and we want to maximize it on an interval $[l:r]$.
 Choose two points
 
-\\[
+\[
 m_1=l+\frac{r-l}{3},\qquad
 m_2=r-\frac{r-l}{3}.
-\\]
+\]
 
 Then $l<m_1<m_2<r$.
 Compare $f(m_1)$ and $f(m_2)$.
 
 If
 
-\\[
+\[
 f(m_1)<f(m_2),
-\\]
+\]
 
 then the maximum cannot lie in $[l:m_1]$.
 Indeed, the function is still increasing somewhere between $m_1$ and $m_2$, so the peak must be to the right of $m_1$.
@@ -53,9 +53,9 @@ Thus we set $l=m_1$.
 
 If
 
-\\[
+\[
 f(m_1)>f(m_2),
-\\]
+\]
 
 then the maximum cannot lie in $[m_2:r]$.
 Thus we set $r=m_2$.
@@ -66,16 +66,16 @@ Equivalently, one may maximize $-f$.
 
 On real-valued domains, the process is repeated until the interval length is at most a prescribed error:
 
-\\[
+\[
 r-l\le \varepsilon.
-\\]
+\]
 
 On integer domains, direct division into thirds may leave only a few candidates near the end.
 Therefore the usual implementation shrinks the interval while
 
-\\[
+\[
 r-l>3,
-\\]
+\]
 
 and then checks every remaining integer point by brute force.
 This final scan is necessary because integer rounding can otherwise skip the exact optimum.
@@ -100,9 +100,9 @@ Let $m_1$ and $m_2$ be the two trisection points with $m_1<m_2$.
 If $f(m_1)<f(m_2)$, then no point in $[l:m_1]$ can be the last possible maximizer.
 If a maximizer were in $[l:m_1]$, then by unimodality the function would be nonincreasing on $[m_1:m_2]$, which would imply
 
-\\[
+\[
 f(m_1)\ge f(m_2),
-\\]
+\]
 
 contradicting $f(m_1)<f(m_2)$.
 Hence some maximizer remains in $[m_1:r]$, and replacing $l$ by $m_1$ preserves the invariant.
@@ -119,35 +119,35 @@ Therefore the algorithm returns an optimum.
 
 For a real interval of initial length $L=r-l$, each iteration keeps at most
 
-\\[
+\[
 \frac{2}{3}
-\\]
+\]
 
 of the previous interval.
 After $k$ iterations, the interval length is at most
 
-\\[
+\[
 L\left(\frac{2}{3}\right)^k.
-\\]
+\]
 
 To make this at most $\varepsilon$, it is enough to take
 
-\\[
+\[
 k=O\left(\log\frac{L}{\varepsilon}\right)
-\\]
+\]
 
 iterations.
 If evaluating $f$ takes $O(T)$ time, the total time is
 
-\\[
+\[
 O\left(T\log\frac{L}{\varepsilon}\right).
-\\]
+\]
 
 For an integer interval of size $N$, the complexity is
 
-\\[
+\[
 O(T\log N).
-\\]
+\]
 
 The additional memory usage is $O(1)$.
 

@@ -25,8 +25,8 @@
 <meta property="og:title" content="Ternary Search">
 <meta name="author" content="Jiho Jun">
 <meta property="og:locale" content="en">
-<meta name="description" content="Introduction Introduction Ternary search is an algorithm for optimizing a unimodal function. Let $D$ be an ordered domain and let \[ f:D\to \mathbb{R}. \] For a maximum problem, $f$ is unimodal if there exists a point $p$ such that $f$ is nondecreasing before $p$ and nonincreasing after $p$. Equivalently, the values have only one peak region. For a minimum problem, the inequalities are reversed.">
-<meta property="og:description" content="Introduction Introduction Ternary search is an algorithm for optimizing a unimodal function. Let $D$ be an ordered domain and let \[ f:D\to \mathbb{R}. \] For a maximum problem, $f$ is unimodal if there exists a point $p$ such that $f$ is nondecreasing before $p$ and nonincreasing after $p$. Equivalently, the values have only one peak region. For a minimum problem, the inequalities are reversed.">
+<meta name="description" content="Introduction Introduction Ternary search is an algorithm for optimizing a unimodal function. Let \(D\) be an ordered domain and let \[f:D\to \mathbb{R}.\] For a maximum problem, \(f\) is unimodal if there exists a point \(p\) such that \(f\) is nondecreasing before \(p\) and nonincreasing after \(p\). Equivalently, the values have only one peak region. For a minimum problem, the inequalities are reversed.">
+<meta property="og:description" content="Introduction Introduction Ternary search is an algorithm for optimizing a unimodal function. Let \(D\) be an ordered domain and let \[f:D\to \mathbb{R}.\] For a maximum problem, \(f\) is unimodal if there exists a point \(p\) such that \(f\) is nondecreasing before \(p\) and nonincreasing after \(p\). Equivalently, the values have only one peak region. For a minimum problem, the inequalities are reversed.">
 <link rel="canonical" href="http://localhost:4000/computer-science/ternary-search.html">
 <meta property="og:url" content="http://localhost:4000/computer-science/ternary-search.html">
 <meta property="og:site_name" content="Jiho’s Blog">
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="Ternary Search">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-02-25T00:00:00+09:00","datePublished":"2026-02-25T00:00:00+09:00","description":"Introduction Introduction Ternary search is an algorithm for optimizing a unimodal function. Let $D$ be an ordered domain and let \\[ f:D\\to \\mathbb{R}. \\] For a maximum problem, $f$ is unimodal if there exists a point $p$ such that $f$ is nondecreasing before $p$ and nonincreasing after $p$. Equivalently, the values have only one peak region. For a minimum problem, the inequalities are reversed.","headline":"Ternary Search","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/ternary-search.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/ternary-search.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-02-25T00:00:00+09:00","datePublished":"2026-02-25T00:00:00+09:00","description":"Introduction Introduction Ternary search is an algorithm for optimizing a unimodal function. Let \\(D\\) be an ordered domain and let \\[f:D\\to \\mathbb{R}.\\] For a maximum problem, \\(f\\) is unimodal if there exists a point \\(p\\) such that \\(f\\) is nondecreasing before \\(p\\) and nonincreasing after \\(p\\). Equivalently, the values have only one peak region. For a minimum problem, the inequalities are reversed.","headline":"Ternary Search","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/ternary-search.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/ternary-search.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
 
 
 
@@ -139,7 +139,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797957341"></script>
+<script defer src="/assets/js/katex.js?v=1798060689"></script>
 
 
 
@@ -150,14 +150,14 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
 
-  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto;align-items:center;flex:none;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__scope{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__scope::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__scope::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__scope select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__scope select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__scope select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__scope select:hover,.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__fields :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__scope select,.post-search__scope select::picker(select){appearance:base-select}.post-search__scope select{display:flex;align-items:center}.post-search__scope select::picker-icon{display:none}.post-search__scope select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__scope select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__scope option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__scope option{transition:background-color var(--theme-fade-timing)}.post-search__scope option:checked,.post-search__scope option:hover,.post-search__scope option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}}
+  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__form{flex:none;margin:0}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto auto;align-items:center;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__select{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__filters{display:grid;grid-template-rows:0fr;transition:grid-template-rows 200ms ease}.post-search__filters[data-open]{grid-template-rows:1fr}.post-search__filter-clip{min-height:0;overflow:hidden}.post-search__filter-fields{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.6rem;padding:.5rem 1rem .65rem;border-top:1px solid var(--border-color);opacity:0;transform:translateY(-0.35rem);transition:transform 200ms ease,opacity 160ms ease,border-color 0s}:where(.theme-fading) .post-search__filter-fields{transition:transform 200ms ease,opacity 160ms ease,border-color var(--theme-fade-timing)}.post-search__filters[data-open] .post-search__filter-fields{opacity:1;transform:none}.post-search__select::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__select::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__select select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__select select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__select select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__select select:not(:disabled):hover,.post-search__advanced:hover,.post-search__advanced[aria-expanded="true"],.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__select select:disabled{cursor:default;color:var(--gray)}.post-search__advanced,.post-search__close{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__advanced,:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__advanced[data-filtered]::after{content:"";position:absolute;inset:.42rem .42rem auto auto;width:.38rem;height:.38rem;border-radius:50%;background-color:var(--accent-color)}.post-search__form :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{--search-highlight: color-mix(in srgb, var(--body-bg) 70%, #e4ab55);min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__results mark{border-radius:.12em;background-color:var(--search-highlight);color:var(--body-color);transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__results mark{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__results .katex{white-space:normal}.post-search__results .post-search__formula .katex-html{position:relative;isolation:isolate}.post-search__results .post-search__math-highlights{position:absolute;z-index:-1;top:0;left:0;width:0;height:0;pointer-events:none}.post-search__results .post-search__math-hit{position:absolute;border-radius:.16em;background-color:var(--search-highlight);transition:background-color 0s}:where(.theme-fading) .post-search__results .post-search__math-hit{transition:background-color var(--theme-fade-timing)}.post-search__results .post-search__formula[data-display]{display:block;max-height:9rem;margin-block:.3rem;overflow:auto}.post-search__results .post-search__formula .katex-display{margin:0}.post-search__section{display:block;width:fit-content;margin-top:.38rem;font-size:.9rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__select select,.post-search__select select::picker(select){appearance:base-select}.post-search__select select{display:flex;align-items:center}.post-search__select select::picker-icon{display:none}.post-search__select select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__select select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__select option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__select option{transition:background-color var(--theme-fade-timing)}.post-search__select option:checked,.post-search__select option:hover,.post-search__select option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields,.post-search__filter-fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}.post-search__filters{transition:none}.post-search__filter-fields{transition-duration:0s}}
 
 </style>
 
@@ -197,26 +197,184 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
-  <form class="post-search__fields" role="search" aria-label="Search posts">
-    <label class="post-search__query" for="post-search-query">
-      <span class="sr-only">Search query</span>
-      <span class="icon-search" aria-hidden="true"></span>
-      <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
-      <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
-    </label>
-    <label class="post-search__scope" for="post-search-scope">
-      <span class="sr-only">Search in</span>
-      <select id="post-search-scope">
-        <option value="both">Title + Content</option>
-        <option value="title">Title</option>
-        <option value="content">Content</option>
-      </select>
-    </label>
-    <button type="button" class="post-search__close" aria-label="Close search">
-      <span class="icon-cross" aria-hidden="true"></span>
-    </button>
+        
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+  <form class="post-search__form" role="search" aria-label="Search posts">
+    <div class="post-search__fields">
+      <label class="post-search__query" for="post-search-query">
+        <span class="sr-only">Search query</span>
+        <span class="icon-search" aria-hidden="true"></span>
+        <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
+        <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
+      </label>
+      <label class="post-search__select post-search__scope" for="post-search-scope">
+        <span class="sr-only">Search in</span>
+        <select id="post-search-scope">
+          <option value="both">Title + Content</option>
+          <option value="title">Title</option>
+          <option value="content">Content</option>
+        </select>
+      </label>
+      <button type="button" class="post-search__advanced" aria-label="Advanced search" title="Advanced search" aria-expanded="false" aria-controls="post-search-filters">
+        <span class="icon-cog" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="post-search__close" aria-label="Close search">
+        <span class="icon-cross" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="post-search__filters" id="post-search-filters" inert>
+      <div class="post-search__filter-clip">
+        <div class="post-search__filter-fields">
+          <label class="post-search__select" for="post-search-category">
+            <span class="sr-only">Category</span>
+            <select id="post-search-category">
+              <option value="">All categories</option>
+              
+                <option value="classical-music">Classical Music</option>
+              
+                <option value="computer-science">Computer Science</option>
+              
+                <option value="games">Games</option>
+              
+                <option value="mathematics">Mathematics</option>
+              
+                <option value="physics">Physics</option>
+              
+            </select>
+          </label>
+          <label class="post-search__select" for="post-search-tag">
+            <span class="sr-only">Tag</span>
+            <select id="post-search-tag" disabled>
+              <option value="">All tags</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
   </form>
+  <template data-search-tags>
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="rachmaninoff" data-category="classical-music">Rachmaninoff</option>
+      
+        
+        
+        
+        <option value="ravel" data-category="classical-music">Ravel</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="algorithms" data-category="computer-science">Algorithms</option>
+      
+        
+        
+        
+        <option value="artificial-intelligence" data-category="computer-science">Artificial Intelligence</option>
+      
+        
+        
+        
+        <option value="problem-solving" data-category="computer-science">Problem Solving</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="factorio" data-category="games">Factorio</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="calculus" data-category="mathematics">Calculus</option>
+      
+        
+        
+        
+        <option value="differential-geometry" data-category="mathematics">Differential Geometry</option>
+      
+        
+        
+        
+        <option value="linear-algebra" data-category="mathematics">Linear Algebra</option>
+      
+        
+        
+        
+        <option value="number-theory" data-category="mathematics">Number Theory</option>
+      
+        
+        
+        
+        <option value="statistics" data-category="mathematics">Statistics</option>
+      
+        
+        
+        
+        <option value="topology" data-category="mathematics">Topology</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="classical-electromagnetism" data-category="physics">Classical Electromagnetism</option>
+      
+        
+        
+        
+        <option value="classical-mechanics" data-category="physics">Classical Mechanics</option>
+      
+        
+        
+        
+        <option value="elementary-physics" data-category="physics">Elementary Physics</option>
+      
+        
+        
+        
+        <option value="fluid-mechanics" data-category="physics">Fluid Mechanics</option>
+      
+        
+        
+        
+        <option value="quantum-mechanics" data-category="physics">Quantum Mechanics</option>
+      
+    
+  </template>
   <p class="post-search__status" role="status"></p>
   <ul class="post-search__results"></ul>
 </div>
@@ -301,7 +459,7 @@
 
 
 
-<time class="readtime" datetime="PT13M" title="838 words">
+<time class="readtime" datetime="PT13M" title="814 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
   13 min
 </time>
@@ -340,13 +498,11 @@
 <h2 id="introduction">Introduction</h2>
 
 <p><strong>Ternary search</strong> is an algorithm for optimizing a unimodal function.
-Let $D$ be an ordered domain and let</p>
+Let \(D\) be an ordered domain and let</p>
 
-<p>\[
-f:D\to \mathbb{R}.
-\]</p>
+\[f:D\to \mathbb{R}.\]
 
-<p>For a maximum problem, $f$ is unimodal if there exists a point $p$ such that $f$ is nondecreasing before $p$ and nonincreasing after $p$.
+<p>For a maximum problem, \(f\) is unimodal if there exists a point \(p\) such that \(f\) is nondecreasing before \(p\) and nonincreasing after \(p\).
 Equivalently, the values have only one peak region.
 For a minimum problem, the inequalities are reversed.</p>
 
@@ -358,52 +514,42 @@ Instead, it uses the fact that one side of the search interval cannot contain th
 
 <h2 id="explanation">Explanation</h2>
 
-<p>Suppose first that $f$ is unimodal and we want to maximize it on an interval $[l:r]$.
+<p>Suppose first that \(f\) is unimodal and we want to maximize it on an interval \([l:r]\).
 Choose two points</p>
 
-<p>\[
-m_1=l+\frac{r-l}{3},\qquad
-m_2=r-\frac{r-l}{3}.
-\]</p>
+\[m_1=l+\frac{r-l}{3},\qquad
+m_2=r-\frac{r-l}{3}.\]
 
-<p>Then $l&lt;m_1&lt;m_2&lt;r$.
-Compare $f(m_1)$ and $f(m_2)$.</p>
+<p>Then \(l&lt;m_1&lt;m_2&lt;r\).
+Compare \(f(m_1)\) and \(f(m_2)\).</p>
 
 <p>If</p>
 
-<p>\[
-f(m_1)&lt;f(m_2),
-\]</p>
+\[f(m_1)&lt;f(m_2),\]
 
-<p>then the maximum cannot lie in $[l:m_1]$.
-Indeed, the function is still increasing somewhere between $m_1$ and $m_2$, so the peak must be to the right of $m_1$.
-Thus we set $l=m_1$.</p>
+<p>then the maximum cannot lie in \([l:m_1]\).
+Indeed, the function is still increasing somewhere between \(m_1\) and \(m_2\), so the peak must be to the right of \(m_1\).
+Thus we set \(l=m_1\).</p>
 
 <p>If</p>
 
-<p>\[
-f(m_1)&gt;f(m_2),
-\]</p>
+\[f(m_1)&gt;f(m_2),\]
 
-<p>then the maximum cannot lie in $[m_2:r]$.
-Thus we set $r=m_2$.
+<p>then the maximum cannot lie in \([m_2:r]\).
+Thus we set \(r=m_2\).
 If the two values are equal, both outer thirds may be discarded in the strict continuous case, or one may use either update conservatively.</p>
 
 <p>For a minimum problem, the comparison direction is reversed.
-Equivalently, one may maximize $-f$.</p>
+Equivalently, one may maximize \(-f\).</p>
 
 <p>On real-valued domains, the process is repeated until the interval length is at most a prescribed error:</p>
 
-<p>\[
-r-l\le \varepsilon.
-\]</p>
+\[r-l\le \varepsilon.\]
 
 <p>On integer domains, direct division into thirds may leave only a few candidates near the end.
 Therefore the usual implementation shrinks the interval while</p>
 
-<p>\[
-r-l&gt;3,
-\]</p>
+\[r-l&gt;3,\]
 
 <p>and then checks every remaining integer point by brute force.
 This final scan is necessary because integer rounding can otherwise skip the exact optimum.</p>
@@ -413,7 +559,7 @@ In the continuous mode, the curve is a unimodal quadratic.
 In the discrete mode, the bars form a unimodal sequence.</p>
 
 <!-- feed-visualizer:start -->
-<div id="ternary-search-visualizer" class="tsv-panel">
+<div id="ternary-search-visualizer" class="algorithm-visualizer tsv-panel">
   <div class="tsv-toolbar">
     <button type="button" data-action="mode">Discrete</button>
     <button type="button" data-action="prev">Prev</button>
@@ -431,9 +577,9 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -443,15 +589,15 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .tsv-toolbar button {
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -460,12 +606,12 @@ In the discrete mode, the bars form a unimodal sequence.</p>
   }
 
   .tsv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .tsv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -474,7 +620,7 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #ffffff;
+    background: var(--viz-paper);
   }
 </style>
 
@@ -485,6 +631,8 @@ In the discrete mode, the bars form a unimodal sequence.</p>
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const buttons = root.querySelectorAll("button[data-action]");
   const modeButton = root.querySelector("button[data-action='mode']");
@@ -618,17 +766,17 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     const sx = x => pad + (x - lo) / (hi - lo) * (rect.width - 2 * pad);
     const sy = y => bottom - (y - yMin) / (yMax - yMin) * (bottom - top);
 
-    ctx.strokeStyle = "#cbd5e1";
+    ctx.strokeStyle = themeColor("faint-line");
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(pad, bottom);
     ctx.lineTo(rect.width - pad, bottom);
     ctx.stroke();
 
-    ctx.fillStyle = "rgba(148, 163, 184, 0.13)";
+    ctx.fillStyle = themeColor("neutral-guide");
     ctx.fillRect(sx(state.l), top, sx(state.r) - sx(state.l), bottom - top);
 
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = themeColor("ink");
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     for (let i = 0; i <= 160; i++) {
@@ -639,28 +787,28 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     }
     ctx.stroke();
 
-    drawMarker(state.l, "l", "#dc2626");
-    drawMarker(state.r, "r", "#2563eb");
+    drawMarker(state.l, "l", themeColor("red"));
+    drawMarker(state.r, "r", themeColor("blue"));
 
     if (state.m1 !== null) {
-      drawMarker(state.m1, "m1", "#f97316");
-      drawMarker(state.m2, "m2", "#7c3aed");
-      drawPoint(state.m1, state.v1, "#f97316");
-      drawPoint(state.m2, state.v2, "#7c3aed");
+      drawMarker(state.m1, "m1", themeColor("orange"));
+      drawMarker(state.m2, "m2", themeColor("violet"));
+      drawPoint(state.m1, state.v1, themeColor("orange"));
+      drawPoint(state.m2, state.v2, themeColor("violet"));
     }
 
     ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = "#059669";
+    ctx.strokeStyle = themeColor("green");
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(sx(continuousData.peak), top);
     ctx.lineTo(sx(continuousData.peak), bottom);
     ctx.stroke();
     ctx.setLineDash([]);
-    drawText("peak", sx(continuousData.peak), top + 12, "#059669", 13);
+    drawText("peak", sx(continuousData.peak), top + 12, themeColor("green"), 13);
 
-    drawText("continuous ternary search for maximum", rect.width / 2, 20, "#0f172a", 15);
-    drawText("current interval length = " + (state.r - state.l).toFixed(2), rect.width / 2, rect.height - 20, "#475569", 13);
+    drawText("continuous ternary search for maximum", rect.width / 2, 20, themeColor("ink"), 15);
+    drawText("current interval length = " + (state.r - state.l).toFixed(2), rect.width / 2, rect.height - 20, themeColor("muted"), 13);
 
     function drawMarker(x, label, color) {
       ctx.strokeStyle = color;
@@ -677,7 +825,7 @@ In the discrete mode, the bars form a unimodal sequence.</p>
       ctx.arc(sx(x), sy(y), 5, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = themeColor("paper");
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
@@ -693,38 +841,39 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     const minV = Math.min(0, ...a);
     const barW = (rect.width - 2 * pad - gap * (a.length - 1)) / a.length;
 
-    drawText("integer ternary search for maximum", rect.width / 2, 20, "#0f172a", 15);
+    drawText("integer ternary search for maximum", rect.width / 2, 20, themeColor("ink"), 15);
 
     for (let i = 0; i < a.length; i++) {
       const x = pad + i * (barW + gap);
       const h = (a[i] - minV) / (maxV - minV) * (bottom - top);
-      let fill = "#e2e8f0";
-      if (i < state.l || i > state.r) fill = "#f1f5f9";
-      if (i === state.m1) fill = "#fdba74";
-      if (i === state.m2) fill = "#c4b5fd";
-      if ((state.phase === "scan remainder" || state.phase === "done") && i >= state.l && i <= state.r) fill = "#bfdbfe";
-      if (state.best === i) fill = "#86efac";
+      let fill = themeColor("grid");
+      if (i < state.l || i > state.r) fill = themeColor("neutral-fill");
+      if (i === state.m1) fill = themeColor("orange-fill");
+      if (i === state.m2) fill = themeColor("violet-fill");
+      if ((state.phase === "scan remainder" || state.phase === "done") && i >= state.l && i <= state.r) fill = themeColor("blue-selection");
+      if (state.best === i) fill = themeColor("green-selection");
 
       ctx.fillStyle = fill;
-      ctx.strokeStyle = "#94a3b8";
+      ctx.strokeStyle = themeColor("soft-line");
       ctx.lineWidth = 1.2;
       ctx.fillRect(x, bottom - h, barW, h);
       ctx.strokeRect(x, bottom - h, barW, h);
 
-      drawText(String(i), x + barW / 2, bottom + 15, "#64748b", 11);
-      if (i === state.l) drawText("l", x + barW / 2, bottom + 31, "#dc2626", 12);
-      if (i === state.r) drawText("r", x + barW / 2, bottom + 31, "#2563eb", 12);
-      if (i === state.m1) drawText("m1", x + barW / 2, bottom - h - 12, "#f97316", 12);
-      if (i === state.m2) drawText("m2", x + barW / 2, bottom - h - 12, "#7c3aed", 12);
+      drawText(String(i), x + barW / 2, bottom + 15, themeColor("line"), 11);
+      if (i === state.l) drawText("l", x + barW / 2, bottom + 31, themeColor("red"), 12);
+      if (i === state.r) drawText("r", x + barW / 2, bottom + 31, themeColor("blue"), 12);
+      if (i === state.m1) drawText("m1", x + barW / 2, bottom - h - 12, themeColor("orange"), 12);
+      if (i === state.m2) drawText("m2", x + barW / 2, bottom - h - 12, themeColor("violet"), 12);
     }
 
     const text = state.phase === "done"
       ? "best index = " + state.best + ", value = " + a[state.best]
       : "shrink while r - l > 3, then scan the remaining candidates";
-    drawText(text, rect.width / 2, rect.height - 20, "#475569", 13);
+    drawText(text, rect.width / 2, rect.height - 20, themeColor("muted"), 13);
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     if (!states.length) rebuild();
     const state = states[Math.min(step, states.length - 1)];
     const rect = canvas.getBoundingClientRect();
@@ -732,6 +881,7 @@ In the discrete mode, the bars form a unimodal sequence.</p>
     if (mode === "continuous") drawContinuous(state, rect);
     else drawDiscrete(state, rect);
 
+    if (colorsOnly) return;
     status.textContent = (step + 1) + " / " + states.length + "  " + state.phase;
     modeButton.textContent = mode === "continuous" ? "Discrete" : "Continuous";
   }
@@ -779,6 +929,7 @@ In the discrete mode, the bars form a unimodal sequence.</p>
   });
 
   rebuild();
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();
@@ -789,24 +940,22 @@ In the discrete mode, the bars form a unimodal sequence.</p>
 <h2 id="proof-of-correctness">Proof of Correctness</h2>
 
 <p>We prove the maximum version.
-The minimum version follows by applying the same argument to $-f$.</p>
+The minimum version follows by applying the same argument to \(-f\).</p>
 
 <p><em>Proof.</em>
-Assume that the current interval $[l:r]$ contains at least one maximizer.
-Let $m_1$ and $m_2$ be the two trisection points with $m_1&lt;m_2$.</p>
+Assume that the current interval \([l:r]\) contains at least one maximizer.
+Let \(m_1\) and \(m_2\) be the two trisection points with \(m_1&lt;m_2\).</p>
 
-<p>If $f(m_1)&lt;f(m_2)$, then no point in $[l:m_1]$ can be the last possible maximizer.
-If a maximizer were in $[l:m_1]$, then by unimodality the function would be nonincreasing on $[m_1:m_2]$, which would imply</p>
+<p>If \(f(m_1)&lt;f(m_2)\), then no point in \([l:m_1]\) can be the last possible maximizer.
+If a maximizer were in \([l:m_1]\), then by unimodality the function would be nonincreasing on \([m_1:m_2]\), which would imply</p>
 
-<p>\[
-f(m_1)\ge f(m_2),
-\]</p>
+\[f(m_1)\ge f(m_2),\]
 
-<p>contradicting $f(m_1)&lt;f(m_2)$.
-Hence some maximizer remains in $[m_1:r]$, and replacing $l$ by $m_1$ preserves the invariant.</p>
+<p>contradicting \(f(m_1)&lt;f(m_2)\).
+Hence some maximizer remains in \([m_1:r]\), and replacing \(l\) by \(m_1\) preserves the invariant.</p>
 
-<p>Similarly, if $f(m_1)&gt;f(m_2)$, then a maximizer remains in $[l:m_2]$, so replacing $r$ by $m_2$ preserves the invariant.
-If $f(m_1)=f(m_2)$, the peak lies between the two points or the peak region contains them, so discarding the two outer thirds is valid for the continuous strict form.</p>
+<p>Similarly, if \(f(m_1)&gt;f(m_2)\), then a maximizer remains in \([l:m_2]\), so replacing \(r\) by \(m_2\) preserves the invariant.
+If \(f(m_1)=f(m_2)\), the peak lies between the two points or the peak region contains them, so discarding the two outer thirds is valid for the continuous strict form.</p>
 
 <p>Thus every iteration preserves the invariant that the search interval contains a maximizer.
 For real-valued search, the interval length tends to zero, so the returned point is within the required precision.
@@ -815,44 +964,34 @@ Therefore the algorithm returns an optimum.</p>
 
 <h2 id="complexity">Complexity</h2>
 
-<p>For a real interval of initial length $L=r-l$, each iteration keeps at most</p>
+<p>For a real interval of initial length \(L=r-l\), each iteration keeps at most</p>
 
-<p>\[
-\frac{2}{3}
-\]</p>
+\[\frac{2}{3}\]
 
 <p>of the previous interval.
-After $k$ iterations, the interval length is at most</p>
+After \(k\) iterations, the interval length is at most</p>
 
-<p>\[
-L\left(\frac{2}{3}\right)^k.
-\]</p>
+\[L\left(\frac{2}{3}\right)^k.\]
 
-<p>To make this at most $\varepsilon$, it is enough to take</p>
+<p>To make this at most \(\varepsilon\), it is enough to take</p>
 
-<p>\[
-k=O\left(\log\frac{L}{\varepsilon}\right)
-\]</p>
+\[k=O\left(\log\frac{L}{\varepsilon}\right)\]
 
 <p>iterations.
-If evaluating $f$ takes $O(T)$ time, the total time is</p>
+If evaluating \(f\) takes \(O(T)\) time, the total time is</p>
 
-<p>\[
-O\left(T\log\frac{L}{\varepsilon}\right).
-\]</p>
+\[O\left(T\log\frac{L}{\varepsilon}\right).\]
 
-<p>For an integer interval of size $N$, the complexity is</p>
+<p>For an integer interval of size \(N\), the complexity is</p>
 
-<p>\[
-O(T\log N).
-\]</p>
+\[O(T\log N).\]
 
-<p>The additional memory usage is $O(1)$.</p>
+<p>The additional memory usage is \(O(1)\).</p>
 
 <h2 id="code">Code</h2>
 
 <p>The following function finds an approximate maximizer of a real-valued unimodal function.
-For a minimizer, reverse the comparison or pass $-f$.</p>
+For a minimizer, reverse the comparison or pass \(-f\).</p>
 
 <div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">template</span> <span class="o">&lt;</span><span class="k">class</span> <span class="nc">F</span><span class="p">&gt;</span>
 <span class="kt">double</span> <span class="nf">ternary_search_real</span><span class="p">(</span><span class="kt">double</span> <span class="n">l</span><span class="p">,</span> <span class="kt">double</span> <span class="n">r</span><span class="p">,</span> <span class="n">F</span> <span class="n">f</span><span class="p">,</span> <span class="kt">int</span> <span class="n">iterations</span> <span class="o">=</span> <span class="mi">200</span><span class="p">)</span> <span class="p">{</span>
@@ -1060,7 +1199,7 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     
 
 
-                                                                              <aside class="related related--posts mb4" role="complementary">  <h2 class="hr-bottom">Related Posts</h2>  <ul class="related-posts related-posts--article">                      <li class="h4">  <a href="/computer-science/trie.html" class="flip-title">    <span>            Trie    </span>  </a>      <time class="faded fine" datetime="2026-03-25T00:00:00+09:00">      25 Mar 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/rotating-calipers.html" class="flip-title">    <span>            Rotating Calipers    </span>  </a>      <time class="faded fine" datetime="2026-03-17T00:00:00+09:00">      17 Mar 2026    </time>  </li>                      <li class="h4 related-post--current">  <a href="/computer-science/ternary-search.html" class="flip-title" aria-current="page">    <span>            Ternary Search    </span>  </a>      <time class="faded fine" datetime="2026-02-25T00:00:00+09:00">      25 Feb 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/binary-search.html" class="flip-title">    <span>            Binary Search    </span>  </a>      <time class="faded fine" datetime="2026-02-17T00:00:00+09:00">      17 Feb 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title">    <span>            Heavy-Light Decomposition    </span>  </a>      <time class="faded fine" datetime="2026-02-12T00:00:00+09:00">      12 Feb 2026    </time>  </li>      </ul></aside>
+                              <aside class="related related--posts mb4" role="complementary" data-related-posts>  <h2 class="hr-bottom">Related Posts</h2>              <ul class="related-posts related-posts--article" data-related-page="1" hidden>                              <li class="h4">  <a href="/computer-science/sos-dp.html" class="flip-title">    <span>            Sum over Subsets(SOS) DP    </span>  </a>      <time class="faded fine" datetime="2026-11-28T00:00:00+09:00">      28 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/convex-hull-trick.html" class="flip-title">    <span>            Convex Hull Trick    </span>  </a>      <time class="faded fine" datetime="2026-11-27T00:00:00+09:00">      27 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/segment-tree-beats.html" class="flip-title">    <span>            Segment Tree Beats    </span>  </a>      <time class="faded fine" datetime="2026-11-25T00:00:00+09:00">      25 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title">    <span>            Multidimensional Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">      13 Apr 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/fenwick-tree.html" class="flip-title">    <span>            Fenwick Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-11T00:00:00+09:00">      11 Apr 2026    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="2">                              <li class="h4">  <a href="/computer-science/persistent-segment-tree.html" class="flip-title">    <span>            Persistent Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-02T00:00:00+09:00">      02 Apr 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/dynamic-segment-tree.html" class="flip-title">    <span>            Dynamic Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-01T00:00:00+09:00">      01 Apr 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/trie.html" class="flip-title">    <span>            Trie    </span>  </a>      <time class="faded fine" datetime="2026-03-25T00:00:00+09:00">      25 Mar 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/rotating-calipers.html" class="flip-title">    <span>            Rotating Calipers    </span>  </a>      <time class="faded fine" datetime="2026-03-17T00:00:00+09:00">      17 Mar 2026    </time>  </li>                              <li class="h4 related-post--current">  <a href="/computer-science/ternary-search.html" class="flip-title" aria-current="page">    <span>            Ternary Search    </span>  </a>      <time class="faded fine" datetime="2026-02-25T00:00:00+09:00">      25 Feb 2026    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="3" hidden>                              <li class="h4">  <a href="/computer-science/binary-search.html" class="flip-title">    <span>            Binary Search    </span>  </a>      <time class="faded fine" datetime="2026-02-17T00:00:00+09:00">      17 Feb 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title">    <span>            Heavy-Light Decomposition    </span>  </a>      <time class="faded fine" datetime="2026-02-12T00:00:00+09:00">      12 Feb 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/fast-fourier-transform.html" class="flip-title">    <span>            Fast Fourier Transform    </span>  </a>      <time class="faded fine" datetime="2025-12-17T00:00:00+09:00">      17 Dec 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/lowest-common-ancestor.html" class="flip-title">    <span>            Lowest Common Ancestor    </span>  </a>      <time class="faded fine" datetime="2025-11-30T00:00:00+09:00">      30 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/sparse-table.html" class="flip-title">    <span>            Sparse Table    </span>  </a>      <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">      29 Nov 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="4" hidden>                              <li class="h4">  <a href="/computer-science/strongly-connected-components.html" class="flip-title">    <span>            Strongly Connected Components    </span>  </a>      <time class="faded fine" datetime="2025-11-28T00:00:00+09:00">      28 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/topological-sorting.html" class="flip-title">    <span>            Topological Sorting    </span>  </a>      <time class="faded fine" datetime="2025-11-27T00:00:00+09:00">      27 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/euler-tour-technique.html" class="flip-title">    <span>            Euler Tour Technique    </span>  </a>      <time class="faded fine" datetime="2025-11-26T00:00:00+09:00">      26 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/mos-algorithm.html" class="flip-title">    <span>            Mo's Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">      12 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/merge-sort-tree.html" class="flip-title">    <span>            Merge Sort Tree    </span>  </a>      <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">      12 Nov 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="5" hidden>                              <li class="h4">  <a href="/computer-science/sqrt-decomposition.html" class="flip-title">    <span>            Sqrt Decomposition    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/mertens-trick.html" class="flip-title">    <span>            Mertens Trick    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/convex-hull-algorithm.html" class="flip-title">    <span>            Convex Hull Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-26T00:00:00+09:00">      26 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/floyd-warshall-algorithm.html" class="flip-title">    <span>            Floyd-Warshall Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">      24 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/bellman-ford-algorithm.html" class="flip-title">    <span>            Bellman-Ford Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">      24 Jul 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="6" hidden>                              <li class="h4">  <a href="/computer-science/minimum-spanning-tree.html" class="flip-title">    <span>            Minimum Spanning Tree    </span>  </a>      <time class="faded fine" datetime="2025-07-21T00:00:00+09:00">      21 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/disjoint-set-forest.html" class="flip-title">    <span>            Disjoint-Set Forest    </span>  </a>      <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">      20 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/dijkstras-algorithm.html" class="flip-title">    <span>            Dijkstra's Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-17T00:00:00+09:00">      17 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/lazy-propagation.html" class="flip-title">    <span>            Lazy Propagation    </span>  </a>      <time class="faded fine" datetime="2024-08-02T00:00:00+09:00">      02 Aug 2024    </time>  </li>                              <li class="h4">  <a href="/computer-science/segment-tree.html" class="flip-title">    <span>            Segment Tree    </span>  </a>      <time class="faded fine" datetime="2024-07-29T00:00:00+09:00">      29 Jul 2024    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="7" hidden>                              <li class="h4">  <a href="/computer-science/dfs-and-bfs.html" class="flip-title">    <span>            DFS &amp; BFS    </span>  </a>      <time class="faded fine" datetime="2023-02-04T00:00:00+09:00">      04 Feb 2023    </time>  </li>          </ul>        <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>            <div class="related-posts-pagination__numbers" data-page-numbers></div>            <span class="sr-only" role="status"></span>    </nav>  </aside>
 
   
 
@@ -1746,20 +1885,23 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
-<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
+<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
+<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
 
 
 <script type="module">

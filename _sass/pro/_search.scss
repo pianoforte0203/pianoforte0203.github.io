@@ -35,11 +35,15 @@
     animation: post-search-enter 180ms ease-out;
   }
 
+  &__form {
+    flex: none;
+    margin: 0;
+  }
+
   &__fields {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
     align-items: center;
-    flex: none;
     gap: .6rem;
     min-height: calc(var(--post-search-toolbar-height, 5rem) - 1px);
     margin: 0;
@@ -47,7 +51,7 @@
   }
 
   &__query,
-  &__scope {
+  &__select {
     position: relative;
     display: block;
     min-width: 0;
@@ -69,7 +73,38 @@
     width: 9.25rem;
   }
 
-  &__scope::after {
+  &__filters {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 200ms ease;
+  }
+
+  &__filters[data-open] {
+    grid-template-rows: 1fr;
+  }
+
+  &__filter-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__filter-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    padding: .5rem 1rem .65rem;
+    border-top: 1px solid var(--border-color);
+    opacity: 0;
+    transform: translateY(-.35rem);
+    @include theme-color-transition(border-color, 0s, (transform 200ms ease, opacity 160ms ease));
+  }
+
+  &__filters[data-open] &__filter-fields {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__select::after {
     content: "";
     position: absolute;
     inset-inline-end: .85rem;
@@ -84,7 +119,7 @@
   }
 
   &__query input,
-  &__scope select {
+  &__select select {
     width: 100%;
     min-height: 44px;
     border: 1px solid var(--border-color);
@@ -113,7 +148,7 @@
     @include theme-color-transition(color);
   }
 
-  &__scope select {
+  &__select select {
     appearance: none;
     height: 44px;
     padding: 0 1.9rem 0 .65rem;
@@ -123,12 +158,21 @@
     line-height: normal;
   }
 
-  &__scope select:hover,
+  &__select select:not(:disabled):hover,
+  &__advanced:hover,
+  &__advanced[aria-expanded="true"],
   &__close:hover {
     background: color-mix(in srgb, var(--body-bg) 91%, var(--body-color));
   }
 
+  &__select select:disabled {
+    cursor: default;
+    color: var(--gray);
+  }
+
+  &__advanced,
   &__close {
+    position: relative;
     display: grid;
     place-items: center;
     width: 44px;
@@ -142,7 +186,17 @@
     @include theme-color-transition(background-color color);
   }
 
-  &__fields :focus-visible {
+  &__advanced[data-filtered]::after {
+    content: "";
+    position: absolute;
+    inset: .42rem .42rem auto auto;
+    width: .38rem;
+    height: .38rem;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+  }
+
+  &__form :focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
   }
@@ -162,6 +216,7 @@
   }
 
   &__results {
+    --search-highlight: color-mix(in srgb, var(--body-bg) 70%, #e4ab55);
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -188,6 +243,57 @@
       color: var(--gray);
       font-size: .88rem;
     }
+
+    mark {
+      border-radius: .12em;
+      background-color: var(--search-highlight);
+      color: var(--body-color);
+      @include theme-color-transition(background-color color);
+    }
+
+    .katex {
+      white-space: normal;
+    }
+
+    .post-search__formula .katex-html {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .post-search__math-highlights {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .post-search__math-hit {
+      position: absolute;
+      border-radius: .16em;
+      background-color: var(--search-highlight);
+      @include theme-color-transition(background-color);
+    }
+
+    .post-search__formula[data-display] {
+      display: block;
+      max-height: 9rem;
+      margin-block: .3rem;
+      overflow: auto;
+    }
+
+    .post-search__formula .katex-display {
+      margin: 0;
+    }
+  }
+
+  &__section {
+    display: block;
+    width: fit-content;
+    margin-top: .38rem;
+    font-size: .9rem;
   }
 
   &__metadata {
@@ -219,21 +325,21 @@
 }
 
 @supports (appearance: base-select) {
-  .post-search__scope select,
-  .post-search__scope select::picker(select) {
+  .post-search__select select,
+  .post-search__select select::picker(select) {
     appearance: base-select;
   }
 
-  .post-search__scope select {
+  .post-search__select select {
     display: flex;
     align-items: center;
   }
 
-  .post-search__scope select::picker-icon {
+  .post-search__select select::picker-icon {
     display: none;
   }
 
-  .post-search__scope select::picker(select) {
+  .post-search__select select::picker(select) {
     margin-top: .25rem;
     padding: .2rem;
     border: 1px solid var(--border-color);
@@ -244,7 +350,7 @@
     @include theme-color-transition(background-color border-color color);
   }
 
-  .post-search__scope option {
+  .post-search__select option {
     padding: .5rem .6rem;
     border-radius: .2rem;
     cursor: pointer;
@@ -259,7 +365,8 @@
 }
 
 @media (max-width: 30rem) {
-  .post-search__fields {
+  .post-search__fields,
+  .post-search__filter-fields {
     gap: .35rem;
     padding-inline: .65rem;
   }
@@ -267,7 +374,7 @@
 
 @media (max-width: 22.5rem) {
   .post-search__fields {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
 
   .post-search__query {
@@ -287,5 +394,13 @@
 @media (prefers-reduced-motion: reduce) {
   .post-search:not([hidden]) {
     animation: none;
+  }
+
+  .post-search__filters {
+    transition: none;
+  }
+
+  .post-search__filter-fields {
+    transition-duration: 0s;
   }
 }

@@ -1,24 +1,67 @@
+{% assign search_categories = site.featured_categories | sort_natural: 'title' %}
 <div class="post-search" id="post-search" hidden
      data-index-url="{{ '/assets/sitedata.json' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <form class="post-search__fields" role="search" aria-label="Search posts">
-    <label class="post-search__query" for="post-search-query">
-      <span class="sr-only">Search query</span>
-      <span class="icon-search" aria-hidden="true"></span>
-      <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
-      <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
-    </label>
-    <label class="post-search__scope" for="post-search-scope">
-      <span class="sr-only">Search in</span>
-      <select id="post-search-scope">
-        <option value="both">Title + Content</option>
-        <option value="title">Title</option>
-        <option value="content">Content</option>
-      </select>
-    </label>
-    <button type="button" class="post-search__close" aria-label="Close search">
-      <span class="icon-cross" aria-hidden="true"></span>
-    </button>
+  <form class="post-search__form" role="search" aria-label="Search posts">
+    <div class="post-search__fields">
+      <label class="post-search__query" for="post-search-query">
+        <span class="sr-only">Search query</span>
+        <span class="icon-search" aria-hidden="true"></span>
+        <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
+        <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
+      </label>
+      <label class="post-search__select post-search__scope" for="post-search-scope">
+        <span class="sr-only">Search in</span>
+        <select id="post-search-scope">
+          <option value="both">Title + Content</option>
+          <option value="title">Title</option>
+          <option value="content">Content</option>
+        </select>
+      </label>
+      <button type="button" class="post-search__advanced" aria-label="Advanced search" title="Advanced search"
+              aria-expanded="false" aria-controls="post-search-filters">
+        <span class="icon-cog" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="post-search__close" aria-label="Close search">
+        <span class="icon-cross" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="post-search__filters" id="post-search-filters" inert>
+      <div class="post-search__filter-clip">
+        <div class="post-search__filter-fields">
+          <label class="post-search__select" for="post-search-category">
+            <span class="sr-only">Category</span>
+            <select id="post-search-category">
+              <option value="">All categories</option>
+              {% for category in search_categories %}
+                <option value="{{ category.slug | escape }}">{{ category.title | escape }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="post-search__select" for="post-search-tag">
+            <span class="sr-only">Tag</span>
+            <select id="post-search-tag" disabled>
+              <option value="">All tags</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
   </form>
+  <template data-search-tags>
+    {% for category in search_categories %}
+      {% assign category_posts = site.categories[category.slug] %}
+      {% assign featured_tags = site.featured_tags | where: 'category', category.slug %}
+      {% assign featured_slugs = featured_tags | map: 'slug' %}
+      {% assign post_slugs = category_posts | map: 'tags' | join: ',' | split: ',' %}
+      {% assign tag_slugs = featured_slugs | concat: post_slugs | uniq | sort %}
+      {% for tag_slug in tag_slugs %}
+        {% if tag_slug == '' %}{% continue %}{% endif %}
+        {% assign tag = featured_tags | where: 'slug', tag_slug | first %}
+        {% assign tag_name = tag.title | default: tag_slug %}
+        <option value="{{ tag_slug | escape }}" data-category="{{ category.slug | escape }}">{{ tag_name | escape }}</option>
+      {% endfor %}
+    {% endfor %}
+  </template>
   <p class="post-search__status" role="status"></p>
   <ul class="post-search__results"></ul>
 </div>

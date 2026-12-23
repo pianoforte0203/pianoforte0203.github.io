@@ -25,8 +25,8 @@
 <meta property="og:title" content="[BOJ 13714] 약수의 개수">
 <meta name="author" content="Jiho Jun">
 <meta property="og:locale" content="en">
-<meta name="description" content="[BOJ 13714] 약수의 개수 Task Task Compute: \[ \sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) \] for given integers $a$, $b$, and $c$, where $\tau(n)$ is the number of divisors of $n$.">
-<meta property="og:description" content="[BOJ 13714] 약수의 개수 Task Task Compute: \[ \sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) \] for given integers $a$, $b$, and $c$, where $\tau(n)$ is the number of divisors of $n$.">
+<meta name="description" content="[BOJ 13714] 약수의 개수 Task Task Compute: \[\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk)\] for given integers \(a\), \(b\), and \(c\), where \(\tau(n)\) is the number of divisors of \(n\).">
+<meta property="og:description" content="[BOJ 13714] 약수의 개수 Task Task Compute: \[\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk)\] for given integers \(a\), \(b\), and \(c\), where \(\tau(n)\) is the number of divisors of \(n\).">
 <link rel="canonical" href="http://localhost:4000/computer-science/boj13714.html">
 <meta property="og:url" content="http://localhost:4000/computer-science/boj13714.html">
 <meta property="og:site_name" content="Jiho’s Blog">
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="[BOJ 13714] 약수의 개수">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2025-11-03T00:00:00+09:00","datePublished":"2025-11-03T00:00:00+09:00","description":"[BOJ 13714] 약수의 개수 Task Task Compute: \\[ \\sum_{i=1}^{a}\\sum_{j=1}^{b}\\sum_{k=1}^{c} \\tau(ijk) \\] for given integers $a$, $b$, and $c$, where $\\tau(n)$ is the number of divisors of $n$.","headline":"[BOJ 13714] 약수의 개수","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/boj13714.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/boj13714.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2025-11-03T00:00:00+09:00","datePublished":"2025-11-03T00:00:00+09:00","description":"[BOJ 13714] 약수의 개수 Task Task Compute: \\[\\sum_{i=1}^{a}\\sum_{j=1}^{b}\\sum_{k=1}^{c} \\tau(ijk)\\] for given integers \\(a\\), \\(b\\), and \\(c\\), where \\(\\tau(n)\\) is the number of divisors of \\(n\\).","headline":"[BOJ 13714] 약수의 개수","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/boj13714.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/boj13714.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
 
 
 
@@ -139,7 +139,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797957341"></script>
+<script defer src="/assets/js/katex.js?v=1798060689"></script>
 
 
 
@@ -150,14 +150,14 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
 
-  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto;align-items:center;flex:none;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__scope{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__scope::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__scope::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__scope select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__scope select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__scope select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__scope select:hover,.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__fields :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__scope select,.post-search__scope select::picker(select){appearance:base-select}.post-search__scope select{display:flex;align-items:center}.post-search__scope select::picker-icon{display:none}.post-search__scope select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__scope select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__scope option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__scope option{transition:background-color var(--theme-fade-timing)}.post-search__scope option:checked,.post-search__scope option:hover,.post-search__scope option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}}
+  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__form{flex:none;margin:0}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto auto;align-items:center;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__select{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__filters{display:grid;grid-template-rows:0fr;transition:grid-template-rows 200ms ease}.post-search__filters[data-open]{grid-template-rows:1fr}.post-search__filter-clip{min-height:0;overflow:hidden}.post-search__filter-fields{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.6rem;padding:.5rem 1rem .65rem;border-top:1px solid var(--border-color);opacity:0;transform:translateY(-0.35rem);transition:transform 200ms ease,opacity 160ms ease,border-color 0s}:where(.theme-fading) .post-search__filter-fields{transition:transform 200ms ease,opacity 160ms ease,border-color var(--theme-fade-timing)}.post-search__filters[data-open] .post-search__filter-fields{opacity:1;transform:none}.post-search__select::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__select::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__select select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__select select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__select select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__select select:not(:disabled):hover,.post-search__advanced:hover,.post-search__advanced[aria-expanded="true"],.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__select select:disabled{cursor:default;color:var(--gray)}.post-search__advanced,.post-search__close{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__advanced,:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__advanced[data-filtered]::after{content:"";position:absolute;inset:.42rem .42rem auto auto;width:.38rem;height:.38rem;border-radius:50%;background-color:var(--accent-color)}.post-search__form :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{--search-highlight: color-mix(in srgb, var(--body-bg) 70%, #e4ab55);min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__results mark{border-radius:.12em;background-color:var(--search-highlight);color:var(--body-color);transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__results mark{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__results .katex{white-space:normal}.post-search__results .post-search__formula .katex-html{position:relative;isolation:isolate}.post-search__results .post-search__math-highlights{position:absolute;z-index:-1;top:0;left:0;width:0;height:0;pointer-events:none}.post-search__results .post-search__math-hit{position:absolute;border-radius:.16em;background-color:var(--search-highlight);transition:background-color 0s}:where(.theme-fading) .post-search__results .post-search__math-hit{transition:background-color var(--theme-fade-timing)}.post-search__results .post-search__formula[data-display]{display:block;max-height:9rem;margin-block:.3rem;overflow:auto}.post-search__results .post-search__formula .katex-display{margin:0}.post-search__section{display:block;width:fit-content;margin-top:.38rem;font-size:.9rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__select select,.post-search__select select::picker(select){appearance:base-select}.post-search__select select{display:flex;align-items:center}.post-search__select select::picker-icon{display:none}.post-search__select select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__select select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__select option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__select option{transition:background-color var(--theme-fade-timing)}.post-search__select option:checked,.post-search__select option:hover,.post-search__select option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields,.post-search__filter-fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}.post-search__filters{transition:none}.post-search__filter-fields{transition-duration:0s}}
 
 </style>
 
@@ -197,26 +197,184 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
-  <form class="post-search__fields" role="search" aria-label="Search posts">
-    <label class="post-search__query" for="post-search-query">
-      <span class="sr-only">Search query</span>
-      <span class="icon-search" aria-hidden="true"></span>
-      <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
-      <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
-    </label>
-    <label class="post-search__scope" for="post-search-scope">
-      <span class="sr-only">Search in</span>
-      <select id="post-search-scope">
-        <option value="both">Title + Content</option>
-        <option value="title">Title</option>
-        <option value="content">Content</option>
-      </select>
-    </label>
-    <button type="button" class="post-search__close" aria-label="Close search">
-      <span class="icon-cross" aria-hidden="true"></span>
-    </button>
+        
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+  <form class="post-search__form" role="search" aria-label="Search posts">
+    <div class="post-search__fields">
+      <label class="post-search__query" for="post-search-query">
+        <span class="sr-only">Search query</span>
+        <span class="icon-search" aria-hidden="true"></span>
+        <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
+        <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
+      </label>
+      <label class="post-search__select post-search__scope" for="post-search-scope">
+        <span class="sr-only">Search in</span>
+        <select id="post-search-scope">
+          <option value="both">Title + Content</option>
+          <option value="title">Title</option>
+          <option value="content">Content</option>
+        </select>
+      </label>
+      <button type="button" class="post-search__advanced" aria-label="Advanced search" title="Advanced search" aria-expanded="false" aria-controls="post-search-filters">
+        <span class="icon-cog" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="post-search__close" aria-label="Close search">
+        <span class="icon-cross" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="post-search__filters" id="post-search-filters" inert>
+      <div class="post-search__filter-clip">
+        <div class="post-search__filter-fields">
+          <label class="post-search__select" for="post-search-category">
+            <span class="sr-only">Category</span>
+            <select id="post-search-category">
+              <option value="">All categories</option>
+              
+                <option value="classical-music">Classical Music</option>
+              
+                <option value="computer-science">Computer Science</option>
+              
+                <option value="games">Games</option>
+              
+                <option value="mathematics">Mathematics</option>
+              
+                <option value="physics">Physics</option>
+              
+            </select>
+          </label>
+          <label class="post-search__select" for="post-search-tag">
+            <span class="sr-only">Tag</span>
+            <select id="post-search-tag" disabled>
+              <option value="">All tags</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
   </form>
+  <template data-search-tags>
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="rachmaninoff" data-category="classical-music">Rachmaninoff</option>
+      
+        
+        
+        
+        <option value="ravel" data-category="classical-music">Ravel</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="algorithms" data-category="computer-science">Algorithms</option>
+      
+        
+        
+        
+        <option value="artificial-intelligence" data-category="computer-science">Artificial Intelligence</option>
+      
+        
+        
+        
+        <option value="problem-solving" data-category="computer-science">Problem Solving</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="factorio" data-category="games">Factorio</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="calculus" data-category="mathematics">Calculus</option>
+      
+        
+        
+        
+        <option value="differential-geometry" data-category="mathematics">Differential Geometry</option>
+      
+        
+        
+        
+        <option value="linear-algebra" data-category="mathematics">Linear Algebra</option>
+      
+        
+        
+        
+        <option value="number-theory" data-category="mathematics">Number Theory</option>
+      
+        
+        
+        
+        <option value="statistics" data-category="mathematics">Statistics</option>
+      
+        
+        
+        
+        <option value="topology" data-category="mathematics">Topology</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="classical-electromagnetism" data-category="physics">Classical Electromagnetism</option>
+      
+        
+        
+        
+        <option value="classical-mechanics" data-category="physics">Classical Mechanics</option>
+      
+        
+        
+        
+        <option value="elementary-physics" data-category="physics">Elementary Physics</option>
+      
+        
+        
+        
+        <option value="fluid-mechanics" data-category="physics">Fluid Mechanics</option>
+      
+        
+        
+        
+        <option value="quantum-mechanics" data-category="physics">Quantum Mechanics</option>
+      
+    
+  </template>
   <p class="post-search__status" role="status"></p>
   <ul class="post-search__results"></ul>
 </div>
@@ -301,9 +459,9 @@
 
 
 
-<time class="readtime" datetime="PT8M" title="502 words">
+<time class="readtime" datetime="PT7M" title="478 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  8 min
+  7 min
 </time>
 
         </span>
@@ -340,11 +498,9 @@
 
 <p>Compute:</p>
 
-<p>\[
-\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk)
-\]</p>
+\[\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk)\]
 
-<p>for given integers $a$, $b$, and $c$, where $\tau(n)$ is the number of divisors of $n$.</p>
+<p>for given integers \(a\), \(b\), and \(c\), where \(\tau(n)\) is the number of divisors of \(n\).</p>
 
 <!--more-->
 
@@ -353,99 +509,77 @@
 <p>Computing directly is inefficient.
 Instead, we observe that:</p>
 
-<p>\[
-\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) = 
+\[\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) = 
 \sum_{m=1}^{ab} \abs{ \Set{ (i,j) | 1 \leq i \leq a, \; 1 \leq j \leq b, \; ij = m } }
-\sum_{k=1}^{c} \tau(mk)
-\]</p>
+\sum_{k=1}^{c} \tau(mk)\]
 
 <p>Denote:</p>
 
-<p>\[
-f(m) = \abs{ \Set{ (i,j) | 1 \leq i \leq a, \; 1 \leq j \leq b, \; ij = m } } \nl
-S(m) = \sum_{k=1}^{c} \tau(mk)
-\]</p>
+\[f(m) = \abs{ \Set{ (i,j) | 1 \leq i \leq a, \; 1 \leq j \leq b, \; ij = m } } \nl
+S(m) = \sum_{k=1}^{c} \tau(mk)\]
 
 <p>Then, we have:</p>
 
-<p>\[
-\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) = 
-\sum_{m=1}^{ab} f(m) S(m)
-\]</p>
+\[\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) = 
+\sum_{m=1}^{ab} f(m) S(m)\]
 
-<p>Computing $f(m)$ up to $ab$ can be done naively in $O(ab)$ time.
-Let’s focus on computing $S(m)$ efficiently.</p>
+<p>Computing \(f(m)\) up to \(ab\) can be done naively in \(O(ab)\) time.
+Let’s focus on computing \(S(m)\) efficiently.</p>
 
-<p>\[
-S(m) = \sum_{k=1}^{c} \sum_{t | mk} 1 = \sum_{t=1}^{mc} \abs{ \Set{ k | 1 \leq k \leq c, \; t | mk } }
-\]</p>
+\[S(m) = \sum_{k=1}^{c} \sum_{t \mid mk} 1 = \sum_{t=1}^{mc} \abs{ \Set{ k | 1 \leq k \leq c, \; t \mid mk } }\]
 
-<p>Let’s denote $u=\gcd(t,m)$ and $t=us, m=uq$.
-Then, $t | mk$ is equivalent to $s | k$.
+<p>Let’s denote \(u=\gcd(t,m)\) and \(t=us, m=uq\).
+Then, \(t \mid mk\) is equivalent to \(s \mid k\).
 Thus, we have:</p>
 
-<p>\[
-\abs{ \Set{ k | 1 \leq k \leq c, \; t | mk } } =
-\abs{ \Set{ k | 1 \leq k \leq c, \; s | k } } = \left\lfloor \frac{c}{s} \right\rfloor
-\]</p>
+\[\abs{ \Set{ k | 1 \leq k \leq c, \; t \mid mk } } =
+\abs{ \Set{ k | 1 \leq k \leq c, \; s \mid k } } = \left\lfloor \frac{c}{s} \right\rfloor\]
 
-<p>Therefore, we can rewrite $S(m)$ as:</p>
+<p>Therefore, we can rewrite \(S(m)\) as:</p>
 
-<p>\[
-S(m) = \sum_{q | m} \sum_{\substack{1 \leq s \leq c \nl \gcd(s,q) = 1}} \left\lfloor \frac{c}{s} \right\rfloor
-\]</p>
+\[S(m) = \sum_{q \mid m} \sum_{\substack{1 \leq s \leq c \nl \gcd(s,q) = 1}} \left\lfloor \frac{c}{s} \right\rfloor\]
 
 <p>Let’s denote:</p>
 
-<p>\[
-G(q) = \sum_{\substack{1 \leq s \leq c \nl \gcd(s,q) = 1}} \left\lfloor \frac{c}{s} \right\rfloor
-\]</p>
+\[G(q) = \sum_{\substack{1 \leq s \leq c \nl \gcd(s,q) = 1}} \left\lfloor \frac{c}{s} \right\rfloor\]
 
 <p>Then, we have:</p>
 
-<p>\[
-S(m) = \sum_{q | m} G(q)
-\]</p>
+\[S(m) = \sum_{q \mid m} G(q)\]
 
-<p>Now we need to compute $G(q)$ efficiently. Using the property of the Mobius function, we have:</p>
+<p>Now we need to compute \(G(q)\) efficiently. Using the property of the Mobius function, we have:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 G(q) &amp;= \sum_{s=1}^{c} \left\lfloor \frac{c}{s} \right\rfloor [\gcd(s,q) = 1] \nl
-&amp;= \sum_{s=1}^{c} \left\lfloor \frac{c}{s} \right\rfloor \sum_{d | \gcd(s,q)} \mu(d) \nl
-&amp;= \sum_{d | q} \mu(d) \sum_{s=1}^{c} \left\lfloor \frac{c}{s} \right\rfloor [d | s] \nl
-&amp;= \sum_{d | q} \mu(d) \sum_{s^\prime=1}^{\left\lfloor c/d \right\rfloor} \left\lfloor \frac{c}{d s^\prime} \right\rfloor
-\end{align*}
-\]</p>
+&amp;= \sum_{s=1}^{c} \left\lfloor \frac{c}{s} \right\rfloor \sum_{d \mid \gcd(s,q)} \mu(d) \nl
+&amp;= \sum_{d \mid q} \mu(d) \sum_{s=1}^{c} \left\lfloor \frac{c}{s} \right\rfloor [d \mid s] \nl
+&amp;= \sum_{d \mid q} \mu(d) \sum_{s^\prime=1}^{\left\lfloor c/d \right\rfloor} \left\lfloor \frac{c}{d s^\prime} \right\rfloor
+\end{align*}\]
 
-<p>The inner sum only depends on $d$, so let’s denote it as $A(d)$.
+<p>The inner sum only depends on \(d\), so let’s denote it as \(A(d)\).
 Summarizing, we have:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 f(m) &amp;= \abs{ \Set{ (i,j) | 1 \leq i \leq a, \; 1 \leq j \leq b, \; ij = m } } \nl
 A(d) &amp;= \sum_{s^\prime=1}^{\left\lfloor c/d \right\rfloor} \left\lfloor \frac{c}{d s^\prime} \right\rfloor \nl
-G(q) &amp;= \sum_{d | q} \mu(d) A(d) \nl
-S(m) &amp;= \sum_{q | m} G(q) \nl
+G(q) &amp;= \sum_{d \mid q} \mu(d) A(d) \nl
+S(m) &amp;= \sum_{q \mid m} G(q) \nl
 \sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{c} \tau(ijk) &amp;= 
 \sum_{m=1}^{ab} f(m) S(m)
-\end{align*}
-\]</p>
+\end{align*}\]
 
 <h2 id="complexity">Complexity</h2>
 
-<p>Precomputing the Mobius function up to $ab$ can be done in $O(ab \log \log ab)$ time using a sieve method.
-Computing $f(m)$ up to $ab$ takes $O(ab)$ time.
-Computing $A(d)$ up to $c$ takes $O(c \log c)$ time.
-Computing $G(q)$ up to $ab$ takes $O(ab \log c)$ time.
-Computing $S(m)$ up to $ab$ takes $O(ab \log ab)$ time.
-Finally, computing the final sum takes $O(ab)$ time.
-Constraints are given as $1 \leq a, b, c \leq N$.
+<p>Precomputing the Mobius function up to \(ab\) can be done in \(O(ab \log \log ab)\) time using a sieve method.
+Computing \(f(m)\) up to \(ab\) takes \(O(ab)\) time.
+Computing \(A(d)\) up to \(c\) takes \(O(c \log c)\) time.
+Computing \(G(q)\) up to \(ab\) takes \(O(ab \log c)\) time.
+Computing \(S(m)\) up to \(ab\) takes \(O(ab \log ab)\) time.
+Finally, computing the final sum takes \(O(ab)\) time.
+Constraints are given as \(1 \leq a, b, c \leq N\).
 Thus, the overall time complexity is:</p>
 
-<p>\[
-O\left( N^2 \log N \right)
-\]</p>
+\[O\left( N^2 \log N \right)\]
 
 <p>This is efficient enough for the given constraints.</p>
 
@@ -608,7 +742,7 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     
 
 
-                                                                  <aside class="related related--posts mb4" role="complementary">  <h2 class="hr-bottom">Related Posts</h2>  <ul class="related-posts related-posts--article">                      <li class="h4">  <a href="/computer-science/PS-mertens-trick.html" class="flip-title">    <span>            PS: Mertens Trick    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                      <li class="h4">  <a href="/computer-science/boj1792.html" class="flip-title">    <span>            [BOJ 1792] 공약수    </span>  </a>      <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">      03 Nov 2025    </time>  </li>                      <li class="h4 related-post--current">  <a href="/computer-science/boj13714.html" class="flip-title" aria-current="page">    <span>            [BOJ 13714] 약수의 개수    </span>  </a>      <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">      03 Nov 2025    </time>  </li>                      <li class="h4">  <a href="/computer-science/boj20657.html" class="flip-title">    <span>            [BOJ 20657] Friends    </span>  </a>      <time class="faded fine" datetime="2025-10-08T00:00:00+09:00">      08 Oct 2025    </time>  </li>      </ul></aside>
+                          <aside class="related related--posts mb4" role="complementary" data-related-posts>  <h2 class="hr-bottom">Related Posts</h2>              <ul class="related-posts related-posts--article" data-related-page="1" hidden>                              <li class="h4">  <a href="/computer-science/ps-fwht.html" class="flip-title">    <span>            PS: Fast Walsh–Hadamard Transform    </span>  </a>      <time class="faded fine" datetime="2026-11-29T00:00:00+09:00">      29 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/PS-segbeats.html" class="flip-title">    <span>            PS: Segment Tree Beats    </span>  </a>      <time class="faded fine" datetime="2026-11-26T00:00:00+09:00">      26 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj23205.html" class="flip-title">    <span>            [BOJ 23205] What’s Our Vector, Victor?    </span>  </a>      <time class="faded fine" datetime="2025-12-09T00:00:00+09:00">      09 Dec 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj26194.html" class="flip-title">    <span>            [BOJ 26194] Money Laundering    </span>  </a>      <time class="faded fine" datetime="2025-12-06T00:00:00+09:00">      06 Dec 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj7139.html" class="flip-title">    <span>            [BOJ 7139] Toll    </span>  </a>      <time class="faded fine" datetime="2025-12-04T00:00:00+09:00">      04 Dec 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="2">                              <li class="h4">  <a href="/computer-science/PS-mertens-trick.html" class="flip-title">    <span>            PS: Mertens Trick    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj1792.html" class="flip-title">    <span>            [BOJ 1792] 공약수    </span>  </a>      <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">      03 Nov 2025    </time>  </li>                              <li class="h4 related-post--current">  <a href="/computer-science/boj13714.html" class="flip-title" aria-current="page">    <span>            [BOJ 13714] 약수의 개수    </span>  </a>      <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">      03 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj20657.html" class="flip-title">    <span>            [BOJ 20657] Friends    </span>  </a>      <time class="faded fine" datetime="2025-10-08T00:00:00+09:00">      08 Oct 2025    </time>  </li>          </ul>        <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>            <div class="related-posts-pagination__numbers" data-page-numbers></div>            <span class="sr-only" role="status"></span>    </nav>  </aside>
 
   
 
@@ -1294,20 +1428,23 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
-<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
+<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
+<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
 
 
 <script type="module">

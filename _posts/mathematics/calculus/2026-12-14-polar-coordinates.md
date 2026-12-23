@@ -4,6 +4,8 @@ title: "Polar Coordinates"
 classification: "7.2"
 categories: mathematics
 tags: calculus
+description: "Polar coordinates in the plane, including equivalent representations, polar graphs, tangents, and area formulas."
+hide_description: true
 ---
 
 * this unordered seed list will be replaced by the toc
@@ -13,15 +15,15 @@ tags: calculus
 
 Fix an origin $O$, called the **pole**, and the positive $x$-axis as the **polar axis**. The polar pair $(r,\theta)$ represents the point
 
-\\[
+\[
 \Phi(r,\theta)=r(\cos\theta,\sin\theta).
-\\]
+\]
 
 Here $\theta$ is measured in radians counterclockwise from the polar axis. For $r<0$, the point lies a distance $\abs{r}$ from $O$ on the opposite ray. For $r\ne0$, all pairs representing the same point are
 
-\\[
+\[
 (r,\theta+2k\pi),\qquad (-r,\theta+(2k+1)\pi),\qquad k\in\mathbb{Z}.
-\\]
+\]
 
 Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requires reversing the direction of the ray. The pairs $(0,\theta)$ all represent $O$.
 
@@ -29,9 +31,9 @@ Indeed, the distance to $O$ fixes $\abs{r}$, and reversing the sign of $r$ requi
 
 The conversion formulas are
 
-\\[
+\[
 x=r\cos\theta,\qquad y=r\sin\theta,\qquad r^2=x^2+y^2.
-\\]
+\]
 
 For $(x,y)\ne(0,0)$, choosing $r=\sqrt{x^2+y^2}$ fixes $\theta$ modulo $2\pi$ by $(\cos\theta,\sin\theta)=(x/r,y/r)$. The ratio $\tan\theta=y/x$ when $x\ne0$ gives the angle modulo $\pi$, with the quadrant determined by the signs of $x$ and $y$.
 
@@ -58,56 +60,56 @@ A symmetry holds if each transformed point has a representation satisfying the e
 
 Write $r=f(\theta)$ and $r^{\prime}=\odv{r}{\theta}$. Differentiating the two Cartesian coordinates and using the [parametric slope formula](/mathematics/parametric-curves.html#tangents-and-second-derivatives) gives
 
-\\[
+\[
 \odv{y}{x}
 =\frac{r^{\prime}\sin\theta+r\cos\theta}
 {r^{\prime}\cos\theta-r\sin\theta}
-\\]
+\]
 
 when the denominator is nonzero. A zero numerator with nonzero denominator gives a horizontal tangent. A zero denominator with nonzero numerator gives a vertical tangent.
 
-At $\theta=\theta\_0$ with $r(\theta\_0)=0$, the secant line from $O$ to a nearby point with $r(\theta)\ne0$ makes angle $\theta$ modulo $\pi$. Thus a branch approaching the pole at $\theta\_0$ has the tangent line through $O$ at angle $\theta\_0$, even if $r^{\prime}(\theta\_0)=0$.
+At $\theta=\theta_0$ with $r(\theta_0)=0$, the secant line from $O$ to a nearby point with $r(\theta)\ne0$ makes angle $\theta$ modulo $\pi$. Thus a branch approaching the pole at $\theta_0$ has the tangent line through $O$ at angle $\theta_0$, even if $r^{\prime}(\theta_0)=0$.
 
 ### Limaçons
 
 The curves $r=a+b\cos\theta$ with $a,b>0$ are **limaçons**. Changing the sign of the cosine term or replacing it by a sine term rotates the graph. If $a<b$, the negative-radius interval gives an inner loop. On a ray at angle $\varphi$ through that loop, the inner radius is $b\cos\varphi-a$ and the outer radius is $a+b\cos\varphi$. If $a=b$, the loop collapses to a cusp at the pole and the graph is a **cardioid**.
 
-For $a>b$, the radius is positive throughout a turn. The curve has a dimple for $b<a<2b$ and is convex for $a\ge2b$. To see the threshold, write $e\_r=(\cos\theta,\sin\theta)$ and $e\_\theta=(-\sin\theta,\cos\theta)$. Then
+For $a>b$, the radius is positive throughout a turn. The curve has a dimple for $b<a<2b$ and is convex for $a\ge2b$. To see the threshold, write $e_r=(\cos\theta,\sin\theta)$ and $e_\theta=(-\sin\theta,\cos\theta)$. Then
 
-\\[
-\gamma^{\prime}=r^{\prime}e\_r+r e\_\theta,\qquad
-\gamma^{\prime\prime}=(r^{\prime\prime}-r)e\_r+2r^{\prime}e\_\theta.
-\\]
+\[
+\gamma^{\prime}=r^{\prime}e_r+r e_\theta,\qquad
+\gamma^{\prime\prime}=(r^{\prime\prime}-r)e_r+2r^{\prime}e_\theta.
+\]
 
 If $\psi$ is a continuous tangent angle, differentiating $\gamma^{\prime}=\norm{\gamma^{\prime}}(\cos\psi,\sin\psi)$ gives $\det(\gamma^{\prime},\gamma^{\prime\prime})=\norm{\gamma^{\prime}}^2\psi^{\prime}$. Here
 
-\\[
+\[
 \det(\gamma^{\prime},\gamma^{\prime\prime})
 =r^2+2(r^{\prime})^2-r r^{\prime\prime}
 =a^2+2b^2+3ab\cos\theta.
-\\]
+\]
 
-Its minimum is $(a-b)(a-2b)$, attained at $\theta=\pi$ on the side closest to the pole. A negative minimum gives a locally inward bend there. Since the $e\_\theta$ component of $\gamma^{\prime}$ is positive, the angle from $e\_r$ to $\gamma^{\prime}$ stays in $(0,\pi)$ and is periodic. Thus $\psi$ increases by $2\pi$ over one traversal. If $\psi$ is nondecreasing, every tangent supports the curve, since the signed distance to that tangent first increases and then decreases back to zero.
+Its minimum is $(a-b)(a-2b)$, attained at $\theta=\pi$ on the side closest to the pole. A negative minimum gives a locally inward bend there. Since the $e_\theta$ component of $\gamma^{\prime}$ is positive, the angle from $e_r$ to $\gamma^{\prime}$ stays in $(0,\pi)$ and is periodic. Thus $\psi$ increases by $2\pi$ over one traversal. If $\psi$ is nondecreasing, every tangent supports the curve, since the signed distance to that tangent first increases and then decreases back to zero.
 
 ## Area in Polar Coordinates
 
 Let $R$ be continuous and nonnegative on $[\alpha,\beta]$, where $0\le\beta-\alpha\le2\pi$. The region swept by $0\le r\le R(\theta)$ has area
 
-\\[
-A=\frac12\int\_\alpha^\beta R(\theta)^2\,\dd{\theta}.
-\\]
+\[
+A=\frac12\int_\alpha^\beta R(\theta)^2\,\dd{\theta}.
+\]
 
 _Proof._
-On a subinterval of angular width $\Delta\theta\_i$, let $m\_i$ and $M\_i$ be the minimum and maximum of $R$. The portion of the region between its two rays lies between circular sectors of areas $\frac12m\_i^2\Delta\theta\_i$ and $\frac12M\_i^2\Delta\theta\_i$. The sectors from different subintervals have disjoint interiors. Summing gives lower and upper Darboux sums for $R^2/2$, which converge to the same integral as the mesh tends to zero.
+On a subinterval of angular width $\Delta\theta_i$, let $m_i$ and $M_i$ be the minimum and maximum of $R$. The portion of the region between its two rays lies between circular sectors of areas $\frac12m_i^2\Delta\theta_i$ and $\frac12M_i^2\Delta\theta_i$. The sectors from different subintervals have disjoint interiors. Summing gives lower and upper Darboux sums for $R^2/2$, which converge to the same integral as the mesh tends to zero.
 
 ---
 
-If $0\le R\_{\mathrm{in}}(\theta)\le R\_{\mathrm{out}}(\theta)$, subtract the two regions from the pole to obtain
+If $0\le R_{\mathrm{in}}(\theta)\le R_{\mathrm{out}}(\theta)$, subtract the two regions from the pole to obtain
 
-\\[
-A=\frac12\int\_\alpha^\beta
-\bigl(R\_{\mathrm{out}}(\theta)^2-R\_{\mathrm{in}}(\theta)^2\bigr)\,\dd{\theta}.
-\\]
+\[
+A=\frac12\int_\alpha^\beta
+\bigl(R_{\mathrm{out}}(\theta)^2-R_{\mathrm{in}}(\theta)^2\bigr)\,\dd{\theta}.
+\]
 
 Both radii must be measured on the same ray. For a branch with negative $r$, replace $(r,\theta)$ by $(-r,\theta+\pi)$ before comparing it with another branch. Split the domain where the radial bounds change, and count each part of the region once.
 
@@ -115,10 +117,10 @@ Both radii must be measured on the same ray. For a branch with negative $r$, rep
 
 For $r=f(\theta)$ and $r=g(\theta)$, a point away from the pole is common to both graphs exactly when, for some $\theta$ in the first domain, one of the equations
 
-\\[
+\[
 f(\theta)=g(\theta+2k\pi),\qquad
 f(\theta)=-g(\theta+(2k+1)\pi)
-\\]
+\]
 
 holds with $f(\theta)\ne0$ for an integer $k$ and an allowed argument of $g$. This is the equivalence of polar pairs applied to the two graphs. The pole belongs to both whenever each radial function has a zero, possibly at different angles.
 
@@ -126,11 +128,11 @@ holds with $f(\theta)\ne0$ for an integer $k$ and an allowed argument of $g$. Th
 
 If $r=f(\theta)$ is $C^1$ on $[\alpha,\beta]$, the length of the parametrized path is
 
-\\[
-L=\int\_\alpha^\beta \sqrt{r^2+\left(\odv{r}{\theta}\right)^2}\,\dd{\theta}.
-\\]
+\[
+L=\int_\alpha^\beta \sqrt{r^2+\left(\odv{r}{\theta}\right)^2}\,\dd{\theta}.
+\]
 
-Indeed, $\gamma^{\prime}=r^{\prime}e\_r+r e\_\theta$, where $e\_r$ and $e\_\theta$ are orthonormal. Thus $\norm{\gamma^{\prime}}^2=(r^{\prime})^2+r^2$, and the [parametric arc length theorem](/mathematics/parametric-curves.html#arc-length) gives the formula. If the curve is traced more than once, the integral counts each traversal.
+Indeed, $\gamma^{\prime}=r^{\prime}e_r+r e_\theta$, where $e_r$ and $e_\theta$ are orthonormal. Thus $\norm{\gamma^{\prime}}^2=(r^{\prime})^2+r^2$, and the [parametric arc length theorem](/mathematics/parametric-curves.html#arc-length) gives the formula. If the curve is traced more than once, the integral counts each traversal.
 
 ## Rose Curves and a Cardioid
 
@@ -138,19 +140,19 @@ Indeed, $\gamma^{\prime}=r^{\prime}e\_r+r e\_\theta$, where $e\_r$ and $e\_\thet
 
 Consider $r=a\cos(n\theta)$, where $a>0$ and $n\in\mathbb{N}$. Between successive zeros of $r$, the curve traces one petal. Its midpoint in parameter is $\theta=k\pi/n$, where $r=(-1)^k a$. The physical direction of its tip is
 
-\\[
+\[
 \frac{k\pi}{n}+k\pi\pmod{2\pi}.
-\\]
+\]
 
 For even $n$, adding $\pi$ to the directions with odd $k$ permutes the odd multiples of $\pi/n$, so all $2n$ petals are distinct. For odd $n$, $\gamma(\theta+\pi)=\gamma(\theta)$, and the $n$ positive-radius intervals already trace all the distinct petals. Their interiors are disjoint since each petal occupies an angular interval of width $\pi/n$ about its tip direction.
 
 Each petal has area
 
-\\[
-A\_{\mathrm{petal}}=\frac{a^2}{2}
-\int\_{-\pi/(2n)}^{\pi/(2n)}\cos^2(n\theta)\,\dd{\theta}
+\[
+A_{\mathrm{petal}}=\frac{a^2}{2}
+\int_{-\pi/(2n)}^{\pi/(2n)}\cos^2(n\theta)\,\dd{\theta}
 =\frac{\pi a^2}{4n}.
-\\]
+\]
 
 Thus the total area is $\pi a^2/2$ for even $n$ and $\pi a^2/4$ for odd $n$. For odd $n$, integrating the squared radius over $[0,2\pi]$ would count each petal twice.
 
@@ -162,16 +164,16 @@ The circle $r=a\cos\theta$ has Cartesian equation $(x-a/2)^2+y^2=(a/2)^2$. Away 
 
 On $0\le\theta\le\pi/3$, the cardioid bounds the common region. On $\pi/3\le\theta\le\pi/2$, the circle does. By symmetry their overlap has area
 
-\\[
-A\_{\cap}=a^2\left(
-\int\_0^{\pi/3}(1-\cos\theta)^2\,\dd{\theta}
-+\int\_{\pi/3}^{\pi/2}\cos^2\theta\,\dd{\theta}\right)
+\[
+A_{\cap}=a^2\left(
+\int_0^{\pi/3}(1-\cos\theta)^2\,\dd{\theta}
++\int_{\pi/3}^{\pi/2}\cos^2\theta\,\dd{\theta}\right)
 =a^2\left(\frac{7\pi}{12}-\sqrt3\right).
-\\]
+\]
 
 The cardioid is traced once over $[0,2\pi]$. Since
 $(1-\cos\theta)^2+\sin^2\theta=4\sin^2(\theta/2)$, its length is
 
-\\[
-L=2a\int\_0^{2\pi}\sin(\theta/2)\,\dd{\theta}=8a.
-\\]
+\[
+L=2a\int_0^{2\pi}\sin(\theta/2)\,\dd{\theta}=8a.
+\]

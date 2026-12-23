@@ -28,25 +28,25 @@ we're going to summarize their properties from now on.
 
 ## Real expectation values
 
-\\[
+\[
 \expct{\hat{A}} = \brkt{\psi}{\hat{A}\psi}
 \nt
-\begin{align\*}
+\begin{align*}
 \expct{\hat{A}}^\ast &= \brkt{\psi}{\hat{A}\psi}^\ast \nl
 &= \brkt{\hat{A}\psi}{\psi} \nl
 &= \brkt{\hat{A}^\dag \psi}{\psi} \nl
 &= \brkt{\psi}{\hat{A}\psi}
-\end{align\*}
+\end{align*}
 \nt
 \therefore\; \expct{\hat{A}} = \expct{\hat{A}}^\ast
-\\]
+\]
 
 This implies that the physical quantities of Hermitian operators are observable (since it's _real_);
 in this respect, Hermitian operators are called **observables**.
 
 ## _Orthogonality_ of eigenfunctions
 
-\\[
+\[
 \begin{cases}
 \hat{A}\ket{\psi_n} = a_n\ket{\psi_n} \nl
 \hat{A}\ket{\psi_m} = a_m\ket{\psi_m}
@@ -60,16 +60,16 @@ in this respect, Hermitian operators are called **observables**.
 \Rightarrow (a_n-a_m)\brkt{\psi_n}{\psi_m}=0
 \nt
 \therefore \brkt{\psi_n}{\psi_m}=\delta_{nm}
-\\]
+\]
 
 ### Measurements and probabilities
 The result above implies that any wavefunction can be represented as the sum of eigenfunctions of an observable,
 which are elements of an _orthogonal basis_.
 
-\\[ \ket{\psi}=\sum_n c_n\ket{\psi_n} \; \left( \sum_n \|c_n\|^2=\brkt{\psi}{\psi} \right) \\]
+\[ \ket{\psi}=\sum_n c_n\ket{\psi_n} \; \left( \sum_n \abs{c_n}^2=\brkt{\psi}{\psi} \right) \]
 
 If then, the **probability** for observing the state $\ket{\psi_n}$ is proportional to
-$$ \abs{\brkt{\psi_n}{\psi}}^2 = \abs{c_n}^2 $$; suppose it's $k\|c_n\|^2$.
+$$ \abs{\brkt{\psi_n}{\psi}}^2 = \abs{c_n}^2 $$; suppose it's $k\abs{c_n}^2$.
 The overall probability $ k\brkt{\psi}{\psi} $ should be $1$, and this results:
 * $ P(\psi_n) = \dfrac{\abs{c_n}^2}{\brkt{\psi}{\psi}} $
 
@@ -93,9 +93,9 @@ The measurement transforms the system to become an eigenvector for the measured 
 which is called a **wavefunction collapse**.
 (It can be understood that it collapses the probability of an eigenvalue different from the measured value.)
 
-\\[
+\[
 \ket{\psi} \xrightarrow[\text{eigenvalue}:\; l \;/\; \text{eigenvector}:\; \ket{l}]{\text{observable}:\; L} \ket{l}
-\\]
+\]
 
 ## Extra
 For any operator $\hat{A}$, all of the following operators are hermitian.

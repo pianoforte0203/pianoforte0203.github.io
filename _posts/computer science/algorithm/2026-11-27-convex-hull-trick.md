@@ -14,23 +14,23 @@ tags: algorithms
 The **convex hull trick(CHT)** maintains a finite family of affine functions and answers minimum-value queries.
 For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:
 
-\\[
+\[
 \mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j
-\\]
+\]
 
 <!--more-->
 
 For $\mathcal{F}\ne\emptyset$, a query returns:
 
-\\[
+\[
 Q_{\mathcal{F}}(x)=\min_{\ell\in\mathcal{F}}\ell(x)\qquad(x\in\mathbb{R})
-\\]
+\]
 
 A typical dynamic programming transition is:
 
-\\[
+\[
 D_i=c_i+\min_{0\le j<i}(m_jx_i+b_j)
-\\]
+\]
 
 The coefficients $m_j,b_j$ may depend on the already computed state $D_j$.
 Query at $x_i$ before inserting the line for state $i$.
@@ -42,11 +42,11 @@ Query at $x_i$ before inserting the line for state $i$.
 Let $P=\Set{(m_j,b_j)\mid \ell_j\in\mathcal{F}}$.
 Since a linear functional has the same minimum over a finite set and its convex hull:
 
-\\[
+\[
 Q_{\mathcal{F}}(x)
 =\min_{(m,b)\in P}\langle(m,b),(x,1)\rangle
 =\min_{(m,b)\in\operatorname{conv}(P)}\langle(m,b),(x,1)\rangle
-\\]
+\]
 
 Thus only the relevant boundary of the coefficient hull is needed.
 In the original $(x,y)$-plane, we maintain the **lower envelope** of the lines, a concave piecewise-linear function.
@@ -54,18 +54,18 @@ Maximum queries follow by negating the functions and the answer.
 
 Assume that slopes arrive in nonincreasing order:
 
-\\[
+\[
 m_0\ge m_1\ge\cdots
-\\]
+\]
 
 For equal slopes, retain only the smaller intercept.
 Hence the retained slopes are strictly decreasing.
 For two retained lines $\ell_a,\ell_b$ with $m_a>m_b$, put:
 
-\\[
+\[
 t(a,b)=\frac{b_b-b_a}{m_a-m_b},\qquad
 \ell_b(x)\le\ell_a(x)\iff x\ge t(a,b)
-\\]
+\]
 
 ### Insertion
 
@@ -73,15 +73,15 @@ Let three consecutive lines have $m_a>m_b>m_c$.
 The middle line can be useful only between the adjacent intersections.
 When only the minimum value is required, discard it if:
 
-\\[
+\[
 t(a,b)\ge t(b,c)
-\\]
+\]
 
 Since both denominators are positive, this is equivalent to:
 
-\\[
+\[
 (b_b-b_a)(m_b-m_c)\ge(b_c-b_b)(m_a-m_b)
-\\]
+\]
 
 Thus we can compare intersections without division.
 When inserting $\ell_c$, repeatedly remove the last line while this condition holds, then append $\ell_c$.
@@ -93,16 +93,16 @@ Write the retained lines as $H=(\ell_{h_0},\ldots,\ell_{h_{k-1}})$.
 For fixed $x$, their values decrease and then increase.
 Therefore binary search using adjacent comparisons finds:
 
-\\[
+\[
 Q_{\mathcal{F}}(x)=\min_{0\le r<k}\ell_{h_r}(x)
-\\]
+\]
 
 If query coordinates are also nondecreasing, maintain a pointer $p$.
 Advance it while:
 
-\\[
+\[
 \ell_{h_{p+1}}(x)\le\ell_{h_p}(x)
-\\]
+\]
 
 Once the next line is better, it remains better at every larger query coordinate.
 If an insertion removes the pointed-to line, move $p$ to the last remaining index after insertion.
@@ -128,9 +128,9 @@ If $x<t(a,b)$, then $\ell_a(x)<\ell_b(x)$.
 If $x\ge t(a,b)$, then $x\ge t(b,c)$, so $\ell_c(x)\le\ell_b(x)$.
 Thus:
 
-\\[
+\[
 \min(\ell_a(x),\ell_c(x))\le\ell_b(x)\qquad(x\in\mathbb{R})
-\\]
+\]
 
 Deleting $\ell_b$ preserves the lower envelope, including at ties.
 The same remains true after inserting more lines.
@@ -141,10 +141,10 @@ Repeated removal leaves strictly increasing adjacent intersections and preserves
 Let $t_r=t(h_r,h_{r+1})$.
 Then:
 
-\\[
+\[
 \ell_{h_{r+1}}(x)-\ell_{h_r}(x)
 =(m_{h_{r+1}}-m_{h_r})(x-t_r)
-\\]
+\]
 
 Since $t_r$ increases with $r$ and $m_{h_{r+1}}-m_{h_r}<0$,
 the differences are nonpositive before the minimum and positive afterward.
@@ -164,17 +164,17 @@ The memory usage is $O(N)$.
 
 Binary search takes $O(\log N)$ time per query, giving:
 
-\\[
+\[
 O(N+Q\log N)
-\\]
+\]
 
 For nondecreasing queries, pointer advances are amortized $O(1)$.
 Each backward adjustment is caused by deleted lines and is charged to those deletions.
 Thus all pointer movements and insertions take:
 
-\\[
+\[
 O(N+Q)
-\\]
+\]
 
 If offline slope sorting is needed, add $O(N\log N)$ time.
 These bounds assume constant-time arithmetic.
@@ -247,12 +247,12 @@ struct CHT {
 
 For example:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 D_i&=\min_{0\le j<i}\left(D_j+(a_i-a_j)^2+C\right) \nl
 &=a_i^2+C+\min_{0\le j<i}\left((-2a_j)a_i+D_j+a_j^2\right).
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 Use $m_j=-2a_j$, $b_j=D_j+a_j^2$, and $x_i=a_i$.
 If $a_i$ is nondecreasing, slopes are nonincreasing and queries are nondecreasing, so all states can be computed in $O(N)$ time.

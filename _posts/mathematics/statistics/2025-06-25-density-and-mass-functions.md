@@ -12,18 +12,18 @@ tags: statistics
 ## Prabability Mass Function (PMF)
 
 The **probability mass function (PMF)** of a discrete random variable $X$ is given by:
-\\[
+\[
 f_X(x) = P(X = x)
-\\]
+\]
 
 <!--more-->
 
 ## Probability Density Function (PDF)
 
 The **probability density function (PDF)** of a continuous random variable $X$ is the function that satisfies:
-\\[
+\[
 F_X(x) = \int_{-\infty}^x f_X(t) \dd{t}
-\\]
+\]
 for all $x\in\mathbb{R}$, where $F_X(x)$ is the cumulative distribution function (CDF) of $X$.
 
 ## Properties

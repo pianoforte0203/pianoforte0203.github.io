@@ -20,24 +20,24 @@ Segment tree with lazy propagation is a data structure for a monoid $(M, \ast)$
 and a monoid $(F,\circ)$ of endomorphisms of $M$.
 This means that every $f\in F$ satisfies:
 
-\\[
+\[
 f(x\ast y)=f(x)\ast f(y)
-\\]
+\]
 
 and the composition of two updates is again an update in $F$.
 The identity element of $F$ is the identity function $\mathrm{id}_M$.
 For example, in the common range-sum / range-addition case, it is better to store both sum and length:
 
-\\[
+\[
 M=\Set{(s,n)} ,\quad
 (s_1,n_1)\ast(s_2,n_2)=(s_1+s_2,n_1+n_2)
-\\]
+\]
 
 Adding $c$ to every element in an interval is represented by
 
-\\[
+\[
 f_c(s,n)=(s+cn,n)
-\\]
+\]
 
 Then $f_c$ is an endomorphism of $M$, and $f_c\circ f_d=f_{c+d}$.
 This is why range addition can be stored as a single lazy value.
@@ -60,21 +60,21 @@ We store two values at $v$:
 Initially, $L_v=\mathrm{id}_M$ for every node $v$.
 For an internal node $v$, the invariant is:
 
-\\[
+\[
 T_v=L_v(T_{2v}\ast T_{2v+1})
-\\]
+\]
 
 Here $2v$ and $2v+1$ are the left and right children of $v$.
-If $L_v=\mathrm{id}\_M$, then this reduces to the ordinary segment tree equation
-$T_v=T\_{2v}\ast T_{2v+1}$.
+If $L_v=\mathrm{id}_M$, then this reduces to the ordinary segment tree equation
+$T_v=T_{2v}\ast T_{2v+1}$.
 
 Now suppose that we want to apply $f\in F$ to the whole interval $I_v$.
 We can update the node without visiting descendants:
 
-\\[
+\[
 T_v\gets f(T_v),\quad
 L_v\gets f\circ L_v
-\\]
+\]
 
 The order means that the old delayed update $L_v$ is applied first, and the new update $f$ is applied afterward.
 This is the essential idea of lazy propagation.
@@ -83,30 +83,30 @@ but the children have not yet received the update $f$.
 
 When we need to descend from $v$ to its children, we **push** the lazy value:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 T_{2v} &\gets L_v(T_{2v}), &
 L_{2v} &\gets L_v\circ L_{2v}, \nl
 T_{2v+1} &\gets L_v(T_{2v+1}), &
 L_{2v+1} &\gets L_v\circ L_{2v+1}, \nl
 & L_v &\gets \mathrm{id}_M
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 This preserves the invariant because $L_v$ is an endomorphism:
 
-\\[
+\[
 L_v(T_{2v}\ast T_{2v+1})=L_v(T_{2v})\ast L_v(T_{2v+1})
-\\]
+\]
 
 Therefore, after pushing, the parent can again be viewed as the merge of its two children.
 For a partial range update or a partial range query, we first push the lazy value of the current node,
 then recurse into the children.
 After updating children, we recompute:
 
-\\[
+\[
 T_v=T_{2v}\ast T_{2v+1}
-\\]
+\]
 
 The interactive demo below is a range-sum segment tree with lazy range-addition updates.
 Each node is written in the form of node index, represented interval, stored sum, and stored lazy value.
@@ -124,9 +124,9 @@ Suppose that merging two tree nodes, composing two lazy nodes, and applying a la
 In the range-sum / range-addition example, $T=O(1)$.
 Assume that the tree is a complete binary tree of height
 
-\\[
+\[
 H=\lceil\log_2 N\rceil
-\\]
+\]
 
 \1. **Build**: $O(TN)$
 

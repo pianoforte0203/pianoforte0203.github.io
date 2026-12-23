@@ -23,9 +23,9 @@ the following operator is called the **commutator** of $\hat{A}$ and $\hat{B}$.
 
 <!--more-->
 
-\\[
+\[
 \comm{\hat{A}}{\hat{B}} \coloneqq \hat{A}\hat{B}-\hat{B}\hat{A}
-\\]
+\]
 
 If $\comm{\hat{A}}{\hat{B}}=0$, we say that, $\hat{A}$ and $\hat{B}$ ***commute***.
 In other words, there is no difference between the result of acting $\hat{A}$ after acting $\hat{B}$,
@@ -48,11 +48,11 @@ Read [Commutator (ring theory)](https://en.wikipedia.org/wiki/Commutator) for fu
 
 Also, if a common eigenfunction of any two different operators exists, they commute.
 
-\\[ \begin{cases}
+\[ \begin{cases}
 A\psi=a\psi \nl
 B\psi=b\psi
 \end{cases} \Rightarrow \comm{A}{B}=0
-\\]
+\]
 
 It's very easy to show.
 

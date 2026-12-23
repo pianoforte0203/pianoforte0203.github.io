@@ -28,9 +28,9 @@ It can only be performed when the range of the first function is a subset of the
 i.e. $g(X) \subset D(f)$.
 The composition of $f$ and $g$ is denoted by $f \circ g$ and is defined as:
 
-\\[
+\[
 f \circ g (x) = f(g(x))
-\\]
+\]
 
 ![image](https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Example_for_a_composition_of_two_functions.svg/1703px-Example_for_a_composition_of_two_functions.svg.png)
 {: .centered}

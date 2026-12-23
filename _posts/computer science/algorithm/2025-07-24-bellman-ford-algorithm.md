@@ -29,12 +29,12 @@ The relaxation process updates the shortest path estimate for each vertex based 
 
 The interactive demo below uses the edge order
 
-\\[
+\[
 \begin{gathered}
 (A,E,8),(A,B,-6),(A,D,9),(B,C,-2),(C,D,5),\nl
 (D,C,-4),(A,C,3),(C,E,-7),(E,C,-13).
 \end{gathered}
-\\]
+\]
 
 Each step performs one full pass over all edges.
 
@@ -47,9 +47,9 @@ Even after these passes, the edge $(C,D,5)$ can still be relaxed.
 Thus a negative cycle is reachable from $A$.
 Indeed, the cycle
 
-\\[
+\[
 C\to E\to C
-\\]
+\]
 
 has total weight $-7+(-13)=-20$.
 
@@ -59,9 +59,9 @@ Let $\delta_k(v)$ be the minimum weight of a path from the source $s$ to $v$ amo
 If no such path exists, let $\delta_k(v)=\infty$.
 After the $k$-th full relaxation pass, the Bellman--Ford distance satisfies
 
-\\[
+\[
 d[v]\le \delta_k(v)
-\\]
+\]
 
 for every vertex $v$.
 In fact, if there is no reachable negative cycle, equality holds for shortest paths with at most $k$ edges.
@@ -69,9 +69,9 @@ In fact, if there is no reachable negative cycle, equality holds for shortest pa
 _Proof._
 For $k=0$, only the source is reachable with zero edges, and the initialization gives
 
-\\[
+\[
 d[s]=0,\qquad d[v]=\infty\quad (v\ne s).
-\\]
+\]
 
 Assume the statement after $k-1$ passes.
 Let a shortest path with at most $k$ edges to $v$ end with the edge $u\to v$.
@@ -79,9 +79,9 @@ Then the prefix path to $u$ has at most $k-1$ edges.
 By the induction hypothesis, after $k-1$ passes the value $d[u]$ is at most the weight of this prefix.
 During the next full pass, relaxing $u\to v$ gives
 
-\\[
+\[
 d[v]\le d[u]+w(u,v)\le \delta_k(v).
-\\]
+\]
 
 Since every relaxation only assigns the weight of an actual source-to-vertex walk, the distances cannot become smaller than the best such walk with the allowed number of edges unless a negative cycle permits indefinitely decreasing walks.
 Thus after $k$ passes, the distances represent the best paths using at most $k$ edges.

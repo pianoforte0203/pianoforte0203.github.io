@@ -31,32 +31,32 @@ Therefore, $f^\prime(c) = 0$ for all $c \in (a, b)$.
 > Let $f$ be a continuous function on the closed interval $[a, b]$ and differentiable on the open interval $(a, b)$.
 Then there exists at least one point $c \in (a, b)$ such that:
 
-\\[
+\[
 \frac{f(b) - f(a)}{b - a} = f^\prime(c)
-\\]
+\]
 
 ### Proof
 
 Define the function $g$ as:
 
-\\[
+\[
 g(x) = f(x) - f(a) - \frac{f(b) - f(a)}{b - a} (x - a)
-\\]
+\]
 
 Then $g$ is continuous on $[a, b]$ and differentiable on $(a, b)$.
 Also, $g(a) = g(b) = 0$.
 By Rolle's Theorem, there exists a point $c \in (a, b)$ such that $g^\prime(c) = 0$.
 Calculating $g^\prime(x)$ gives:
 
-\\[
+\[
 g^\prime(x) = f^\prime(x) - \frac{f(b) - f(a)}{b - a}
-\\]
+\]
 
 Setting $g^\prime(c) = 0$ leads to:
 
-\\[
+\[
 \frac{f(b) - f(a)}{b - a} = f^\prime(c)
-\\]
+\]
 
 ### Corollary
 

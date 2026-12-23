@@ -25,17 +25,17 @@ If $f$ and $g$ are positive for sufficiently large $x$, compare the limit of $f(
 
 We write $f(x)=O(g(x))$, called **Big-O**, if
 
-\\[
+\[
 \exists C>0,\ \exists A,\quad
 x>A\implies\abs{f(x)}\le C\abs{g(x)}.
-\\]
+\]
 
 We write $f(x)=o(g(x))$, called **Little-o**, if
 
-\\[
+\[
 \forall\varepsilon>0,\ \exists A,\quad
 x>A\implies\abs{f(x)}\le\varepsilon\abs{g(x)}.
-\\]
+\]
 
 If $g$ is eventually nonzero, Little-o is equivalent to $f(x)/g(x)\to0$. Little-o implies Big-O by taking $\varepsilon=1$.
 
@@ -43,18 +43,18 @@ If $g$ is eventually nonzero, Little-o is equivalent to $f(x)/g(x)\to0$. Little-
 
 Write $f=\Theta(g)$ if $f=O(g)$ and $g=O(f)$. A finite nonzero limit of $f/g$ implies these two bounds. Define **asymptotic equivalence** by
 
-\\[
+\[
 f\sim g\quad\Longleftrightarrow\quad
-\lim\_{x\to\infty}\frac{f(x)}{g(x)}=1.
-\\]
+\lim_{x\to\infty}\frac{f(x)}{g(x)}=1.
+\]
 
 If $f=o(g)$ and $g$ is eventually nonzero, then $(f+g)/g=1+f/g\to1$, so $f+g\sim g$. Thus if $P$ and $Q$ are nonzero polynomials of degrees $m$ and $n$ with leading coefficients $a$ and $b$, respectively,
 
-\\[
+\[
 \frac{P(x)}{Q(x)}\sim \frac{a}{b}x^{m-n}.
-\\]
+\]
 
-Also, $\log\_a x=(\ln x)/(\ln a)$ for $a>1$, so all such logarithms are of the same order. For $1<a<b$, the exponential rates are distinct because $a^x/b^x=(a/b)^x\to0$.
+Also, $\log_a x=(\ln x)/(\ln a)$ for $a>1$, so all such logarithms are of the same order. For $1<a<b$, the exponential rates are distinct because $a^x/b^x=(a/b)^x\to0$.
 
 ## Hierarchy of Growth
 
@@ -85,34 +85,34 @@ For any $u<v$, taking the ratio gives $x^u=o(x^v)$. The same comparison applies 
 
 For every $\lambda>0$, [L'Hôpital's rule](/mathematics/lhopitals-rule.html) gives
 
-\\[
-\lim\_{x\to\infty}\frac{\ln x}{x^\lambda}
-=\lim\_{x\to\infty}\frac{1}{\lambda x^\lambda}=0.
-\\]
+\[
+\lim_{x\to\infty}\frac{\ln x}{x^\lambda}
+=\lim_{x\to\infty}\frac{1}{\lambda x^\lambda}=0.
+\]
 
 Taking $\lambda=p/q$ and raising the quotient to the power $q$ gives $(\ln x)^q=o(x^p)$. Applying the same limit with $\ln x$ in place of $x$ gives $\ln\ln x=o((\ln x)^q)$.
 
 For every $\varepsilon>0$,
 
-\\[
+\[
 \frac{x}{x\ln x}=\frac1{\ln x}\longrightarrow0,
 \qquad
 \frac{x\ln x}{x^{1+\varepsilon}}=\frac{\ln x}{x^\varepsilon}\longrightarrow0.
-\\]
+\]
 
 Thus $x\ln x$ grows faster than $x$ and more slowly than every $x^{1+\varepsilon}$ for $\varepsilon>0$. On integer inputs this is the $n\log n$ scale in the [FFT time bound](/computer-science/fast-fourier-transform.html#complexity).
 
 For positive functions $u$ and $v$, a logarithmic difference $\ln u-\ln v\to-\infty$ gives $u/v\to0$. In particular,
 
-\\[
+\[
 \ln\frac{x^p}{a^x}=p\ln x-x\ln a\longrightarrow-\infty.
-\\]
+\]
 
 For the entries from $x^s$ through $e^{e^x}$, the logarithms are
 
-\\[
+\[
 s\ln x,\quad x^\alpha,\quad x\ln a,\quad x\ln x,\quad x^\beta,\quad e^x.
-\\]
+\]
 
 Each is Little-o of the next by the logarithm, power, and exponential comparisons above. Since every larger logarithm tends to infinity, the difference of each successive pair, smaller minus larger, tends to $-\infty$. Finally, taking reciprocals reverses the order among positive scales and gives the decay rows.
 
@@ -136,10 +136,10 @@ The [principal branches and hyperbolic formulas](/mathematics/derivatives-and-an
 
 The hyperbolic rates follow from $e^{-x}/e^x\to0$. The inverse hyperbolic sine and cosine have logarithmic forms because
 
-\\[
+\[
 \ln\bigl(x+\sqrt{x^2\pm1}\bigr)
 =\ln x+\ln\bigl(1+\sqrt{1\pm x^{-2}}\bigr).
-\\]
+\]
 
 The second term tends to $\ln2$. The inverse cotangent, cosecant, hyperbolic cotangent, and hyperbolic cosecant are obtained for large positive $x$ by evaluating their respective inverse tangent, sine, hyperbolic tangent, and hyperbolic sine at $1/x$. Each of these four inverse functions vanishes at zero and has derivative $1$ there, giving the rate $1/x$.
 

@@ -1,4 +1,4 @@
-<div id="trie-visualizer" class="trv-panel">
+<div id="trie-visualizer" class="algorithm-visualizer trv-panel">
   <div class="trv-toolbar">
     <select data-role="word" aria-label="Word">
       <option value="to">to</option>
@@ -21,9 +21,9 @@
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -33,17 +33,17 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .trv-toolbar button,
   .trv-toolbar select {
     min-height: 2rem;
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -55,12 +55,12 @@
   }
 
   .trv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .trv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -69,7 +69,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #ffffff;
+    background: var(--viz-paper);
   }
 </style>
 
@@ -80,6 +80,8 @@
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const wordInput = root.querySelector("[data-role='word']");
   const buttons = root.querySelectorAll("button[data-action]");
@@ -173,7 +175,8 @@
     ctx.fillText(text, x, y);
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     if (!nodes.length) return;
     const rect = canvas.getBoundingClientRect();
     layout(rect);
@@ -183,13 +186,13 @@
       Object.entries(node.children).forEach(([ch, j]) => {
         const child = nodes[j];
         const key = i + "-" + j;
-        ctx.strokeStyle = activeEdges.includes(key) ? "#2563eb" : "#94a3b8";
+        ctx.strokeStyle = activeEdges.includes(key) ? themeColor("blue") : themeColor("soft-line");
         ctx.lineWidth = activeEdges.includes(key) ? 3 : 1.6;
         ctx.beginPath();
         ctx.moveTo(node.x, node.y);
         ctx.lineTo(child.x, child.y);
         ctx.stroke();
-        drawText(ch, (node.x + child.x) / 2, (node.y + child.y) / 2 - 8, "#475569", 13);
+        drawText(ch, (node.x + child.x) / 2, (node.y + child.y) / 2 - 8, themeColor("muted"), 13);
       });
     });
 
@@ -197,16 +200,17 @@
       const active = activePath.includes(i);
       ctx.beginPath();
       ctx.arc(node.x, node.y, 22, 0, Math.PI * 2);
-      ctx.fillStyle = active ? "#dbeafe" : "#f8fafc";
-      if (node.term > 0) ctx.fillStyle = active ? "#bfdbfe" : "#fef3c7";
-      ctx.strokeStyle = active ? "#2563eb" : "#475569";
+      ctx.fillStyle = active ? themeColor("blue-fill") : themeColor("surface");
+      if (node.term > 0) ctx.fillStyle = active ? themeColor("blue-selection") : themeColor("amber-fill");
+      ctx.strokeStyle = active ? themeColor("blue") : themeColor("muted");
       ctx.lineWidth = active ? 3 : 2;
       ctx.fill();
       ctx.stroke();
-      drawText(i === 0 ? "root" : node.label, node.x, node.y - 5, "#0f172a", i === 0 ? 11 : 15);
-      drawText("p" + node.pass + " t" + node.term, node.x, node.y + 10, "#64748b", 10);
+      drawText(i === 0 ? "root" : node.label, node.x, node.y - 5, themeColor("ink"), i === 0 ? 11 : 15);
+      drawText("p" + node.pass + " t" + node.term, node.x, node.y + 10, themeColor("line"), 10);
     });
 
+    if (colorsOnly) return;
     status.textContent = mode;
   }
 
@@ -221,6 +225,7 @@
   });
 
   reset();
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();

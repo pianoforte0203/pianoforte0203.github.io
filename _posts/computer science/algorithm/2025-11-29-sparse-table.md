@@ -26,89 +26,89 @@ If the operation is only associative, every range query can still be answered in
 Let $(M,\ast)$ be a semigroup, i.e. $\ast$ is an associative binary operation on $M$.
 Given an array
 
-\\[
+\[
 A=[a_1,\cdots,a_N],
-\\]
+\]
 
 where $a_i\in M$, define
 
-\\[
+\[
 \operatorname{st}[k][i]
 =a_i\ast a_{i+1}\ast\cdots\ast a_{i+2^k-1}.
-\\]
+\]
 
 Thus $\operatorname{st}[k][i]$ is the aggregate value of the interval
 
-\\[
+\[
 I_{k,i}=[i:i+2^k-1].
-\\]
+\]
 
 The table is initialized by
 
-\\[
+\[
 \operatorname{st}[0][i]=a_i.
-\\]
+\]
 
 For $k\ge 1$, the interval $I_{k,i}$ is the concatenation of two intervals of length $2^{k-1}$:
 
-\\[
+\[
 I_{k,i}
 =I_{k-1,i}\sqcup I_{k-1,i+2^{k-1}}.
-\\]
+\]
 
 So the recurrence is
 
-\\[
+\[
 \operatorname{st}[k][i]
 =\operatorname{st}[k-1][i]\ast
 \operatorname{st}[k-1][i+2^{k-1}].
-\\]
+\]
 
 Sparse table supports the following operations:
 
 1. **Build**: compute $\operatorname{st}[k][i]$ for all valid $k$ and $i$.
 2. **Range query**: given $[l:r]$, compute
 
-\\[
+\[
 a_l\ast a_{l+1}\ast\cdots\ast a_r.
-\\]
+\]
 
 If $(M,\ast)$ is also idempotent and commutative, then
 
-\\[
+\[
 x\ast x=x,\qquad x\ast y=y\ast x.
-\\]
+\]
 
 For a query interval $[l:r]$, define
 
-\\[
+\[
 q=\left\lfloor \log_2(r-l+1)\right\rfloor.
-\\]
+\]
 
 Then the two intervals
 
-\\[
+\[
 [l:l+2^q-1],
 \qquad
 [r-2^q+1:r]
-\\]
+\]
 
 cover $[l:r]$. They may overlap, but idempotence removes the repeated part.
 Thus we can answer the query by
 
-\\[
+\[
 \operatorname{query}(l,r)
 =\operatorname{st}[q][l]\ast
 \operatorname{st}[q][r-2^q+1].
-\\]
+\]
 
 If $(M,\ast,e)$ is only a monoid, then overlapping intervals cannot be used in general.
 Instead, decompose $[l:r]$ into disjoint dyadic intervals.
 Equivalently, write
 
-\\[
+\[
 r-l+1=\sum_{j\in S}2^j.
-\\]
+\]
 
 Then process those dyadic intervals from left to right and merge their values.
 This gives the general associative query.
@@ -122,25 +122,25 @@ For $k=0$, $\operatorname{st}[0][i]=a_i$, which is the aggregate value of $[i:i]
 Assume that every value on level $k-1$ is correct.
 Then
 
-\\[
+\[
 \operatorname{st}[k-1][i]
 =a_i\ast\cdots\ast a_{i+2^{k-1}-1},
-\\]
+\]
 
 and
 
-\\[
+\[
 \operatorname{st}[k-1][i+2^{k-1}]
 =a_{i+2^{k-1}}\ast\cdots\ast a_{i+2^k-1}.
-\\]
+\]
 
 By associativity,
 
-\\[
+\[
 \operatorname{st}[k-1][i]\ast
 \operatorname{st}[k-1][i+2^{k-1}]
 =a_i\ast a_{i+1}\ast\cdots\ast a_{i+2^k-1}.
-\\]
+\]
 
 Thus $\operatorname{st}[k][i]$ is correct.
 By induction, every table entry is correct.
@@ -150,17 +150,17 @@ By induction, every table entry is correct.
 Now suppose that $\ast$ is idempotent and commutative.
 Let
 
-\\[
+\[
 q=\left\lfloor \log_2(r-l+1)\right\rfloor.
-\\]
+\]
 
 The intervals
 
-\\[
+\[
 I_1=[l:l+2^q-1],
 \qquad
 I_2=[r-2^q+1:r]
-\\]
+\]
 
 cover $[l:r]$ because $2^q\le r-l+1<2^{q+1}$.
 By the first part, $\operatorname{st}[q][l]$ and $\operatorname{st}[q][r-2^q+1]$ are the correct aggregate values of $I_1$ and $I_2$.
@@ -169,10 +169,10 @@ Elements in $I_1\cap I_2$ may appear twice, but by idempotence this does not cha
 Commutativity lets us ignore the order caused by the overlap.
 Hence
 
-\\[
+\[
 \operatorname{st}[q][l]\ast\operatorname{st}[q][r-2^q+1]
 =a_l\ast a_{l+1}\ast\cdots\ast a_r.
-\\]
+\]
 
 So the idempotent range query is correct.
 

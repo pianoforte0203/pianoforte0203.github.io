@@ -1,4 +1,4 @@
-<div id="ternary-search-visualizer" class="tsv-panel">
+<div id="ternary-search-visualizer" class="algorithm-visualizer tsv-panel">
   <div class="tsv-toolbar">
     <button type="button" data-action="mode">Discrete</button>
     <button type="button" data-action="prev">Prev</button>
@@ -16,9 +16,9 @@
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -28,15 +28,15 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .tsv-toolbar button {
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -45,12 +45,12 @@
   }
 
   .tsv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .tsv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -59,7 +59,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #ffffff;
+    background: var(--viz-paper);
   }
 </style>
 
@@ -70,6 +70,8 @@
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const buttons = root.querySelectorAll("button[data-action]");
   const modeButton = root.querySelector("button[data-action='mode']");
@@ -203,17 +205,17 @@
     const sx = x => pad + (x - lo) / (hi - lo) * (rect.width - 2 * pad);
     const sy = y => bottom - (y - yMin) / (yMax - yMin) * (bottom - top);
 
-    ctx.strokeStyle = "#cbd5e1";
+    ctx.strokeStyle = themeColor("faint-line");
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(pad, bottom);
     ctx.lineTo(rect.width - pad, bottom);
     ctx.stroke();
 
-    ctx.fillStyle = "rgba(148, 163, 184, 0.13)";
+    ctx.fillStyle = themeColor("neutral-guide");
     ctx.fillRect(sx(state.l), top, sx(state.r) - sx(state.l), bottom - top);
 
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = themeColor("ink");
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     for (let i = 0; i <= 160; i++) {
@@ -224,28 +226,28 @@
     }
     ctx.stroke();
 
-    drawMarker(state.l, "l", "#dc2626");
-    drawMarker(state.r, "r", "#2563eb");
+    drawMarker(state.l, "l", themeColor("red"));
+    drawMarker(state.r, "r", themeColor("blue"));
 
     if (state.m1 !== null) {
-      drawMarker(state.m1, "m1", "#f97316");
-      drawMarker(state.m2, "m2", "#7c3aed");
-      drawPoint(state.m1, state.v1, "#f97316");
-      drawPoint(state.m2, state.v2, "#7c3aed");
+      drawMarker(state.m1, "m1", themeColor("orange"));
+      drawMarker(state.m2, "m2", themeColor("violet"));
+      drawPoint(state.m1, state.v1, themeColor("orange"));
+      drawPoint(state.m2, state.v2, themeColor("violet"));
     }
 
     ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = "#059669";
+    ctx.strokeStyle = themeColor("green");
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(sx(continuousData.peak), top);
     ctx.lineTo(sx(continuousData.peak), bottom);
     ctx.stroke();
     ctx.setLineDash([]);
-    drawText("peak", sx(continuousData.peak), top + 12, "#059669", 13);
+    drawText("peak", sx(continuousData.peak), top + 12, themeColor("green"), 13);
 
-    drawText("continuous ternary search for maximum", rect.width / 2, 20, "#0f172a", 15);
-    drawText("current interval length = " + (state.r - state.l).toFixed(2), rect.width / 2, rect.height - 20, "#475569", 13);
+    drawText("continuous ternary search for maximum", rect.width / 2, 20, themeColor("ink"), 15);
+    drawText("current interval length = " + (state.r - state.l).toFixed(2), rect.width / 2, rect.height - 20, themeColor("muted"), 13);
 
     function drawMarker(x, label, color) {
       ctx.strokeStyle = color;
@@ -262,7 +264,7 @@
       ctx.arc(sx(x), sy(y), 5, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = themeColor("paper");
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
@@ -278,38 +280,39 @@
     const minV = Math.min(0, ...a);
     const barW = (rect.width - 2 * pad - gap * (a.length - 1)) / a.length;
 
-    drawText("integer ternary search for maximum", rect.width / 2, 20, "#0f172a", 15);
+    drawText("integer ternary search for maximum", rect.width / 2, 20, themeColor("ink"), 15);
 
     for (let i = 0; i < a.length; i++) {
       const x = pad + i * (barW + gap);
       const h = (a[i] - minV) / (maxV - minV) * (bottom - top);
-      let fill = "#e2e8f0";
-      if (i < state.l || i > state.r) fill = "#f1f5f9";
-      if (i === state.m1) fill = "#fdba74";
-      if (i === state.m2) fill = "#c4b5fd";
-      if ((state.phase === "scan remainder" || state.phase === "done") && i >= state.l && i <= state.r) fill = "#bfdbfe";
-      if (state.best === i) fill = "#86efac";
+      let fill = themeColor("grid");
+      if (i < state.l || i > state.r) fill = themeColor("neutral-fill");
+      if (i === state.m1) fill = themeColor("orange-fill");
+      if (i === state.m2) fill = themeColor("violet-fill");
+      if ((state.phase === "scan remainder" || state.phase === "done") && i >= state.l && i <= state.r) fill = themeColor("blue-selection");
+      if (state.best === i) fill = themeColor("green-selection");
 
       ctx.fillStyle = fill;
-      ctx.strokeStyle = "#94a3b8";
+      ctx.strokeStyle = themeColor("soft-line");
       ctx.lineWidth = 1.2;
       ctx.fillRect(x, bottom - h, barW, h);
       ctx.strokeRect(x, bottom - h, barW, h);
 
-      drawText(String(i), x + barW / 2, bottom + 15, "#64748b", 11);
-      if (i === state.l) drawText("l", x + barW / 2, bottom + 31, "#dc2626", 12);
-      if (i === state.r) drawText("r", x + barW / 2, bottom + 31, "#2563eb", 12);
-      if (i === state.m1) drawText("m1", x + barW / 2, bottom - h - 12, "#f97316", 12);
-      if (i === state.m2) drawText("m2", x + barW / 2, bottom - h - 12, "#7c3aed", 12);
+      drawText(String(i), x + barW / 2, bottom + 15, themeColor("line"), 11);
+      if (i === state.l) drawText("l", x + barW / 2, bottom + 31, themeColor("red"), 12);
+      if (i === state.r) drawText("r", x + barW / 2, bottom + 31, themeColor("blue"), 12);
+      if (i === state.m1) drawText("m1", x + barW / 2, bottom - h - 12, themeColor("orange"), 12);
+      if (i === state.m2) drawText("m2", x + barW / 2, bottom - h - 12, themeColor("violet"), 12);
     }
 
     const text = state.phase === "done"
       ? "best index = " + state.best + ", value = " + a[state.best]
       : "shrink while r - l > 3, then scan the remaining candidates";
-    drawText(text, rect.width / 2, rect.height - 20, "#475569", 13);
+    drawText(text, rect.width / 2, rect.height - 20, themeColor("muted"), 13);
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     if (!states.length) rebuild();
     const state = states[Math.min(step, states.length - 1)];
     const rect = canvas.getBoundingClientRect();
@@ -317,6 +320,7 @@
     if (mode === "continuous") drawContinuous(state, rect);
     else drawDiscrete(state, rect);
 
+    if (colorsOnly) return;
     status.textContent = (step + 1) + " / " + states.length + "  " + state.phase;
     modeButton.textContent = mode === "continuous" ? "Discrete" : "Continuous";
   }
@@ -364,6 +368,7 @@
   });
 
   rebuild();
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();

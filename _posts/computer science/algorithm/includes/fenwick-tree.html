@@ -1,4 +1,4 @@
-<div id="fenwick-tree-visualizer" class="ftv-panel">
+<div id="fenwick-tree-visualizer" class="algorithm-visualizer ftv-panel">
   <div class="ftv-toolbar">
     <button type="button" data-action="mode">Update Path</button>
     <button type="button" data-action="prev">Prev</button>
@@ -14,9 +14,9 @@
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -26,16 +26,16 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .ftv-toolbar button {
     min-height: 2rem;
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -44,12 +44,12 @@
   }
 
   .ftv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .ftv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -58,7 +58,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #ffffff;
+    background: var(--viz-paper);
   }
 </style>
 
@@ -69,6 +69,8 @@
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const modeButton = root.querySelector("[data-action='mode']");
   const buttons = root.querySelectorAll("button[data-action]");
@@ -114,7 +116,8 @@
     ctx.fillText(text, x, y);
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     const rect = canvas.getBoundingClientRect();
     const path = states();
     const active = path[Math.min(step, path.length - 1)];
@@ -130,18 +133,18 @@
       const l = i - lowbit(i) + 1;
       const inPath = path.includes(i);
       const isActive = i === active;
-      ctx.fillStyle = isActive ? "#bfdbfe" : inPath ? "#fef3c7" : "#f8fafc";
-      ctx.strokeStyle = isActive ? "#2563eb" : "#94a3b8";
+      ctx.fillStyle = isActive ? themeColor("blue-selection") : inPath ? themeColor("amber-fill") : themeColor("surface");
+      ctx.strokeStyle = isActive ? themeColor("blue") : themeColor("soft-line");
       ctx.lineWidth = isActive ? 2.5 : 1.4;
       ctx.beginPath();
       ctx.roundRect(x, y, cellW, 56, 6);
       ctx.fill();
       ctx.stroke();
-      drawText("bit[" + i + "]", x + cellW / 2, y + 17, "#0f172a", 13);
-      drawText("[" + l + "," + i + "]", x + cellW / 2, y + 39, "#64748b", 12);
+      drawText("bit[" + i + "]", x + cellW / 2, y + 17, themeColor("ink"), 13);
+      drawText("[" + l + "," + i + "]", x + cellW / 2, y + 39, themeColor("line"), 12);
 
       const ix = x + cellW / 2;
-      ctx.strokeStyle = inPath ? "#2563eb" : "#cbd5e1";
+      ctx.strokeStyle = inPath ? themeColor("blue") : themeColor("faint-line");
       ctx.lineWidth = inPath ? 2 : 1;
       ctx.beginPath();
       ctx.moveTo(ix, y - 12);
@@ -152,9 +155,10 @@
     const title = mode === "prefix"
       ? "prefix(7): 7 -> 6 -> 4"
       : "update(3): 3 -> 4 -> 8";
-    drawText(title, rect.width / 2, 30, "#0f172a", 15);
-    drawText("Each box stores the aggregate of its shown interval.", rect.width / 2, rect.height - 30, "#475569", 13);
+    drawText(title, rect.width / 2, 30, themeColor("ink"), 15);
+    drawText("Each box stores the aggregate of its shown interval.", rect.width / 2, rect.height - 30, themeColor("muted"), 13);
 
+    if (colorsOnly) return;
     status.textContent = (step + 1) + " / " + path.length + "  active bit[" + active + "]";
     modeButton.textContent = mode === "prefix" ? "Update Path" : "Prefix Query";
   }
@@ -189,6 +193,7 @@
     });
   });
 
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();

@@ -1,11 +1,43 @@
-<aside class="related related--posts mb4" role="complementary">
+{% assign related_items = include.posts | uniq %}
+{% assign related_urls = related_items | map: 'url' %}
+{% unless related_urls contains page.url %}
+  {% assign related_items = related_items | unshift: page %}
+{% endunless %}
+{% assign page_size = 5 %}
+{% assign last_page = related_items.size | minus: 1 | divided_by: page_size | plus: 1 %}
+{% assign current_page = 1 %}
+{% for item in related_items %}
+  {% if item.url == page.url %}
+    {% assign current_page = forloop.index0 | divided_by: page_size | plus: 1 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<aside class="related related--posts mb4" role="complementary" data-related-posts>
   <h2 class="hr-bottom">{{ site.data.strings.related_posts | default:"Related Posts" }}</h2>
 
-  <ul class="related-posts related-posts--article">
-    {% for item in include.posts %}
-      {% assign is_current = false %}
-      {% if item.url == page.url %}{% assign is_current = true %}{% endif %}
-      {% include_cached components/post-list-item.html post=item current=is_current %}
-    {% endfor %}
-  </ul>
+  {% for page_number in (1..last_page) %}
+    {% assign start = forloop.index0 | times: page_size %}
+    {% assign page_items = related_items | slice: start, page_size %}
+    <ul class="related-posts related-posts--article" data-related-page="{{ page_number }}"{% if page_number != current_page %} hidden{% endif %}>
+      {% for item in page_items %}
+        {% assign is_current = false %}
+        {% if item.url == page.url %}{% assign is_current = true %}{% endif %}
+        {% include_cached components/post-list-item.html post=item current=is_current %}
+      {% endfor %}
+    </ul>
+  {% endfor %}
+
+  {% if last_page > 1 %}
+    <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>
+      {% if last_page > 10 %}
+        <button type="button" data-page-group="previous" aria-label="Previous group of pages"><span aria-hidden="true">‹</span></button>
+      {% endif %}
+      <div class="related-posts-pagination__numbers" data-page-numbers></div>
+      {% if last_page > 10 %}
+        <button type="button" data-page-group="next" aria-label="Next group of pages"><span aria-hidden="true">›</span></button>
+      {% endif %}
+      <span class="sr-only" role="status"></span>
+    </nav>
+  {% endif %}
 </aside>

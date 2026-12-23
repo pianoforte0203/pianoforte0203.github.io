@@ -23,16 +23,16 @@ The Floyd--Warshall algorithm works by iteratively improving the shortest path e
 
 1. Create a distance matrix `dist` where `dist[i][j]` is the weight of the edge from vertex `i` to vertex `j`. If there is no edge, set it to infinity. Set `dist[i][i] = 0` for all vertices `i`.
 2. For each vertex `k`, iterate through all pairs of vertices `(i, j)` and update the distance matrix:
-\\[
+\[
 \text{dist}[i][j] = \min(\text{dist}[i][j], \text{dist}[i][k] + \text{dist}[k][j])
-\\]
+\]
 
 The interactive demo below uses the same recurrence.
 At step $k$, the matrix allows paths whose internal vertices are contained in the first $k$ vertices of the order
 
-\\[
+\[
 A,B,C,D.
-\\]
+\]
 
 <!-- feed-visualizer:start -->
 {% include_relative includes/floyd-warshall.html %}
@@ -40,23 +40,23 @@ A,B,C,D.
 
 For example, when $k=C$, the entry from $B$ to $D$ improves because
 
-\\[
+\[
 \mathrm{dist}[B][C]+\mathrm{dist}[C][D] = -3+4=1.
-\\]
+\]
 
 ## Proof of Correctness
 
 Order the vertices as
 
-\\[
+\[
 1,2,\ldots,V.
-\\]
+\]
 
 Let $D_k[i][j]$ be the minimum weight of a path from $i$ to $j$ whose internal vertices are contained in
 
-\\[
+\[
 \Set{1,2,\ldots,k}.
-\\]
+\]
 
 The Floyd--Warshall invariant is that after finishing the iteration for $k$, the matrix entry `dist[i][j]` is exactly $D_k[i][j]$.
 
@@ -71,22 +71,22 @@ Either it does not use vertex $k$ as an internal vertex, in which case its weigh
 In the second case, split the path at $k$.
 The subpath from $i$ to $k$ and the subpath from $k$ to $j$ have internal vertices only in
 
-\\[
+\[
 \Set{1,2,\ldots,k-1}.
-\\]
+\]
 
 Hence the best such path has weight
 
-\\[
+\[
 D_{k-1}[i][k]+D_{k-1}[k][j].
-\\]
+\]
 
 Therefore
 
-\\[
+\[
 D_k[i][j]
 =\min\left(D_{k-1}[i][j],D_{k-1}[i][k]+D_{k-1}[k][j]\right).
-\\]
+\]
 
 This is exactly the update performed by the algorithm.
 By induction, after $k=V$ all vertices are allowed as internal vertices, so every shortest path is considered.

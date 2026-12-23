@@ -16,22 +16,22 @@ The **convex hull** of $P$ is the smallest convex set containing $P$.
 
 <!--more-->
 
-\\[
+\[
 \operatorname{conv}(P)
-= \bigcap \Set{ C \subseteq \mathbb{R}^2 \| P \subseteq C,\ C \text{ is convex} }.
-\\]
+= \bigcap \Set{ C \subseteq \mathbb{R}^2 | P \subseteq C,\ C \text{ is convex} }.
+\]
 
 For finite $P$, the convex hull is a convex polygon whose vertices are points of $P$.
 The computational problem is to output these vertices in cyclic order.
 We use the orientation function
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 \operatorname{ccw}(\b{p}, \b{q}, \b{r})
-&= \left\[ \overrightarrow{\b{pq}} \times \overrightarrow{\b{pr}} \right\]_z \nl
+&= \left[ \overrightarrow{\b{pq}} \times \overrightarrow{\b{pr}} \right]_z \nl
 &= (q_x - p_x)(r_y - p_y) - (q_y - p_y)(r_x - p_x).
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 Then $\operatorname{ccw}(\b{p},\b{q},\b{r})>0$ means that the three points make a left turn,
 $\operatorname{ccw}(\b{p},\b{q},\b{r})<0$ means that they make a right turn,
@@ -56,16 +56,16 @@ If two points have the same polar angle, keep the nearer point first.
 
 Let the sorted sequence be
 
-\\[
+\[
 \b{o},\b{p}_1,\b{p}_2,\ldots,\b{p}_{N-1}.
-\\]
+\]
 
 Process this sequence from left to right with a stack $S$.
 When inserting a point $\b{p}$, repeatedly remove the last point of $S$ while the last two points and $\b{p}$ do not make a left turn:
 
-\\[
+\[
 \operatorname{ccw}(S_{k-1},S_k,\b{p}) \le 0.
-\\]
+\]
 
 After the invalid suffix is removed, push $\b{p}$.
 At the end, the stack is the convex hull in counterclockwise order.
@@ -86,9 +86,9 @@ Thus any counterclockwise convex polygon containing $P$ and starting from $\b{o}
 During the scan, the stack always consists of points in increasing polar-angle order.
 Whenever
 
-\\[
+\[
 \operatorname{ccw}(S_{k-1},S_k,\b{p})\le0,
-\\]
+\]
 
 the point $S_k$ cannot be a convex hull vertex of the processed points.
 Indeed, the segment from $S_{k-1}$ to $\b{p}$ lies outside or on the same supporting direction as $S_k$,
@@ -105,9 +105,9 @@ Sorting by polar angle takes $O(N\log N)$ time.
 Each point is pushed once and popped at most once.
 Thus the scan takes $O(N)$ time, and the total time complexity is
 
-\\[
+\[
 O(N\log N).
-\\]
+\]
 
 The memory usage is $O(N)$.
 
@@ -175,9 +175,9 @@ It is often simpler to implement than Graham Scan because it only needs lexicogr
 Sort the points lexicographically by $(x,y)$, and remove duplicate points.
 Let the sorted sequence be
 
-\\[
+\[
 \b{p}_1,\b{p}_2,\ldots,\b{p}_N.
-\\]
+\]
 
 The lower hull is the boundary chain from $\b{p}_1$ to $\b{p}_N$.
 The upper hull is the boundary chain from $\b{p}_N$ to $\b{p}_1$.
@@ -186,9 +186,9 @@ Both are $x$-monotone.
 To construct the lower hull, process the sorted points from left to right and maintain a stack $S$.
 When inserting $\b{p}$, repeatedly remove the last point while
 
-\\[
+\[
 \operatorname{ccw}(S_{k-1},S_k,\b{p})\le0.
-\\]
+\]
 
 Then push $\b{p}$.
 The upper hull is constructed in the same way after reversing the sorted order.
@@ -207,17 +207,17 @@ We prove the lower hull part.
 After processing the first $i$ sorted points, let $S$ be the maintained stack.
 We claim that $S$ is exactly the lower hull of
 
-\\[
+\[
 P_i=\Set{\b{p}_1,\ldots,\b{p}_i}.
-\\]
+\]
 
 For $i=1$, the claim is immediate.
 Assume that the claim holds before inserting $\b{p}_i$.
 If the last two points of $S$ are $\b{a},\b{b}$ and
 
-\\[
+\[
 \operatorname{ccw}(\b{a},\b{b},\b{p}_i)\le0,
-\\]
+\]
 
 then $\b{b}$ cannot be a vertex of the lower hull of $P_i$.
 The segment $\overline{\b{a}\b{p}_i}$ lies on or below $\b{b}$, so $\b{b}$ is either inside the convex hull or is a collinear non-extreme point.
@@ -237,9 +237,9 @@ Sorting the points takes $O(N\log N)$ time.
 Each point is pushed to and popped from each stack at most once, so the two scans take $O(N)$ time.
 Thus the total time complexity is
 
-\\[
+\[
 O(N\log N).
-\\]
+\]
 
 The memory usage is $O(N)$.
 

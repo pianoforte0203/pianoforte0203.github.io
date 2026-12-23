@@ -19,9 +19,9 @@ It is more compact than a segment tree and is especially convenient when every q
 Let $(G,\ast,e)$ be an abelian group.
 Given an array
 
-\\[
+\[
 A=[a_1,\ldots,a_N],
-\\]
+\]
 
 Fenwick tree supports:
 
@@ -35,30 +35,30 @@ For ordinary sums, $\ast$ is addition and the inverse is negation.
 
 For a positive integer $i$, define
 
-\\[
+\[
 \operatorname{lowbit}(i)=i\&(-i).
-\\]
+\]
 
 This is the largest power of two dividing $i$.
 The Fenwick tree array `bit` is defined by the invariant
 
-\\[
+\[
 \operatorname{bit}[i]
 =a_{i-\operatorname{lowbit}(i)+1}
 \ast\cdots\ast a_i.
-\\]
+\]
 
 Thus `bit[i]` stores the aggregate of the interval
 
-\\[
+\[
 [i-\operatorname{lowbit}(i)+1:i].
-\\]
+\]
 
 To compute a prefix query at $i$, take `bit[i]`, then remove the interval it covers by setting
 
-\\[
+\[
 i\gets i-\operatorname{lowbit}(i).
-\\]
+\]
 
 Repeating this decomposes $[1:i]$ into disjoint power-of-two suffix intervals.
 Merging their stored values gives the prefix aggregate.
@@ -66,9 +66,9 @@ Merging their stored values gives the prefix aggregate.
 To update position $p$, every `bit[i]` whose interval contains $p$ must be updated.
 These indices are obtained by
 
-\\[
+\[
 i\gets i+\operatorname{lowbit}(i)
-\\]
+\]
 
 starting from $p$.
 This walks through the Fenwick intervals that cover $p$.
@@ -84,9 +84,9 @@ The visualizer below shows both the prefix decomposition and the update path.
 The definition of `bit[i]` is the main invariant.
 For prefix query, the update
 
-\\[
+\[
 i\gets i-\operatorname{lowbit}(i)
-\\]
+\]
 
 removes exactly the interval represented by the current `bit[i]`.
 These removed intervals are disjoint and their union is $[1:i]$ from the original query.
@@ -94,9 +94,9 @@ Thus the merged value is the prefix aggregate.
 
 For point update at $p$, the loop
 
-\\[
+\[
 i\gets i+\operatorname{lowbit}(i)
-\\]
+\]
 
 visits exactly the Fenwick nodes whose stored intervals contain $p$.
 Updating those nodes and no others preserves the invariant.
@@ -107,16 +107,16 @@ Therefore prefix and range queries are correct.
 Each step changes at least one binary digit of the index.
 Hence both prefix query and point update take
 
-\\[
+\[
 O(\log N)
-\\]
+\]
 
 time.
 The memory usage is
 
-\\[
+\[
 O(N).
-\\]
+\]
 
 If the array is known in advance, the tree can be built by calling update for every position in $O(N\log N)$ time, or by a linear build in $O(N)$ time.
 

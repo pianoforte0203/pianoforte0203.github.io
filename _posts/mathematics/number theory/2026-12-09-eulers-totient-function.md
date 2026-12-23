@@ -15,15 +15,15 @@ redirect_from:
 
 For $n\in\mathbb{N}$, set
 
-\\[
+\[
 R(n)=\lbrace a\in\mathbb{N}\mid 1\le a\le n,\ \gcd(a,n)=1\rbrace.
-\\]
+\]
 
 **Euler's totient function** is $\varphi(n)=\card{R(n)}$. For $n\ge2$, it counts the multiplicatively invertible residue classes modulo $n$. Its values at prime powers give a product formula for all positive integers.
 
 <!--more-->
 
-The definition gives $R(1)=\\{1\\}$ and $\varphi(1)=1$. For $n>1$, the integer $n$ is absent from $R(n)$, so its elements lie between $1$ and $n-1$.
+The definition gives $R(1)=\{1\}$ and $\varphi(1)=1$. For $n>1$, the integer $n$ is absent from $R(n)$, so its elements lie between $1$ and $n-1$.
 
 ### Reduced Residue Systems
 
@@ -41,19 +41,19 @@ By the [inverse criterion](/mathematics/linear-congruences-and-modular-inverses.
 
 For $n>1$, the map $a\mapsto n-a$ permutes $R(n)$. It follows that
 
-\\[
+\[
 \sum_{a\in R(n)}a=\frac{n\varphi(n)}{2},\qquad
 2\mid\varphi(n)\quad\text{if }n>2.
-\\]
+\]
 
 _Proof._
 
 If $a\in R(n)$, then $1\le n-a<n$, and $a$ and $n-a$ have the same common divisors with $n$. Thus $n-a$ also belongs to $R(n)$. Applying the map twice returns $a$. Reindexing the sum and adding gives
 
-\\[
+\[
 2\sum_{a\in R(n)}a
 =\sum_{a\in R(n)}\bigl(a+(n-a)\bigr)=n\varphi(n).
-\\]
+\]
 
 A fixed point would satisfy $n=2a$. Since then $\gcd(a,n)=a$, membership in $R(n)$ forces $a=1$ and $n=2$. For $n>2$, the permutation partitions $R(n)$ into pairs of distinct elements, so $\varphi(n)$ is even.
 
@@ -61,9 +61,9 @@ A fixed point would satisfy $n=2a$. Since then $\gcd(a,n)=a$, membership in $R(n
 
 For a prime $p$ and $e\ge1$,
 
-\\[
+\[
 \varphi(p^e)=p^e-p^{e-1}.
-\\]
+\]
 
 An integer is coprime to $p^e$ exactly when it is not divisible by $p$. Of the integers from $1$ to $p^e$, exactly $p^{e-1}$ are multiples of $p$.
 
@@ -71,10 +71,10 @@ An integer is coprime to $p^e$ exactly when it is not divisible by $p$. Of the i
 
 The totient is a [multiplicative arithmetic function](/mathematics/multiplicative-arithmetic-functions.html#multiplicativity):
 
-\\[
+\[
 \varphi(1)=1,\qquad
 \varphi(mn)=\varphi(m)\varphi(n)\quad\text{if }\gcd(m,n)=1.
-\\]
+\]
 
 _Proof._
 
@@ -84,13 +84,13 @@ If a class modulo $mn$ is invertible, its inverse gives inverses in both coordin
 
 ## The Product Formula
 
-Let $n=\prod\_{i=1}^r p\_i^{e_i}$ be the prime factorization of $n$. The prime-power formula and multiplicativity give
+Let $n=\prod_{i=1}^r p_i^{e_i}$ be the prime factorization of $n$. The prime-power formula and multiplicativity give
 
-\\[
+\[
 \varphi(n)
 =\prod_{i=1}^{r}(p_i^{e_i}-p_i^{e_i-1})
 =n\prod_{p\mid n}\left(1-\frac{1}{p}\right).
-\\]
+\]
 
 The last product runs over the distinct prime divisors. At $n=1$ it is the empty product, giving $\varphi(1)=1$.
 
@@ -98,14 +98,14 @@ The last product runs over the distinct prime divisors. At $n=1$ it is the empty
 
 For positive $m,n$ and $d=\gcd(m,n)$,
 
-\\[
+\[
 \varphi(mn)=\varphi(m)\varphi(n)\frac{d}{\varphi(d)}.
-\\]
+\]
 
 In $\varphi(m)\varphi(n)$, the factor $1-1/p$ occurs twice exactly for the primes common to $m$ and $n$. In $\varphi(mn)$ it occurs once for each prime of the product. The ratio of the two expressions is therefore
-\\[
+\[
 \frac{\varphi(m)\varphi(n)}{\varphi(mn)}
 =\prod_{p\mid d}\left(1-\frac{1}{p}\right)
 =\frac{\varphi(d)}{d}.
-\\]
+\]
 The denominators are nonzero because $1$ is counted by the totient of every positive integer.

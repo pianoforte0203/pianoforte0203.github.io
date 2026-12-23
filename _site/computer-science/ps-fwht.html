@@ -25,8 +25,8 @@
 <meta property="og:title" content="PS: Fast Walsh–Hadamard Transform">
 <meta name="author" content="Jiho Jun">
 <meta property="og:locale" content="en">
-<meta name="description" content="[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers $1\le N\le20000$ and $1\le K\le50000$, compute: \[ \card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid x_1\oplus\cdots\oplus x_N\ne0}} \pmod{30011} \]">
-<meta property="og:description" content="[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers $1\le N\le20000$ and $1\le K\le50000$, compute: \[ \card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid x_1\oplus\cdots\oplus x_N\ne0}} \pmod{30011} \]">
+<meta name="description" content="[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers \(1\le N\le20000\) and \(1\le K\le50000\), compute: \[\card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid x_1\oplus\cdots\oplus x_N\ne0}} \pmod{30011}\]">
+<meta property="og:description" content="[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers \(1\le N\le20000\) and \(1\le K\le50000\), compute: \[\card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid x_1\oplus\cdots\oplus x_N\ne0}} \pmod{30011}\]">
 <link rel="canonical" href="http://localhost:4000/computer-science/ps-fwht.html">
 <meta property="og:url" content="http://localhost:4000/computer-science/ps-fwht.html">
 <meta property="og:site_name" content="Jiho’s Blog">
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="PS: Fast Walsh–Hadamard Transform">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-11-29T00:00:00+09:00","datePublished":"2026-11-29T00:00:00+09:00","description":"[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers $1\\le N\\le20000$ and $1\\le K\\le50000$, compute: \\[ \\card{\\Set{(x_1,\\ldots,x_N)\\in[0:K]^N\\mid x_1\\oplus\\cdots\\oplus x_N\\ne0}} \\pmod{30011} \\]","headline":"PS: Fast Walsh–Hadamard Transform","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/ps-fwht.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/ps-fwht.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-11-29T00:00:00+09:00","datePublished":"2026-11-29T00:00:00+09:00","description":"[BOJ 13758] RNG 2 Task [BOJ 13758] RNG 2 Task For given integers \\(1\\le N\\le20000\\) and \\(1\\le K\\le50000\\), compute: \\[\\card{\\Set{(x_1,\\ldots,x_N)\\in[0:K]^N\\mid x_1\\oplus\\cdots\\oplus x_N\\ne0}} \\pmod{30011}\\]","headline":"PS: Fast Walsh–Hadamard Transform","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/ps-fwht.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/ps-fwht.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
 
 
 
@@ -139,7 +139,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797957341"></script>
+<script defer src="/assets/js/katex.js?v=1798060689"></script>
 
 
 
@@ -150,14 +150,14 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
 
-  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto;align-items:center;flex:none;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__scope{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__scope::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__scope::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__scope select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__scope select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__scope select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__scope select:hover,.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__fields :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__scope select,.post-search__scope select::picker(select){appearance:base-select}.post-search__scope select{display:flex;align-items:center}.post-search__scope select::picker-icon{display:none}.post-search__scope select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__scope select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__scope option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__scope option{transition:background-color var(--theme-fade-timing)}.post-search__scope option:checked,.post-search__scope option:hover,.post-search__scope option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}}
+  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__form{flex:none;margin:0}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto auto;align-items:center;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__select{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__filters{display:grid;grid-template-rows:0fr;transition:grid-template-rows 200ms ease}.post-search__filters[data-open]{grid-template-rows:1fr}.post-search__filter-clip{min-height:0;overflow:hidden}.post-search__filter-fields{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.6rem;padding:.5rem 1rem .65rem;border-top:1px solid var(--border-color);opacity:0;transform:translateY(-0.35rem);transition:transform 200ms ease,opacity 160ms ease,border-color 0s}:where(.theme-fading) .post-search__filter-fields{transition:transform 200ms ease,opacity 160ms ease,border-color var(--theme-fade-timing)}.post-search__filters[data-open] .post-search__filter-fields{opacity:1;transform:none}.post-search__select::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__select::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__select select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__select select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__select select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__select select:not(:disabled):hover,.post-search__advanced:hover,.post-search__advanced[aria-expanded="true"],.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__select select:disabled{cursor:default;color:var(--gray)}.post-search__advanced,.post-search__close{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__advanced,:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__advanced[data-filtered]::after{content:"";position:absolute;inset:.42rem .42rem auto auto;width:.38rem;height:.38rem;border-radius:50%;background-color:var(--accent-color)}.post-search__form :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{--search-highlight: color-mix(in srgb, var(--body-bg) 70%, #e4ab55);min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__results mark{border-radius:.12em;background-color:var(--search-highlight);color:var(--body-color);transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__results mark{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__results .katex{white-space:normal}.post-search__results .post-search__formula .katex-html{position:relative;isolation:isolate}.post-search__results .post-search__math-highlights{position:absolute;z-index:-1;top:0;left:0;width:0;height:0;pointer-events:none}.post-search__results .post-search__math-hit{position:absolute;border-radius:.16em;background-color:var(--search-highlight);transition:background-color 0s}:where(.theme-fading) .post-search__results .post-search__math-hit{transition:background-color var(--theme-fade-timing)}.post-search__results .post-search__formula[data-display]{display:block;max-height:9rem;margin-block:.3rem;overflow:auto}.post-search__results .post-search__formula .katex-display{margin:0}.post-search__section{display:block;width:fit-content;margin-top:.38rem;font-size:.9rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__select select,.post-search__select select::picker(select){appearance:base-select}.post-search__select select{display:flex;align-items:center}.post-search__select select::picker-icon{display:none}.post-search__select select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__select select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__select option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__select option{transition:background-color var(--theme-fade-timing)}.post-search__select option:checked,.post-search__select option:hover,.post-search__select option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields,.post-search__filter-fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}.post-search__filters{transition:none}.post-search__filter-fields{transition-duration:0s}}
 
 </style>
 
@@ -197,26 +197,184 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
-  <form class="post-search__fields" role="search" aria-label="Search posts">
-    <label class="post-search__query" for="post-search-query">
-      <span class="sr-only">Search query</span>
-      <span class="icon-search" aria-hidden="true"></span>
-      <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
-      <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
-    </label>
-    <label class="post-search__scope" for="post-search-scope">
-      <span class="sr-only">Search in</span>
-      <select id="post-search-scope">
-        <option value="both">Title + Content</option>
-        <option value="title">Title</option>
-        <option value="content">Content</option>
-      </select>
-    </label>
-    <button type="button" class="post-search__close" aria-label="Close search">
-      <span class="icon-cross" aria-hidden="true"></span>
-    </button>
+        
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+  <form class="post-search__form" role="search" aria-label="Search posts">
+    <div class="post-search__fields">
+      <label class="post-search__query" for="post-search-query">
+        <span class="sr-only">Search query</span>
+        <span class="icon-search" aria-hidden="true"></span>
+        <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
+        <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
+      </label>
+      <label class="post-search__select post-search__scope" for="post-search-scope">
+        <span class="sr-only">Search in</span>
+        <select id="post-search-scope">
+          <option value="both">Title + Content</option>
+          <option value="title">Title</option>
+          <option value="content">Content</option>
+        </select>
+      </label>
+      <button type="button" class="post-search__advanced" aria-label="Advanced search" title="Advanced search" aria-expanded="false" aria-controls="post-search-filters">
+        <span class="icon-cog" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="post-search__close" aria-label="Close search">
+        <span class="icon-cross" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="post-search__filters" id="post-search-filters" inert>
+      <div class="post-search__filter-clip">
+        <div class="post-search__filter-fields">
+          <label class="post-search__select" for="post-search-category">
+            <span class="sr-only">Category</span>
+            <select id="post-search-category">
+              <option value="">All categories</option>
+              
+                <option value="classical-music">Classical Music</option>
+              
+                <option value="computer-science">Computer Science</option>
+              
+                <option value="games">Games</option>
+              
+                <option value="mathematics">Mathematics</option>
+              
+                <option value="physics">Physics</option>
+              
+            </select>
+          </label>
+          <label class="post-search__select" for="post-search-tag">
+            <span class="sr-only">Tag</span>
+            <select id="post-search-tag" disabled>
+              <option value="">All tags</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
   </form>
+  <template data-search-tags>
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="rachmaninoff" data-category="classical-music">Rachmaninoff</option>
+      
+        
+        
+        
+        <option value="ravel" data-category="classical-music">Ravel</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="algorithms" data-category="computer-science">Algorithms</option>
+      
+        
+        
+        
+        <option value="artificial-intelligence" data-category="computer-science">Artificial Intelligence</option>
+      
+        
+        
+        
+        <option value="problem-solving" data-category="computer-science">Problem Solving</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="factorio" data-category="games">Factorio</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="calculus" data-category="mathematics">Calculus</option>
+      
+        
+        
+        
+        <option value="differential-geometry" data-category="mathematics">Differential Geometry</option>
+      
+        
+        
+        
+        <option value="linear-algebra" data-category="mathematics">Linear Algebra</option>
+      
+        
+        
+        
+        <option value="number-theory" data-category="mathematics">Number Theory</option>
+      
+        
+        
+        
+        <option value="statistics" data-category="mathematics">Statistics</option>
+      
+        
+        
+        
+        <option value="topology" data-category="mathematics">Topology</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="classical-electromagnetism" data-category="physics">Classical Electromagnetism</option>
+      
+        
+        
+        
+        <option value="classical-mechanics" data-category="physics">Classical Mechanics</option>
+      
+        
+        
+        
+        <option value="elementary-physics" data-category="physics">Elementary Physics</option>
+      
+        
+        
+        
+        <option value="fluid-mechanics" data-category="physics">Fluid Mechanics</option>
+      
+        
+        
+        
+        <option value="quantum-mechanics" data-category="physics">Quantum Mechanics</option>
+      
+    
+  </template>
   <p class="post-search__status" role="status"></p>
   <ul class="post-search__results"></ul>
 </div>
@@ -301,9 +459,9 @@
 
 
 
-<time class="readtime" datetime="PT28M" title="1702 words">
+<time class="readtime" datetime="PT26M" title="1602 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  28 min
+  26 min
 </time>
 
         </span>
@@ -370,146 +528,118 @@
 
 <h3 id="task">Task</h3>
 
-<p>For given integers $1\le N\le20000$ and $1\le K\le50000$, compute:</p>
+<p>For given integers \(1\le N\le20000\) and \(1\le K\le50000\), compute:</p>
 
-<p>\[
-\card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid
+\[\card{\Set{(x_1,\ldots,x_N)\in[0:K]^N\mid
 x_1\oplus\cdots\oplus x_N\ne0}}
-\pmod{30011}
-\]</p>
+\pmod{30011}\]
 
 <!--more-->
 
 <h3 id="solution">Solution</h3>
 
-<p>Put $b=\lceil\log_2(K+1)\rceil$, $B=2^b$, $V_b=[0:B-1]$, and $P=30011$.
+<p>Put \(b=\lceil\log_2(K+1)\rceil\), \(B=2^b\), \(V_b=[0:B-1]\), and \(P=30011\).
 Define:</p>
 
-<p>\[
-a(x)=
+\[a(x)=
 \begin{cases}
 1 &amp;; 0\le x\le K \nl
 0 &amp;; K&lt;x&lt;B
-\end{cases}
-\]</p>
+\end{cases}\]
 
-<p>Let $c_n(z)$ count length-$n$ arrays whose XOR is $z$.
+<p>Let \(c_n(z)\) count length-\(n\) arrays whose XOR is \(z\).
 Appending one element gives an XOR convolution:</p>
 
-<p>\[
-c_{n+1}(z)=\sum_{x\oplus y=z}c_n(x)a(y),
-\qquad c_1=a
-\]</p>
+\[c_{n+1}(z)=\sum_{x\oplus y=z}c_n(x)a(y),
+\qquad c_1=a\]
 
-<p>Thus $c_N=a^{\ast_\oplus N}$, the $N$-fold XOR convolution of $a$.
-Write $\mathcal{H}_b$ for the unnormalized Walsh transform and $\widehat a=\mathcal{H}_ba$.
+<p>Thus \(c_N=a^{\ast_\oplus N}\), the \(N\)-fold XOR convolution of \(a\).
+Write \(\mathcal{H}_b\) for the unnormalized Walsh transform and \(\widehat a=\mathcal{H}_ba\).
 Convolution becomes pointwise multiplication, so:</p>
 
-<p>\[
-(\mathcal{H}_bc_N)(s)=\widehat a(s)^N
-\]</p>
+\[(\mathcal{H}_bc_N)(s)=\widehat a(s)^N\]
 
-<p>Only $c_N(0)$ is needed.
+<p>Only \(c_N(0)\) is needed.
 The zero-coordinate row of the inverse transform is constant, giving:</p>
 
-<p>\[
-c_N(0)=B^{-1}\sum_{s\in V_b}\widehat a(s)^N
-\pmod P
-\]</p>
+\[c_N(0)=B^{-1}\sum_{s\in V_b}\widehat a(s)^N
+\pmod P\]
 
-<p>The inverse $B^{-1}$ exists because $B$ is a power of two and $P$ is odd.
+<p>The inverse \(B^{-1}\) exists because \(B\) is a power of two and \(P\) is odd.
 Subtracting the zero-XOR arrays from all arrays gives:</p>
 
-<p>\[
-\boxed{(K+1)^N-B^{-1}\sum_{s\in V_b}\widehat a(s)^N}
-\pmod P
-\]</p>
+\[\boxed{(K+1)^N-B^{-1}\sum_{s\in V_b}\widehat a(s)^N}
+\pmod P\]
 
-<p>Compute $\widehat a$ by one FWHT and each power by binary exponentiation.
+<p>Compute \(\widehat a\) by one FWHT and each power by binary exponentiation.
 A complete inverse transform is unnecessary.
-All transform and exponentiation arithmetic is modulo $P$.</p>
+All transform and exponentiation arithmetic is modulo \(P\).</p>
 
 <h3 id="complexity">Complexity</h3>
 
-<p>The FWHT takes $O(B\log B)$ time and the $B$ exponentiations take $O(B\log N)$ time.
+<p>The FWHT takes \(O(B\log B)\) time and the \(B\) exponentiations take \(O(B\log N)\) time.
 Thus:</p>
 
-<p>\[
-O\left(B(\log B+\log N)\right)\text{ time},
-\qquad O(B)\text{ memory}
-\]</p>
+\[O\left(B(\log B+\log N)\right)\text{ time},
+\qquad O(B)\text{ memory}\]
 
 <h2 id="boj-14878-부분-수열-xor합"><a href="https://www.acmicpc.net/problem/14878">[BOJ 14878] 부분 수열 XOR합</a></h2>
 
 <h3 id="task-1">Task</h3>
 
-<p>An array $a_0,\ldots,a_{N-1}$ is given, where $N\le10^5$ and $1\le a_i&lt;2^{16}$.
-For $k\in[0:2^{16}-1]$, let:</p>
+<p>An array \(a_0,\ldots,a_{N-1}\) is given, where \(N\le10^5\) and \(1\le a_i&lt;2^{16}\).
+For \(k\in[0:2^{16}-1]\), let:</p>
 
-<p>\[
-C(k)=\card{\Set{(l,r)\mid
+\[C(k)=\card{\Set{(l,r)\mid
 0\le l&lt;r\le N,\quad
-\bigoplus_{i=l}^{r-1}a_i=k}}
-\]</p>
+\bigoplus_{i=l}^{r-1}a_i=k}}\]
 
-<p>Find $k_\ast=\min\argmax_k C(k)$ and output $(k_\ast,C(k_\ast))$.</p>
+<p>Find \(k_\ast=\min\argmax_k C(k)\) and output \((k_\ast,C(k_\ast))\).</p>
 
 <h3 id="solution-1">Solution</h3>
 
-<p>Put $b=16$, $V_b=[0:2^b-1]$, and define the prefix XORs and their frequency function by:</p>
+<p>Put \(b=16\), \(V_b=[0:2^b-1]\), and define the prefix XORs and their frequency function by:</p>
 
-<p>\[
-p_0=0,\qquad p_{i+1}=p_i\oplus a_i,\qquad
-f(x)=\card{\Set{i\in[0:N]\mid p_i=x}}
-\]</p>
+\[p_0=0,\qquad p_{i+1}=p_i\oplus a_i,\qquad
+f(x)=\card{\Set{i\in[0:N]\mid p_i=x}}\]
 
-<p>Since $\bigoplus_{i=l}^{r-1}a_i=p_l\oplus p_r$, consider:</p>
+<p>Since \(\bigoplus_{i=l}^{r-1}a_i=p_l\oplus p_r\), consider:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 R(k)&amp;=(f\ast_\oplus f)(k) \nl
 &amp;=\sum_{x\in V_b}f(x)f(x\oplus k) \nl
 &amp;=\card{\Set{(l,r)\in[0:N]^2\mid p_l\oplus p_r=k}}.
-\end{align*}
-\]</p>
+\end{align*}\]
 
 <p>This counts ordered pairs of prefix positions.
-The $N+1$ diagonal pairs contribute only to $R(0)$.
-Every remaining pair occurs in both orders, and exactly one order has $l&lt;r$.
+The \(N+1\) diagonal pairs contribute only to \(R(0)\).
+Every remaining pair occurs in both orders, and exactly one order has \(l&lt;r\).
 Thus:</p>
 
-<p>\[
-C(k)=
+\[C(k)=
 \begin{cases}
 \dfrac{R(0)-(N+1)}2 &amp;; k=0 \nl
 \dfrac{R(k)}2 &amp;; k\ne0
-\end{cases}
-\]</p>
+\end{cases}\]
 
-<p>Compute all $R(k)$ by:</p>
+<p>Compute all \(R(k)\) by:</p>
 
-<p>\[
-R=\mathcal{H}_b^{-1}\left((\mathcal{H}_bf)^2\right)
-\]</p>
+\[R=\mathcal{H}_b^{-1}\left((\mathcal{H}_bf)^2\right)\]
 
-<p>Then scan $k$ in increasing order, replacing the answer only when the frequency strictly increases.
+<p>Then scan \(k\) in increasing order, replacing the answer only when the frequency strictly increases.
 As a check:</p>
 
-<p>\[
-\sum_{k\in V_b}C(k)=\binom{N+1}{2}
-\]</p>
+\[\sum_{k\in V_b}C(k)=\binom{N+1}{2}\]
 
 <p>All calculations can be done with signed 64-bit integers.
-Indeed, $\abs{(\mathcal{H}_bf)(s)}\le N+1$, and every intermediate value in the unnormalized inverse is bounded by $2^b(N+1)^2&lt;2^{63}$.</p>
+Indeed, \(\abs{(\mathcal{H}_bf)(s)}\le N+1\), and every intermediate value in the unnormalized inverse is bounded by \(2^b(N+1)^2&lt;2^{63}\).</p>
 
 <h3 id="complexity-1">Complexity</h3>
 
-<p>Computing the prefix frequencies takes $O(N)$ time.
-The two transforms and final scan take $O(b2^b)$ time, so the total is:</p>
+<p>Computing the prefix frequencies takes \(O(N)\) time.
+The two transforms and final scan take \(O(b2^b)\) time, so the total is:</p>
 
-<p>\[
-O(N+b2^b)\text{ time},\qquad O(2^b)\text{ memory}
-\]</p>
+\[O(N+b2^b)\text{ time},\qquad O(2^b)\text{ memory}\]
 
 <p>The prefix XORs can be processed without storing the array.</p>
 
@@ -517,151 +647,125 @@ O(N+b2^b)\text{ time},\qquad O(2^b)\text{ memory}
 
 <h3 id="task-2">Task</h3>
 
-<p>There are $M$ players, $C\le20$ colors, and a tree $T=(V,E)$ with $N$ vertices.
-Color $c$ has an integer value $p_c\in[0:10^9]$.
-A deck is a mask $d\in V_C=(\mathbb{F}_2)^C$, with score:</p>
+<p>There are \(M\) players, \(C\le20\) colors, and a tree \(T=(V,E)\) with \(N\) vertices.
+Color \(c\) has an integer value \(p_c\in[0:10^9]\).
+A deck is a mask \(d\in V_C=(\mathbb{F}_2)^C\), with score:</p>
 
-<p>\[
-g(d)=
+\[g(d)=
 \begin{cases}
 0 &amp;; d=0 \nl
 \gcd\Set{p_c\mid d_c=1} &amp;; d\ne0
-\end{cases}
-\]</p>
+\end{cases}\]
 
-<p>Each vertex $v$ has a color $c_v$.
-In round $r$, two distinct vertices $u_r,v_r$ are chosen.
+<p>Each vertex \(v\) has a color \(c_v\).
+In round \(r\), two distinct vertices \(u_r,v_r\) are chosen.
 Every player toggles every color encountered on the path between them, including both endpoints.
 The player for that round receives the sum of all deck scores.
 Then one vertex is recolored.</p>
 
-<p>Given the initial decks and all rounds, compute the $M$ scores modulo $P=10^9+7$.
-Here $N,M\le10^5$.</p>
+<p>Given the initial decks and all rounds, compute the \(M\) scores modulo \(P=10^9+7\).
+Here \(N,M\le10^5\).</p>
 
 <h3 id="solution-2">Solution</h3>
 
-<p>Let $d_j$ be player $j$’s initial deck and define:</p>
+<p>Let \(d_j\) be player \(j\)’s initial deck and define:</p>
 
-<p>\[
-f(x)=\card{\Set{j\in[0:M-1]\mid d_j=x}}
-\]</p>
+\[f(x)=\card{\Set{j\in[0:M-1]\mid d_j=x}}\]
 
 <p>For a round, the common change to every deck is:</p>
 
-<p>\[
-q_r=\bigoplus_{v\in P_T(u_r,v_r)}2^{c_v}
-\]</p>
+\[q_r=\bigoplus_{v\in P_T(u_r,v_r)}2^{c_v}\]
 
-<p>where $P_T(u,v)$ is the vertex set of the unique path.
-Thus, after the path operation in round $r$:</p>
+<p>where \(P_T(u,v)\) is the vertex set of the unique path.
+Thus, after the path operation in round \(r\):</p>
 
-<p>\[
-\tau_0=0,\qquad \tau_r=\tau_{r-1}\oplus q_r,\qquad
-d_j^{(r)}=d_j\oplus\tau_r
-\]</p>
+\[\tau_0=0,\qquad \tau_r=\tau_{r-1}\oplus q_r,\qquad
+d_j^{(r)}=d_j\oplus\tau_r\]
 
-<p>The total score depends only on $\tau_r$.
-For every $\tau\in V_C$, put:</p>
+<p>The total score depends only on \(\tau_r\).
+For every \(\tau\in V_C\), put:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 A(\tau)&amp;=\sum_{j=0}^{M-1}g(d_j\oplus\tau) \nl
 &amp;=\sum_{x\in V_C}f(x)g(x\oplus\tau) \nl
 &amp;=(f\ast_\oplus g)(\tau).
-\end{align*}
-\]</p>
+\end{align*}\]
 
 <p>Therefore all possible total scores can be precomputed at once:</p>
 
-<p>\[
-A=\mathcal{H}_C^{-1}
+\[A=\mathcal{H}_C^{-1}
 \left((\mathcal{H}_Cf)\cdot(\mathcal{H}_Cg)\right)
-\pmod P
-\]</p>
+\pmod P\]
 
-<p>To compute $g$, choose any set bit $c$ of a nonzero mask $d$:</p>
+<p>To compute \(g\), choose any set bit \(c\) of a nonzero mask \(d\):</p>
 
-<p>\[
-g(d)=\gcd\left(g(d\oplus2^c),p_c\right),\qquad g(0)=0
-\]</p>
+\[g(d)=\gcd\left(g(d\oplus2^c),p_c\right),\qquad g(0)=0\]
 
 <p>The gcds are computed over the integers; their residues are used in the transform.</p>
 
 <hr>
 
 <p>It remains to maintain the path XORs under vertex recoloring.
-Root the tree at $o$ and write:</p>
+Root the tree at \(o\) and write:</p>
 
-<p>\[
-R(v)=\bigoplus_{w\in P_T(o,v)}2^{c_w}
-\]</p>
+\[R(v)=\bigoplus_{w\in P_T(o,v)}2^{c_w}\]
 
-<p>For $a=\operatorname{LCA}(u,v)$, the common root path cancels twice, giving:</p>
+<p>For \(a=\operatorname{LCA}(u,v)\), the common root path cancels twice, giving:</p>
 
-<p>\[
-q(u,v)=R(u)\oplus R(v)\oplus2^{c_a}
-\]</p>
+\[q(u,v)=R(u)\oplus R(v)\oplus2^{c_a}\]
 
-<p>Suppose vertex $w$ changes from color $c$ to color $c^\prime$.
-Put $\Delta=2^c\oplus2^{c^\prime}$.
-Then $R(v)$ changes by XOR with $\Delta$ exactly when $v$ belongs to the subtree of $w$.</p>
+<p>Suppose vertex \(w\) changes from color \(c\) to color \(c^\prime\).
+Put \(\Delta=2^c\oplus2^{c^\prime}\).
+Then \(R(v)\) changes by XOR with \(\Delta\) exactly when \(v\) belongs to the subtree of \(w\).</p>
 
 <p>An <a href="/computer-science/euler-tour-technique.html">Euler tour</a> maps this subtree to
-$[\operatorname{tin}(w):\operatorname{tout}(w)]$.
-Let $R_0(v)$ be the initial root-path XOR.
+\([\operatorname{tin}(w):\operatorname{tout}(w)]\).
+Let \(R_0(v)\) be the initial root-path XOR.
 Maintain the changes in a <a href="/computer-science/fenwick-tree.html">Fenwick tree</a> over XOR differences:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 D(\operatorname{tin}(w))&amp;\gets
 D(\operatorname{tin}(w))\oplus\Delta, \nl
 D(\operatorname{tout}(w)+1)&amp;\gets
 D(\operatorname{tout}(w)+1)\oplus\Delta, \nl
 R(v)&amp;=R_0(v)\oplus
 \bigoplus_{t\le\operatorname{tin}(v)}D(t).
-\end{align*}
-\]</p>
+\end{align*}\]
 
-<p>The second update is omitted if its index exceeds $N$.
+<p>The second update is omitted if its index exceeds \(N\).
 Precompute binary-lifting ancestors for LCA queries.
-For each round, compute $q_r$, update $\tau_r$, and return $A(\tau_r)$.
+For each round, compute \(q_r\), update \(\tau_r\), and return \(A(\tau_r)\).
 Apply the vertex recoloring afterward, so that it affects subsequent rounds.</p>
 
 <h3 id="complexity-2">Complexity</h3>
 
-<p>Let $L$ be the total number of cards in the initial decks and
-$W=\max(2,p_0,\ldots,p_{C-1})$.
-Building $f$ takes $O(L+M)$ time.
-The gcd recurrence takes $O(2^C\log W)$ time, and the transforms take $O(C2^C)$ time.</p>
+<p>Let \(L\) be the total number of cards in the initial decks and
+\(W=\max(2,p_0,\ldots,p_{C-1})\).
+Building \(f\) takes \(O(L+M)\) time.
+The gcd recurrence takes \(O(2^C\log W)\) time, and the transforms take \(O(C2^C)\) time.</p>
 
-<p>LCA preprocessing takes $O(N\log N)$ time.
-Each round uses $O(\log N)$ time for the path query and recoloring.
+<p>LCA preprocessing takes \(O(N\log N)\) time.
+Each round uses \(O(\log N)\) time for the path query and recoloring.
 Thus:</p>
 
-<p>\[
-O\left(L+(N+M)\log N+2^C(C+\log W)\right)\text{ time},
+\[O\left(L+(N+M)\log N+2^C(C+\log W)\right)\text{ time},
 \qquad
-O(2^C+N\log N)\text{ memory}
-\]</p>
+O(2^C+N\log N)\text{ memory}\]
 
 <h2 id="boj-18536-tritwise-mex"><a href="https://www.acmicpc.net/problem/18536">[BOJ 18536] Tritwise Mex</a></h2>
 
 <h3 id="task-3">Task</h3>
 
-<p>Put $\mu(a,b)=\min(\mathbb{N}_0\setminus\{a,b\})$.
-For $x,y\in[0:3^k-1]$ with ternary digits $x_t,y_t$, define:</p>
+<p>Put \(\mu(a,b)=\min(\mathbb{N}_0\setminus\{a,b\})\).
+For \(x,y\in[0:3^k-1]\) with ternary digits \(x_t,y_t\), define:</p>
 
-<p>\[
-\mu_k(x,y)=\sum_{t=0}^{k-1}\mu(x_t,y_t)3^t
-\]</p>
+\[\mu_k(x,y)=\sum_{t=0}^{k-1}\mu(x_t,y_t)3^t\]
 
-<p>Two arrays $A,B\in[0:10^3]^{3^k}$ are given, where $1\le k\le12$.
+<p>Two arrays \(A,B\in[0:10^3]^{3^k}\) are given, where \(1\le k\le12\).
 Compute:</p>
 
-<p>\[
-C_z=\sum_{\mu_k(x,y)=z}A_xB_y
-\qquad(0\le z&lt;3^k)
-\]</p>
+\[C_z=\sum_{\mu_k(x,y)=z}A_xB_y
+\qquad(0\le z&lt;3^k)\]
 
 <h3 id="solution-3">Solution</h3>
 
@@ -671,55 +775,45 @@ Instead, factor its one-digit bilinear map.</p>
 
 <p>The one-digit operation table is:</p>
 
-<p>\[
-\left(\mu(a,b)\right)_{a,b=0}^2=
+\[\left(\mu(a,b)\right)_{a,b=0}^2=
 \begin{pmatrix}
 1&amp;2&amp;1 \nl
 2&amp;0&amp;0 \nl
 1&amp;0&amp;0
-\end{pmatrix}
-\]</p>
+\end{pmatrix}\]
 
-<p>Let $\star_k$ denote convolution under $\mu_k$.
+<p>Let \(\star_k\) denote convolution under \(\mu_k\).
 Split the arrays according to the highest ternary digit:</p>
 
-<p>\[
-A_i=(A_{i3^{k-1}+t})_{0\le t&lt;3^{k-1}},
+\[A_i=(A_{i3^{k-1}+t})_{0\le t&lt;3^{k-1}},
 \qquad
 B_i=(B_{i3^{k-1}+t})_{0\le t&lt;3^{k-1}}
-\qquad(i=0,1,2)
-\]</p>
+\qquad(i=0,1,2)\]
 
-<p>Write $\star=\star_{k-1}$.
+<p>Write \(\star=\star_{k-1}\).
 The three output blocks satisfy:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 C_0&amp;=A_1\star B_1+A_1\star B_2+A_2\star B_1+A_2\star B_2, \nl
 C_1&amp;=A_0\star B_0+A_0\star B_2+A_2\star B_0, \nl
 C_2&amp;=A_0\star B_1+A_1\star B_0.
-\end{align*}
-\]</p>
+\end{align*}\]
 
 <p>Direct recursion would make nine recursive calls.
 By bilinearity, only four are needed:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 U&amp;=(A_1+A_2)\star(B_1+B_2), \nl
 V&amp;=(A_0+A_1+A_2)\star(B_0+B_1+B_2), \nl
 W&amp;=A_0\star B_1,\qquad Z=A_1\star B_0.
-\end{align*}
-\]</p>
+\end{align*}\]
 
 <p>Then:</p>
 
-<p>\[
-C_0=U,\qquad C_1=V-U-W-Z,\qquad C_2=W+Z
-\]</p>
+\[C_0=U,\qquad C_1=V-U-W-Z,\qquad C_2=W+Z\]
 
-<p>Indeed, $V$ contains all nine block products, while $U$ and $W+Z$ contain exactly the products for outputs $0$ and $2$.
-The recursion ends at $k=0$, where $\star_0$ is scalar multiplication.</p>
+<p>Indeed, \(V\) contains all nine block products, while \(U\) and \(W+Z\) contain exactly the products for outputs \(0\) and \(2\).
+The recursion ends at \(k=0\), where \(\star_0\) is scalar multiplication.</p>
 
 <p>Thus we replace the Hadamard factorization for one XOR bit by a four-product factorization for one mex digit, and apply it recursively to all digits.</p>
 
@@ -727,189 +821,153 @@ The recursion ends at $k=0$, where $\star_0$ is scalar multiplication.</p>
 
 <p>The running time satisfies:</p>
 
-<p>\[
-T(k)=4T(k-1)+O(3^k)=O(4^k)
-\]</p>
+\[T(k)=4T(k-1)+O(3^k)=O(4^k)\]
 
 <p>Evaluating the four recursive calls sequentially and releasing temporary arrays gives:</p>
 
-<p>\[
-S(k)=S(k-1)+O(3^k)=O(3^k)
-\]</p>
+\[S(k)=S(k-1)+O(3^k)=O(3^k)\]
 
 <p>memory.
-In particular, the method avoids enumerating all $9^k$ pairs of indices.
-Signed 64-bit integers suffice since every recursive input sum is at most $10^3\cdot3^k$, and every output or partial sum is bounded by:</p>
+In particular, the method avoids enumerating all \(9^k\) pairs of indices.
+Signed 64-bit integers suffice since every recursive input sum is at most \(10^3\cdot3^k\), and every output or partial sum is bounded by:</p>
 
-<p>\[
-\left(\sum_xA_x\right)\left(\sum_yB_y\right)
-\le10^6\cdot9^{12}&lt;2^{63}
-\]</p>
+\[\left(\sum_xA_x\right)\left(\sum_yB_y\right)
+\le10^6\cdot9^{12}&lt;2^{63}\]
 
 <h2 id="boj-34176-이-대회에-원이-등장할-수-없는-이유는"><a href="https://www.acmicpc.net/problem/34176">[BOJ 34176] 이 대회에 원이 등장할 수 없는 이유는?</a></h2>
 
 <h3 id="task-4">Task</h3>
 
-<p>Let $V=(\mathbb{F}_2)^N$, where $N\le20$, and let $f:V\to\mathbb{F}_2$ be given by its truth table.
-For a coordinate permutation $\sigma$, write $P_\sigma$ for its permutation matrix, with:</p>
+<p>Let \(V=(\mathbb{F}_2)^N\), where \(N\le20\), and let \(f:V\to\mathbb{F}_2\) be given by its truth table.
+For a coordinate permutation \(\sigma\), write \(P_\sigma\) for its permutation matrix, with:</p>
 
-<p>\[
-(P_\sigma x)_i=x_{\sigma(i)},\qquad
-g_{\sigma,v}(x)=P_\sigma x+v
-\]</p>
+\[(P_\sigma x)_i=x_{\sigma(i)},\qquad
+g_{\sigma,v}(x)=P_\sigma x+v\]
 
-<p>All vector and matrix operations in this section are over $\mathbb{F}_2$.
+<p>All vector and matrix operations in this section are over \(\mathbb{F}_2\).
 The affine symmetries form a group:</p>
 
-<p>\[
-G_f=\Set{(P_\sigma,v)\mid f(P_\sigma x+v)=f(x)\text{ for all }x\in V}
-\]</p>
+\[G_f=\Set{(P_\sigma,v)\mid f(P_\sigma x+v)=f(x)\text{ for all }x\in V}\]
 
-<p>There is a generating list $(P_{\sigma^1},v_1),\ldots,(P_{\sigma^M},v_M)$ of $G_f$, where $M\le20$.
-Only the permutations $\sigma^i$ remain known.
-For each of $Q\le1000$ queries $(k,\pi)$, compute:</p>
+<p>There is a generating list \((P_{\sigma^1},v_1),\ldots,(P_{\sigma^M},v_M)\) of \(G_f\), where \(M\le20\).
+Only the permutations \(\sigma^i\) remain known.
+For each of \(Q\le1000\) queries \((k,\pi)\), compute:</p>
 
-<p>\[
-\card{\Set{v\in V\mid f\circ g_{\pi,v}^{\,k}=f}}
+\[\card{\Set{v\in V\mid f\circ g_{\pi,v}^{\,k}=f}}
 \pmod{998244353},
-\qquad 0\le k\le10^{18}
-\]</p>
+\qquad 0\le k\le10^{18}\]
 
 <h3 id="solution-4">Solution</h3>
 
 <p>First, project the symmetry group onto its permutation part:</p>
 
-<p>\[
-B=\Set{A\mid \exists u,\ (A,u)\in G_f}
-=\langle P_{\sigma^1},\ldots,P_{\sigma^M}\rangle
-\]</p>
+\[B=\Set{A\mid \exists u,\ (A,u)\in G_f}
+=\langle P_{\sigma^1},\ldots,P_{\sigma^M}\rangle\]
 
-<p>The equality follows because projection is a group homomorphism and the given affine maps generate all of $G_f$.
-Build a Schreier–Sims stabilizer chain for $B$.
+<p>The equality follows because projection is a group homomorphism and the given affine maps generate all of \(G_f\).
+Build a Schreier–Sims stabilizer chain for \(B\).
 This permits membership tests without enumerating the group.</p>
 
-<p>For a query, put $\Pi=P_\pi$.
+<p>For a query, put \(\Pi=P_\pi\).
 Repeated composition gives:</p>
 
-<p>\[
-g_{\pi,v}^{\,k}(x)=Ax+Lv,\qquad
-A=\Pi^k,\qquad L=\sum_{j=0}^{k-1}\Pi^j
-\]</p>
+\[g_{\pi,v}^{\,k}(x)=Ax+Lv,\qquad
+A=\Pi^k,\qquad L=\sum_{j=0}^{k-1}\Pi^j\]
 
-<p>For $k=0$, use $A=I$ and $L=0$.
-If $A\notin B$, the answer is zero.
-We may therefore assume that $A\in B$, so at least one shift $u$ satisfies $(A,u)\in G_f$.</p>
+<p>For \(k=0\), use \(A=I\) and \(L=0\).
+If \(A\notin B\), the answer is zero.
+We may therefore assume that \(A\in B\), so at least one shift \(u\) satisfies \((A,u)\in G_f\).</p>
 
 <hr>
 
-<p>Put $F(x)=(-1)^{f(x)}$ and compute its integer Walsh transform $\widehat F=\mathcal{H}_NF$.
+<p>Put \(F(x)=(-1)^{f(x)}\) and compute its integer Walsh transform \(\widehat F=\mathcal{H}_NF\).
 A change of variables in the transform gives:</p>
 
-<p>\[
-F(Ax+u)=F(x)\text{ for all }x
+\[F(Ax+u)=F(x)\text{ for all }x
 \iff
 \widehat F(A^{\mathsf T}s)=(-1)^{\langle s,u\rangle}\widehat F(s)
-\text{ for all }s
-\]</p>
+\text{ for all }s\]
 
 <p>Let:</p>
 
-<p>\[
-\mathcal{S}=\Set{s\in V\mid\widehat F(s)\ne0},\qquad
-W=\operatorname{span}_{\mathbb{F}_2}\mathcal{S}
-\]</p>
+\[\mathcal{S}=\Set{s\in V\mid\widehat F(s)\ne0},\qquad
+W=\operatorname{span}_{\mathbb{F}_2}\mathcal{S}\]
 
 <p>In particular, the translation symmetries are exactly:</p>
 
-<p>\[
-K=\Set{u\in V\mid F(x+u)=F(x)\text{ for all }x}
-=W^\perp
-\]</p>
+\[K=\Set{u\in V\mid F(x+u)=F(x)\text{ for all }x}
+=W^\perp\]
 
-<p>Choose a basis $s_1,\ldots,s_r$ of $W$ consisting of masks from $\mathcal{S}$.
+<p>Choose a basis \(s_1,\ldots,s_r\) of \(W\) consisting of masks from \(\mathcal{S}\).
 Retain these original support masks when selecting the basis.
-For $A\in B$, existence of a valid shift guarantees:</p>
+For \(A\in B\), existence of a valid shift guarantees:</p>
 
-<p>\[
-\widehat F(A^{\mathsf T}s_i)
+\[\widehat F(A^{\mathsf T}s_i)
 =(-1)^{\beta_i(A)}\widehat F(s_i),
-\qquad \beta_i(A)\in\mathbb{F}_2
-\]</p>
+\qquad \beta_i(A)\in\mathbb{F}_2\]
 
-<p>Thus $\beta_i(A)$ is determined by whether the two nonzero coefficients have the same or opposite signs.
+<p>Thus \(\beta_i(A)\) is determined by whether the two nonzero coefficients have the same or opposite signs.
 Moreover:</p>
 
-<p>\[
-(A,u)\in G_f
+\[(A,u)\in G_f
 \iff
 \langle s_i,u\rangle=\beta_i(A)
-\quad(1\le i\le r)
-\]</p>
+\quad(1\le i\le r)\]
 
 <p><em>Proof.</em>
-Fix one valid shift $u_0$ for $A$.
-The basis equations hold for $u$ precisely when $u+u_0\in W^\perp=K$.
-Translation by $u+u_0$ preserves $F$, so:</p>
+Fix one valid shift \(u_0\) for \(A\).
+The basis equations hold for \(u\) precisely when \(u+u_0\in W^\perp=K\).
+Translation by \(u+u_0\) preserves \(F\), so:</p>
 
-<p>\[
-F(Ax+u)=F(Ax+u_0)=F(x)
-\]</p>
+\[F(Ax+u)=F(Ax+u_0)=F(x)\]
 
 <p>The converse follows from the Fourier identity above.</p>
 
 <hr>
 
-<p>Substitute $u=Lv$.
-The query becomes a linear system with at most $N$ equations:</p>
+<p>Substitute \(u=Lv\).
+The query becomes a linear system with at most \(N\) equations:</p>
 
-<p>\[
-\langle L^{\mathsf T}s_i,v\rangle=\beta_i(A)
-\qquad(1\le i\le r)
-\]</p>
+\[\langle L^{\mathsf T}s_i,v\rangle=\beta_i(A)
+\qquad(1\le i\le r)\]
 
-<p>Let $D$ have rows $(L^{\mathsf T}s_i)^{\mathsf T}$, and let
-$\beta=(\beta_i(A))_{i=1}^r$.
-Gaussian elimination over $\mathbb{F}_2$ gives:</p>
+<p>Let \(D\) have rows \((L^{\mathsf T}s_i)^{\mathsf T}\), and let
+\(\beta=(\beta_i(A))_{i=1}^r\).
+Gaussian elimination over \(\mathbb{F}_2\) gives:</p>
 
-<p>\[
-\text{answer}=
+\[\text{answer}=
 \begin{cases}
 0 &amp;; \operatorname{rank}[D\mid\beta]&gt;\operatorname{rank}D \nl
 2^{N-\operatorname{rank}D} &amp;; \text{otherwise}
 \end{cases}
-\pmod{998244353}
-\]</p>
+\pmod{998244353}\]
 
 <p>Only the selected Fourier coefficients are needed for each query.
 The other coefficients need not be inspected again.</p>
 
-<p>We can also compute $A$ and $L$ without iterating $k$ times.
-On a cycle of $\pi$ of length $d$, write $k=qd+t$, where $0\le t&lt;d$.
-If $\Pi_d$ is the permutation matrix restricted to this cycle and $J_d$ is the all-ones matrix, then:</p>
+<p>We can also compute \(A\) and \(L\) without iterating \(k\) times.
+On a cycle of \(\pi\) of length \(d\), write \(k=qd+t\), where \(0\le t&lt;d\).
+If \(\Pi_d\) is the permutation matrix restricted to this cycle and \(J_d\) is the all-ones matrix, then:</p>
 
-<p>\[
-A\big|_d=\Pi_d^t,\qquad
-L\big|_d=(q\bmod2)J_d+\sum_{j=0}^{t-1}\Pi_d^j
-\]</p>
+\[A\big|_d=\Pi_d^t,\qquad
+L\big|_d=(q\bmod2)J_d+\sum_{j=0}^{t-1}\Pi_d^j\]
 
-<p>Indeed, every complete cycle contributes $\sum_{j=0}^{d-1}\Pi_d^j=J_d$, and two identical contributions cancel over $\mathbb{F}_2$.
-For $k=0$, $D=0$ and $\beta=0$, giving $2^N$ as required.</p>
+<p>Indeed, every complete cycle contributes \(\sum_{j=0}^{d-1}\Pi_d^j=J_d\), and two identical contributions cancel over \(\mathbb{F}_2\).
+For \(k=0\), \(D=0\) and \(\beta=0\), giving \(2^N\) as required.</p>
 
 <h3 id="complexity-4">Complexity</h3>
 
-<p>The integer FWHT and support-basis selection take $O(N2^N)$ time.
+<p>The integer FWHT and support-basis selection take \(O(N2^N)\) time.
 Using <a href="https://arxiv.org/abs/math/9201304">Knuth’s deterministic Schreier–Sims variant</a>, group preprocessing takes
-$O(N^5+MN^2)$ time and $O(N^3)$ memory.
-A membership test takes $O(N^2)$ time.</p>
+\(O(N^5+MN^2)\) time and \(O(N^3)\) memory.
+A membership test takes \(O(N^2)\) time.</p>
 
-<p>Since $N\le20$, a binary row fits in one machine word.
-Cycle decomposition, construction of the query equations, and elimination take $O(N^2)$ word operations per query.
+<p>Since \(N\le20\), a binary row fits in one machine word.
+Cycle decomposition, construction of the query equations, and elimination take \(O(N^2)\) word operations per query.
 Thus:</p>
 
-<p>\[
-O\left(N2^N+N^5+(M+Q)N^2\right)\text{ time},
-\qquad O(2^N+N^3)\text{ memory}
-\]</p>
+\[O\left(N2^N+N^5+(M+Q)N^2\right)\text{ time},
+\qquad O(2^N+N^3)\text{ memory}\]
 
 <p>The Fourier coefficients must be kept as exact integers so that their zeros and signs remain available.</p>
 
@@ -1072,7 +1130,7 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     
 
 
-                        <aside class="related related--posts mb4" role="complementary">  <h2 class="hr-bottom">Related Posts</h2>  <ul class="related-posts related-posts--article">                      <li class="h4 related-post--current">  <a href="/computer-science/ps-fwht.html" class="flip-title" aria-current="page">    <span>            PS: Fast Walsh–Hadamard Transform    </span>  </a>      <time class="faded fine" datetime="2026-11-29T00:00:00+09:00">      29 Nov 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/PS-segbeats.html" class="flip-title">    <span>            PS: Segment Tree Beats    </span>  </a>      <time class="faded fine" datetime="2026-11-26T00:00:00+09:00">      26 Nov 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/boj23205.html" class="flip-title">    <span>            [BOJ 23205] What’s Our Vector, Victor?    </span>  </a>      <time class="faded fine" datetime="2025-12-09T00:00:00+09:00">      09 Dec 2025    </time>  </li>      </ul></aside>
+            <aside class="related related--posts mb4" role="complementary" data-related-posts>  <h2 class="hr-bottom">Related Posts</h2>              <ul class="related-posts related-posts--article" data-related-page="1">                              <li class="h4 related-post--current">  <a href="/computer-science/ps-fwht.html" class="flip-title" aria-current="page">    <span>            PS: Fast Walsh–Hadamard Transform    </span>  </a>      <time class="faded fine" datetime="2026-11-29T00:00:00+09:00">      29 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/PS-segbeats.html" class="flip-title">    <span>            PS: Segment Tree Beats    </span>  </a>      <time class="faded fine" datetime="2026-11-26T00:00:00+09:00">      26 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj23205.html" class="flip-title">    <span>            [BOJ 23205] What’s Our Vector, Victor?    </span>  </a>      <time class="faded fine" datetime="2025-12-09T00:00:00+09:00">      09 Dec 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj26194.html" class="flip-title">    <span>            [BOJ 26194] Money Laundering    </span>  </a>      <time class="faded fine" datetime="2025-12-06T00:00:00+09:00">      06 Dec 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj7139.html" class="flip-title">    <span>            [BOJ 7139] Toll    </span>  </a>      <time class="faded fine" datetime="2025-12-04T00:00:00+09:00">      04 Dec 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="2" hidden>                              <li class="h4">  <a href="/computer-science/PS-mertens-trick.html" class="flip-title">    <span>            PS: Mertens Trick    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj1792.html" class="flip-title">    <span>            [BOJ 1792] 공약수    </span>  </a>      <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">      03 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj13714.html" class="flip-title">    <span>            [BOJ 13714] 약수의 개수    </span>  </a>      <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">      03 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/boj20657.html" class="flip-title">    <span>            [BOJ 20657] Friends    </span>  </a>      <time class="faded fine" datetime="2025-10-08T00:00:00+09:00">      08 Oct 2025    </time>  </li>          </ul>        <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>            <div class="related-posts-pagination__numbers" data-page-numbers></div>            <span class="sr-only" role="status"></span>    </nav>  </aside>
 
   
 
@@ -1758,20 +1816,23 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
-<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
+<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
+<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
 
 
 <script type="module">

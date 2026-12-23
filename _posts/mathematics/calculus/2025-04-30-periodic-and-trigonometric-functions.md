@@ -24,16 +24,16 @@ Trigonometric functions are the most common examples of periodic functions.
 
 Angles are measured in **radians**. Radians are defined as the ratio of the length of the arc subtended by the angle to the radius of the circle.
 
-\\[
+\[
 \theta = \frac{s}{r}
-\\]
+\]
 
 where $\theta$ is the angle in radians, $s$ is the length of the arc, and $r$ is the radius of the circle.
 The relationship between degrees and radians is given by:
 
-\\[
+\[
 \pi \text{ rad} = 180^\circ
-\\]
+\]
 
 ### Sine and Cosine Functions
 
@@ -45,9 +45,9 @@ The **unit circle** is a circle with a radius of 1 centered at the origin of the
 The coordinates of a point on the unit circle can be expressed in terms of the angle $\theta$ as follows,
 and thus the sine and cosine functions are defined as:
 
-\\[
+\[
 x = \cos(\theta), \quad y = \sin(\theta)
-\\]
+\]
 
 ![image](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Unit_circle.svg/1024px-Unit_circle.svg.png){: width="30%"}
 {: .centered}
@@ -85,26 +85,26 @@ Graph of the six basic trigonometric functions
 
 ### Pythagorean Identities
 
-\\[
+\[
 \sin^2 x + \cos^2 x = 1 \nl
 \sec^2 x = 1 + \tan^2 x \nl
 \csc^2 x = 1 + \cot^2 x
-\\]
+\]
 
 ### Shift Identities
 
-\\[
+\[
 \sin\left(x \pm \pi/2\right) = \pm \cos x \quad \cos\left(x \pm \pi/2\right) = \mp \sin x \nl
 \sin(x+ \pi) = -\sin x \quad \cos(x + \pi) = -\cos x
-\\]
+\]
 
 ### Angle Addition Identities
 
-\\[
+\[
 \sin(x + y) = \sin x \cos y + \cos x \sin y \nl
 \cos(x + y) = \cos x \cos y - \sin x \sin y \nl
 \tan(x + y) = \frac{\tan x + \tan y}{1 - \tan x \tan y}
-\\]
+\]
 
 Proof is replaced by the following image:
 
@@ -115,20 +115,20 @@ Proof is replaced by the following image:
 
 If $a,b,c$ are the lengths of the sides of a triangle opposite to angles $A,B,C$, respectively, then:
 
-\\[
+\[
 c^2 = a^2 + b^2 - 2ab \cos C \nl
 a^2 = b^2 + c^2 - 2bc \cos A \nl
 b^2 = c^2 + a^2 - 2ca \cos B
-\\]
+\]
 
 <details markdown="1"><summary>Proof</summary>
 It can be proven by combining following identities:
 
-\\[
+\[
 c = a \cos B + b \cos A \nl
 a = b \cos C + c \cos B \nl
 b = c \cos A + a \cos C
-\\]
+\]
 
 ![image](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Triangle-with-cosines.svg/1035px-Triangle-with-cosines.svg.png){: width="40%"}
 {: .centered}
@@ -137,9 +137,9 @@ b = c \cos A + a \cos C
 
 ### Extra Properties
 
-\\[
+\[
 \abs{ \sin \theta } \leq \abs{ \theta } \leq \abs{ \tan \theta } \quad \left( \abs{ \theta } < \frac{\pi}{2} \right) \nt
 0\leq 1 - \cos \theta \leq \frac{ \theta^2 }{2}
-\\]
+\]
 
 These are very easy to prove, so I will not include the proofs here.

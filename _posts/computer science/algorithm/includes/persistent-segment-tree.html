@@ -1,4 +1,4 @@
-<div id="persistent-segment-tree-visualizer" class="psv-panel">
+<div id="persistent-segment-tree-visualizer" class="algorithm-visualizer psv-panel">
   <div class="psv-toolbar">
     <button type="button" data-action="prev">Prev</button>
     <button type="button" data-action="step">Step</button>
@@ -13,9 +13,9 @@
     width: 100%;
     max-width: 760px;
     margin: 1.25rem auto;
-    border: 1px solid #d8dee8;
+    border: 1px solid var(--viz-border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--viz-surface);
     overflow: hidden;
   }
 
@@ -25,16 +25,16 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.65rem;
-    border-bottom: 1px solid #d8dee8;
-    background: #eef3f8;
+    border-bottom: 1px solid var(--viz-border);
+    background: var(--viz-toolbar);
   }
 
   .psv-toolbar button {
     min-height: 2rem;
-    border: 1px solid #b9c5d6;
+    border: 1px solid var(--viz-control-border);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1f2937;
+    background: var(--viz-paper);
+    color: var(--viz-text);
     font: inherit;
     font-size: 0.85rem;
     line-height: 1;
@@ -43,12 +43,12 @@
   }
 
   .psv-toolbar button:hover {
-    background: #e6edf5;
+    background: var(--viz-hover);
   }
 
   .psv-status {
     margin-left: auto;
-    color: #475569;
+    color: var(--viz-muted);
     font-size: 0.85rem;
     white-space: nowrap;
   }
@@ -57,7 +57,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #ffffff;
+    background: var(--viz-paper);
   }
 </style>
 
@@ -68,6 +68,8 @@
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const status = root.querySelector("[data-role='status']");
   const buttons = root.querySelectorAll("button[data-action]");
 
@@ -168,7 +170,8 @@
     lines.forEach((line, i) => ctx.fillText(line, x, y + (i - (lines.length - 1) / 2) * 14));
   }
 
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     const rect = canvas.getBoundingClientRect();
     const state = states[step];
     const map = new Map(state.nodes.map(n => [n.id, n]));
@@ -178,7 +181,7 @@
       const pa = pos(map.get(a), rect);
       const pb = pos(map.get(b), rect);
       const shared = state.shared.includes(b);
-      ctx.strokeStyle = shared ? "#94a3b8" : "#64748b";
+      ctx.strokeStyle = shared ? themeColor("soft-line") : themeColor("line");
       ctx.lineWidth = shared ? 1.5 : 2.1;
       ctx.setLineDash(shared ? [5, 5] : []);
       ctx.beginPath();
@@ -193,27 +196,28 @@
       const isNew = state.copied.includes(node.id);
       ctx.beginPath();
       ctx.roundRect(p.x - 34, p.y - 22, 68, 44, 7);
-      ctx.fillStyle = isNew ? "#dbeafe" : "#f8fafc";
-      ctx.strokeStyle = isNew ? "#2563eb" : "#475569";
+      ctx.fillStyle = isNew ? themeColor("blue-fill") : themeColor("surface");
+      ctx.strokeStyle = isNew ? themeColor("blue") : themeColor("muted");
       ctx.lineWidth = isNew ? 2.5 : 1.8;
       ctx.fill();
       ctx.stroke();
-      drawText(node.text, p.x, p.y, "#0f172a", 12);
+      drawText(node.text, p.x, p.y, themeColor("ink"), 12);
     });
 
     state.roots.forEach((r, i) => {
       const target = pos(map.get(r.to), rect);
       const x = target.x;
       const y = 24 + i * 20;
-      ctx.strokeStyle = i === 0 ? "#64748b" : "#2563eb";
+      ctx.strokeStyle = i === 0 ? themeColor("line") : themeColor("blue");
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(x, y + 8);
       ctx.lineTo(target.x, target.y - 28);
       ctx.stroke();
-      drawText(r.id, x, y, i === 0 ? "#64748b" : "#2563eb", 12);
+      drawText(r.id, x, y, i === 0 ? themeColor("line") : themeColor("blue"), 12);
     });
 
+    if (colorsOnly) return;
     status.textContent = (step + 1) + " / " + states.length + "  " + state.title;
   }
 
@@ -239,6 +243,7 @@
     });
   });
 
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();

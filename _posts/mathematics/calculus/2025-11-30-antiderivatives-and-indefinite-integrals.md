@@ -19,9 +19,9 @@ We can easily find that the antiderivative is not unique. From the [corollary of
 functions with same derivatives can differ by a constant. Thus, if $F(x)$ is an antiderivative of $f(x)$, $F(x)+C$ is also an antiderivative of $f(x)$ for an arbitrary constant $C$.
 Therefore, the most general antiderivative of $f$ on $I$ is a family of functions given by:
 
-\\[
+\[
 F(x)+C
-\\]
+\]
 
 whose graphs are vertical translations of one another. Antiderivatives are usually denoted as the upper case letters of the function while the original function is usually denoted as the lower case letters.
 
@@ -29,21 +29,21 @@ whose graphs are vertical translations of one another. Antiderivatives are usual
 
 The collection of all antiderivatives of a function $f$ is called the **indefinite integral** of $f$ respect to $x$, and is denoted by:
 
-\\[
+\[
 \int f(x) \dd{x}
-\\]
+\]
 
 The symbol $\int$ is called the **integral sign**, and the function $f(x)$ is called the **integrand**.
 $x$ is the **variable of integration** and $\dd{x}$ is called the **differential of $x$**.
 
 ### Properties
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 & \int kf(x) \dd{x} = k\int f(x) \dd{x} \nl
 & \int (f(x)+g(x)) \dd{x} = \int f(x) \dd{x} + \int g(x) \dd{x}
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 These linear properties simply follow from the linearity of the derivative operator.
 

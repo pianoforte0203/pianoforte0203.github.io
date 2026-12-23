@@ -1,42 +1,42 @@
 {% assign viz_id = include.id | default: "fft-demo" %}
-<div id="{{ viz_id }}" class="fftv-root">
+<div id="{{ viz_id }}" class="algorithm-visualizer fftv-root">
   <style>
-    #{{ viz_id }} { width: 100%; max-width: 860px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #{{ viz_id }} { width: 100%; max-width: 860px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-text); overflow: hidden; }
     #{{ viz_id }} * { box-sizing: border-box; }
     #{{ viz_id }} .fftv-stack { display: grid; gap: 0; }
-    #{{ viz_id }} .fftv-svg-wrap { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
-    #{{ viz_id }} .fftv-svg-wrap svg { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
-    #{{ viz_id }} .fftv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #f8fafc; line-height: 1.65; }
+    #{{ viz_id }} .fftv-svg-wrap { width: 100%; padding: 0.75rem; background: var(--viz-paper); overflow-x: auto; overscroll-behavior-inline: contain; }
+    #{{ viz_id }} .fftv-svg-wrap svg { display: block; width: 100%; min-width: 42rem; max-width: 860px; height: auto; margin: 0 auto; }
+    #{{ viz_id }} .fftv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-surface); line-height: 1.65; }
     #{{ viz_id }} .fftv-status p { margin: 0; }
     #{{ viz_id }} code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
-    #{{ viz_id }} .fftv-toolbar { display: grid; gap: 0.55rem; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #{{ viz_id }} .fftv-toolbar { display: grid; gap: 0.55rem; padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
     #{{ viz_id }} .fftv-input-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; }
-    #{{ viz_id }} .fftv-input-grid input { width: 100%; min-height: 2rem; border: 1px solid #b9c5d6; border-radius: 6px; background: #fff; color: #1f2937; padding: 0 0.45rem; font: inherit; font-size: 0.85rem; text-align: center; outline: none; appearance: textfield; }
-    #{{ viz_id }} .fftv-input-grid input:focus { border-color: #64748b; box-shadow: 0 0 0 3px rgba(100,116,139,0.18); }
+    #{{ viz_id }} .fftv-input-grid input { width: 100%; min-height: 2rem; border: 1px solid var(--viz-control-border); border-radius: 6px; background: var(--viz-paper); color: var(--viz-text); padding: 0 0.45rem; font: inherit; font-size: 0.85rem; text-align: center; outline: none; appearance: textfield; }
+    #{{ viz_id }} .fftv-input-grid input:focus { border-color: var(--viz-line); box-shadow: 0 0 0 3px rgba(100,116,139,0.18); }
     #{{ viz_id }} .fftv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-    #{{ viz_id }} .fftv-actions button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
-    #{{ viz_id }} .fftv-actions button:hover { background: #e6edf5; }
+    #{{ viz_id }} .fftv-actions button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid var(--viz-control-border); background: var(--viz-paper); color: var(--viz-text); border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
+    #{{ viz_id }} .fftv-actions button:hover { background: var(--viz-hover); }
     #{{ viz_id }} .fftv-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #{{ viz_id }} .fftv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
-    #{{ viz_id }} .fftv-info { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
+    #{{ viz_id }} .fftv-counter { margin-left: auto; color: var(--viz-muted); font-size: 0.85rem; white-space: nowrap; }
+    #{{ viz_id }} .fftv-info { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); line-height: 1.65; }
     #{{ viz_id }} .fftv-line { overflow-wrap: anywhere; }
-    #{{ viz_id }} .fftv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; font-size: 0.9em; line-height: 1.55; }
+    #{{ viz_id }} .fftv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-paper); font-size: 0.9em; line-height: 1.55; }
     #{{ viz_id }} .fftv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
     #{{ viz_id }} .fftv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
-    #{{ viz_id }} .fftv-swatch-active { background: #dbeafe; border-color: #2563eb; }
-    #{{ viz_id }} .fftv-swatch-output { background: #fef3c7; border-color: #d97706; }
-    #{{ viz_id }} .fftv-swatch-muted { background: #f8fafc; border-color: #94a3b8; }
-    #{{ viz_id }} .fftv-link { fill: none; stroke: #94a3b8; stroke-width: 1.5; opacity: 0.35; }
-    #{{ viz_id }} .fftv-link-active { fill: none; stroke: #2563eb; stroke-width: 2.2; opacity: 0.72; }
-    #{{ viz_id }} .fftv-link-output { fill: none; stroke: #d97706; stroke-width: 2.2; opacity: 0.72; }
-    #{{ viz_id }} .fftv-node rect { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 6; ry: 6; }
-    #{{ viz_id }} .fftv-node-active rect { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.1; }
-    #{{ viz_id }} .fftv-node-output rect { fill: #fef3c7; stroke: #d97706; stroke-width: 2.1; }
-    #{{ viz_id }} .fftv-node-future rect { fill: #ffffff; stroke: #cbd5e1; stroke-dasharray: 4 3; }
-    #{{ viz_id }} .fftv-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 12px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-    #{{ viz_id }} .fftv-node-future text { fill: #94a3b8; }
-    #{{ viz_id }} .fftv-label { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-    #{{ viz_id }} .fftv-index { fill: #64748b; font-family: Helvetica, Arial, sans-serif; font-size: 11px; text-anchor: end; dominant-baseline: central; }
+    #{{ viz_id }} .fftv-swatch-active { background: var(--viz-blue-fill); border-color: var(--viz-blue); }
+    #{{ viz_id }} .fftv-swatch-output { background: var(--viz-amber-fill); border-color: var(--viz-amber); }
+    #{{ viz_id }} .fftv-swatch-muted { background: var(--viz-surface); border-color: var(--viz-soft-line); }
+    #{{ viz_id }} .fftv-link { fill: none; stroke: var(--viz-soft-line); stroke-width: 1.5; opacity: 0.35; }
+    #{{ viz_id }} .fftv-link-active { fill: none; stroke: var(--viz-blue); stroke-width: 2.2; opacity: 0.72; }
+    #{{ viz_id }} .fftv-link-output { fill: none; stroke: var(--viz-amber); stroke-width: 2.2; opacity: 0.72; }
+    #{{ viz_id }} .fftv-node rect { fill: var(--viz-surface); stroke: var(--viz-soft-line); stroke-width: 1.5; rx: 6; ry: 6; }
+    #{{ viz_id }} .fftv-node-active rect { fill: var(--viz-blue-fill); stroke: var(--viz-blue); stroke-width: 2.1; }
+    #{{ viz_id }} .fftv-node-output rect { fill: var(--viz-amber-fill); stroke: var(--viz-amber); stroke-width: 2.1; }
+    #{{ viz_id }} .fftv-node-future rect { fill: var(--viz-paper); stroke: var(--viz-faint-line); stroke-dasharray: 4 3; }
+    #{{ viz_id }} .fftv-node text { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; font-size: 12px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #{{ viz_id }} .fftv-node-future text { fill: var(--viz-soft-line); }
+    #{{ viz_id }} .fftv-label { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    #{{ viz_id }} .fftv-index { fill: var(--viz-line); font-family: Helvetica, Arial, sans-serif; font-size: 11px; text-anchor: end; dominant-baseline: central; }
     @media (max-width: 640px) {
       #{{ viz_id }} .fftv-input-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       #{{ viz_id }} .fftv-actions button { flex: 1 1 8.5rem; }
@@ -55,7 +55,7 @@
         <span class="fftv-counter">Step <span data-role="counter"></span></span>
       </div>
     </div>
-    <div class="fftv-svg-wrap" data-role="svg"></div>
+    <div class="fftv-svg-wrap" data-visualizer-scroll tabindex="0" role="region" aria-label="FFT butterfly diagram" data-role="svg"></div>
     <div class="fftv-status" data-role="status"></div>
     <div class="fftv-info">
       <div class="fftv-line"><strong>Block length:</strong> <span data-role="length"></span></div>

@@ -26,16 +26,16 @@ The **extreme value theorem(EVT)** states that:
 
 This means that on a closed interval $I$, we can define the notations $\min$ and $\max$ as:
 
-\\[
+\[
 \min_{t \in I} f(t) \le f(x) \le \max_{t \in I} f(t)
-\\]
+\]
 
 which holds for all $x \in I$. Also, we can introduce the notation $\argmin$ and $\argmax$ as:
 
-\\[
-\argmin_{x \in I} f(x) = \Set{ x \in I \| f(x) = \min_{t \in I} f(t) } \nt
-\argmax_{x \in I} f(x) = \Set{ x \in I \| f(x) = \max_{t \in I} f(t) }
-\\]
+\[
+\argmin_{x \in I} f(x) = \Set{ x \in I | f(x) = \min_{t \in I} f(t) } \nt
+\argmax_{x \in I} f(x) = \Set{ x \in I | f(x) = \max_{t \in I} f(t) }
+\]
 
 If argmin and argmax are singletons, we rather define them as the unique elements of those sets.
 We can define these functions more generally in _real analysis_ using $\sup$ and $\inf$, but omitting them here.
@@ -56,10 +56,10 @@ To prove that $f^\prime(c) = 0$, we show that $f^\prime(c) \le 0$ and then that 
 To begin, suppose that $f$ has a local maximum at $c$ so that $f(x) - f(c) \le 0$ for all $x \in N \in \mathcal{N}_c$ for some neighborhood $N$ of $c$.
 Then we have:
 
-\\[
+\[
 f^\prime(c) = \lim_{x \to c^+} \frac{f(x) - f(c)}{x - c} \le 0 \nt
 f^\prime(c) = \lim_{x \to c^-} \frac{f(x) - f(c)}{x - c} \ge 0
-\\]
+\]
 
 Thus, we conclude that $f^\prime(c) = 0$.
 The proof for a local minimum is similar.

@@ -15,25 +15,25 @@ The [recursion theorem](/mathematics/defining-the-natural-numbers.html#recursion
 
 <!--more-->
 
-For an [integer-valued sequence](/mathematics/order-and-induction-on-the-natural-numbers.html#sequences) $(x\_n)\_{n\ge1}$, define its partial sums and products by
+For an [integer-valued sequence](/mathematics/order-and-induction-on-the-natural-numbers.html#sequences) $(x_n)_{n\ge1}$, define its partial sums and products by
 
-\\[
+\[
 \begin{aligned}
 S_0&=0, & S_{n+1}&=S_n+x_{n+1},\cr
 P_0&=1, & P_{n+1}&=P_n x_{n+1}.
 \end{aligned}
-\\]
+\]
 
-We write $S\_n=\sum\_{i=1}^n x\_i$ and $P\_n=\prod\_{i=1}^n x\_i$. An arbitrary finite list is handled by the same recursion through its final index. The **empty sum** is $0$ and the **empty product** is $1$.
+We write $S_n=\sum_{i=1}^n x_i$ and $P_n=\prod_{i=1}^n x_i$. An arbitrary finite list is handled by the same recursion through its final index. The **empty sum** is $0$ and the **empty product** is $1$.
 
 ### Laws of Finite Sums and Products
 
 - **Concatenation.** If a list is split into two successive blocks, its sum is the sum of the two block sums, and its product is the product of the two block products.
 - **Reordering.** A permutation of the entries preserves the sum and the product.
 - **Distributivity.** For each $c\in\mathbb{Z}$,
-  \\[
+  \[
   c\sum_{i=1}^n x_i=\sum_{i=1}^n cx_i.
-  \\]
+  \]
 
 _Proof._
 
@@ -43,29 +43,29 @@ An adjacent interchange preserves the sum and the product by concatenation and c
 
 For distributivity, the case $n=0$ reads $c\cdot0=0$. If the identity holds at $n$, then
 
-\\[
+\[
 c(S_n+x_{n+1})=cS_n+cx_{n+1}
 =\sum_{i=1}^n cx_i+cx_{n+1}
 =\sum_{i=1}^{n+1}cx_i.
-\\]
+\]
 
 ## Nonnegative Integer Powers
 
 For $a\in\mathbb{Z}$, define its **powers** by
 
-\\[
+\[
 a^0=1,\qquad a^{n+1}=a^na\quad(n\in\mathbb{N}_0).
-\\]
+\]
 
 Thus $a^n$ is the product of $n$ copies of $a$, including the empty product when $n=0$. In particular, the **square** is $a^2=aa$.
 
 ### Laws of Powers
 
-For $a,b\in\mathbb{Z}$ and $m,n\in\mathbb{N}\_0$,
+For $a,b\in\mathbb{Z}$ and $m,n\in\mathbb{N}_0$,
 
-\\[
+\[
 a^{m+n}=a^ma^n,\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^nb^n.
-\\]
+\]
 
 Also $\abs{a^n}=(\abs{a})^n$. If $a\ne0$, then $a^n\ne0$.
 
@@ -73,13 +73,13 @@ Also $\abs{a^n}=(\abs{a})^n$. If $a\ne0$, then $a^n\ne0$.
 
 Fix $a,b,m$ and induct on $n$ in each law. At $n=0$, the three identities reduce to the identity law and the value of the empty product. For the successor steps, apply the inductive equality on each line:
 
-\\[
+\[
 \begin{aligned}
 a^{m+(n+1)}&=a^{m+n}a=(a^ma^n)a=a^ma^{n+1},\cr
 (a^m)^{n+1}&=(a^m)^n a^m=a^{mn}a^m=a^{mn+m},\cr
 (ab)^{n+1}&=(ab)^n ab=a^nb^nab=a^{n+1}b^{n+1}.
 \end{aligned}
-\\]
+\]
 
 The second line uses the first law and $m(n+1)=mn+m$. The third uses commutativity and associativity.
 

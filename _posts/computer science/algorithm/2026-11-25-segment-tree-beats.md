@@ -31,9 +31,9 @@ Also, $\mathcal{T}$ is a set of all given updates on $X$:
 for $T \in \mathcal{T}$, $T: X \to X$ is a function that updates an element of $X$ into another element of $X$.
 Then naturally $T^\ast: X^\ast \to X^\ast$ is defined as:
 
-\\[
-\[T^\ast A \]_i = T(A_i) \qquad (A \in X^\ast, 1 \le i \le \abs{A})
-\\]
+\[
+[T^\ast A ]_i = T(A_i) \qquad (A \in X^\ast, 1 \le i \le \abs{A})
+\]
 
 To handle these updates efficiently, we should define a monoid $(\mathcal{S}, \oplus, e_\mathcal{S})$,
 where $\mathcal{S}$ is a space of summaries of $X^\ast$ which will be stored in the segment tree nodes,
@@ -57,18 +57,18 @@ so it can be mapped to a function $\lambda_l: \mathcal{S} \to \mathcal{S}$, whic
 Here $l_2\odot l_1$ means that $l_1$ is applied first, and $l_2$ afterward.
 Thus the action is specified by a monoid homomorphism:
 
-\\[
+\[
 \rho:\mathcal{L}\to\operatorname{End}(\mathcal{S}),\qquad
 \rho(l)=\lambda_l
-\\]
+\]
 
 The two homomorphisms are:
 
-\\[
+\[
 (X^\ast, \Vert, \varepsilon) \xrightarrow{\Phi} (\mathcal{S}, \oplus, e_\mathcal{S}), \qquad
 (\mathcal{L}, \odot, e_\mathcal{L}) \xrightarrow{\rho}
 (\operatorname{End}(\mathcal{S}), \circ, \operatorname{id}_{\mathcal{S}})
-\\]
+\]
 
 Now we should map the update functions $T \in \mathcal{T}$ to lazy tags $l \in \mathcal{L}$.
 However, here we face a major problem: unlike the case of simple updates, the update functions $T$ may not be converted to lazy tags $l$ in a straightforward manner.
@@ -81,26 +81,26 @@ To overcome this problem, we use a technique called **segment tree beats**.
 
 First, we define:
 
-\\[
-X_s \coloneqq \Set{x \in X \| \exists A \in \Phi^{-1}(s), x \in A} \qquad (s \in \mathcal{S})
-\\]
+\[
+X_s \coloneqq \Set{x \in X | \exists A \in \Phi^{-1}(s), x \in A} \qquad (s \in \mathcal{S})
+\]
 
 Then we define a lazy tag conversion function $C: \mathcal{T} \times \mathcal{S} \rightharpoonup \mathcal{L}$, which is a partial function.
 Let's denote the domain of $C$ by $D \coloneqq \text{dom}(C) \subseteq \mathcal{T} \times \mathcal{S}$.
 Then we require that for any $(T, s) \in D$, for all $x\in X_s$:
 
-\\[
-\lambda_{C(T, s)}(\Phi(\[x\])) = \Phi(\[T(x)\])
-\\]
+\[
+\lambda_{C(T, s)}(\Phi([x])) = \Phi([T(x)])
+\]
 
 In other words, the converted lazy tag $C(T, s)$ should act on every possible element $x$ in the summary $s$ in the same way as the original update function $T$.
 Then we can define a following new update function:
 
-\\[
+\[
 \widehat{\mathcal{T}}: D \to \mathcal{S}: (T, s) \mapsto \lambda_{C(T, s)}(s)
-\\]
+\]
 
-We require conversion to succeed on every singleton summary $\Phi(\[x\])$.
+We require conversion to succeed on every singleton summary $\Phi([x])$.
 At a fully covered node with summary $s$, there are two cases:
 
 1. $(T,s)\in D$: apply the lazy tag $C(T,s)$ and stop.
@@ -117,18 +117,18 @@ The potential is problem-specific; it may depend on a node's distinct values, nu
 It is used only for the complexity proof and need not be stored in the tree.
 Summarizing the above discussion, the data structure is expressed as follows:
 
-\\[
+\[
 \operatorname{Beats}=
 \Big( X, (\mathcal{S}, \oplus, e_\mathcal{S}), \Phi, \mathcal{T},
 (\mathcal{L}, \odot, e_\mathcal{L}), \rho, C, \Psi \Big)
-\\]
+\]
 
 The remaining notation is derived:
 
-\\[
+\[
 \lambda_l=\rho(l),\qquad D=\operatorname{dom}C,\qquad
 \widehat{\mathcal{T}}(T,s)=\lambda_{C(T,s)}(s)
-\\]
+\]
 
 Thus the tuple retains the point space, the two monoids, the summary map, the update family,
 the lazy action, the conversion map, and the potential.
@@ -139,25 +139,25 @@ Let $s_v$ be the stored summary and $p_v$ the pending lazy tag of a node $v$.
 The tag $p_v$ has already been applied to $s_v$, but has not been propagated to its children.
 For every internal node, we maintain:
 
-\\[
+\[
 s_v=\lambda_{p_v}(s_{2v}\oplus s_{2v+1})
-\\]
+\]
 
 Applying a converted tag $l$ to the whole node gives:
 
-\\[
+\[
 s_v\gets\lambda_l(s_v),\qquad p_v\gets l\odot p_v
-\\]
+\]
 
 Before accessing the children, we push:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 s_{2v}&\gets\lambda_{p_v}(s_{2v}), & p_{2v}&\gets p_v\odot p_{2v}, \nl
 s_{2v+1}&\gets\lambda_{p_v}(s_{2v+1}), & p_{2v+1}&\gets p_v\odot p_{2v+1}, \nl
 &&p_v&\gets e_\mathcal{L}
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 The same tag is sent to both children. We do not run $C$ again while pushing:
 conversion concerns a new update $T$, whereas a pending tag already has an exact summary action.
@@ -172,23 +172,23 @@ For example, changing only the maximum class requires information about which in
 Suppose that $\mathcal{S}_0=\Phi(X^\ast)$ is the ordinary summary monoid.
 We can extend it by an absorbing element $\bot$:
 
-\\[
-\mathcal{S}=\mathcal{S}_0\sqcup\\{\bot\\},\qquad
+\[
+\mathcal{S}=\mathcal{S}_0\sqcup\{\bot\},\qquad
 \bot\oplus s=s\oplus\bot=\bot
-\\]
+\]
 
 Let a tag $l$ describe a point transformation $f_l:Y_l\to X$ on an allowed set $Y_l\subseteq X$.
 Assume that the summary determines whether every point is in $Y_l$, and determines the exact transformed summary when this is true.
 Define:
 
-\\[
+\[
 \lambda_l(s)=
 \begin{cases}
 e_\mathcal{S} &; s=e_\mathcal{S} \nl
 \Phi(f_l^\ast A) &; s=\Phi(A),\ A\in Y_l^\ast \nl
 \bot &; \text{otherwise}
 \end{cases}
-\\]
+\]
 
 In particular, $\lambda_l(\bot)=\bot$.
 The middle expression must be independent of the choice of $A$ representing $s$.
@@ -199,14 +199,14 @@ If either input summary is rejected, their concatenation contains a disallowed p
 Both sides of the endomorphism law are $\bot$.
 Otherwise, pointwise transformation commutes with concatenation:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 \lambda_l(\Phi(A)\oplus\Phi(B))
 &=\Phi(f_l^\ast(A\Vert B)) \nl
 &=\Phi(f_l^\ast A\Vert f_l^\ast B) \nl
 &=\lambda_l(\Phi(A))\oplus\lambda_l(\Phi(B)).
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 The empty summary and $\bot$ satisfy the same law by definition.
 
@@ -214,11 +214,11 @@ The empty summary and $\bot$ satisfy the same law by definition.
 
 Tag composition must retain the allowed inputs as well as their outputs:
 
-\\[
+\[
 Y_{l_2\odot l_1}
 =\Set{x\in Y_{l_1}\mid f_{l_1}(x)\in Y_{l_2}},\qquad
 f_{l_2\odot l_1}=f_{l_2}\circ f_{l_1}
-\\]
+\]
 
 If these partial transformations have constant-size records closed under composition,
 we obtain a lazy tag monoid satisfying the required action law.
@@ -239,17 +239,17 @@ For every $n$-element subset $U$, let $A_U$ list its elements.
 If $U\neq V$ and $\Phi(A_U)=\Phi(A_V)$, choose $z\in U\setminus V$.
 Then:
 
-\\[
-\Phi(A_U\Vert\[z\])=\Phi(A_U)\oplus\Phi(\[z\])
-=\Phi(A_V)\oplus\Phi(\[z\])=\Phi(A_V\Vert\[z\])
-\\]
+\[
+\Phi(A_U\Vert[z])=\Phi(A_U)\oplus\Phi([z])
+=\Phi(A_V)\oplus\Phi([z])=\Phi(A_V\Vert[z])
+\]
 
 But the two sequences have $n$ and $n+1$ distinct values.
 Thus at least $\binom{2n}{n}$ summaries are necessary, requiring:
 
-\\[
+\[
 \log_2\binom{2n}{n}\ge n
-\\]
+\]
 
 bits in the worst case. In particular, $O(1)$ words of $O(\log n)$ bits do not suffice.
 This concerns queries answered from the summary alone; it does not exclude queries which inspect descendants.
@@ -259,19 +259,19 @@ This concerns queries answered from the summary alone; it does not exclude queri
 First, we show that the singleton conversion condition gives the correct update on an entire easy node.
 
 _Proof._
-Let $A=\[a_1,\ldots,a_k\]$ and suppose that $(T,\Phi(A))\in D$.
+Let $A=[a_1,\ldots,a_k]$ and suppose that $(T,\Phi(A))\in D$.
 Write $l=C(T,\Phi(A))$.
 Since every $a_i\in X_{\Phi(A)}$, we have:
 
-\\[
-\begin{align\*}
+\[
+\begin{align*}
 \widehat{\mathcal{T}}(T,\Phi(A))
-&=\lambda_l\left(\bigoplus_{i=1}^k\Phi(\[a_i\])\right) \nl
-&=\bigoplus_{i=1}^k\lambda_l(\Phi(\[a_i\])) \nl
-&=\bigoplus_{i=1}^k\Phi(\[T(a_i)\]) \nl
+&=\lambda_l\left(\bigoplus_{i=1}^k\Phi([a_i])\right) \nl
+&=\bigoplus_{i=1}^k\lambda_l(\Phi([a_i])) \nl
+&=\bigoplus_{i=1}^k\Phi([T(a_i)]) \nl
 &=\Phi(T^\ast A).
-\end{align\*}
-\\]
+\end{align*}
+\]
 
 For $A=\varepsilon$, the result follows from $\lambda_l(e_\mathcal{S})=e_\mathcal{S}$.
 
@@ -279,18 +279,18 @@ For $A=\varepsilon$, the result follows from $\lambda_l(e_\mathcal{S})=e_\mathca
 
 Applying a tag preserves the lazy invariant because:
 
-\\[
+\[
 \lambda_l(s_v)
 =\lambda_l\bigl(\lambda_{p_v}(s_{2v}\oplus s_{2v+1})\bigr)
 =\lambda_{l\odot p_v}(s_{2v}\oplus s_{2v+1})
-\\]
+\]
 
 Pushing also preserves it, since:
 
-\\[
+\[
 \lambda_{p_v}(s_{2v}\oplus s_{2v+1})
 =\lambda_{p_v}(s_{2v})\oplus\lambda_{p_v}(s_{2v+1})
-\\]
+\]
 
 Thus an easy node is updated exactly.
 At a hard or partially covered node, pushing makes the children available with the correct summaries.
@@ -304,9 +304,9 @@ By the homomorphism property of $\Phi$, this is the correct summary of the queri
 
 Let $N$ be the array size and $M$ the total number of operations. Define:
 
-\\[
+\[
 h=\max(1,\lceil\log_2N\rceil)
-\\]
+\]
 
 Assume that summaries and lazy tags use $O(1)$ words, and that merge, conversion, tag composition,
 and tag application each take $O(1)$ time.
@@ -317,32 +317,32 @@ A range query takes $O(h)$ time, as in ordinary lazy propagation.
 For the $t$-th update, let $P_t$ be the number of partially covered nodes and $H_t$ the number of fully covered hard nodes.
 Only these nodes recurse into their children, so the work is:
 
-\\[
+\[
 O(P_t+H_t+1)
-\\]
+\]
 
 There are at most two partially covered nodes at each depth. Thus $P_t=O(h)$.
 The extra term $H_t$ can be large for one update, so we need an amortized analysis.
 Suppose that a nonnegative potential satisfies:
 
-\\[
+\[
 \Psi_t-\Psi_{t-1}\le b_t-H_t
-\\]
+\]
 
 where $b_t$ bounds the potential increase caused by the update.
 Summing over all updates gives:
 
-\\[
+\[
 \sum_t H_t
 \le\Psi_0-\Psi_{\mathrm{final}}+\sum_t b_t
 \le\Psi_0+\sum_t b_t
-\\]
+\]
 
 Therefore, including construction and queries, the total time is:
 
-\\[
+\[
 O\left(N+Mh+\Psi_0+\sum_t b_t\right)
-\\]
+\]
 
 For example, $\Psi_0=O(Nh)$ and $b_t=O(h)$ give $O((N+M)h)$ total time.
 If $b_t=O(h^2)$ instead, the bound becomes $O(Nh+Mh^2)$.

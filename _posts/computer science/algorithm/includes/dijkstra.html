@@ -1,28 +1,28 @@
 {% assign viz_id = include.id | default: "dijkstra-demo" %}
-<div id="{{ viz_id }}" class="dv-root">
+<div id="{{ viz_id }}" class="algorithm-visualizer dv-root">
   <style>
-    #{{ viz_id }} { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #{{ viz_id }} { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-text); overflow: hidden; }
     #{{ viz_id }} * { box-sizing: border-box; }
-    #{{ viz_id }} .dv-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
-    #{{ viz_id }} .dv-controls button { appearance: none; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; padding: 0.45rem 0.65rem; border-radius: 6px; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; }
-    #{{ viz_id }} .dv-controls button:hover { background: #e6edf5; }
+    #{{ viz_id }} .dv-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0; padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
+    #{{ viz_id }} .dv-controls button { appearance: none; min-height: 2rem; border: 1px solid var(--viz-control-border); background: var(--viz-paper); color: var(--viz-text); padding: 0.45rem 0.65rem; border-radius: 6px; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; }
+    #{{ viz_id }} .dv-controls button:hover { background: var(--viz-hover); }
     #{{ viz_id }} .dv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #{{ viz_id }} .dv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
-    #{{ viz_id }} .dv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #{{ viz_id }} .dv-counter { margin-left: auto; color: var(--viz-muted); font-size: 0.85rem; white-space: nowrap; }
+    #{{ viz_id }} .dv-graph { width: 100%; padding: 0.75rem; background: var(--viz-paper); overflow: hidden; }
     #{{ viz_id }} .dv-graph svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
     #{{ viz_id }} .dv-divider { display: none; }
-    #{{ viz_id }} .dv-step-title { margin: 0; padding: 0.75rem 0.85rem 0; border-top: 1px solid #d8dee8; font-size: 1em; font-weight: 700; }
+    #{{ viz_id }} .dv-step-title { margin: 0; padding: 0.75rem 0.85rem 0; border-top: 1px solid var(--viz-border); font-size: 1em; font-weight: 700; }
     #{{ viz_id }} .dv-step-text { margin: 0; padding: 0.35rem 0.85rem 0.75rem; line-height: 1.65; }
-    #{{ viz_id }} .dv-info-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; }
+    #{{ viz_id }} .dv-info-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-paper); }
     #{{ viz_id }} .dv-info-block h4 { margin: 0 0 0.5rem 0; font-size: 1em; }
     #{{ viz_id }} .dv-math-line { min-height: 1.8rem; line-height: 1.8; overflow-x: auto; overflow-y: hidden; }
     #{{ viz_id }} .dv-legend { display: grid; gap: 0.35rem; margin-top: 0.25rem; font-size: 0.9em; line-height: 1.55; }
     #{{ viz_id }} .dv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
     #{{ viz_id }} .dv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
-    #{{ viz_id }} .dv-swatch-current { background: #fee2e2; border-color: #dc2626; }
-    #{{ viz_id }} .dv-swatch-visited { background: #dbeafe; border-color: #2563eb; }
-    #{{ viz_id }} .dv-swatch-frontier { background: #fef3c7; border-color: #d97706; }
-    #{{ viz_id }} .dv-swatch-normal { background: #f8fafc; border-color: #475569; }
+    #{{ viz_id }} .dv-swatch-current { background: var(--viz-red-fill); border-color: var(--viz-red); }
+    #{{ viz_id }} .dv-swatch-visited { background: var(--viz-blue-fill); border-color: var(--viz-blue); }
+    #{{ viz_id }} .dv-swatch-frontier { background: var(--viz-amber-fill); border-color: var(--viz-amber); }
+    #{{ viz_id }} .dv-swatch-normal { background: var(--viz-surface); border-color: var(--viz-muted); }
   </style>
 
   <div class="dv-controls">

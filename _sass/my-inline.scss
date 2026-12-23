@@ -1,5 +1,6 @@
 // You can add CSS rules here that will be inlined into each document.
 @import "theme-fade-settings";
+@import "algorithm-visualizers";
 
 :root {
   --theme-fade-duration: #{$theme-fade-duration};
@@ -22,6 +23,23 @@ body::before {
 .post-title,
 .page-title {
   word-break: keep-all;
+}
+
+// Layer the slides in one row sized by the tallest formula, including hidden slides.
+.tag-formulas__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tag-formulas__slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+
+  &:not([data-active]) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 // Sidebar Modification

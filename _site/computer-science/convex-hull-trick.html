@@ -25,8 +25,8 @@
 <meta property="og:title" content="Convex Hull Trick">
 <meta name="author" content="Jiho Jun">
 <meta property="og:locale" content="en">
-<meta name="description" content="Introduction Introduction The convex hull trick(CHT) maintains a finite family of affine functions and answers minimum-value queries. For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put: \[ \mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j \]">
-<meta property="og:description" content="Introduction Introduction The convex hull trick(CHT) maintains a finite family of affine functions and answers minimum-value queries. For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put: \[ \mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j \]">
+<meta name="description" content="Introduction Introduction The convex hull trick(CHT) maintains a finite family of affine functions and answers minimum-value queries. For a finite index set \(J\) and \(m_j,b_j\in\mathbb{R}\), put: \[\mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j\]">
+<meta property="og:description" content="Introduction Introduction The convex hull trick(CHT) maintains a finite family of affine functions and answers minimum-value queries. For a finite index set \(J\) and \(m_j,b_j\in\mathbb{R}\), put: \[\mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j\]">
 <link rel="canonical" href="http://localhost:4000/computer-science/convex-hull-trick.html">
 <meta property="og:url" content="http://localhost:4000/computer-science/convex-hull-trick.html">
 <meta property="og:site_name" content="Jiho’s Blog">
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="Convex Hull Trick">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-11-27T00:00:00+09:00","datePublished":"2026-11-27T00:00:00+09:00","description":"Introduction Introduction The convex hull trick(CHT) maintains a finite family of affine functions and answers minimum-value queries. For a finite index set $J$ and $m_j,b_j\\in\\mathbb{R}$, put: \\[ \\mathcal{F}=\\Set{\\ell_j\\mid j\\in J},\\qquad \\ell_j(x)=m_jx+b_j \\]","headline":"Convex Hull Trick","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/convex-hull-trick.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/convex-hull-trick.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-11-27T00:00:00+09:00","datePublished":"2026-11-27T00:00:00+09:00","description":"Introduction Introduction The convex hull trick(CHT) maintains a finite family of affine functions and answers minimum-value queries. For a finite index set \\(J\\) and \\(m_j,b_j\\in\\mathbb{R}\\), put: \\[\\mathcal{F}=\\Set{\\ell_j\\mid j\\in J},\\qquad \\ell_j(x)=m_jx+b_j\\]","headline":"Convex Hull Trick","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/computer-science/convex-hull-trick.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/convex-hull-trick.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1797957341">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
 
 
 
@@ -139,7 +139,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1797957341"></script>
+<script defer src="/assets/js/katex.js?v=1798060689"></script>
 
 
 
@@ -150,14 +150,14 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1797957341" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
 
 
 
-  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto;align-items:center;flex:none;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__scope{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__scope::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__scope::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__scope select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__scope select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__scope select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__scope select:hover,.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__fields :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__scope select,.post-search__scope select::picker(select){appearance:base-select}.post-search__scope select{display:flex;align-items:center}.post-search__scope select::picker-icon{display:none}.post-search__scope select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__scope select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__scope option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__scope option{transition:background-color var(--theme-fade-timing)}.post-search__scope option:checked,.post-search__scope option:hover,.post-search__scope option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}}
+  <style id="_postSearchStyle">#_navbar.post-search-open{transform:none !important}#_navbar.post-search-open .nav-btn-bar>.nav-btn{visibility:hidden}.post-search{position:absolute;z-index:1;inset:0 0 auto;width:auto;margin:0;max-height:var(--post-search-viewport, 100vh);max-height:var(--post-search-viewport, 100dvh);overflow:hidden;border:1px solid var(--border-color);border-top:0;border-radius:0 0 .4rem .4rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.7rem 1.6rem rgba(0,0,0,0.16);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search[hidden]{display:none}.post-search:not([hidden]){display:flex;flex-direction:column;animation:post-search-enter 180ms ease-out}.post-search__form{flex:none;margin:0}.post-search__fields{display:grid;grid-template-columns:minmax(0, 1fr) auto auto auto;align-items:center;gap:.6rem;min-height:calc(var(--post-search-toolbar-height, 5rem) - 1px);margin:0;padding:.5rem 1rem}.post-search__query,.post-search__select{position:relative;display:block;min-width:0;margin:0;color:var(--body-color)}.post-search__query .icon-search{position:absolute;inset-inline-start:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__query .icon-search{transition:color var(--theme-fade-timing)}.post-search__scope{width:9.25rem}.post-search__filters{display:grid;grid-template-rows:0fr;transition:grid-template-rows 200ms ease}.post-search__filters[data-open]{grid-template-rows:1fr}.post-search__filter-clip{min-height:0;overflow:hidden}.post-search__filter-fields{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.6rem;padding:.5rem 1rem .65rem;border-top:1px solid var(--border-color);opacity:0;transform:translateY(-0.35rem);transition:transform 200ms ease,opacity 160ms ease,border-color 0s}:where(.theme-fading) .post-search__filter-fields{transition:transform 200ms ease,opacity 160ms ease,border-color var(--theme-fade-timing)}.post-search__filters[data-open] .post-search__filter-fields{opacity:1;transform:none}.post-search__select::after{content:"";position:absolute;inset-inline-end:.85rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid var(--body-color);border-bottom:2px solid var(--body-color);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color 0s}:where(.theme-fading) .post-search__select::after{transition:border-color var(--theme-fade-timing)}.post-search__query input,.post-search__select select{width:100%;min-height:44px;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:inherit;font:inherit;transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__query input,:where(.theme-fading) .post-search__select select{transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__query input{padding:.38rem .6rem .38rem 2.15rem}.post-search__shortcut{display:none;position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);color:var(--gray);font:inherit;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:color 0s}:where(.theme-fading) .post-search__shortcut{transition:color var(--theme-fade-timing)}.post-search__select select{appearance:none;height:44px;padding:0 1.9rem 0 .65rem;background:color-mix(in srgb, var(--body-bg) 96%, var(--body-color));cursor:pointer;font-size:.875rem;line-height:normal}.post-search__select select:not(:disabled):hover,.post-search__advanced:hover,.post-search__advanced[aria-expanded="true"],.post-search__close:hover{background:color-mix(in srgb, var(--body-bg) 91%, var(--body-color))}.post-search__select select:disabled{cursor:default;color:var(--gray)}.post-search__advanced,.post-search__close{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:.3rem;background:transparent;color:var(--gray);cursor:pointer;transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__advanced,:where(.theme-fading) .post-search__close{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__advanced[data-filtered]::after{content:"";position:absolute;inset:.42rem .42rem auto auto;width:.38rem;height:.38rem;border-radius:50%;background-color:var(--accent-color)}.post-search__form :focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}.post-search__status{flex:none;margin:0;padding:.38rem 1rem;border-top:1px solid var(--border-color);color:var(--gray);font-size:.85rem;transition:border-color 0s,color 0s}:where(.theme-fading) .post-search__status{transition:border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__status:empty{display:none}.post-search__results{--search-highlight: color-mix(in srgb, var(--body-bg) 70%, #e4ab55);min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 1rem;list-style:none}.post-search__results li{padding:.8rem 0;border-top:1px solid var(--border-color);overflow-wrap:anywhere;transition:border-color 0s}:where(.theme-fading) .post-search__results li{transition:border-color var(--theme-fade-timing)}.post-search__results a{color:var(--body-color);text-decoration:underline;text-decoration-color:var(--accent-color);text-underline-offset:.2em}.post-search__results p{margin:.4rem 0 0;color:var(--gray);font-size:.88rem}.post-search__results mark{border-radius:.12em;background-color:var(--search-highlight);color:var(--body-color);transition:background-color 0s,color 0s}:where(.theme-fading) .post-search__results mark{transition:background-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__results .katex{white-space:normal}.post-search__results .post-search__formula .katex-html{position:relative;isolation:isolate}.post-search__results .post-search__math-highlights{position:absolute;z-index:-1;top:0;left:0;width:0;height:0;pointer-events:none}.post-search__results .post-search__math-hit{position:absolute;border-radius:.16em;background-color:var(--search-highlight);transition:background-color 0s}:where(.theme-fading) .post-search__results .post-search__math-hit{transition:background-color var(--theme-fade-timing)}.post-search__results .post-search__formula[data-display]{display:block;max-height:9rem;margin-block:.3rem;overflow:auto}.post-search__results .post-search__formula .katex-display{margin:0}.post-search__section{display:block;width:fit-content;margin-top:.38rem;font-size:.9rem}.post-search__metadata{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .85rem;margin-top:.2rem;color:var(--gray);font-size:.8rem;line-height:1.4}.post-search__metadata time{margin-inline-start:auto;white-space:nowrap}@media (min-width: 42rem) and (hover: hover) and (pointer: fine){.post-search__shortcut{display:block}.post-search__query input{padding-inline-end:4rem}}@supports (appearance: base-select){.post-search__select select,.post-search__select select::picker(select){appearance:base-select}.post-search__select select{display:flex;align-items:center}.post-search__select select::picker-icon{display:none}.post-search__select select::picker(select){margin-top:.25rem;padding:.2rem;border:1px solid var(--border-color);border-radius:.3rem;background:var(--body-bg);color:var(--body-color);box-shadow:0 0.3rem 1rem rgba(0,0,0,0.15);transition:background-color 0s,border-color 0s,color 0s}:where(.theme-fading) .post-search__select select::picker(select){transition:background-color var(--theme-fade-timing),border-color var(--theme-fade-timing),color var(--theme-fade-timing)}.post-search__select option{padding:.5rem .6rem;border-radius:.2rem;cursor:pointer;transition:background-color 0s}:where(.theme-fading) .post-search__select option{transition:background-color var(--theme-fade-timing)}.post-search__select option:checked,.post-search__select option:hover,.post-search__select option:focus-visible{background:color-mix(in srgb, var(--body-bg) 89%, var(--body-color))}}@media (max-width: 30rem){.post-search__fields,.post-search__filter-fields{gap:.35rem;padding-inline:.65rem}}@media (max-width: 22.5rem){.post-search__fields{grid-template-columns:minmax(0, 1fr) auto auto}.post-search__query{grid-column:1 / -1}.post-search__scope{justify-self:start}}@keyframes post-search-enter{from{transform:translateY(-0.75rem);opacity:0}to{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){.post-search:not([hidden]){animation:none}.post-search__filters{transition:none}.post-search__filter-fields{transition-duration:0s}}
 
 </style>
 
@@ -197,26 +197,184 @@
         <button type="button" class="nav-btn no-hover" id="post-search-open" aria-label="Search posts" aria-controls="post-search" aria-expanded="false" aria-keyshortcuts="Control+K">
           <span class="icon-search" aria-hidden="true"></span>
         </button>
-        <div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1797957341">
-  <form class="post-search__fields" role="search" aria-label="Search posts">
-    <label class="post-search__query" for="post-search-query">
-      <span class="sr-only">Search query</span>
-      <span class="icon-search" aria-hidden="true"></span>
-      <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
-      <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
-    </label>
-    <label class="post-search__scope" for="post-search-scope">
-      <span class="sr-only">Search in</span>
-      <select id="post-search-scope">
-        <option value="both">Title + Content</option>
-        <option value="title">Title</option>
-        <option value="content">Content</option>
-      </select>
-    </label>
-    <button type="button" class="post-search__close" aria-label="Close search">
-      <span class="icon-cross" aria-hidden="true"></span>
-    </button>
+        
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+  <form class="post-search__form" role="search" aria-label="Search posts">
+    <div class="post-search__fields">
+      <label class="post-search__query" for="post-search-query">
+        <span class="sr-only">Search query</span>
+        <span class="icon-search" aria-hidden="true"></span>
+        <input type="search" id="post-search-query" placeholder="Search…" autocomplete="off">
+        <kbd class="post-search__shortcut" aria-hidden="true">Ctrl + K</kbd>
+      </label>
+      <label class="post-search__select post-search__scope" for="post-search-scope">
+        <span class="sr-only">Search in</span>
+        <select id="post-search-scope">
+          <option value="both">Title + Content</option>
+          <option value="title">Title</option>
+          <option value="content">Content</option>
+        </select>
+      </label>
+      <button type="button" class="post-search__advanced" aria-label="Advanced search" title="Advanced search" aria-expanded="false" aria-controls="post-search-filters">
+        <span class="icon-cog" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="post-search__close" aria-label="Close search">
+        <span class="icon-cross" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="post-search__filters" id="post-search-filters" inert>
+      <div class="post-search__filter-clip">
+        <div class="post-search__filter-fields">
+          <label class="post-search__select" for="post-search-category">
+            <span class="sr-only">Category</span>
+            <select id="post-search-category">
+              <option value="">All categories</option>
+              
+                <option value="classical-music">Classical Music</option>
+              
+                <option value="computer-science">Computer Science</option>
+              
+                <option value="games">Games</option>
+              
+                <option value="mathematics">Mathematics</option>
+              
+                <option value="physics">Physics</option>
+              
+            </select>
+          </label>
+          <label class="post-search__select" for="post-search-tag">
+            <span class="sr-only">Tag</span>
+            <select id="post-search-tag" disabled>
+              <option value="">All tags</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
   </form>
+  <template data-search-tags>
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="rachmaninoff" data-category="classical-music">Rachmaninoff</option>
+      
+        
+        
+        
+        <option value="ravel" data-category="classical-music">Ravel</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="algorithms" data-category="computer-science">Algorithms</option>
+      
+        
+        
+        
+        <option value="artificial-intelligence" data-category="computer-science">Artificial Intelligence</option>
+      
+        
+        
+        
+        <option value="problem-solving" data-category="computer-science">Problem Solving</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="factorio" data-category="games">Factorio</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="calculus" data-category="mathematics">Calculus</option>
+      
+        
+        
+        
+        <option value="differential-geometry" data-category="mathematics">Differential Geometry</option>
+      
+        
+        
+        
+        <option value="linear-algebra" data-category="mathematics">Linear Algebra</option>
+      
+        
+        
+        
+        <option value="number-theory" data-category="mathematics">Number Theory</option>
+      
+        
+        
+        
+        <option value="statistics" data-category="mathematics">Statistics</option>
+      
+        
+        
+        
+        <option value="topology" data-category="mathematics">Topology</option>
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <option value="classical-electromagnetism" data-category="physics">Classical Electromagnetism</option>
+      
+        
+        
+        
+        <option value="classical-mechanics" data-category="physics">Classical Mechanics</option>
+      
+        
+        
+        
+        <option value="elementary-physics" data-category="physics">Elementary Physics</option>
+      
+        
+        
+        
+        <option value="fluid-mechanics" data-category="physics">Fluid Mechanics</option>
+      
+        
+        
+        
+        <option value="quantum-mechanics" data-category="physics">Quantum Mechanics</option>
+      
+    
+  </template>
   <p class="post-search__status" role="status"></p>
   <ul class="post-search__results"></ul>
 </div>
@@ -301,9 +459,9 @@
 
 
 
-<time class="readtime" datetime="PT16M" title="977 words">
+<time class="readtime" datetime="PT15M" title="947 words">
   <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
-  16 min
+  15 min
 </time>
 
         </span>
@@ -346,106 +504,86 @@
 <h2 id="introduction">Introduction</h2>
 
 <p>The <strong>convex hull trick(CHT)</strong> maintains a finite family of affine functions and answers minimum-value queries.
-For a finite index set $J$ and $m_j,b_j\in\mathbb{R}$, put:</p>
+For a finite index set \(J\) and \(m_j,b_j\in\mathbb{R}\), put:</p>
 
-<p>\[
-\mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j
-\]</p>
+\[\mathcal{F}=\Set{\ell_j\mid j\in J},\qquad \ell_j(x)=m_jx+b_j\]
 
 <!--more-->
 
-<p>For $\mathcal{F}\ne\emptyset$, a query returns:</p>
+<p>For \(\mathcal{F}\ne\emptyset\), a query returns:</p>
 
-<p>\[
-Q_{\mathcal{F}}(x)=\min_{\ell\in\mathcal{F}}\ell(x)\qquad(x\in\mathbb{R})
-\]</p>
+\[Q_{\mathcal{F}}(x)=\min_{\ell\in\mathcal{F}}\ell(x)\qquad(x\in\mathbb{R})\]
 
 <p>A typical dynamic programming transition is:</p>
 
-<p>\[
-D_i=c_i+\min_{0\le j&lt;i}(m_jx_i+b_j)
-\]</p>
+\[D_i=c_i+\min_{0\le j&lt;i}(m_jx_i+b_j)\]
 
-<p>The coefficients $m_j,b_j$ may depend on the already computed state $D_j$.
-Query at $x_i$ before inserting the line for state $i$.</p>
+<p>The coefficients \(m_j,b_j\) may depend on the already computed state \(D_j\).
+Query at \(x_i\) before inserting the line for state \(i\).</p>
 
 <h2 id="explanation">Explanation</h2>
 
 <h3 id="lower-envelope">Lower Envelope</h3>
 
-<p>Let $P=\Set{(m_j,b_j)\mid \ell_j\in\mathcal{F}}$.
+<p>Let \(P=\Set{(m_j,b_j)\mid \ell_j\in\mathcal{F}}\).
 Since a linear functional has the same minimum over a finite set and its convex hull:</p>
 
-<p>\[
-Q_{\mathcal{F}}(x)
+\[Q_{\mathcal{F}}(x)
 =\min_{(m,b)\in P}\langle(m,b),(x,1)\rangle
-=\min_{(m,b)\in\operatorname{conv}(P)}\langle(m,b),(x,1)\rangle
-\]</p>
+=\min_{(m,b)\in\operatorname{conv}(P)}\langle(m,b),(x,1)\rangle\]
 
 <p>Thus only the relevant boundary of the coefficient hull is needed.
-In the original $(x,y)$-plane, we maintain the <strong>lower envelope</strong> of the lines, a concave piecewise-linear function.
+In the original \((x,y)\)-plane, we maintain the <strong>lower envelope</strong> of the lines, a concave piecewise-linear function.
 Maximum queries follow by negating the functions and the answer.</p>
 
 <p>Assume that slopes arrive in nonincreasing order:</p>
 
-<p>\[
-m_0\ge m_1\ge\cdots
-\]</p>
+\[m_0\ge m_1\ge\cdots\]
 
 <p>For equal slopes, retain only the smaller intercept.
 Hence the retained slopes are strictly decreasing.
-For two retained lines $\ell_a,\ell_b$ with $m_a&gt;m_b$, put:</p>
+For two retained lines \(\ell_a,\ell_b\) with \(m_a&gt;m_b\), put:</p>
 
-<p>\[
-t(a,b)=\frac{b_b-b_a}{m_a-m_b},\qquad
-\ell_b(x)\le\ell_a(x)\iff x\ge t(a,b)
-\]</p>
+\[t(a,b)=\frac{b_b-b_a}{m_a-m_b},\qquad
+\ell_b(x)\le\ell_a(x)\iff x\ge t(a,b)\]
 
 <h3 id="insertion">Insertion</h3>
 
-<p>Let three consecutive lines have $m_a&gt;m_b&gt;m_c$.
+<p>Let three consecutive lines have \(m_a&gt;m_b&gt;m_c\).
 The middle line can be useful only between the adjacent intersections.
 When only the minimum value is required, discard it if:</p>
 
-<p>\[
-t(a,b)\ge t(b,c)
-\]</p>
+\[t(a,b)\ge t(b,c)\]
 
 <p>Since both denominators are positive, this is equivalent to:</p>
 
-<p>\[
-(b_b-b_a)(m_b-m_c)\ge(b_c-b_b)(m_a-m_b)
-\]</p>
+\[(b_b-b_a)(m_b-m_c)\ge(b_c-b_b)(m_a-m_b)\]
 
 <p>Thus we can compare intersections without division.
-When inserting $\ell_c$, repeatedly remove the last line while this condition holds, then append $\ell_c$.
+When inserting \(\ell_c\), repeatedly remove the last line while this condition holds, then append \(\ell_c\).
 The intersections between consecutive retained lines are strictly increasing.</p>
 
 <h3 id="query">Query</h3>
 
-<p>Write the retained lines as $H=(\ell_{h_0},\ldots,\ell_{h_{k-1}})$.
-For fixed $x$, their values decrease and then increase.
+<p>Write the retained lines as \(H=(\ell_{h_0},\ldots,\ell_{h_{k-1}})\).
+For fixed \(x\), their values decrease and then increase.
 Therefore binary search using adjacent comparisons finds:</p>
 
-<p>\[
-Q_{\mathcal{F}}(x)=\min_{0\le r&lt;k}\ell_{h_r}(x)
-\]</p>
+\[Q_{\mathcal{F}}(x)=\min_{0\le r&lt;k}\ell_{h_r}(x)\]
 
-<p>If query coordinates are also nondecreasing, maintain a pointer $p$.
+<p>If query coordinates are also nondecreasing, maintain a pointer \(p\).
 Advance it while:</p>
 
-<p>\[
-\ell_{h_{p+1}}(x)\le\ell_{h_p}(x)
-\]</p>
+\[\ell_{h_{p+1}}(x)\le\ell_{h_p}(x)\]
 
 <p>Once the next line is better, it remains better at every larger query coordinate.
-If an insertion removes the pointed-to line, move $p$ to the last remaining index after insertion.</p>
+If an insertion removes the pointed-to line, move \(p\) to the last remaining index after insertion.</p>
 
 <p>The visualizer below accepts lines in any slope order and rebuilds the hull after each insertion.
 Queries use binary search, so their coordinates may also be arbitrary.</p>
 
 <!-- feed-visualizer:start -->
-<div id="convex-hull-trick-visualizer" class="chtv-panel">
+<div id="convex-hull-trick-visualizer" class="algorithm-visualizer chtv-panel">
   <div class="chtv-controls">
     <form data-role="line-form">
       <label>m <input type="number" step="any" value="-3" data-role="slope" aria-label="Line slope"></label>
@@ -473,26 +611,26 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
 </div>
 
 <style>
-  #convex-hull-trick-visualizer { box-sizing: border-box; width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #334155; overflow: hidden; }
+  #convex-hull-trick-visualizer { box-sizing: border-box; width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-secondary); overflow: hidden; }
   #convex-hull-trick-visualizer * { box-sizing: border-box; }
-  #convex-hull-trick-visualizer .chtv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+  #convex-hull-trick-visualizer .chtv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
   #convex-hull-trick-visualizer form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0; }
   #convex-hull-trick-visualizer label { display: inline-flex; align-items: center; gap: 0.25rem; margin: 0; font-size: 0.85rem; }
-  #convex-hull-trick-visualizer button, #convex-hull-trick-visualizer input { min-height: 2rem; min-width: 0; border: 1px solid #b9c5d6; border-radius: 6px; background: #fff; color: #1f2937; font: inherit; font-size: 0.85rem; line-height: 1; }
+  #convex-hull-trick-visualizer button, #convex-hull-trick-visualizer input { min-height: 2rem; min-width: 0; border: 1px solid var(--viz-control-border); border-radius: 6px; background: var(--viz-paper); color: var(--viz-text); font: inherit; font-size: 0.85rem; line-height: 1; }
   #convex-hull-trick-visualizer input { width: 4.8rem; padding: 0 0.5rem; }
   #convex-hull-trick-visualizer button { padding: 0.45rem 0.65rem; cursor: pointer; white-space: nowrap; }
-  #convex-hull-trick-visualizer button:hover { background: #e6edf5; }
+  #convex-hull-trick-visualizer button:hover { background: var(--viz-hover); }
   #convex-hull-trick-visualizer button:disabled { opacity: 0.45; cursor: default; }
-  #convex-hull-trick-visualizer :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-  #convex-hull-trick-visualizer .chtv-status { margin-left: auto; color: #475569; font-size: 0.85rem; }
-  #convex-hull-trick-visualizer .chtv-help { margin: 0; padding: 0.55rem 0.8rem; border-bottom: 1px solid #d8dee8; font-size: 0.8rem; line-height: 1.5; }
-  #convex-hull-trick-visualizer canvas { display: block; width: 100%; aspect-ratio: 16 / 10; background: #fff; cursor: crosshair; }
+  #convex-hull-trick-visualizer :focus-visible { outline: 2px solid var(--viz-blue); outline-offset: 2px; }
+  #convex-hull-trick-visualizer .chtv-status { margin-left: auto; color: var(--viz-muted); font-size: 0.85rem; }
+  #convex-hull-trick-visualizer .chtv-help { margin: 0; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--viz-border); font-size: 0.8rem; line-height: 1.5; }
+  #convex-hull-trick-visualizer canvas { display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--viz-paper); cursor: crosshair; }
   #convex-hull-trick-visualizer .chtv-hull, #convex-hull-trick-visualizer [data-role="lines"] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
   #convex-hull-trick-visualizer .chtv-hull { padding: 0.65rem 0.8rem 0; font-size: 0.85rem; }
-  #convex-hull-trick-visualizer .chtv-chip { padding: 0.15rem 0.4rem; border: 1px solid #cbd5e1; border-radius: 4px; color: #334155; background: #fff; font: 0.8rem ui-monospace, monospace; }
-  #convex-hull-trick-visualizer .chtv-active { border-color: #059669; color: #065f46; background: #d1fae5; }
-  #convex-hull-trick-visualizer .chtv-added { border-color: #d97706; color: #92400e; background: #fef3c7; }
-  #convex-hull-trick-visualizer .chtv-discarded { color: #64748b; text-decoration: line-through; }
+  #convex-hull-trick-visualizer .chtv-chip { padding: 0.15rem 0.4rem; border: 1px solid var(--viz-faint-line); border-radius: 4px; color: var(--viz-secondary); background: var(--viz-paper); font: 0.8rem ui-monospace, monospace; }
+  #convex-hull-trick-visualizer .chtv-active { border-color: var(--viz-green); color: var(--viz-teal-ink); background: var(--viz-green-fill); }
+  #convex-hull-trick-visualizer .chtv-added { border-color: var(--viz-amber); color: var(--viz-amber-ink); background: var(--viz-amber-fill); }
+  #convex-hull-trick-visualizer .chtv-discarded { color: var(--viz-line); text-decoration: line-through; }
   #convex-hull-trick-visualizer .chtv-note { margin: 0; min-height: 3.2rem; padding: 0.65rem 0.8rem; font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
   #convex-hull-trick-visualizer .chtv-lines { padding: 0 0.8rem 0.75rem; font-size: 0.8rem; }
   #convex-hull-trick-visualizer summary { cursor: pointer; }
@@ -506,6 +644,8 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
   root.dataset.initialized = "true";
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  let palette;
+  const themeColor = name => palette.getPropertyValue("--viz-" + name).trim();
   const byRole = name => root.querySelector('[data-role="' + name + '"]');
   const slopeInput = byRole("slope"), interceptInput = byRole("intercept"), queryInput = byRole("query-x");
   const defaults = [[4, 0], [3, 4], [2, 3], [1, 10], [0, 12], [-1, 24], [-2, 30]];
@@ -582,7 +722,7 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
     draw();
   }
   function text(label, x, y, color, align) {
-    ctx.fillStyle = color || "#64748b";
+    ctx.fillStyle = color || themeColor("line");
     ctx.font = "12px system-ui, sans-serif";
     ctx.textAlign = align || "center";
     ctx.textBaseline = "middle";
@@ -602,7 +742,8 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
     el.textContent = "L" + line.id + ": " + formula(line);
     return el;
   }
-  function draw() {
+  function draw(colorsOnly = false) {
+    palette = getComputedStyle(root);
     if (!state) return;
     const hull = buildHull(state.lines), ids = new Set(hull.map(line => line.id));
     const result = state.query === null || !hull.length ? null : query(hull, state.query);
@@ -632,26 +773,26 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
     const xTick = tickSize(xMax - xMin);
     for (let i = Math.ceil(xMin / xTick); i <= Math.floor(xMax / xTick); i++) {
       const x = i * xTick;
-      ctx.strokeStyle = x === 0 ? "#94a3b8" : "#e2e8f0";
+      ctx.strokeStyle = x === 0 ? themeColor("soft-line") : themeColor("grid");
       ctx.beginPath(); ctx.moveTo(sx(x), top); ctx.lineTo(sx(x), bottom); ctx.stroke();
       text(axisNumber(x), sx(x), bottom + 16);
     }
     for (let i = Math.ceil(yMin / yTick); i <= Math.floor(yMax / yTick); i++) {
       const y = i * yTick;
-      ctx.strokeStyle = y === 0 ? "#94a3b8" : "#e2e8f0";
+      ctx.strokeStyle = y === 0 ? themeColor("soft-line") : themeColor("grid");
       ctx.beginPath(); ctx.moveTo(left, sy(y)); ctx.lineTo(right, sy(y)); ctx.stroke();
-      text(axisNumber(y), left - 7, sy(y), "#64748b", "right");
+      text(axisNumber(y), left - 7, sy(y), themeColor("line"), "right");
     }
     text("x", right + 10, bottom + 30);
     text("y", left - 18, top - 12);
-    text("lower envelope", right, top - 12, "#047857", "right");
+    text("lower envelope", right, top - 12, themeColor("green-ink"), "right");
     ctx.save(); ctx.beginPath(); ctx.rect(left, top, right - left, bottom - top); ctx.clip();
     for (const line of state.lines) {
-      ctx.strokeStyle = ids.has(line.id) ? "#64748b" : "#cbd5e1";
+      ctx.strokeStyle = ids.has(line.id) ? themeColor("line") : themeColor("faint-line");
       ctx.lineWidth = ids.has(line.id) ? 1.5 : 1;
       ctx.setLineDash(ids.has(line.id) ? [] : [4, 4]);
-      if (compared.has(line.id)) { ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2; }
-      if (line.id === state.added) { ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2.5; }
+      if (compared.has(line.id)) { ctx.strokeStyle = themeColor("amber"); ctx.lineWidth = 2; }
+      if (line.id === state.added) { ctx.strokeStyle = themeColor("amber"); ctx.lineWidth = 2.5; }
       ctx.beginPath(); ctx.moveTo(sx(xMin), sy(value(line, xMin))); ctx.lineTo(sx(xMax), sy(value(line, xMax))); ctx.stroke();
     }
     ctx.setLineDash([]);
@@ -662,7 +803,7 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
         if (xMin < x && x < xMax) breaks.push(x);
       }
       breaks.push(xMax);
-      ctx.strokeStyle = "#059669"; ctx.lineWidth = 3.5; ctx.beginPath();
+      ctx.strokeStyle = themeColor("green"); ctx.lineWidth = 3.5; ctx.beginPath();
       for (let j = 0; j < breaks.length; j++) {
         const x = breaks[j], y = value(query(hull, x).line, x);
         if (j === 0) ctx.moveTo(sx(x), sy(y)); else ctx.lineTo(sx(x), sy(y));
@@ -671,12 +812,13 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
     }
     if (result) {
       const x = sx(state.query), y = sy(value(result.line, state.query));
-      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 1.7; ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = themeColor("blue"); ctx.lineWidth = 1.7; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.setLineDash([]);
-      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = "#059669"; ctx.fill();
-      ctx.strokeStyle = "#fff"; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = themeColor("green"); ctx.fill();
+      ctx.strokeStyle = themeColor("paper"); ctx.stroke();
     }
     ctx.restore();
+    if (colorsOnly) return;
     byRole("hull").replaceChildren();
     const label = document.createElement("span"); label.textContent = hull.length ? "Hull:" : "Hull: empty";
     byRole("hull").appendChild(label);
@@ -723,6 +865,7 @@ Queries use binary search, so their coordinates may also be arbitrary.</p>
     else if (action === "random") commit(initial(Array.from({length: 8}, () => [5 - Math.floor(Math.random() * 10), Math.floor(Math.random() * 36) - 4])));
   }));
   state = initial(defaults);
+  canvas.addEventListener("visualizer-theme-frame", () => draw(true));
   new ResizeObserver(fitCanvas).observe(canvas);
   fitCanvas();
 })();
@@ -739,30 +882,26 @@ Arbitrary slope insertion can also be handled by a dynamic hull or a Li Chao tre
 <p>First, we justify the removal condition.</p>
 
 <p><em>Proof.</em>
-Suppose $t(a,b)\ge t(b,c)$.
-If $x&lt;t(a,b)$, then $\ell_a(x)&lt;\ell_b(x)$.
-If $x\ge t(a,b)$, then $x\ge t(b,c)$, so $\ell_c(x)\le\ell_b(x)$.
+Suppose \(t(a,b)\ge t(b,c)\).
+If \(x&lt;t(a,b)\), then \(\ell_a(x)&lt;\ell_b(x)\).
+If \(x\ge t(a,b)\), then \(x\ge t(b,c)\), so \(\ell_c(x)\le\ell_b(x)\).
 Thus:</p>
 
-<p>\[
-\min(\ell_a(x),\ell_c(x))\le\ell_b(x)\qquad(x\in\mathbb{R})
-\]</p>
+\[\min(\ell_a(x),\ell_c(x))\le\ell_b(x)\qquad(x\in\mathbb{R})\]
 
-<p>Deleting $\ell_b$ preserves the lower envelope, including at ties.
+<p>Deleting \(\ell_b\) preserves the lower envelope, including at ties.
 The same remains true after inserting more lines.
 Repeated removal leaves strictly increasing adjacent intersections and preserves the minimum of every inserted line.</p>
 
 <hr>
 
-<p>Let $t_r=t(h_r,h_{r+1})$.
+<p>Let \(t_r=t(h_r,h_{r+1})\).
 Then:</p>
 
-<p>\[
-\ell_{h_{r+1}}(x)-\ell_{h_r}(x)
-=(m_{h_{r+1}}-m_{h_r})(x-t_r)
-\]</p>
+\[\ell_{h_{r+1}}(x)-\ell_{h_r}(x)
+=(m_{h_{r+1}}-m_{h_r})(x-t_r)\]
 
-<p>Since $t_r$ increases with $r$ and $m_{h_{r+1}}-m_{h_r}&lt;0$,
+<p>Since \(t_r\) increases with \(r\) and \(m_{h_{r+1}}-m_{h_r}&lt;0\),
 the differences are nonpositive before the minimum and positive afterward.
 Hence the binary search returns a minimum.</p>
 
@@ -774,25 +913,21 @@ Thus advancing the pointer again gives the minimum.</p>
 
 <h2 id="complexity">Complexity</h2>
 
-<p>Let $N$ be the number of insertions and $Q$ the number of queries.
-Every line is appended once and removed from the back at most once, so all insertions take $O(N)$ time.
-The memory usage is $O(N)$.</p>
+<p>Let \(N\) be the number of insertions and \(Q\) the number of queries.
+Every line is appended once and removed from the back at most once, so all insertions take \(O(N)\) time.
+The memory usage is \(O(N)\).</p>
 
-<p>Binary search takes $O(\log N)$ time per query, giving:</p>
+<p>Binary search takes \(O(\log N)\) time per query, giving:</p>
 
-<p>\[
-O(N+Q\log N)
-\]</p>
+\[O(N+Q\log N)\]
 
-<p>For nondecreasing queries, pointer advances are amortized $O(1)$.
+<p>For nondecreasing queries, pointer advances are amortized \(O(1)\).
 Each backward adjustment is caused by deleted lines and is charged to those deletions.
 Thus all pointer movements and insertions take:</p>
 
-<p>\[
-O(N+Q)
-\]</p>
+\[O(N+Q)\]
 
-<p>If offline slope sorting is needed, add $O(N\log N)$ time.
+<p>If offline slope sorting is needed, add \(O(N\log N)\) time.
 These bounds assume constant-time arithmetic.</p>
 
 <h2 id="code">Code</h2>
@@ -862,19 +997,17 @@ The cross products and evaluations are assumed to fit signed 128-bit integers.</
 
 <p>For example:</p>
 
-<p>\[
-\begin{align*}
+\[\begin{align*}
 D_i&amp;=\min_{0\le j&lt;i}\left(D_j+(a_i-a_j)^2+C\right) \nl
 &amp;=a_i^2+C+\min_{0\le j&lt;i}\left((-2a_j)a_i+D_j+a_j^2\right).
-\end{align*}
-\]</p>
+\end{align*}\]
 
-<p>Use $m_j=-2a_j$, $b_j=D_j+a_j^2$, and $x_i=a_i$.
-If $a_i$ is nondecreasing, slopes are nonincreasing and queries are nondecreasing, so all states can be computed in $O(N)$ time.
+<p>Use \(m_j=-2a_j\), \(b_j=D_j+a_j^2\), and \(x_i=a_i\).
+If \(a_i\) is nondecreasing, slopes are nonincreasing and queries are nondecreasing, so all states can be computed in \(O(N)\) time.
 An application with both monotonicities also appears in the <a href="https://mbit.mbhs.edu/archive/2021s/advanced_editorial.pdf">mBIT official editorial</a>.</p>
 
 <ul>
-  <li>DP transitions of the form $A_i+\min_j(B_jC_i+D_j)$</li>
+  <li>DP transitions of the form \(A_i+\min_j(B_jC_i+D_j)\)</li>
   <li>Lower-envelope queries on affine functions</li>
   <li>Quadratic-cost transitions after expansion</li>
 </ul>
@@ -1038,7 +1171,7 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     
 
 
-                              <aside class="related related--posts mb4" role="complementary">  <h2 class="hr-bottom">Related Posts</h2>  <ul class="related-posts related-posts--article">                      <li class="h4">  <a href="/computer-science/sos-dp.html" class="flip-title">    <span>            Sum over Subsets(SOS) DP    </span>  </a>      <time class="faded fine" datetime="2026-11-28T00:00:00+09:00">      28 Nov 2026    </time>  </li>                      <li class="h4 related-post--current">  <a href="/computer-science/convex-hull-trick.html" class="flip-title" aria-current="page">    <span>            Convex Hull Trick    </span>  </a>      <time class="faded fine" datetime="2026-11-27T00:00:00+09:00">      27 Nov 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/segment-tree-beats.html" class="flip-title">    <span>            Segment Tree Beats    </span>  </a>      <time class="faded fine" datetime="2026-11-25T00:00:00+09:00">      25 Nov 2026    </time>  </li>                      <li class="h4">  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title">    <span>            Multidimensional Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">      13 Apr 2026    </time>  </li>      </ul></aside>
+              <aside class="related related--posts mb4" role="complementary" data-related-posts>  <h2 class="hr-bottom">Related Posts</h2>              <ul class="related-posts related-posts--article" data-related-page="1">                              <li class="h4">  <a href="/computer-science/sos-dp.html" class="flip-title">    <span>            Sum over Subsets(SOS) DP    </span>  </a>      <time class="faded fine" datetime="2026-11-28T00:00:00+09:00">      28 Nov 2026    </time>  </li>                              <li class="h4 related-post--current">  <a href="/computer-science/convex-hull-trick.html" class="flip-title" aria-current="page">    <span>            Convex Hull Trick    </span>  </a>      <time class="faded fine" datetime="2026-11-27T00:00:00+09:00">      27 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/segment-tree-beats.html" class="flip-title">    <span>            Segment Tree Beats    </span>  </a>      <time class="faded fine" datetime="2026-11-25T00:00:00+09:00">      25 Nov 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title">    <span>            Multidimensional Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">      13 Apr 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/fenwick-tree.html" class="flip-title">    <span>            Fenwick Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-11T00:00:00+09:00">      11 Apr 2026    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="2" hidden>                              <li class="h4">  <a href="/computer-science/persistent-segment-tree.html" class="flip-title">    <span>            Persistent Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-02T00:00:00+09:00">      02 Apr 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/dynamic-segment-tree.html" class="flip-title">    <span>            Dynamic Segment Tree    </span>  </a>      <time class="faded fine" datetime="2026-04-01T00:00:00+09:00">      01 Apr 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/trie.html" class="flip-title">    <span>            Trie    </span>  </a>      <time class="faded fine" datetime="2026-03-25T00:00:00+09:00">      25 Mar 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/rotating-calipers.html" class="flip-title">    <span>            Rotating Calipers    </span>  </a>      <time class="faded fine" datetime="2026-03-17T00:00:00+09:00">      17 Mar 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/ternary-search.html" class="flip-title">    <span>            Ternary Search    </span>  </a>      <time class="faded fine" datetime="2026-02-25T00:00:00+09:00">      25 Feb 2026    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="3" hidden>                              <li class="h4">  <a href="/computer-science/binary-search.html" class="flip-title">    <span>            Binary Search    </span>  </a>      <time class="faded fine" datetime="2026-02-17T00:00:00+09:00">      17 Feb 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title">    <span>            Heavy-Light Decomposition    </span>  </a>      <time class="faded fine" datetime="2026-02-12T00:00:00+09:00">      12 Feb 2026    </time>  </li>                              <li class="h4">  <a href="/computer-science/fast-fourier-transform.html" class="flip-title">    <span>            Fast Fourier Transform    </span>  </a>      <time class="faded fine" datetime="2025-12-17T00:00:00+09:00">      17 Dec 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/lowest-common-ancestor.html" class="flip-title">    <span>            Lowest Common Ancestor    </span>  </a>      <time class="faded fine" datetime="2025-11-30T00:00:00+09:00">      30 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/sparse-table.html" class="flip-title">    <span>            Sparse Table    </span>  </a>      <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">      29 Nov 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="4" hidden>                              <li class="h4">  <a href="/computer-science/strongly-connected-components.html" class="flip-title">    <span>            Strongly Connected Components    </span>  </a>      <time class="faded fine" datetime="2025-11-28T00:00:00+09:00">      28 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/topological-sorting.html" class="flip-title">    <span>            Topological Sorting    </span>  </a>      <time class="faded fine" datetime="2025-11-27T00:00:00+09:00">      27 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/euler-tour-technique.html" class="flip-title">    <span>            Euler Tour Technique    </span>  </a>      <time class="faded fine" datetime="2025-11-26T00:00:00+09:00">      26 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/mos-algorithm.html" class="flip-title">    <span>            Mo's Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">      12 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/merge-sort-tree.html" class="flip-title">    <span>            Merge Sort Tree    </span>  </a>      <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">      12 Nov 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="5" hidden>                              <li class="h4">  <a href="/computer-science/sqrt-decomposition.html" class="flip-title">    <span>            Sqrt Decomposition    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/mertens-trick.html" class="flip-title">    <span>            Mertens Trick    </span>  </a>      <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">      11 Nov 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/convex-hull-algorithm.html" class="flip-title">    <span>            Convex Hull Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-26T00:00:00+09:00">      26 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/floyd-warshall-algorithm.html" class="flip-title">    <span>            Floyd-Warshall Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">      24 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/bellman-ford-algorithm.html" class="flip-title">    <span>            Bellman-Ford Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">      24 Jul 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="6" hidden>                              <li class="h4">  <a href="/computer-science/minimum-spanning-tree.html" class="flip-title">    <span>            Minimum Spanning Tree    </span>  </a>      <time class="faded fine" datetime="2025-07-21T00:00:00+09:00">      21 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/disjoint-set-forest.html" class="flip-title">    <span>            Disjoint-Set Forest    </span>  </a>      <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">      20 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/dijkstras-algorithm.html" class="flip-title">    <span>            Dijkstra's Algorithm    </span>  </a>      <time class="faded fine" datetime="2025-07-17T00:00:00+09:00">      17 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/computer-science/lazy-propagation.html" class="flip-title">    <span>            Lazy Propagation    </span>  </a>      <time class="faded fine" datetime="2024-08-02T00:00:00+09:00">      02 Aug 2024    </time>  </li>                              <li class="h4">  <a href="/computer-science/segment-tree.html" class="flip-title">    <span>            Segment Tree    </span>  </a>      <time class="faded fine" datetime="2024-07-29T00:00:00+09:00">      29 Jul 2024    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="7" hidden>                              <li class="h4">  <a href="/computer-science/dfs-and-bfs.html" class="flip-title">    <span>            DFS &amp; BFS    </span>  </a>      <time class="faded fine" datetime="2023-02-04T00:00:00+09:00">      04 Feb 2023    </time>  </li>          </ul>        <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>            <div class="related-posts-pagination__numbers" data-page-numbers></div>            <span class="sr-only" role="status"></span>    </nav>  </aside>
 
   
 
@@ -1724,20 +1857,23 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1797957341" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1797957341" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1797957341" defer></script>
-<script src="/assets/js/clap-button.js?v=1797957341" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1797957341" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
+<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
+<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1797957341" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1797957341" defer></script>
+  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1797957341" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
 
 
 <script type="module">

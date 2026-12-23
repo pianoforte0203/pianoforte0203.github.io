@@ -1,38 +1,38 @@
 {% assign viz_id = include.id | default: "mst-kruskal-demo" %}
-<div id="{{ viz_id }}" class="mstkv-root">
+<div id="{{ viz_id }}" class="algorithm-visualizer mstkv-root">
   <style>
-    #{{ viz_id }} { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid #d8dee8; border-radius: 8px; background: #f8fafc; color: #1f2937; overflow: hidden; }
+    #{{ viz_id }} { width: 100%; max-width: 760px; margin: 1.25rem auto; border: 1px solid var(--viz-border); border-radius: 8px; background: var(--viz-surface); color: var(--viz-text); overflow: hidden; }
     #{{ viz_id }} * { box-sizing: border-box; }
     #{{ viz_id }} .mstkv-stack { display: grid; gap: 0; }
-    #{{ viz_id }} .mstkv-graph { width: 100%; padding: 0.75rem; background: #ffffff; overflow: hidden; }
+    #{{ viz_id }} .mstkv-graph { width: 100%; padding: 0.75rem; background: var(--viz-paper); overflow: hidden; }
     #{{ viz_id }} .mstkv-graph svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
-    #{{ viz_id }} .mstkv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #f8fafc; line-height: 1.65; }
+    #{{ viz_id }} .mstkv-status { margin: 0; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-surface); line-height: 1.65; }
     #{{ viz_id }} .mstkv-status p { margin: 0; }
     #{{ viz_id }} code { padding: 0.08rem 0.38rem; border-radius: 0.35rem; background: rgba(148,163,184,0.14); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
-    #{{ viz_id }} .mstkv-controls-shell { padding: 0.65rem; border-bottom: 1px solid #d8dee8; background: #eef3f8; }
+    #{{ viz_id }} .mstkv-controls-shell { padding: 0.65rem; border-bottom: 1px solid var(--viz-border); background: var(--viz-toolbar); }
     #{{ viz_id }} .mstkv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    #{{ viz_id }} .mstkv-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid #b9c5d6; background: #ffffff; color: #1f2937; border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
-    #{{ viz_id }} .mstkv-controls button:hover { background: #e6edf5; }
+    #{{ viz_id }} .mstkv-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid var(--viz-control-border); background: var(--viz-paper); color: var(--viz-text); border-radius: 6px; padding: 0.45rem 0.65rem; font: inherit; font-size: 0.85rem; line-height: 1; cursor: pointer; white-space: nowrap; }
+    #{{ viz_id }} .mstkv-controls button:hover { background: var(--viz-hover); }
     #{{ viz_id }} .mstkv-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
-    #{{ viz_id }} .mstkv-counter { margin-left: auto; color: #475569; font-size: 0.85rem; white-space: nowrap; }
-    #{{ viz_id }} .mstkv-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; line-height: 1.65; }
+    #{{ viz_id }} .mstkv-counter { margin-left: auto; color: var(--viz-muted); font-size: 0.85rem; white-space: nowrap; }
+    #{{ viz_id }} .mstkv-info { display: grid; gap: 0.45rem; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); line-height: 1.65; }
     #{{ viz_id }} .mstkv-line { overflow-x: auto; white-space: nowrap; }
-    #{{ viz_id }} .mstkv-edge { stroke: #64748b; stroke-width: 2.2; }
-    #{{ viz_id }} .mstkv-edge-tree { stroke: #2563eb; stroke-width: 4; }
-    #{{ viz_id }} .mstkv-edge-current { stroke: #dc2626; stroke-width: 5; }
-    #{{ viz_id }} .mstkv-edge-rejected { stroke: #94a3b8; stroke-width: 3; stroke-dasharray: 7 6; }
-    #{{ viz_id }} .mstkv-edge-label-bg { fill: #ffffff; stroke: rgba(100,116,139,0.35); stroke-width: 1; }
-    #{{ viz_id }} .mstkv-edge-label { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-    #{{ viz_id }} .mstkv-node circle { fill: #f8fafc; stroke: #475569; stroke-width: 2.5; }
-    #{{ viz_id }} .mstkv-node-current circle { fill: #fee2e2; stroke: #dc2626; stroke-width: 4; }
-    #{{ viz_id }} .mstkv-node-selected circle { fill: #dbeafe; stroke: #2563eb; }
-    #{{ viz_id }} .mstkv-node text { fill: #111827; font-family: Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-    #{{ viz_id }} .mstkv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid #d8dee8; background: #ffffff; font-size: 0.9em; line-height: 1.55; }
+    #{{ viz_id }} .mstkv-edge { stroke: var(--viz-line); stroke-width: 2.2; }
+    #{{ viz_id }} .mstkv-edge-tree { stroke: var(--viz-blue); stroke-width: 4; }
+    #{{ viz_id }} .mstkv-edge-current { stroke: var(--viz-red); stroke-width: 5; }
+    #{{ viz_id }} .mstkv-edge-rejected { stroke: var(--viz-soft-line); stroke-width: 3; stroke-dasharray: 7 6; }
+    #{{ viz_id }} .mstkv-edge-label-bg { fill: var(--viz-paper); stroke: rgba(100,116,139,0.35); stroke-width: 1; }
+    #{{ viz_id }} .mstkv-edge-label { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    #{{ viz_id }} .mstkv-node circle { fill: var(--viz-surface); stroke: var(--viz-muted); stroke-width: 2.5; }
+    #{{ viz_id }} .mstkv-node-current circle { fill: var(--viz-red-fill); stroke: var(--viz-red); stroke-width: 4; }
+    #{{ viz_id }} .mstkv-node-selected circle { fill: var(--viz-blue-fill); stroke: var(--viz-blue); }
+    #{{ viz_id }} .mstkv-node text { fill: var(--viz-label); font-family: Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #{{ viz_id }} .mstkv-legend { display: grid; gap: 0.35rem; padding: 0.75rem 0.85rem; border-top: 1px solid var(--viz-border); background: var(--viz-paper); font-size: 0.9em; line-height: 1.55; }
     #{{ viz_id }} .mstkv-legend-item { display: flex; gap: 0.55rem; align-items: center; }
     #{{ viz_id }} .mstkv-swatch { width: 0.95rem; height: 0.95rem; border-radius: 999px; flex: 0 0 auto; border: 2px solid transparent; }
-    #{{ viz_id }} .mstkv-swatch-current { background: #fee2e2; border-color: #dc2626; }
-    #{{ viz_id }} .mstkv-swatch-tree { background: #dbeafe; border-color: #2563eb; }
-    #{{ viz_id }} .mstkv-swatch-rejected { background: #f8fafc; border-color: #94a3b8; }
+    #{{ viz_id }} .mstkv-swatch-current { background: var(--viz-red-fill); border-color: var(--viz-red); }
+    #{{ viz_id }} .mstkv-swatch-tree { background: var(--viz-blue-fill); border-color: var(--viz-blue); }
+    #{{ viz_id }} .mstkv-swatch-rejected { background: var(--viz-surface); border-color: var(--viz-soft-line); }
   </style>
 
   <div class="mstkv-stack">

@@ -16,6 +16,7 @@ group :jekyll_plugins do
   gem 'jekyll-compose'
   gem 'jekyll-spaceship'
   gem 'jekyll-paginate'
+  gem 'jiho-tex-markdown', path: '_build/jiho-tex-markdown'
 end
 
 gem 'wdm', platforms: [:mingw, :x64_mingw, :mswin]

@@ -13,17 +13,17 @@ tags: calculus
 
 A function $f:D\to\mathbb{R}$ is **one-to-one** if
 
-\\[
-f(x\_1)=f(x\_2)\implies x\_1=x\_2
-\qquad(x\_1,x\_2\in D).
-\\]
+\[
+f(x_1)=f(x_2)\implies x_1=x_2
+\qquad(x_1,x_2\in D).
+\]
 
 In this case, for each $y\in f(D)$, there is a unique $x\in D$ satisfying $f(x)=y$. The **inverse function** $f^{-1}:f(D)\to D$ sends $y$ to that $x$. Thus
 
-\\[
+\[
 f^{-1}(f(x))=x\quad(x\in D),\qquad
 f(f^{-1}(y))=y\quad(y\in f(D)).
-\\]
+\]
 
 The graphs of $f$ and $f^{-1}$ are reflections of each other across $y=x$.
 The horizontal line test for $f$ follows from the vertical line test for its reflected graph.
@@ -39,34 +39,34 @@ In any finite increasing list of points, successive triples force the same direc
 Suppose that $I$ is an open interval and $f$ is continuous and one-to-one on $I$. Write $J=f(I)$. Then $J$ is an open interval and $f^{-1}:J\to I$ is continuous.
 
 _Proof._
-The Intermediate Value Theorem implies that $J$ is an interval. Fix $x\_0\in I$ and set $y\_0=f(x\_0)$. For $\varepsilon>0$, choose $0<\eta<\varepsilon$ such that $x\_0\pm\eta\in I$.
-The two values $f(x\_0-\eta)$ and $f(x\_0+\eta)$ lie on opposite sides of $y\_0$. By the Intermediate Value Theorem, the interval between these values lies in $J$. Put
+The Intermediate Value Theorem implies that $J$ is an interval. Fix $x_0\in I$ and set $y_0=f(x_0)$. For $\varepsilon>0$, choose $0<\eta<\varepsilon$ such that $x_0\pm\eta\in I$.
+The two values $f(x_0-\eta)$ and $f(x_0+\eta)$ lie on opposite sides of $y_0$. By the Intermediate Value Theorem, the interval between these values lies in $J$. Put
 
-\\[
-\delta=\min\bigl(\abs{f(x\_0-\eta)-y\_0},
-\abs{f(x\_0+\eta)-y\_0}\bigr)>0.
-\\]
+\[
+\delta=\min\bigl(\abs{f(x_0-\eta)-y_0},
+\abs{f(x_0+\eta)-y_0}\bigr)>0.
+\]
 
-Then $(y\_0-\delta,y\_0+\delta)\subset J$. For $y$ in this interval, strict monotonicity gives $x\_0-\eta<f^{-1}(y)<x\_0+\eta$. Thus $\abs{f^{-1}(y)-x\_0}<\varepsilon$.
+Then $(y_0-\delta,y_0+\delta)\subset J$. For $y$ in this interval, strict monotonicity gives $x_0-\eta<f^{-1}(y)<x_0+\eta$. Thus $\abs{f^{-1}(y)-x_0}<\varepsilon$.
 
 ## Derivatives of Inverse Functions
 
-Let $f$ be continuous and one-to-one on an open interval $I$, and differentiable at $x\_0\in I$. Suppose that $f^\prime(x\_0)\ne0$. If $g=f^{-1}$ and $y\_0=f(x\_0)$, then $g$ is differentiable at $y\_0$ and
+Let $f$ be continuous and one-to-one on an open interval $I$, and differentiable at $x_0\in I$. Suppose that $f^\prime(x_0)\ne0$. If $g=f^{-1}$ and $y_0=f(x_0)$, then $g$ is differentiable at $y_0$ and
 
-\\[
-g^\prime(y\_0)=\frac{1}{f^\prime(x\_0)}
-=\frac{1}{f^\prime(g(y\_0))}.
-\\]
+\[
+g^\prime(y_0)=\frac{1}{f^\prime(x_0)}
+=\frac{1}{f^\prime(g(y_0))}.
+\]
 
 _Proof._
-For $y\in f(I)$ with $y\ne y\_0$, put $x=g(y)$. Then $x\ne x\_0$ and
+For $y\in f(I)$ with $y\ne y_0$, put $x=g(y)$. Then $x\ne x_0$ and
 
-\\[
-\frac{g(y)-g(y\_0)}{y-y\_0}
-=\frac{x-x\_0}{f(x)-f(x\_0)}
-=\left(\frac{f(x)-f(x\_0)}{x-x\_0}\right)^{-1}.
-\\]
+\[
+\frac{g(y)-g(y_0)}{y-y_0}
+=\frac{x-x_0}{f(x)-f(x_0)}
+=\left(\frac{f(x)-f(x_0)}{x-x_0}\right)^{-1}.
+\]
 
-As $y\to y\_0$, continuity of $g$ gives $x\to x\_0$. The last expression tends to $1/f^\prime(x\_0)$ by differentiability of $f$ and continuity of the reciprocal at $f^\prime(x\_0)\ne0$.
+As $y\to y_0$, continuity of $g$ gives $x\to x_0$. The last expression tends to $1/f^\prime(x_0)$ by differentiability of $f$ and continuity of the reciprocal at $f^\prime(x_0)\ne0$.
 
-If $f^\prime(x\_0)=0$, the magnitude of the inverse difference quotient tends to infinity. In that case $g$ has no finite derivative at $y\_0$.
+If $f^\prime(x_0)=0$, the magnitude of the inverse difference quotient tends to infinity. In that case $g$ has no finite derivative at $y_0$.

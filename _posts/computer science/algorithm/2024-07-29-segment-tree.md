@@ -18,7 +18,7 @@ There are many applications of segment trees: calculating the sum of all element
 ## Explanation
 Segment tree is a data structure for monoids $(M, \ast)$, where $M$ is a set with an identity element $e$ and an associative binary operation $\ast$.
 
-Given an array $A = \[a_1,\cdots,a_N\]$ of size $N$, a segment tree is a binary tree where each node represents an interval $[l:r]$ of the array.
+Given an array $A = [a_1,\cdots,a_N]$ of size $N$, a segment tree is a binary tree where each node represents an interval $[l:r]$ of the array.
 Each node stores the result of applying the operation $\ast$ to all elements in the interval it represents, i.e. $a_l \ast \cdots \ast a_r$.
 The root node represents the entire array $[1:N]$, and each leaf node represents a single element of the array.
 Every parent node has left and right children, which represent the left and right halves of the parent's interval.
@@ -58,16 +58,16 @@ Also, let's assume that the tree is a complete binary tree, i.e., we're taking t
 
 Since the tree is a full and complete binary tree, its height is:
 
-\\[
+\[
 H = \lceil \log_2 N \rceil
-\\]
+\]
 
 Building the tree requires visiting every node and merging them.
 There are $2^{H+1}-1$ nodes in the tree (perfect binary tree).
 
-\\[
+\[
 2^{H+1}-1 \le 2^{\log_2 N + 2} -1 = 4N-1
-\\]
+\]
 
 Therefore, the build time is $O(TN)$.
 
@@ -76,34 +76,34 @@ Therefore, the build time is $O(TN)$.
 First, we should prove that at each height level of the tree, an arbitrary range query visits at most two nodes.
 At level $l$, the tree has $2^l$ nodes, which are equipartitioned intervals of the array.
 
-\\[
-I_{t,k} = \left\[ (k-1) \cdot 2^t + 1, k \cdot 2^t \right\] \quad (1 \le k \le 2^h, 0 \le t \le H)
-\\]
+\[
+I_{t,k} = \left[ (k-1) \cdot 2^t + 1, k \cdot 2^t \right] \quad (1 \le k \le 2^h, 0 \le t \le H)
+\]
 
 Leaves correspond to $t=0$, length $1$. The root corresponds to $t=H$, length $m=2^H$.
 What we should do is to get the upper bound of the number of intervals to cover an arbitrary range query $[l,r] \subseteq [1,m]$.
 
-\\[
-\[l,r\] = \bigsqcup_{j\in\mathcal{J}} I_{t_j,k_j}
-\\]
+\[
+[l,r] = \bigsqcup_{j\in\mathcal{J}} I_{t_j,k_j}
+\]
 
 Let $\mathcal{D} = \Set{I_{t_j,k_j} | j \in \mathcal{J} }$ be the canonical dyadic decomposition of the range $[l,r]$.
-For fixed $t$, define $\mathcal{D}\_t = \Set{I\_{t,k} \in \mathcal{D}}$.
+For fixed $t$, define $\mathcal{D}_t = \Set{I_{t,k} \in \mathcal{D}}$.
 Let's think from the bottom. Introduce the following notations for an arbitrary range $I$,
 
-\\[
+\[
 f(I,t) = \Set{ I_{t,k} \subseteq I } , \quad
 g(I,t) = \Set{ I_{t,k} \in f(I,t) | \left( \min I \in I_{t,k} \land 2\mid k \right) \lor \left( \max I \in I_{t,k} \land 2\nmid k \right) } \nt
 U(S) = \bigsqcup_{p \in S} p , \quad
-I_0 = \[l_0,r_0\], \quad I_{i+1} = I_i \setminus U(g(I_i,i))
-\\]
+I_0 = [l_0,r_0], \quad I_{i+1} = I_i \setminus U(g(I_i,i))
+\]
 
 This means that, we remove the leftmost and rightmost intervals at each height if
 they cannot be merged to form a larger interval. Let's prove the following lemma inductively.
 
-\\[
+\[
 \min I_t \equiv 1, \; \max I_t \equiv 0 \pmod{2^t}
-\\]
+\]
 
 if $I_t \neq \emptyset$.
 
@@ -112,21 +112,21 @@ if $I_t \neq \emptyset$.
 The statement is obviously true for $t=0$. Assume that it's true for some fixed $t$.
 Then we can simply know that $I_t$ can be equipartitioned into intervals of length $2^t$ which are dyadic intervals.
 
-\\[
+\[
 I_t = U(f(I_t,t))
-\\]
+\]
 
 Let's sort $f(I_t,t)$ in ascending order of $k$ as follows.
 
-\\[
+\[
 f(I_t,t) = \Set{ I_{t,k} | l_t \le k \le r_t }
-\\]
+\]
 
 Then we have:
 
-\\[
+\[
 \min I_t = (l_t-1) \cdot 2^t + 1, \; \max I_t = r_t \cdot 2^t
-\\]
+\]
 
 Assume that $I_{t+1} \neq \emptyset$. We should look for two cases for $\min I_t$.
 
@@ -147,15 +147,15 @@ Thus, the statement also holds for $t+1$ for both cases.
 
 By the lemma, we have
 
-\\[
+\[
 I_t = U(f(I_t,t)) \quad \Rightarrow \quad 2^t \mid \abs{I_t}
-\\]
+\]
 
 for all $t$. Also, it is trivial by definition that $U(g(I_t,t)) \subseteq I_t$, it implies that
 
-\\[
+\[
 I_{t+1} \sqcup U(g(I_t,t)) = I_t
-\\]
+\]
 
 Since the size of $I_t$ is finite and also decreases with $t$,
 there always exists a constant $q$ such that $\abs{I_q} < 2^q$.
@@ -163,28 +163,28 @@ We got that $2^q \mid \abs{I_q}$, so $\abs{I_q} = 0$ and $I_q = \emptyset$,
 which implies that we could always fully cover the given range by this method.
 Therefore, by the expression above, we have:
 
-\\[
+\[
 I_0 = \bigsqcup_{t=0}^{q-1} U(g(I_t,t)) = U\left( \bigsqcup_{t=0}^{q-1} g(I_t,t) \right)
-\\]
+\]
 
 We finally got the expression for the canonical dyadic decomposition $\mathcal{D}$.
 
-\\[
-\mathcal{D}\_t = g(I_t,t), \quad \mathcal{D} = \bigsqcup_{t=0}^{q-1} \mathcal{D}_t
-\\]
+\[
+\mathcal{D}_t = g(I_t,t), \quad \mathcal{D} = \bigsqcup_{t=0}^{q-1} \mathcal{D}_t
+\]
 
 Now the problem reduces to finding the nodes of $\mathcal{D}$.
 By definition, we easily have:
 
-\\[
+\[
 \abs{\mathcal{D}_t} \le 2
-\\]
+\]
 
 The upper bound of $q$ is the height of the tree $H$, $q \le H$.
 
-\\[
+\[
 \abs{\mathcal{D}} = \sum_{t=0}^{q-1} \abs{\mathcal{D}_t} \le 2q \le 2 \lceil \log_2 N \rceil
-\\]
+\]
 
 In conclusion, the update query visits at most $O(\log N)$ nodes,
 so the time complexity is $O(T\log N)$.

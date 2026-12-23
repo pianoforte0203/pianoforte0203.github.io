@@ -62,9 +62,9 @@ Since the associativity of union and intersection holds, we can extend these ope
 For any collection of sets $\set{A_i}_{i \in I}$ indexed by some index set $I$, we define:
 
 - **Infinite Union**:
-\\[ \bigcup_{i \in I} A_i = \Set{x \mid \exists i \in I, x \in A_i} \\]
+\[ \bigcup_{i \in I} A_i = \Set{x \mid \exists i \in I, x \in A_i} \]
 - **Infinite Intersection**:
-\\[ \bigcap_{i \in I} A_i = \Set{x \mid \forall i \in I, x \in A_i} \\]
+\[ \bigcap_{i \in I} A_i = \Set{x \mid \forall i \in I, x \in A_i} \]
 
 Here the index set $I$ can be any set, including infinite sets, and the definitions extend the finite cases to infinite collections of sets.
 
@@ -76,5 +76,5 @@ Disjoint sets are sets that do not overlap, meaning they do not share any elemen
 
 ## Partitions
 
-If $\set{A_i}\_{i \in I}$ are pairwise disjoint events such that satisfies,
+If $\set{A_i}_{i \in I}$ are pairwise disjoint events such that satisfies,
 $\bigcup_{i\in I} A_i = S$, then we say that $ \set{A_i}_{i \in I} $ is a **partition** of the sample space $S$.

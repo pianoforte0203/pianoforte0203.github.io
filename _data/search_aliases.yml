@@ -1,0 +1,13 @@
+/computer-science/fast-fourier-transform.html:
+  titles: [FFT]
+/computer-science/lazy-propagation.html:
+  titles: [Lazy Segment Tree, Segment Tree Lazy Propagation]
+/computer-science/disjoint-set-forest.html:
+  titles: [DSU, Disjoint Set Union, Union Find]
+/computer-science/lowest-common-ancestor.html:
+  titles: [LCA]
+/computer-science/dfs-and-bfs.html:
+  titles: [Depth First Search, Breadth First Search]
+/physics/viscous-fluids-and-the-navier-stokes-equation.html:
+  sections:
+    navierstokes-equation: [Navier Stokes]
