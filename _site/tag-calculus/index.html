@@ -31,11 +31,11 @@
 <meta property="og:url" content="http://localhost:4000/tag-calculus/">
 <meta property="og:site_name" content="Jiho’s Blog">
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2026-12-24T06:45:41+09:00">
+<meta property="article:published_time" content="2026-12-25T06:34:21+09:00">
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="Calculus">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-24T06:45:41+09:00","datePublished":"2026-12-24T06:45:41+09:00","description":"calculus","headline":"Calculus","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/tag-calculus/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-25T06:34:21+09:00","datePublished":"2026-12-25T06:34:21+09:00","description":"calculus","headline":"Calculus","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/tag-calculus/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798062341">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798148061">
 
 
 
@@ -128,6 +128,17 @@
   w._advertise = false;
 }(window);</script>
 
+<script>
+  (function (root) {
+    var level;
+    try { level = localStorage.getItem('jiho-animation-level'); } catch (error) {}
+    if (level !== 'off' && level !== 'moderate' && level !== 'full') {
+      level = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full';
+    }
+    root.setAttribute('data-site-motion', level);
+  })(document.documentElement);
+</script>
+
 <!-- font awesome -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css">
 
@@ -139,7 +150,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1798062341"></script>
+<script defer src="/assets/js/katex.js?v=1798148061"></script>
 
 
 
@@ -150,7 +161,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798062341" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798148061" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -198,7 +209,7 @@
           <span class="icon-search" aria-hidden="true"></span>
         </button>
         
-<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798062341">
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798148061">
   <form class="post-search__form" role="search" aria-label="Search posts">
     <div class="post-search__fields">
       <label class="post-search__query" for="post-search-query">
@@ -381,6 +392,17 @@
 
       
       <div class="nav-span"></div>
+      <div class="motion-picker" id="site-motion-picker" hidden>
+        <button type="button" id="site-motion-toggle" class="nav-btn no-hover" title="Animations" aria-label="Animations" aria-controls="site-motion-options" aria-expanded="false">
+          <span class="fa-solid fa-sliders" aria-hidden="true"></span>
+        </button>
+        <fieldset id="site-motion-options" class="motion-picker__options" hidden>
+          <legend class="sr-only">Animation level</legend>
+          <label><input type="radio" name="site-motion" value="off"> Off</label>
+          <label><input type="radio" name="site-motion" value="moderate"> Moderate</label>
+          <label><input type="radio" name="site-motion" value="full"> Full</label>
+        </fieldset>
+      </div>
     </div>
   </div>
 </div>
@@ -404,7 +426,7 @@
 
   <article class="page mb6" role="article">
   <header>
-    <h1 class="page-title">Calculus</h1>
+    <h1 class="page-title" data-tag-heading="calculus" tabindex="-1">Calculus</h1>
     
 
 
@@ -731,14 +753,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/conic-sections.html" class="flip-title">
-    <span>
-      
-        [Calculus 7.3]
-      
-      Conic Sections
-    </span>
-  </a>
+  <a href="/mathematics/conic-sections.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 7.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Conic Sections</span></span></a>
   
     <time class="faded fine" datetime="2026-12-15T00:00:00+09:00">
       15 Dec
@@ -758,14 +773,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/polar-coordinates.html" class="flip-title">
-    <span>
-      
-        [Calculus 7.2]
-      
-      Polar Coordinates
-    </span>
-  </a>
+  <a href="/mathematics/polar-coordinates.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 7.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Polar Coordinates</span></span></a>
   
     <time class="faded fine" datetime="2026-12-14T00:00:00+09:00">
       14 Dec
@@ -785,14 +793,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/parametric-curves.html" class="flip-title">
-    <span>
-      
-        [Calculus 7.1]
-      
-      Parametric Curves
-    </span>
-  </a>
+  <a href="/mathematics/parametric-curves.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 7.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Parametric Curves</span></span></a>
   
     <time class="faded fine" datetime="2026-12-13T00:00:00+09:00">
       13 Dec
@@ -812,14 +813,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/taylor-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.5]
-      
-      Taylor Series
-    </span>
-  </a>
+  <a href="/mathematics/taylor-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Taylor Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-11T00:00:00+09:00">
       11 Dec
@@ -839,14 +833,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/power-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.4]
-      
-      Power Series
-    </span>
-  </a>
+  <a href="/mathematics/power-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Power Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-10T00:00:00+09:00">
       10 Dec
@@ -866,14 +853,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/convergence-tests-for-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.3]
-      
-      Convergence Tests for Series
-    </span>
-  </a>
+  <a href="/mathematics/convergence-tests-for-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Convergence Tests for Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-09T00:00:00+09:00">
       09 Dec
@@ -893,14 +873,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/infinite-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.2]
-      
-      Infinite Series
-    </span>
-  </a>
+  <a href="/mathematics/infinite-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Infinite Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-08T00:00:00+09:00">
       08 Dec
@@ -920,14 +893,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/limit-of-the-sequence.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.1]
-      
-      Limit of the Sequence
-    </span>
-  </a>
+  <a href="/mathematics/limit-of-the-sequence.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Limit of the Sequence</span></span></a>
   
     <time class="faded fine" datetime="2026-12-07T00:00:00+09:00">
       07 Dec
@@ -947,14 +913,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/relative-rates-of-growth.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.4]
-      
-      Relative Rates of Growth
-    </span>
-  </a>
+  <a href="/mathematics/relative-rates-of-growth.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Relative Rates of Growth</span></span></a>
   
     <time class="faded fine" datetime="2026-12-06T00:00:00+09:00">
       06 Dec
@@ -974,14 +933,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/improper-integrals.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.3]
-      
-      Improper Integrals
-    </span>
-  </a>
+  <a href="/mathematics/improper-integrals.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Improper Integrals</span></span></a>
   
     <time class="faded fine" datetime="2026-12-05T00:00:00+09:00">
       05 Dec
@@ -1001,14 +953,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.2]
-      
-      Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions
-    </span>
-  </a>
+  <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions</span></span></a>
   
     <time class="faded fine" datetime="2026-12-04T00:00:00+09:00">
       04 Dec
@@ -1028,14 +973,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/logarithmic-and-exponential-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.1]
-      
-      Logarithmic and Exponential Functions
-    </span>
-  </a>
+  <a href="/mathematics/logarithmic-and-exponential-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Logarithmic and Exponential Functions</span></span></a>
   
     <time class="faded fine" datetime="2026-12-03T00:00:00+09:00">
       03 Dec
@@ -1055,14 +993,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/volumes-arc-length-and-centroids.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.4]
-      
-      Volumes, Arc Length, and Centroids
-    </span>
-  </a>
+  <a href="/mathematics/volumes-arc-length-and-centroids.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Volumes, Arc Length, and Centroids</span></span></a>
   
     <time class="faded fine" datetime="2026-12-02T00:00:00+09:00">
       02 Dec
@@ -1082,14 +1013,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/integration-by-substitution.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.3]
-      
-      Integration by Substitution &amp; Integration by Parts
-    </span>
-  </a>
+  <a href="/mathematics/integration-by-substitution.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Integration by Substitution &amp; Integration by Parts</span></span></a>
   
     <time class="faded fine" datetime="2026-12-01T00:00:00+09:00">
       01 Dec
@@ -1109,14 +1033,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-fundamental-theorem-of-calculus.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.2]
-      
-      The Fundamental Theorem of Calculus
-    </span>
-  </a>
+  <a href="/mathematics/the-fundamental-theorem-of-calculus.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Fundamental Theorem of Calculus</span></span></a>
   
     <time class="faded fine" datetime="2026-11-30T00:00:00+09:00">
       30 Nov
@@ -1141,14 +1058,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/riemann-sums-and-definite-integrals.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.1]
-      
-      Riemann Sums and Definite Integrals
-    </span>
-  </a>
+  <a href="/mathematics/riemann-sums-and-definite-integrals.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Riemann Sums and Definite Integrals</span></span></a>
   
     <time class="faded fine" datetime="2025-12-17T00:00:00+09:00">
       17 Dec
@@ -1168,14 +1078,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/antiderivatives-and-indefinite-integrals.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.10]
-      
-      Antiderivatives and Indefinite Integrals
-    </span>
-  </a>
+  <a href="/mathematics/antiderivatives-and-indefinite-integrals.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Antiderivatives and Indefinite Integrals</span></span></a>
   
     <time class="faded fine" datetime="2025-11-30T00:00:00+09:00">
       30 Nov
@@ -1195,14 +1098,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/lhopitals-rule.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.9]
-      
-      L'Hôpital's rule
-    </span>
-  </a>
+  <a href="/mathematics/lhopitals-rule.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>L'Hôpital's rule</span></span></a>
   
     <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">
       29 Nov
@@ -1222,14 +1118,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.8]
-      
-      Convexity of a Function and the Second Derivative Test
-    </span>
-  </a>
+  <a href="/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Convexity of a Function and the Second Derivative Test</span></span></a>
   
     <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">
       29 Nov
@@ -1249,14 +1138,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.7]
-      
-      Monotonic Functions and the First Derivative Test
-    </span>
-  </a>
+  <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Monotonic Functions and the First Derivative Test</span></span></a>
   
     <time class="faded fine" datetime="2025-11-28T00:00:00+09:00">
       28 Nov
@@ -1276,14 +1158,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-mean-value-theorem.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.6]
-      
-      The Mean Value Theorem
-    </span>
-  </a>
+  <a href="/mathematics/the-mean-value-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Mean Value Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-11-27T00:00:00+09:00">
       27 Nov
@@ -1303,14 +1178,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/extreme-values-of-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.5]
-      
-      Extreme Values of Functions
-    </span>
-  </a>
+  <a href="/mathematics/extreme-values-of-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Extreme Values of Functions</span></span></a>
   
     <time class="faded fine" datetime="2025-08-01T00:00:00+09:00">
       01 Aug
@@ -1330,14 +1198,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/inverse-functions-and-their-derivatives.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.4]
-      
-      Inverse Functions and Their Derivatives
-    </span>
-  </a>
+  <a href="/mathematics/inverse-functions-and-their-derivatives.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Inverse Functions and Their Derivatives</span></span></a>
   
     <time class="faded fine" datetime="2025-07-30T00:00:00+09:00">
       30 Jul
@@ -1357,14 +1218,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-chain-rule-univariate.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.3]
-      
-      The Chain Rule (univariate)
-    </span>
-  </a>
+  <a href="/mathematics/the-chain-rule-univariate.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Chain Rule (univariate)</span></span></a>
   
     <time class="faded fine" datetime="2025-07-29T00:00:00+09:00">
       29 Jul
@@ -1384,14 +1238,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/linearization-and-differentials.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.2]
-      
-      Linearization and Differentials
-    </span>
-  </a>
+  <a href="/mathematics/linearization-and-differentials.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Linearization and Differentials</span></span></a>
   
     <time class="faded fine" datetime="2025-07-28T00:00:00+09:00">
       28 Jul
@@ -1411,14 +1258,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-derivative-of-a-function.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.1]
-      
-      The Derivative of a Function
-    </span>
-  </a>
+  <a href="/mathematics/the-derivative-of-a-function.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Derivative of a Function</span></span></a>
   
     <time class="faded fine" datetime="2025-07-21T00:00:00+09:00">
       21 Jul
@@ -1438,14 +1278,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/limits-involving-infinity.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.4]
-      
-      Limits Involving Infinity
-    </span>
-  </a>
+  <a href="/mathematics/limits-involving-infinity.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Limits Involving Infinity</span></span></a>
   
     <time class="faded fine" datetime="2025-06-25T00:00:00+09:00">
       25 Jun
@@ -1465,14 +1298,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/continuity-of-a-function.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.3]
-      
-      Continuity
-    </span>
-  </a>
+  <a href="/mathematics/continuity-of-a-function.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Continuity</span></span></a>
   
     <time class="faded fine" datetime="2025-05-26T00:00:00+09:00">
       26 May
@@ -1492,14 +1318,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/one-sided-limits.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.2]
-      
-      One-Sided Limits
-    </span>
-  </a>
+  <a href="/mathematics/one-sided-limits.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>One-Sided Limits</span></span></a>
   
     <time class="faded fine" datetime="2025-05-22T00:00:00+09:00">
       22 May
@@ -1519,14 +1338,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/a-limit-of-a-function.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.1]
-      
-      A Limit of a Function
-    </span>
-  </a>
+  <a href="/mathematics/a-limit-of-a-function.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>A Limit of a Function</span></span></a>
   
     <time class="faded fine" datetime="2025-05-12T00:00:00+09:00">
       12 May
@@ -1546,14 +1358,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/periodic-and-trigonometric-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 1.3]
-      
-      Periodic and Trigonometric Functions
-    </span>
-  </a>
+  <a href="/mathematics/periodic-and-trigonometric-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Periodic and Trigonometric Functions</span></span></a>
   
     <time class="faded fine" datetime="2025-04-30T00:00:00+09:00">
       30 Apr
@@ -1573,14 +1378,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/combining-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 1.2]
-      
-      Combining Functions
-    </span>
-  </a>
+  <a href="/mathematics/combining-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Combining Functions</span></span></a>
   
     <time class="faded fine" datetime="2025-04-30T00:00:00+09:00">
       30 Apr
@@ -1600,14 +1398,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/functions-and-their-graphs.html" class="flip-title">
-    <span>
-      
-        [Calculus 1.1]
-      
-      Functions and Their Graphs
-    </span>
-  </a>
+  <a href="/mathematics/functions-and-their-graphs.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Functions and Their Graphs</span></span></a>
   
     <time class="faded fine" datetime="2025-04-15T00:00:00+09:00">
       15 Apr
@@ -1645,14 +1436,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/functions-and-their-graphs.html" class="flip-title">
-    <span>
-      
-        [Calculus 1.1]
-      
-      Functions and Their Graphs
-    </span>
-  </a>
+  <a href="/mathematics/functions-and-their-graphs.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Functions and Their Graphs</span></span></a>
   
     <time class="faded fine" datetime="2025-04-15T00:00:00+09:00">
       15 Apr
@@ -1672,14 +1456,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/combining-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 1.2]
-      
-      Combining Functions
-    </span>
-  </a>
+  <a href="/mathematics/combining-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Combining Functions</span></span></a>
   
     <time class="faded fine" datetime="2025-04-30T00:00:00+09:00">
       30 Apr
@@ -1699,14 +1476,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/periodic-and-trigonometric-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 1.3]
-      
-      Periodic and Trigonometric Functions
-    </span>
-  </a>
+  <a href="/mathematics/periodic-and-trigonometric-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Periodic and Trigonometric Functions</span></span></a>
   
     <time class="faded fine" datetime="2025-04-30T00:00:00+09:00">
       30 Apr
@@ -1726,14 +1496,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/a-limit-of-a-function.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.1]
-      
-      A Limit of a Function
-    </span>
-  </a>
+  <a href="/mathematics/a-limit-of-a-function.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>A Limit of a Function</span></span></a>
   
     <time class="faded fine" datetime="2025-05-12T00:00:00+09:00">
       12 May
@@ -1753,14 +1516,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/one-sided-limits.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.2]
-      
-      One-Sided Limits
-    </span>
-  </a>
+  <a href="/mathematics/one-sided-limits.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>One-Sided Limits</span></span></a>
   
     <time class="faded fine" datetime="2025-05-22T00:00:00+09:00">
       22 May
@@ -1780,14 +1536,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/continuity-of-a-function.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.3]
-      
-      Continuity
-    </span>
-  </a>
+  <a href="/mathematics/continuity-of-a-function.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Continuity</span></span></a>
   
     <time class="faded fine" datetime="2025-05-26T00:00:00+09:00">
       26 May
@@ -1807,14 +1556,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/limits-involving-infinity.html" class="flip-title">
-    <span>
-      
-        [Calculus 2.4]
-      
-      Limits Involving Infinity
-    </span>
-  </a>
+  <a href="/mathematics/limits-involving-infinity.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Limits Involving Infinity</span></span></a>
   
     <time class="faded fine" datetime="2025-06-25T00:00:00+09:00">
       25 Jun
@@ -1834,14 +1576,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-derivative-of-a-function.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.1]
-      
-      The Derivative of a Function
-    </span>
-  </a>
+  <a href="/mathematics/the-derivative-of-a-function.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Derivative of a Function</span></span></a>
   
     <time class="faded fine" datetime="2025-07-21T00:00:00+09:00">
       21 Jul
@@ -1861,14 +1596,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/linearization-and-differentials.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.2]
-      
-      Linearization and Differentials
-    </span>
-  </a>
+  <a href="/mathematics/linearization-and-differentials.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Linearization and Differentials</span></span></a>
   
     <time class="faded fine" datetime="2025-07-28T00:00:00+09:00">
       28 Jul
@@ -1888,14 +1616,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-chain-rule-univariate.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.3]
-      
-      The Chain Rule (univariate)
-    </span>
-  </a>
+  <a href="/mathematics/the-chain-rule-univariate.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Chain Rule (univariate)</span></span></a>
   
     <time class="faded fine" datetime="2025-07-29T00:00:00+09:00">
       29 Jul
@@ -1915,14 +1636,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/inverse-functions-and-their-derivatives.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.4]
-      
-      Inverse Functions and Their Derivatives
-    </span>
-  </a>
+  <a href="/mathematics/inverse-functions-and-their-derivatives.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Inverse Functions and Their Derivatives</span></span></a>
   
     <time class="faded fine" datetime="2025-07-30T00:00:00+09:00">
       30 Jul
@@ -1942,14 +1656,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/extreme-values-of-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.5]
-      
-      Extreme Values of Functions
-    </span>
-  </a>
+  <a href="/mathematics/extreme-values-of-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Extreme Values of Functions</span></span></a>
   
     <time class="faded fine" datetime="2025-08-01T00:00:00+09:00">
       01 Aug
@@ -1969,14 +1676,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-mean-value-theorem.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.6]
-      
-      The Mean Value Theorem
-    </span>
-  </a>
+  <a href="/mathematics/the-mean-value-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Mean Value Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-11-27T00:00:00+09:00">
       27 Nov
@@ -1996,14 +1696,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.7]
-      
-      Monotonic Functions and the First Derivative Test
-    </span>
-  </a>
+  <a href="/mathematics/monotonic-functions-and-the-first-derivative-test.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Monotonic Functions and the First Derivative Test</span></span></a>
   
     <time class="faded fine" datetime="2025-11-28T00:00:00+09:00">
       28 Nov
@@ -2023,14 +1716,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.8]
-      
-      Convexity of a Function and the Second Derivative Test
-    </span>
-  </a>
+  <a href="/mathematics/convexity-of-a-function-and-the-second-derivative-test.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Convexity of a Function and the Second Derivative Test</span></span></a>
   
     <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">
       29 Nov
@@ -2050,14 +1736,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/lhopitals-rule.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.9]
-      
-      L'Hôpital's rule
-    </span>
-  </a>
+  <a href="/mathematics/lhopitals-rule.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>L'Hôpital's rule</span></span></a>
   
     <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">
       29 Nov
@@ -2077,14 +1756,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/antiderivatives-and-indefinite-integrals.html" class="flip-title">
-    <span>
-      
-        [Calculus 3.10]
-      
-      Antiderivatives and Indefinite Integrals
-    </span>
-  </a>
+  <a href="/mathematics/antiderivatives-and-indefinite-integrals.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 3.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Antiderivatives and Indefinite Integrals</span></span></a>
   
     <time class="faded fine" datetime="2025-11-30T00:00:00+09:00">
       30 Nov
@@ -2104,14 +1776,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/riemann-sums-and-definite-integrals.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.1]
-      
-      Riemann Sums and Definite Integrals
-    </span>
-  </a>
+  <a href="/mathematics/riemann-sums-and-definite-integrals.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Riemann Sums and Definite Integrals</span></span></a>
   
     <time class="faded fine" datetime="2025-12-17T00:00:00+09:00">
       17 Dec
@@ -2136,14 +1801,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/the-fundamental-theorem-of-calculus.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.2]
-      
-      The Fundamental Theorem of Calculus
-    </span>
-  </a>
+  <a href="/mathematics/the-fundamental-theorem-of-calculus.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Fundamental Theorem of Calculus</span></span></a>
   
     <time class="faded fine" datetime="2026-11-30T00:00:00+09:00">
       30 Nov
@@ -2163,14 +1821,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/integration-by-substitution.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.3]
-      
-      Integration by Substitution &amp; Integration by Parts
-    </span>
-  </a>
+  <a href="/mathematics/integration-by-substitution.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Integration by Substitution &amp; Integration by Parts</span></span></a>
   
     <time class="faded fine" datetime="2026-12-01T00:00:00+09:00">
       01 Dec
@@ -2190,14 +1841,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/volumes-arc-length-and-centroids.html" class="flip-title">
-    <span>
-      
-        [Calculus 4.4]
-      
-      Volumes, Arc Length, and Centroids
-    </span>
-  </a>
+  <a href="/mathematics/volumes-arc-length-and-centroids.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 4.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Volumes, Arc Length, and Centroids</span></span></a>
   
     <time class="faded fine" datetime="2026-12-02T00:00:00+09:00">
       02 Dec
@@ -2217,14 +1861,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/logarithmic-and-exponential-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.1]
-      
-      Logarithmic and Exponential Functions
-    </span>
-  </a>
+  <a href="/mathematics/logarithmic-and-exponential-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Logarithmic and Exponential Functions</span></span></a>
   
     <time class="faded fine" datetime="2026-12-03T00:00:00+09:00">
       03 Dec
@@ -2244,14 +1881,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.2]
-      
-      Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions
-    </span>
-  </a>
+  <a href="/mathematics/derivatives-and-antiderivatives-of-trigonometric-and-hyperbolic-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Derivatives and Antiderivatives of Trigonometric and Hyperbolic Functions</span></span></a>
   
     <time class="faded fine" datetime="2026-12-04T00:00:00+09:00">
       04 Dec
@@ -2271,14 +1901,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/improper-integrals.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.3]
-      
-      Improper Integrals
-    </span>
-  </a>
+  <a href="/mathematics/improper-integrals.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Improper Integrals</span></span></a>
   
     <time class="faded fine" datetime="2026-12-05T00:00:00+09:00">
       05 Dec
@@ -2298,14 +1921,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/relative-rates-of-growth.html" class="flip-title">
-    <span>
-      
-        [Calculus 5.4]
-      
-      Relative Rates of Growth
-    </span>
-  </a>
+  <a href="/mathematics/relative-rates-of-growth.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 5.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Relative Rates of Growth</span></span></a>
   
     <time class="faded fine" datetime="2026-12-06T00:00:00+09:00">
       06 Dec
@@ -2325,14 +1941,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/limit-of-the-sequence.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.1]
-      
-      Limit of the Sequence
-    </span>
-  </a>
+  <a href="/mathematics/limit-of-the-sequence.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Limit of the Sequence</span></span></a>
   
     <time class="faded fine" datetime="2026-12-07T00:00:00+09:00">
       07 Dec
@@ -2352,14 +1961,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/infinite-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.2]
-      
-      Infinite Series
-    </span>
-  </a>
+  <a href="/mathematics/infinite-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Infinite Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-08T00:00:00+09:00">
       08 Dec
@@ -2379,14 +1981,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/convergence-tests-for-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.3]
-      
-      Convergence Tests for Series
-    </span>
-  </a>
+  <a href="/mathematics/convergence-tests-for-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Convergence Tests for Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-09T00:00:00+09:00">
       09 Dec
@@ -2406,14 +2001,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/power-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.4]
-      
-      Power Series
-    </span>
-  </a>
+  <a href="/mathematics/power-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Power Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-10T00:00:00+09:00">
       10 Dec
@@ -2433,14 +2021,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/taylor-series.html" class="flip-title">
-    <span>
-      
-        [Calculus 6.5]
-      
-      Taylor Series
-    </span>
-  </a>
+  <a href="/mathematics/taylor-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 6.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Taylor Series</span></span></a>
   
     <time class="faded fine" datetime="2026-12-11T00:00:00+09:00">
       11 Dec
@@ -2460,14 +2041,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/parametric-curves.html" class="flip-title">
-    <span>
-      
-        [Calculus 7.1]
-      
-      Parametric Curves
-    </span>
-  </a>
+  <a href="/mathematics/parametric-curves.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 7.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Parametric Curves</span></span></a>
   
     <time class="faded fine" datetime="2026-12-13T00:00:00+09:00">
       13 Dec
@@ -2487,14 +2061,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/polar-coordinates.html" class="flip-title">
-    <span>
-      
-        [Calculus 7.2]
-      
-      Polar Coordinates
-    </span>
-  </a>
+  <a href="/mathematics/polar-coordinates.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 7.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Polar Coordinates</span></span></a>
   
     <time class="faded fine" datetime="2026-12-14T00:00:00+09:00">
       14 Dec
@@ -2514,14 +2081,7 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
 
 
 <li class="h4">
-  <a href="/mathematics/conic-sections.html" class="flip-title">
-    <span>
-      
-        [Calculus 7.3]
-      
-      Conic Sections
-    </span>
-  </a>
+  <a href="/mathematics/conic-sections.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Calculus 7.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Conic Sections</span></span></a>
   
     <time class="faded fine" datetime="2026-12-15T00:00:00+09:00">
       15 Dec
@@ -2575,6 +2135,24 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
   <script>(() => {
   const navigation = document.getElementById("_pushState");
   if (!navigation) return;
+  const initialized = new WeakSet();
+
+  function setupSortControls(controls, panels, tagView) {
+    if (initialized.has(controls)) return;
+    initialized.add(controls);
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button[data-sort]");
+      if (!button) return;
+      for (const item of controls.querySelectorAll("button[data-sort]")) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      for (const panel of panels) {
+        const selected = panel.dataset.sortList === button.dataset.sort;
+        if (tagView) panel.hidden = !selected;
+        else panel.classList.toggle("is-active", selected);
+      }
+    });
+  }
 
   function setupTagViews(main) {
     const views = main.querySelector("[data-tag-post-views]");
@@ -2625,6 +2203,12 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
           const sectionNumber = document.createElement("span");
           sectionNumber.className = "tag-toc__number";
           sectionNumber.textContent = number;
+          const title = item.querySelector("a");
+          const classification = item.dataset.classification.trim();
+          if (classification === number || classification === `${book.dataset.tagTitle} ${number}`) {
+            title.dataset.classifiedPost = "toc";
+            title.classList.remove("flip-title");
+          }
           item.prepend(sectionNumber);
         }
         list.append(item);
@@ -2688,26 +2272,26 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
     }
     index.replaceWith(contents);
 
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button[data-sort]");
-      if (!button) return;
-      for (const item of controls.querySelectorAll("button[data-sort]")) {
-        item.setAttribute("aria-pressed", String(item === button));
-      }
-      for (const panel of views.querySelectorAll("[data-sort-list]")) {
-        panel.hidden = panel.dataset.sortList !== button.dataset.sort;
-      }
-    });
+    setupSortControls(controls, views.querySelectorAll("[data-sort-list]"), true);
     controls.hidden = false;
   }
 
-  setupTagViews(navigation);
+  function setupPostViews(main) {
+    if (main.querySelector("[data-tag-post-views]")) {
+      setupTagViews(main);
+      return;
+    }
+    const controls = main.querySelector(".post-sort-controls");
+    if (controls) setupSortControls(controls, main.querySelectorAll(".post-sort-list"), false);
+  }
+
+  setupPostViews(navigation);
 
   /* Prepare the new archive before Hydejack paints the replacement. */
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.id === "_main") setupTagViews(node);
+        if (node.id === "_main") setupPostViews(node);
       }
     }
   }).observe(navigation, { childList: true });
@@ -3192,9 +2776,13 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
   }, { once: true });
 
   document.addEventListener('hydejack-dark-mode-toggle', function () {
-    root.classList.add('theme-fading');
     window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
+    if (root.dataset.siteMotion === 'off') {
+      root.classList.remove('theme-fading');
+      return;
+    }
+    root.classList.add('theme-fading');
 
     /* Wait for the shared fade to start before scheduling cleanup. */
     frame = window.requestAnimationFrame(function () {
@@ -3209,23 +2797,25 @@ L = \int_a^b \sqrt{1+[f^\prime(x)]^2}\dd{x}
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1798062341" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798062341" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798148061" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798148061" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1798062341" defer></script>
-<script src="/assets/js/clap-button.js?v=1798062341" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1798062341" defer></script>
-<script src="/assets/js/algorithm-visualizers.js?v=1798062341" defer></script>
-<script src="/assets/js/related-posts.js?v=1798062341" defer></script>
-<script src="/assets/js/tag-formulas.js?v=1798062341" defer></script>
+<script src="/assets/js/site-motion.js?v=1798148061" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798148061" defer></script>
+<script src="/assets/js/clap-button.js?v=1798148061" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798148061" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798148061" defer></script>
+<script src="/assets/js/related-posts.js?v=1798148061" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798148061" defer></script>
+<script src="/assets/js/category-tags.js?v=1798148061" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1798062341" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1798062341" defer></script>
+  <script src="/assets/js/post-search.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1798062341" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798148061" defer></script>
 
 
 <script type="module">

@@ -25,6 +25,39 @@ body::before {
   word-break: keep-all;
 }
 
+.post .post-title {
+  margin-bottom: .45rem;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.post-classification {
+  margin: 0 0 .65rem;
+  color: var(--gray);
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: var(--font-weight-heading);
+  line-height: 1.35;
+}
+
+:root[data-site-motion="off"] {
+  --theme-fade-duration: 0ms;
+
+  &,
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animation-main {
+    display: none;
+  }
+}
+
 // Layer the slides in one row sized by the tallest formula, including hidden slides.
 .tag-formulas__stage {
   display: grid;
@@ -32,8 +65,46 @@ body::before {
 }
 
 .tag-formulas__slide {
+  display: flex;
+  flex-direction: column;
   grid-area: 1 / 1;
   min-width: 0;
+
+  // Keep the equation scrollable even if KaTeX renders before the linked stylesheet loads.
+  > span,
+  .katex-display {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .katex-display {
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  // Stretch the scrollport to the bottom of the box and center the math inside it.
+  .katex-display > .katex {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+
+    .katex-html {
+      min-width: max-content;
+    }
+  }
+
+  @media screen and (max-width: $break-point-1) {
+    .katex-display {
+      margin-inline: 0;
+    }
+  }
 
   &:not([data-active]) {
     opacity: 0;

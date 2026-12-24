@@ -6,7 +6,6 @@
   if (!navigation || !current) return;
 
   const decodedImages = new Map();
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let revision = 0;
   let fading;
 
@@ -90,7 +89,7 @@
     }
     const previous = current;
     current = background.layer.cloneNode(true);
-    if (reducedMotion.matches || !current.animate) {
+    if (document.documentElement.dataset.siteMotion === "off" || !current.animate) {
       previous.replaceWith(current);
       return;
     }
@@ -104,5 +103,10 @@
       previous.remove();
       if (fading?.animation === animation) fading = undefined;
     }, () => {});
+  });
+
+  document.addEventListener("site-motion-change", () => {
+    if (document.documentElement.dataset.siteMotion !== "off" || !fading) return;
+    fading.animation.finish();
   });
 })();

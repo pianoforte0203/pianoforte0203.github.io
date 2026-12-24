@@ -21,6 +21,17 @@
   w._advertise = {% if site.hydejack.advertise %}true{% else %}false{% endif %};
 }(window);</script>
 
+<script>
+  (function (root) {
+    var level;
+    try { level = localStorage.getItem('jiho-animation-level'); } catch (error) {}
+    if (level !== 'off' && level !== 'moderate' && level !== 'full') {
+      level = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full';
+    }
+    root.setAttribute('data-site-motion', level);
+  })(document.documentElement);
+</script>
+
 <!-- font awesome -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css">
 

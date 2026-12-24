@@ -13,9 +13,13 @@
   }, { once: true });
 
   document.addEventListener('hydejack-dark-mode-toggle', function () {
-    root.classList.add('theme-fading');
     window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
+    if (root.dataset.siteMotion === 'off') {
+      root.classList.remove('theme-fading');
+      return;
+    }
+    root.classList.add('theme-fading');
 
     /* Wait for the shared fade to start before scheduling cleanup. */
     frame = window.requestAnimationFrame(function () {

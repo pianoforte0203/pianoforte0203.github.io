@@ -51,10 +51,12 @@
       if (page !== currentPage) showPage(page, true);
     });
 
-    showPage(currentPage);
+    const origin = history.state?.jihoPostLink;
+    const savedPage = origin?.page === location.origin + location.pathname + location.search ? Number(origin.relatedPage) : 0;
+    showPage(pages[savedPage - 1] ? savedPage : currentPage);
     navigation.hidden = false;
   }
 
   initialisePagination();
-  document.getElementById("_pushState")?.addEventListener("hy-push-state-load", initialisePagination);
+  document.getElementById("_pushState")?.addEventListener("hy-push-state-after", initialisePagination);
 })();

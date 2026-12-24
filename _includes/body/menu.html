@@ -14,6 +14,18 @@
         {% include_cached templates/pro/search.html %}
       {% endunless %}
       <div class="nav-span"></div>
+      <div class="motion-picker" id="site-motion-picker" hidden>
+        <button type="button" id="site-motion-toggle" class="nav-btn no-hover" title="Animations"
+                aria-label="Animations" aria-controls="site-motion-options" aria-expanded="false">
+          <span class="fa-solid fa-sliders" aria-hidden="true"></span>
+        </button>
+        <fieldset id="site-motion-options" class="motion-picker__options" hidden>
+          <legend class="sr-only">Animation level</legend>
+          <label><input type="radio" name="site-motion" value="off"> Off</label>
+          <label><input type="radio" name="site-motion" value="moderate"> Moderate</label>
+          <label><input type="radio" name="site-motion" value="full"> Full</label>
+        </fieldset>
+      </div>
     </div>
   </div>
 </div>

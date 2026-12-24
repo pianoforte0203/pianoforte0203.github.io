@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798148061">
 
 
 
@@ -128,6 +128,17 @@
   w._advertise = false;
 }(window);</script>
 
+<script>
+  (function (root) {
+    var level;
+    try { level = localStorage.getItem('jiho-animation-level'); } catch (error) {}
+    if (level !== 'off' && level !== 'moderate' && level !== 'full') {
+      level = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full';
+    }
+    root.setAttribute('data-site-motion', level);
+  })(document.documentElement);
+</script>
+
 <!-- font awesome -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css">
 
@@ -139,7 +150,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1798060689"></script>
+<script defer src="/assets/js/katex.js?v=1798148061"></script>
 
 
 
@@ -150,7 +161,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798148061" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -198,7 +209,7 @@
           <span class="icon-search" aria-hidden="true"></span>
         </button>
         
-<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798148061">
   <form class="post-search__form" role="search" aria-label="Search posts">
     <div class="post-search__fields">
       <label class="post-search__query" for="post-search-query">
@@ -381,6 +392,17 @@
 
       
       <div class="nav-span"></div>
+      <div class="motion-picker" id="site-motion-picker" hidden>
+        <button type="button" id="site-motion-toggle" class="nav-btn no-hover" title="Animations" aria-label="Animations" aria-controls="site-motion-options" aria-expanded="false">
+          <span class="fa-solid fa-sliders" aria-hidden="true"></span>
+        </button>
+        <fieldset id="site-motion-options" class="motion-picker__options" hidden>
+          <legend class="sr-only">Animation level</legend>
+          <label><input type="radio" name="site-motion" value="off"> Off</label>
+          <label><input type="radio" name="site-motion" value="moderate"> Moderate</label>
+          <label><input type="radio" name="site-motion" value="full"> Full</label>
+        </fieldset>
+      </div>
     </div>
   </div>
 </div>
@@ -424,7 +446,7 @@
 
 <article id="post-mathematics-sampling-from-the-normal-distribution" class="page post post-full">
   <header>
-    <h1 class="post-title flip-project-title">
+    <h1 class="post-title flip-project-title" tabindex="-1">
       
         Sampling from the Normal Distribution
       
@@ -975,7 +997,7 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     
 
 
-                <aside class="related related--posts mb4" role="complementary" data-related-posts>  <h2 class="hr-bottom">Related Posts</h2>              <ul class="related-posts related-posts--article" data-related-page="1">                              <li class="h4">  <a href="/mathematics/convergence-concepts-in-statistics.html" class="flip-title">    <span>              [Statistics 5.4]            Convergence Concepts in Statistics    </span>  </a>      <time class="faded fine" datetime="2025-09-12T00:00:00+09:00">      12 Sep 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/order-statistics.html" class="flip-title">    <span>              [Statistics 5.3]            Order Statistics    </span>  </a>      <time class="faded fine" datetime="2025-08-06T00:00:00+09:00">      06 Aug 2025    </time>  </li>                              <li class="h4 related-post--current">  <a href="/mathematics/sampling-from-the-normal-distribution.html" class="flip-title" aria-current="page">    <span>              [Statistics 5.2]            Sampling from the Normal Distribution    </span>  </a>      <time class="faded fine" datetime="2025-08-05T00:00:00+09:00">      05 Aug 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/random-samples-and-the-statistics.html" class="flip-title">    <span>              [Statistics 5.1]            Random Samples and the Statistics    </span>  </a>      <time class="faded fine" datetime="2025-08-05T00:00:00+09:00">      05 Aug 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/probabilistic-inequalities.html" class="flip-title">    <span>              [Statistics 4.6]            Probabilistic Inequalities    </span>  </a>      <time class="faded fine" datetime="2025-08-03T00:00:00+09:00">      03 Aug 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="2" hidden>                              <li class="h4">  <a href="/mathematics/covariance-and-correlation.html" class="flip-title">    <span>              [Statistics 4.5]            Covariance and Correlation    </span>  </a>      <time class="faded fine" datetime="2025-07-29T00:00:00+09:00">      29 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/hierarchical-models-and-mixture-distributions.html" class="flip-title">    <span>              [Statistics 4.4]            Hierarchical Models and Mixture Distributions    </span>  </a>      <time class="faded fine" datetime="2025-07-28T00:00:00+09:00">      28 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/multivariate-transformations.html" class="flip-title">    <span>              [Statistics 4.3]            Multivariate Transformations    </span>  </a>      <time class="faded fine" datetime="2025-07-27T00:00:00+09:00">      27 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/conditional-distributions-and-independence.html" class="flip-title">    <span>              [Statistics 4.2]            Conditional Distributions and Independence    </span>  </a>      <time class="faded fine" datetime="2025-07-27T00:00:00+09:00">      27 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/joint-and-marginal-distributions.html" class="flip-title">    <span>              [Statistics 4.1]            Joint and Marginal Distributions    </span>  </a>      <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">      24 Jul 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="3" hidden>                              <li class="h4">  <a href="/mathematics/probability-inequalities-and-identities.html" class="flip-title">    <span>              [Statistics 3.4]            Probability Inequalities &amp; Identities    </span>  </a>      <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">      20 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/location-and-scale-families.html" class="flip-title">    <span>              [Statistics 3.3]            Location and Scale Families    </span>  </a>      <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">      20 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/exponential-families.html" class="flip-title">    <span>              [Statistics 3.2]            Exponential Families    </span>  </a>      <time class="faded fine" datetime="2025-07-07T00:00:00+09:00">      07 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/common-discrete-and-continuous-distributions.html" class="flip-title">    <span>              [Statistics 3.1]            Common Discrete and Continuous Distributions    </span>  </a>      <time class="faded fine" datetime="2025-07-04T00:00:00+09:00">      04 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/skewness-and-kurtosis.html" class="flip-title">    <span>              [Statistics 2.4]            Skewness and Kurtosis    </span>  </a>      <time class="faded fine" datetime="2025-07-02T00:00:00+09:00">      02 Jul 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="4" hidden>                              <li class="h4">  <a href="/mathematics/moments-and-moment-generating-functions.html" class="flip-title">    <span>              [Statistics 2.3]            Moments and Moment Generating Functions    </span>  </a>      <time class="faded fine" datetime="2025-07-01T00:00:00+09:00">      01 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/expected-values.html" class="flip-title">    <span>              [Statistics 2.2]            Expected Values    </span>  </a>      <time class="faded fine" datetime="2025-07-01T00:00:00+09:00">      01 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/distributions-of-functions-of-a-random-variable.html" class="flip-title">    <span>              [Statistics 2.1]            Distributions of Functions of a Random Variable    </span>  </a>      <time class="faded fine" datetime="2025-06-25T00:00:00+09:00">      25 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/density-and-mass-functions.html" class="flip-title">    <span>              [Statistics 1.5]            Density and Mass Functions    </span>  </a>      <time class="faded fine" datetime="2025-06-25T00:00:00+09:00">      25 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/random-variables-and-distribution-functions.html" class="flip-title">    <span>              [Statistics 1.4]            Random Variables and Distribution Functions    </span>  </a>      <time class="faded fine" datetime="2025-06-24T00:00:00+09:00">      24 Jun 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="5" hidden>                              <li class="h4">  <a href="/mathematics/conditional-probability-and-independence.html" class="flip-title">    <span>              [Statistics 1.3]            Conditional Probability and Independence    </span>  </a>      <time class="faded fine" datetime="2025-06-24T00:00:00+09:00">      24 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/basic-probability-theory.html" class="flip-title">    <span>              [Statistics 1.2]            Basic Probability Theory    </span>  </a>      <time class="faded fine" datetime="2025-06-23T00:00:00+09:00">      23 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/set-theory-for-statistics.html" class="flip-title">    <span>              [Statistics 1.1]            Set Theory for Statistics    </span>  </a>      <time class="faded fine" datetime="2025-04-18T00:00:00+09:00">      18 Apr 2025    </time>  </li>          </ul>        <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>            <div class="related-posts-pagination__numbers" data-page-numbers></div>            <span class="sr-only" role="status"></span>    </nav>  </aside>
+                <aside class="related related--posts mb4" role="complementary" data-related-posts>  <h2 class="hr-bottom">Related Posts</h2>              <ul class="related-posts related-posts--article" data-related-page="1">                              <li class="h4">  <a href="/mathematics/convergence-concepts-in-statistics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 5.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Convergence Concepts in Statistics</span></span></a>      <time class="faded fine" datetime="2025-09-12T00:00:00+09:00">      12 Sep 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/order-statistics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 5.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Order Statistics</span></span></a>      <time class="faded fine" datetime="2025-08-06T00:00:00+09:00">      06 Aug 2025    </time>  </li>                              <li class="h4 related-post--current">  <a href="/mathematics/sampling-from-the-normal-distribution.html" data-classified-post aria-current="page"><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 5.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Sampling from the Normal Distribution</span></span></a>      <time class="faded fine" datetime="2025-08-05T00:00:00+09:00">      05 Aug 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/random-samples-and-the-statistics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 5.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Random Samples and the Statistics</span></span></a>      <time class="faded fine" datetime="2025-08-05T00:00:00+09:00">      05 Aug 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/probabilistic-inequalities.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 4.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Probabilistic Inequalities</span></span></a>      <time class="faded fine" datetime="2025-08-03T00:00:00+09:00">      03 Aug 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="2" hidden>                              <li class="h4">  <a href="/mathematics/covariance-and-correlation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 4.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Covariance and Correlation</span></span></a>      <time class="faded fine" datetime="2025-07-29T00:00:00+09:00">      29 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/hierarchical-models-and-mixture-distributions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 4.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Hierarchical Models and Mixture Distributions</span></span></a>      <time class="faded fine" datetime="2025-07-28T00:00:00+09:00">      28 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/multivariate-transformations.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 4.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Multivariate Transformations</span></span></a>      <time class="faded fine" datetime="2025-07-27T00:00:00+09:00">      27 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/conditional-distributions-and-independence.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 4.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Conditional Distributions and Independence</span></span></a>      <time class="faded fine" datetime="2025-07-27T00:00:00+09:00">      27 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/joint-and-marginal-distributions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 4.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Joint and Marginal Distributions</span></span></a>      <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">      24 Jul 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="3" hidden>                              <li class="h4">  <a href="/mathematics/probability-inequalities-and-identities.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 3.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Probability Inequalities &amp; Identities</span></span></a>      <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">      20 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/location-and-scale-families.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 3.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Location and Scale Families</span></span></a>      <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">      20 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/exponential-families.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 3.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Exponential Families</span></span></a>      <time class="faded fine" datetime="2025-07-07T00:00:00+09:00">      07 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/common-discrete-and-continuous-distributions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 3.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Common Discrete and Continuous Distributions</span></span></a>      <time class="faded fine" datetime="2025-07-04T00:00:00+09:00">      04 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/skewness-and-kurtosis.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Skewness and Kurtosis</span></span></a>      <time class="faded fine" datetime="2025-07-02T00:00:00+09:00">      02 Jul 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="4" hidden>                              <li class="h4">  <a href="/mathematics/moments-and-moment-generating-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Moments and Moment Generating Functions</span></span></a>      <time class="faded fine" datetime="2025-07-01T00:00:00+09:00">      01 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/expected-values.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Expected Values</span></span></a>      <time class="faded fine" datetime="2025-07-01T00:00:00+09:00">      01 Jul 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/distributions-of-functions-of-a-random-variable.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Distributions of Functions of a Random Variable</span></span></a>      <time class="faded fine" datetime="2025-06-25T00:00:00+09:00">      25 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/density-and-mass-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Density and Mass Functions</span></span></a>      <time class="faded fine" datetime="2025-06-25T00:00:00+09:00">      25 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/random-variables-and-distribution-functions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Random Variables and Distribution Functions</span></span></a>      <time class="faded fine" datetime="2025-06-24T00:00:00+09:00">      24 Jun 2025    </time>  </li>          </ul>              <ul class="related-posts related-posts--article" data-related-page="5" hidden>                              <li class="h4">  <a href="/mathematics/conditional-probability-and-independence.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Conditional Probability and Independence</span></span></a>      <time class="faded fine" datetime="2025-06-24T00:00:00+09:00">      24 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/basic-probability-theory.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Basic Probability Theory</span></span></a>      <time class="faded fine" datetime="2025-06-23T00:00:00+09:00">      23 Jun 2025    </time>  </li>                              <li class="h4">  <a href="/mathematics/set-theory-for-statistics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Statistics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Set Theory for Statistics</span></span></a>      <time class="faded fine" datetime="2025-04-18T00:00:00+09:00">      18 Apr 2025    </time>  </li>          </ul>        <nav class="related-posts-pagination" aria-label="Related Posts pages" hidden>            <div class="related-posts-pagination__numbers" data-page-numbers></div>            <span class="sr-only" role="status"></span>    </nav>  </aside>
 
   
 
@@ -1027,6 +1049,24 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <script>(() => {
   const navigation = document.getElementById("_pushState");
   if (!navigation) return;
+  const initialized = new WeakSet();
+
+  function setupSortControls(controls, panels, tagView) {
+    if (initialized.has(controls)) return;
+    initialized.add(controls);
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button[data-sort]");
+      if (!button) return;
+      for (const item of controls.querySelectorAll("button[data-sort]")) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      for (const panel of panels) {
+        const selected = panel.dataset.sortList === button.dataset.sort;
+        if (tagView) panel.hidden = !selected;
+        else panel.classList.toggle("is-active", selected);
+      }
+    });
+  }
 
   function setupTagViews(main) {
     const views = main.querySelector("[data-tag-post-views]");
@@ -1077,6 +1117,12 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
           const sectionNumber = document.createElement("span");
           sectionNumber.className = "tag-toc__number";
           sectionNumber.textContent = number;
+          const title = item.querySelector("a");
+          const classification = item.dataset.classification.trim();
+          if (classification === number || classification === `${book.dataset.tagTitle} ${number}`) {
+            title.dataset.classifiedPost = "toc";
+            title.classList.remove("flip-title");
+          }
           item.prepend(sectionNumber);
         }
         list.append(item);
@@ -1140,26 +1186,26 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
     }
     index.replaceWith(contents);
 
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button[data-sort]");
-      if (!button) return;
-      for (const item of controls.querySelectorAll("button[data-sort]")) {
-        item.setAttribute("aria-pressed", String(item === button));
-      }
-      for (const panel of views.querySelectorAll("[data-sort-list]")) {
-        panel.hidden = panel.dataset.sortList !== button.dataset.sort;
-      }
-    });
+    setupSortControls(controls, views.querySelectorAll("[data-sort-list]"), true);
     controls.hidden = false;
   }
 
-  setupTagViews(navigation);
+  function setupPostViews(main) {
+    if (main.querySelector("[data-tag-post-views]")) {
+      setupTagViews(main);
+      return;
+    }
+    const controls = main.querySelector(".post-sort-controls");
+    if (controls) setupSortControls(controls, main.querySelectorAll(".post-sort-list"), false);
+  }
+
+  setupPostViews(navigation);
 
   /* Prepare the new archive before Hydejack paints the replacement. */
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.id === "_main") setupTagViews(node);
+        if (node.id === "_main") setupPostViews(node);
       }
     }
   }).observe(navigation, { childList: true });
@@ -1644,9 +1690,13 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   }, { once: true });
 
   document.addEventListener('hydejack-dark-mode-toggle', function () {
-    root.classList.add('theme-fading');
     window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
+    if (root.dataset.siteMotion === 'off') {
+      root.classList.remove('theme-fading');
+      return;
+    }
+    root.classList.add('theme-fading');
 
     /* Wait for the shared fade to start before scheduling cleanup. */
     frame = window.requestAnimationFrame(function () {
@@ -1661,23 +1711,25 @@ Please check my <a href="/resume/">Resume</a> to find out more about me!<br></p>
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798148061" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798148061" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
-<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
-<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
-<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
-<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
+<script src="/assets/js/site-motion.js?v=1798148061" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798148061" defer></script>
+<script src="/assets/js/clap-button.js?v=1798148061" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798148061" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798148061" defer></script>
+<script src="/assets/js/related-posts.js?v=1798148061" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798148061" defer></script>
+<script src="/assets/js/category-tags.js?v=1798148061" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
+  <script src="/assets/js/post-search.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798148061" defer></script>
 
 
 <script type="module">

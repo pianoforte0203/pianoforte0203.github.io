@@ -1,21 +1,5 @@
 // Post titles and metadata
 
-.post .post-title {
-  margin-bottom: .45rem;
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
-}
-
-.post-classification {
-  margin: 0 0 .65rem;
-  color: var(--gray);
-  font-family: var(--font-family-heading);
-  font-size: 1.5rem;
-  font-style: italic;
-  font-weight: var(--font-weight-heading);
-  line-height: 1.35;
-}
-
 .post-date.post-meta {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -524,6 +508,11 @@ img.centered {
   }
 }
 
+:root[data-site-motion="off"] .tag-toc__chapter,
+[data-restoring-post-link] .tag-toc__chapter {
+  --chapter-duration: 0ms;
+}
+
 .tag-toc__chapter-content {
   min-block-size: 0;
   overflow: clip;
@@ -859,25 +848,11 @@ hr.dingbat::after {
 }
 
 .tag-formulas__slide {
-  display: flex;
-  flex-direction: column;
   transition: opacity 260ms ease-in, visibility 0s 260ms;
 
   &:where([data-active]) {
     z-index: 1;
     transition: opacity 420ms ease-out 165ms, visibility 0s;
-  }
-
-  // KaTeX auto-render adds a span around the display.
-  > span,
-  .katex-display {
-    display: flex;
-    flex: 1 0 auto;
-    flex-direction: column;
-  }
-
-  .katex-display {
-    justify-content: center;
   }
 }
 
@@ -956,6 +931,8 @@ hr.dingbat::after {
   inset-block-start: 0;
   inset-inline-end: 0;
   font-size: .7rem;
+
+  &[hidden] { display: none; }
 }
 
 .tag-formulas__tooltip {
@@ -1088,5 +1065,15 @@ table {
   &:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: -2px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tag-formulas__slide .katex-display > .katex {
+    border-color: var(--gray);
+
+    @supports #{'not selector(::-webkit-scrollbar)'} {
+      scrollbar-color: var(--gray) transparent;
+    }
   }
 }

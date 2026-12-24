@@ -31,11 +31,11 @@
 <meta property="og:url" content="http://localhost:4000/physics/">
 <meta property="og:site_name" content="Jiho’s Blog">
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2026-12-24T06:18:09+09:00">
+<meta property="article:published_time" content="2026-12-25T06:34:21+09:00">
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="Physics">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-24T06:18:09+09:00","datePublished":"2026-12-24T06:18:09+09:00","description":"The intrinsic nature of the universe","headline":"Physics","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/physics/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-25T06:34:21+09:00","datePublished":"2026-12-25T06:34:21+09:00","description":"The intrinsic nature of the universe","headline":"Physics","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/physics/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798148061">
 
 
 
@@ -128,6 +128,17 @@
   w._advertise = false;
 }(window);</script>
 
+<script>
+  (function (root) {
+    var level;
+    try { level = localStorage.getItem('jiho-animation-level'); } catch (error) {}
+    if (level !== 'off' && level !== 'moderate' && level !== 'full') {
+      level = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full';
+    }
+    root.setAttribute('data-site-motion', level);
+  })(document.documentElement);
+</script>
+
 <!-- font awesome -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css">
 
@@ -139,7 +150,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1798060689"></script>
+<script defer src="/assets/js/katex.js?v=1798148061"></script>
 
 
 
@@ -150,7 +161,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798148061" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -198,7 +209,7 @@
           <span class="icon-search" aria-hidden="true"></span>
         </button>
         
-<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798148061">
   <form class="post-search__form" role="search" aria-label="Search posts">
     <div class="post-search__fields">
       <label class="post-search__query" for="post-search-query">
@@ -381,6 +392,17 @@
 
       
       <div class="nav-span"></div>
+      <div class="motion-picker" id="site-motion-picker" hidden>
+        <button type="button" id="site-motion-toggle" class="nav-btn no-hover" title="Animations" aria-label="Animations" aria-controls="site-motion-options" aria-expanded="false">
+          <span class="fa-solid fa-sliders" aria-hidden="true"></span>
+        </button>
+        <fieldset id="site-motion-options" class="motion-picker__options" hidden>
+          <legend class="sr-only">Animation level</legend>
+          <label><input type="radio" name="site-motion" value="off"> Off</label>
+          <label><input type="radio" name="site-motion" value="moderate"> Moderate</label>
+          <label><input type="radio" name="site-motion" value="full"> Full</label>
+        </fieldset>
+      </div>
     </div>
   </div>
 </div>
@@ -433,97 +455,142 @@
   
   
 
-  <div class="category-meta">
-    <span class="category-meta__count">62 posts</span>
-  </div>
+  
 
   
-    <div class="category-tag-cloud">
-      <div class="category-tag-cloud__title">Subtags</div>
-      <div class="category-tag-cloud__list">
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item category-tag-cloud__item--empty" href="/tag-classical-electromagnetism/">
-            <span class="category-tag-cloud__name">Classical Electromagnetism</span>
-            <span class="category-tag-cloud__badge">0</span>
-          </a>
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item" href="/tag-classical-mechanics/">
-            <span class="category-tag-cloud__name">Classical Mechanics</span>
-            <span class="category-tag-cloud__badge">10</span>
-          </a>
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item" href="/tag-elementary-physics/">
-            <span class="category-tag-cloud__name">Elementary Physics</span>
-            <span class="category-tag-cloud__badge">7</span>
-          </a>
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item" href="/tag-fluid-mechanics/">
-            <span class="category-tag-cloud__name">Fluid Mechanics</span>
-            <span class="category-tag-cloud__badge">24</span>
-          </a>
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item" href="/tag-quantum-mechanics/">
-            <span class="category-tag-cloud__name">Quantum Mechanics</span>
-            <span class="category-tag-cloud__badge">21</span>
-          </a>
-        
+    <nav class="category-tags" aria-labelledby="category-tags-title" data-category-tags>
+      <div class="category-tags__header">
+        <h2 class="category-tags__title" id="category-tags-title">Subtags</h2>
+        <span class="category-tags__total">62 posts</span>
       </div>
-    </div>
+      <ul class="category-tags__list" data-tag-count="5">
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          <li class="category-tags__item" style="--tag-growth: 0.0">
+            <a class="category-tags__link no-hover" href="/tag-classical-electromagnetism/" data-tag-destination="classical-electromagnetism" data-long-word data-empty>
+              <span class="category-tags__name">Classical Electromagnetism</span>
+              <span class="category-tags__count">0 posts</span>
+            </a>
+          </li>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.45454545454545453">
+            <a class="category-tags__link no-hover" href="/tag-classical-mechanics/" data-tag-destination="classical-mechanics">
+              <span class="category-tags__name">Classical Mechanics</span>
+              <span class="category-tags__count">10 posts</span>
+            </a>
+          </li>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.3684210526315789">
+            <a class="category-tags__link no-hover" href="/tag-elementary-physics/" data-tag-destination="elementary-physics">
+              <span class="category-tags__name">Elementary Physics</span>
+              <span class="category-tags__count">7 posts</span>
+            </a>
+          </li>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.6666666666666666">
+            <a class="category-tags__link no-hover" href="/tag-fluid-mechanics/" data-tag-destination="fluid-mechanics">
+              <span class="category-tags__name">Fluid Mechanics</span>
+              <span class="category-tags__count">24 posts</span>
+            </a>
+          </li>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.6363636363636364">
+            <a class="category-tags__link no-hover" href="/tag-quantum-mechanics/" data-tag-destination="quantum-mechanics">
+              <span class="category-tags__name">Quantum Mechanics</span>
+              <span class="category-tags__count">21 posts</span>
+            </a>
+          </li>
+        
+      </ul>
+    </nav>
   
 
 
@@ -573,14 +640,7 @@
 
 
 <li class="h4">
-  <a href="/physics/transition-to-turbulence-by-period-doubling.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.4]
-      
-      Transition to Turbulence by Period Doubling
-    </span>
-  </a>
+  <a href="/physics/transition-to-turbulence-by-period-doubling.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Transition to Turbulence by Period Doubling</span></span></a>
   
     <time class="faded fine" datetime="2026-04-17T00:00:00+09:00">
       17 Apr
@@ -600,14 +660,7 @@
 
 
 <li class="h4">
-  <a href="/physics/strange-attractors.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.3]
-      
-      Strange Attractors
-    </span>
-  </a>
+  <a href="/physics/strange-attractors.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Strange Attractors</span></span></a>
   
     <time class="faded fine" datetime="2026-04-15T00:00:00+09:00">
       15 Apr
@@ -627,14 +680,7 @@
 
 
 <li class="h4">
-  <a href="/physics/quasi-periodic-flow-and-frequency-locking.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.2]
-      
-      Quasi-periodic Flow and Frequency Locking
-    </span>
-  </a>
+  <a href="/physics/quasi-periodic-flow-and-frequency-locking.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Quasi-periodic Flow and Frequency Locking</span></span></a>
   
     <time class="faded fine" datetime="2026-04-14T00:00:00+09:00">
       14 Apr
@@ -654,14 +700,7 @@
 
 
 <li class="h4">
-  <a href="/physics/stability-of-flows.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.1]
-      
-      Stability of Flows
-    </span>
-  </a>
+  <a href="/physics/stability-of-flows.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Stability of Flows</span></span></a>
   
     <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">
       13 Apr
@@ -681,14 +720,7 @@
 
 
 <li class="h4">
-  <a href="/physics/damping-of-gravity-waves.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.10]
-      
-      Damping of Gravity Waves
-    </span>
-  </a>
+  <a href="/physics/damping-of-gravity-waves.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Damping of Gravity Waves</span></span></a>
   
     <time class="faded fine" datetime="2026-04-08T00:00:00+09:00">
       08 Apr
@@ -708,14 +740,7 @@
 
 
 <li class="h4">
-  <a href="/physics/oscillatory-motion-in-a-viscous-fluid.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.9]
-      
-      Oscillatory Motion in a Viscous Fluid
-    </span>
-  </a>
+  <a href="/physics/oscillatory-motion-in-a-viscous-fluid.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Oscillatory Motion in a Viscous Fluid</span></span></a>
   
     <time class="faded fine" datetime="2026-04-07T00:00:00+09:00">
       07 Apr
@@ -735,14 +760,7 @@
 
 
 <li class="h4">
-  <a href="/physics/exact-solutions-of-the-navier-stokes-equation.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.8]
-      
-      Exact Solutions of the Navier–Stokes Equation
-    </span>
-  </a>
+  <a href="/physics/exact-solutions-of-the-navier-stokes-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Exact Solutions of the Navier–Stokes Equation</span></span></a>
   
     <time class="faded fine" datetime="2026-04-06T00:00:00+09:00">
       06 Apr
@@ -762,14 +780,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-viscosity-of-suspensions.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.7]
-      
-      The Viscosity of Suspensions
-    </span>
-  </a>
+  <a href="/physics/the-viscosity-of-suspensions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Viscosity of Suspensions</span></span></a>
   
     <time class="faded fine" datetime="2026-04-04T00:00:00+09:00">
       04 Apr
@@ -789,14 +800,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-laminar-wake.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.6]
-      
-      The Laminar Wake
-    </span>
-  </a>
+  <a href="/physics/the-laminar-wake.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Laminar Wake</span></span></a>
   
     <time class="faded fine" datetime="2026-04-03T00:00:00+09:00">
       03 Apr
@@ -816,14 +820,7 @@
 
 
 <li class="h4">
-  <a href="/physics/flow-with-small-reynolds-numbers.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.5]
-      
-      Flow with Small Reynolds Numbers
-    </span>
-  </a>
+  <a href="/physics/flow-with-small-reynolds-numbers.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Flow with Small Reynolds Numbers</span></span></a>
   
     <time class="faded fine" datetime="2026-04-02T00:00:00+09:00">
       02 Apr
@@ -843,14 +840,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-law-of-similarity-and-reynolds-number.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.4]
-      
-      The Law of Similarity and Reynolds Number
-    </span>
-  </a>
+  <a href="/physics/the-law-of-similarity-and-reynolds-number.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Law of Similarity and Reynolds Number</span></span></a>
   
     <time class="faded fine" datetime="2026-04-01T00:00:00+09:00">
       01 Apr
@@ -870,14 +860,7 @@
 
 
 <li class="h4">
-  <a href="/physics/couette-flow-and-poiseuille-flow.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.3]
-      
-      Couette Flow and Poiseuille Flow
-    </span>
-  </a>
+  <a href="/physics/couette-flow-and-poiseuille-flow.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Couette Flow and Poiseuille Flow</span></span></a>
   
     <time class="faded fine" datetime="2026-01-20T00:00:00+09:00">
       20 Jan
@@ -897,14 +880,7 @@
 
 
 <li class="h4">
-  <a href="/physics/energy-dissipation-in-an-incompressible-fluid.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.2]
-      
-      Energy Dissipation in an Incompressible Fluid
-    </span>
-  </a>
+  <a href="/physics/energy-dissipation-in-an-incompressible-fluid.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Energy Dissipation in an Incompressible Fluid</span></span></a>
   
     <time class="faded fine" datetime="2026-01-19T00:00:00+09:00">
       19 Jan
@@ -929,14 +905,7 @@
 
 
 <li class="h4">
-  <a href="/physics/viscous-fluids-and-the-navier-stokes-equation.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.1]
-      
-      Viscous Fluids and the Navier–Stokes Equation
-    </span>
-  </a>
+  <a href="/physics/viscous-fluids-and-the-navier-stokes-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Viscous Fluids and the Navier–Stokes Equation</span></span></a>
   
     <time class="faded fine" datetime="2025-12-15T00:00:00+09:00">
       15 Dec
@@ -956,14 +925,7 @@
 
 
 <li class="h4">
-  <a href="/physics/internal-waves-in-an-incompressible-fluid.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.10]
-      
-      Internal Waves in an Incompressible Fluid
-    </span>
-  </a>
+  <a href="/physics/internal-waves-in-an-incompressible-fluid.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Internal Waves in an Incompressible Fluid</span></span></a>
   
     <time class="faded fine" datetime="2025-10-26T00:00:00+09:00">
       26 Oct
@@ -983,14 +945,7 @@
 
 
 <li class="h4">
-  <a href="/physics/gravity-waves.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.9]
-      
-      Gravity Waves
-    </span>
-  </a>
+  <a href="/physics/gravity-waves.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Gravity Waves</span></span></a>
   
     <time class="faded fine" datetime="2025-09-17T00:00:00+09:00">
       17 Sep
@@ -1010,14 +965,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-drag-force-in-potential-flow-past-a-body.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.8]
-      
-      The Drag Force in Potential Flow Past a Body
-    </span>
-  </a>
+  <a href="/physics/the-drag-force-in-potential-flow-past-a-body.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Drag Force in Potential Flow Past a Body</span></span></a>
   
     <time class="faded fine" datetime="2025-09-16T00:00:00+09:00">
       16 Sep
@@ -1037,14 +985,7 @@
 
 
 <li class="h4">
-  <a href="/physics/irrotational-and-incompressible-flow.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.7]
-      
-      Irrotational and Incompressible Flow
-    </span>
-  </a>
+  <a href="/physics/irrotational-and-incompressible-flow.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Irrotational and Incompressible Flow</span></span></a>
   
     <time class="faded fine" datetime="2025-09-16T00:00:00+09:00">
       16 Sep
@@ -1064,14 +1005,7 @@
 
 
 <li class="h4">
-  <a href="/physics/kelvins-circulation-theorem.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.6]
-      
-      Kelvin's Circulation Theorem
-    </span>
-  </a>
+  <a href="/physics/kelvins-circulation-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Kelvin's Circulation Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-09-15T00:00:00+09:00">
       15 Sep
@@ -1091,14 +1025,7 @@
 
 
 <li class="h4">
-  <a href="/physics/bernoullis-equation.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.5]
-      
-      Bernoulli's Equation
-    </span>
-  </a>
+  <a href="/physics/bernoullis-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Bernoulli's Equation</span></span></a>
   
     <time class="faded fine" datetime="2025-09-15T00:00:00+09:00">
       15 Sep
@@ -1118,14 +1045,7 @@
 
 
 <li class="h4">
-  <a href="/physics/streamlines-pathlines-and-streaklines.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.4]
-      
-      Streamlines, Pathlines, and Streaklines
-    </span>
-  </a>
+  <a href="/physics/streamlines-pathlines-and-streaklines.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Streamlines, Pathlines, and Streaklines</span></span></a>
   
     <time class="faded fine" datetime="2025-09-14T00:00:00+09:00">
       14 Sep
@@ -1145,14 +1065,7 @@
 
 
 <li class="h4">
-  <a href="/physics/eulers-equation-and-hydrostatics.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.3]
-      
-      Euler's Equation and Hydrostatics
-    </span>
-  </a>
+  <a href="/physics/eulers-equation-and-hydrostatics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Euler's Equation and Hydrostatics</span></span></a>
   
     <time class="faded fine" datetime="2025-09-14T00:00:00+09:00">
       14 Sep
@@ -1172,14 +1085,7 @@
 
 
 <li class="h4">
-  <a href="/physics/rotational-motions-and-angular-quantities.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 7]
-      
-      Rotational Motions and Angular Quantities
-    </span>
-  </a>
+  <a href="/physics/rotational-motions-and-angular-quantities.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Rotational Motions and Angular Quantities</span></span></a>
   
     <time class="faded fine" datetime="2025-09-12T00:00:00+09:00">
       12 Sep
@@ -1199,14 +1105,7 @@
 
 
 <li class="h4">
-  <a href="/physics/impulse-and-collision.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 6]
-      
-      Impulse and Collision
-    </span>
-  </a>
+  <a href="/physics/impulse-and-collision.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Impulse and Collision</span></span></a>
   
     <time class="faded fine" datetime="2025-09-12T00:00:00+09:00">
       12 Sep
@@ -1226,14 +1125,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-kepler-problem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.4]
-      
-      The Kepler Problem
-    </span>
-  </a>
+  <a href="/physics/the-kepler-problem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Kepler Problem</span></span></a>
   
     <time class="faded fine" datetime="2025-09-03T00:00:00+09:00">
       03 Sep
@@ -1253,14 +1145,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-differential-equation-for-the-orbit-and-bertrands-theorem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.3]
-      
-      The Differential Equation for the Orbit and Bertrand's Theorem
-    </span>
-  </a>
+  <a href="/physics/the-differential-equation-for-the-orbit-and-bertrands-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Differential Equation for the Orbit and Bertrand's Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-09-01T00:00:00+09:00">
       01 Sep
@@ -1280,14 +1165,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-virial-theorem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.2]
-      
-      The Virial Theorem
-    </span>
-  </a>
+  <a href="/physics/the-virial-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Virial Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-08-28T00:00:00+09:00">
       28 Aug
@@ -1307,14 +1185,7 @@
 
 
 <li class="h4">
-  <a href="/physics/introduction-to-the-central-force-problem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.1]
-      
-      Introduction to the Central Force Problem
-    </span>
-  </a>
+  <a href="/physics/introduction-to-the-central-force-problem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Introduction to the Central Force Problem</span></span></a>
   
     <time class="faded fine" datetime="2025-08-20T00:00:00+09:00">
       20 Aug
@@ -1334,14 +1205,7 @@
 
 
 <li class="h4">
-  <a href="/physics/energy-function-and-the-conservation-of-energy.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.6]
-      
-      Energy Function and the Conservation of Energy
-    </span>
-  </a>
+  <a href="/physics/energy-function-and-the-conservation-of-energy.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Energy Function and the Conservation of Energy</span></span></a>
   
     <time class="faded fine" datetime="2025-08-17T00:00:00+09:00">
       17 Aug
@@ -1361,14 +1225,7 @@
 
 
 <li class="h4">
-  <a href="/physics/conservation-theorems-and-symmetry-properties.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.5]
-      
-      Conservation Theorems and Symmetry Properties
-    </span>
-  </a>
+  <a href="/physics/conservation-theorems-and-symmetry-properties.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Conservation Theorems and Symmetry Properties</span></span></a>
   
     <time class="faded fine" datetime="2025-08-15T00:00:00+09:00">
       15 Aug
@@ -1388,14 +1245,7 @@
 
 
 <li class="h4">
-  <a href="/physics/calculus-of-variations-and-hamiltons-principle.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.4]
-      
-      Calculus of Variations and Hamilton's Principle
-    </span>
-  </a>
+  <a href="/physics/calculus-of-variations-and-hamiltons-principle.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Calculus of Variations and Hamilton's Principle</span></span></a>
   
     <time class="faded fine" datetime="2025-08-15T00:00:00+09:00">
       15 Aug
@@ -1415,14 +1265,7 @@
 
 
 <li class="h4">
-  <a href="/physics/work-and-energy-and-conservations.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 5]
-      
-      Work and Energy &amp; Conservations
-    </span>
-  </a>
+  <a href="/physics/work-and-energy-and-conservations.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Work and Energy &amp; Conservations</span></span></a>
   
     <time class="faded fine" datetime="2025-08-14T00:00:00+09:00">
       14 Aug
@@ -1442,14 +1285,7 @@
 
 
 <li class="h4">
-  <a href="/physics/dalemberts-principle-and-lagranges-equations.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.3]
-      
-      D'Alembert's Principle and Lagrange's Equations
-    </span>
-  </a>
+  <a href="/physics/dalemberts-principle-and-lagranges-equations.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>D'Alembert's Principle and Lagrange's Equations</span></span></a>
   
     <time class="faded fine" datetime="2025-08-13T00:00:00+09:00">
       13 Aug
@@ -1469,14 +1305,7 @@
 
 
 <li class="h4">
-  <a href="/physics/constraints-of-coordinates.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.2]
-      
-      Constraints of Coordinates
-    </span>
-  </a>
+  <a href="/physics/constraints-of-coordinates.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Constraints of Coordinates</span></span></a>
   
     <time class="faded fine" datetime="2025-08-13T00:00:00+09:00">
       13 Aug
@@ -1496,14 +1325,7 @@
 
 
 <li class="h4">
-  <a href="/physics/mechanics-of-a-system-of-particles.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.1]
-      
-      Mechanics of a System of Particles
-    </span>
-  </a>
+  <a href="/physics/mechanics-of-a-system-of-particles.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Mechanics of a System of Particles</span></span></a>
   
     <time class="faded fine" datetime="2025-08-12T00:00:00+09:00">
       12 Aug
@@ -1528,14 +1350,7 @@
 
 
 <li class="h4">
-  <a href="/physics/ideal-fluids-and-the-equation-of-continuity.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.2]
-      
-      Ideal Fluids and the Equation of Continuity
-    </span>
-  </a>
+  <a href="/physics/ideal-fluids-and-the-equation-of-continuity.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Ideal Fluids and the Equation of Continuity</span></span></a>
   
     <time class="faded fine" datetime="2023-04-05T00:00:00+09:00">
       05 Apr
@@ -1555,14 +1370,7 @@
 
 
 <li class="h4">
-  <a href="/physics/introduction-to-fluid-mechanics.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.1]
-      
-      Introduction to Fluid Mechanics
-    </span>
-  </a>
+  <a href="/physics/introduction-to-fluid-mechanics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Introduction to Fluid Mechanics</span></span></a>
   
     <time class="faded fine" datetime="2023-04-04T00:00:00+09:00">
       04 Apr
@@ -1582,14 +1390,7 @@
 
 
 <li class="h4">
-  <a href="/physics/helium-atom.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Helium Atom
-    </span>
-  </a>
+  <a href="/physics/helium-atom.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Helium Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-19T00:00:00+09:00">
       19 Feb
@@ -1609,14 +1410,7 @@
 
 
 <li class="h4">
-  <a href="/physics/variational-method.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Variational Method
-    </span>
-  </a>
+  <a href="/physics/variational-method.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Variational Method</span></span></a>
   
     <time class="faded fine" datetime="2023-02-18T00:00:00+09:00">
       18 Feb
@@ -1636,14 +1430,7 @@
 
 
 <li class="h4">
-  <a href="/physics/fine-structure-of-hydrogen-atom.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Fine Structure of Hydrogen Atom
-    </span>
-  </a>
+  <a href="/physics/fine-structure-of-hydrogen-atom.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Fine Structure of Hydrogen Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-17T00:00:00+09:00">
       17 Feb
@@ -1663,14 +1450,7 @@
 
 
 <li class="h4">
-  <a href="/physics/kramers-relation-and-expectation-value.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Kramers' Relation and Expectation Values of Hydrogen Atom
-    </span>
-  </a>
+  <a href="/physics/kramers-relation-and-expectation-value.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Kramers' Relation and Expectation Values of Hydrogen Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-16T00:00:00+09:00">
       16 Feb
@@ -1690,14 +1470,7 @@
 
 
 <li class="h4">
-  <a href="/physics/hydrogen-atom-schrodinger.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Hydrogen Atom
-    </span>
-  </a>
+  <a href="/physics/hydrogen-atom-schrodinger.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Hydrogen Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-15T00:00:00+09:00">
       15 Feb
@@ -1717,14 +1490,7 @@
 
 
 <li class="h4">
-  <a href="/physics/quantum-harmonic-oscillator.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 2.3]
-      
-      Quantum Harmonic Oscillator
-    </span>
-  </a>
+  <a href="/physics/quantum-harmonic-oscillator.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Quantum Harmonic Oscillator</span></span></a>
   
     <time class="faded fine" datetime="2023-02-14T00:00:00+09:00">
       14 Feb
@@ -1744,14 +1510,7 @@
 
 
 <li class="h4">
-  <a href="/physics/particle-in-a-box.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 2.2]
-      
-      A Particle in a Box
-    </span>
-  </a>
+  <a href="/physics/particle-in-a-box.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>A Particle in a Box</span></span></a>
   
     <time class="faded fine" datetime="2023-02-14T00:00:00+09:00">
       14 Feb
@@ -1771,14 +1530,7 @@
 
 
 <li class="h4">
-  <a href="/physics/free-particle-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 2.1]
-      
-      A Free Particle
-    </span>
-  </a>
+  <a href="/physics/free-particle-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>A Free Particle</span></span></a>
   
     <time class="faded fine" datetime="2023-02-14T00:00:00+09:00">
       14 Feb
@@ -1798,14 +1550,7 @@
 
 
 <li class="h4">
-  <a href="/physics/interpretations-of-the-wavefunction.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.13]
-      
-      Interpretations of the Wavefunction
-    </span>
-  </a>
+  <a href="/physics/interpretations-of-the-wavefunction.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.13</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Interpretations of the Wavefunction</span></span></a>
   
     <time class="faded fine" datetime="2023-02-13T00:00:00+09:00">
       13 Feb
@@ -1825,14 +1570,7 @@
 
 
 <li class="h4">
-  <a href="/physics/dyson-series.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.12]
-      
-      Dyson Series
-    </span>
-  </a>
+  <a href="/physics/dyson-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.12</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Dyson Series</span></span></a>
   
     <time class="faded fine" datetime="2023-02-13T00:00:00+09:00">
       13 Feb
@@ -1852,14 +1590,7 @@
 
 
 <li class="h4">
-  <a href="/physics/wavefunctions-in-momentum-space.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.11]
-      
-      Wavefunctions in Momentum Space
-    </span>
-  </a>
+  <a href="/physics/wavefunctions-in-momentum-space.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.11</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Wavefunctions in Momentum Space</span></span></a>
   
     <time class="faded fine" datetime="2023-02-12T00:00:00+09:00">
       12 Feb
@@ -1879,14 +1610,7 @@
 
 
 <li class="h4">
-  <a href="/physics/canonical-commutation-relation.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.10]
-      
-      Canonical Commutation Relation
-    </span>
-  </a>
+  <a href="/physics/canonical-commutation-relation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Canonical Commutation Relation</span></span></a>
   
     <time class="faded fine" datetime="2023-02-12T00:00:00+09:00">
       12 Feb
@@ -1906,14 +1630,7 @@
 
 
 <li class="h4">
-  <a href="/physics/ehrenfest-theorem.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.9]
-      
-      Ehrenfest's Theorem
-    </span>
-  </a>
+  <a href="/physics/ehrenfest-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Ehrenfest's Theorem</span></span></a>
   
     <time class="faded fine" datetime="2023-02-11T00:00:00+09:00">
       11 Feb
@@ -1933,14 +1650,7 @@
 
 
 <li class="h4">
-  <a href="/physics/uncertainty-principle.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.8]
-      
-      Uncertainty Principle
-    </span>
-  </a>
+  <a href="/physics/uncertainty-principle.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Uncertainty Principle</span></span></a>
   
     <time class="faded fine" datetime="2023-02-10T00:00:00+09:00">
       10 Feb
@@ -1960,14 +1670,7 @@
 
 
 <li class="h4">
-  <a href="/physics/schrodinger-equation.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.7]
-      
-      Schrödinger equation
-    </span>
-  </a>
+  <a href="/physics/schrodinger-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Schrödinger equation</span></span></a>
   
     <time class="faded fine" datetime="2023-02-10T00:00:00+09:00">
       10 Feb
@@ -1987,14 +1690,7 @@
 
 
 <li class="h4">
-  <a href="/physics/dynamical-pictures-of-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.6]
-      
-      Dynamical Pictures
-    </span>
-  </a>
+  <a href="/physics/dynamical-pictures-of-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Dynamical Pictures</span></span></a>
   
     <time class="faded fine" datetime="2023-02-10T00:00:00+09:00">
       10 Feb
@@ -2014,14 +1710,7 @@
 
 
 <li class="h4">
-  <a href="/physics/matrix-representation-of-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.5]
-      
-      Matrix Representation of Quantum Mechanics
-    </span>
-  </a>
+  <a href="/physics/matrix-representation-of-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Matrix Representation of Quantum Mechanics</span></span></a>
   
     <time class="faded fine" datetime="2023-02-09T00:00:00+09:00">
       09 Feb
@@ -2041,14 +1730,7 @@
 
 
 <li class="h4">
-  <a href="/physics/commutator-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.4]
-      
-      Commutator
-    </span>
-  </a>
+  <a href="/physics/commutator-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Commutator</span></span></a>
   
     <time class="faded fine" datetime="2023-02-09T00:00:00+09:00">
       09 Feb
@@ -2068,14 +1750,7 @@
 
 
 <li class="h4">
-  <a href="/physics/hermitian-operator.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.3]
-      
-      Hermitian operator
-    </span>
-  </a>
+  <a href="/physics/hermitian-operator.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Hermitian operator</span></span></a>
   
     <time class="faded fine" datetime="2023-02-08T00:00:00+09:00">
       08 Feb
@@ -2095,14 +1770,7 @@
 
 
 <li class="h4">
-  <a href="/physics/bra-ket-notation-and-wavefunction.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.2]
-      
-      Bra-ket Notation and Wavefunction
-    </span>
-  </a>
+  <a href="/physics/bra-ket-notation-and-wavefunction.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Bra-ket Notation and Wavefunction</span></span></a>
   
     <time class="faded fine" datetime="2023-02-08T00:00:00+09:00">
       08 Feb
@@ -2122,14 +1790,7 @@
 
 
 <li class="h4">
-  <a href="/physics/postulates-of-quantum-mechanics.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.1]
-      
-      Postulates of Quantum Mechanics
-    </span>
-  </a>
+  <a href="/physics/postulates-of-quantum-mechanics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Postulates of Quantum Mechanics</span></span></a>
   
     <time class="faded fine" datetime="2023-02-07T00:00:00+09:00">
       07 Feb
@@ -2149,14 +1810,7 @@
 
 
 <li class="h4">
-  <a href="/physics/mass-momentum-force-and-motion.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 4]
-      
-      Mass, Momentum, Force and Motion
-    </span>
-  </a>
+  <a href="/physics/mass-momentum-force-and-motion.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Mass, Momentum, Force and Motion</span></span></a>
   
     <time class="faded fine" datetime="2023-02-07T00:00:00+09:00">
       07 Feb
@@ -2176,14 +1830,7 @@
 
 
 <li class="h4">
-  <a href="/physics/space-and-time-and-motion.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 3]
-      
-      Space and Time &amp; Motion of a Body
-    </span>
-  </a>
+  <a href="/physics/space-and-time-and-motion.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Space and Time &amp; Motion of a Body</span></span></a>
   
     <time class="faded fine" datetime="2023-02-06T00:00:00+09:00">
       06 Feb
@@ -2203,14 +1850,7 @@
 
 
 <li class="h4">
-  <a href="/physics/measurements-and-significant-figures.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 2]
-      
-      Measurements and Significant Figures
-    </span>
-  </a>
+  <a href="/physics/measurements-and-significant-figures.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Measurements and Significant Figures</span></span></a>
   
     <time class="faded fine" datetime="2023-02-06T00:00:00+09:00">
       06 Feb
@@ -2230,14 +1870,7 @@
 
 
 <li class="h4">
-  <a href="/physics/physical-quantity.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 1]
-      
-      Physical Quantity
-    </span>
-  </a>
+  <a href="/physics/physical-quantity.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Physical Quantity</span></span></a>
   
     <time class="faded fine" datetime="2023-02-05T00:00:00+09:00">
       05 Feb
@@ -2275,14 +1908,7 @@
 
 
 <li class="h4">
-  <a href="/physics/physical-quantity.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 1]
-      
-      Physical Quantity
-    </span>
-  </a>
+  <a href="/physics/physical-quantity.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Physical Quantity</span></span></a>
   
     <time class="faded fine" datetime="2023-02-05T00:00:00+09:00">
       05 Feb
@@ -2302,14 +1928,7 @@
 
 
 <li class="h4">
-  <a href="/physics/measurements-and-significant-figures.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 2]
-      
-      Measurements and Significant Figures
-    </span>
-  </a>
+  <a href="/physics/measurements-and-significant-figures.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Measurements and Significant Figures</span></span></a>
   
     <time class="faded fine" datetime="2023-02-06T00:00:00+09:00">
       06 Feb
@@ -2329,14 +1948,7 @@
 
 
 <li class="h4">
-  <a href="/physics/space-and-time-and-motion.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 3]
-      
-      Space and Time &amp; Motion of a Body
-    </span>
-  </a>
+  <a href="/physics/space-and-time-and-motion.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Space and Time &amp; Motion of a Body</span></span></a>
   
     <time class="faded fine" datetime="2023-02-06T00:00:00+09:00">
       06 Feb
@@ -2356,14 +1968,7 @@
 
 
 <li class="h4">
-  <a href="/physics/mass-momentum-force-and-motion.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 4]
-      
-      Mass, Momentum, Force and Motion
-    </span>
-  </a>
+  <a href="/physics/mass-momentum-force-and-motion.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Mass, Momentum, Force and Motion</span></span></a>
   
     <time class="faded fine" datetime="2023-02-07T00:00:00+09:00">
       07 Feb
@@ -2383,14 +1988,7 @@
 
 
 <li class="h4">
-  <a href="/physics/postulates-of-quantum-mechanics.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.1]
-      
-      Postulates of Quantum Mechanics
-    </span>
-  </a>
+  <a href="/physics/postulates-of-quantum-mechanics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Postulates of Quantum Mechanics</span></span></a>
   
     <time class="faded fine" datetime="2023-02-07T00:00:00+09:00">
       07 Feb
@@ -2410,14 +2008,7 @@
 
 
 <li class="h4">
-  <a href="/physics/bra-ket-notation-and-wavefunction.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.2]
-      
-      Bra-ket Notation and Wavefunction
-    </span>
-  </a>
+  <a href="/physics/bra-ket-notation-and-wavefunction.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Bra-ket Notation and Wavefunction</span></span></a>
   
     <time class="faded fine" datetime="2023-02-08T00:00:00+09:00">
       08 Feb
@@ -2437,14 +2028,7 @@
 
 
 <li class="h4">
-  <a href="/physics/hermitian-operator.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.3]
-      
-      Hermitian operator
-    </span>
-  </a>
+  <a href="/physics/hermitian-operator.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Hermitian operator</span></span></a>
   
     <time class="faded fine" datetime="2023-02-08T00:00:00+09:00">
       08 Feb
@@ -2464,14 +2048,7 @@
 
 
 <li class="h4">
-  <a href="/physics/commutator-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.4]
-      
-      Commutator
-    </span>
-  </a>
+  <a href="/physics/commutator-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Commutator</span></span></a>
   
     <time class="faded fine" datetime="2023-02-09T00:00:00+09:00">
       09 Feb
@@ -2491,14 +2068,7 @@
 
 
 <li class="h4">
-  <a href="/physics/matrix-representation-of-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.5]
-      
-      Matrix Representation of Quantum Mechanics
-    </span>
-  </a>
+  <a href="/physics/matrix-representation-of-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Matrix Representation of Quantum Mechanics</span></span></a>
   
     <time class="faded fine" datetime="2023-02-09T00:00:00+09:00">
       09 Feb
@@ -2518,14 +2088,7 @@
 
 
 <li class="h4">
-  <a href="/physics/dynamical-pictures-of-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.6]
-      
-      Dynamical Pictures
-    </span>
-  </a>
+  <a href="/physics/dynamical-pictures-of-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Dynamical Pictures</span></span></a>
   
     <time class="faded fine" datetime="2023-02-10T00:00:00+09:00">
       10 Feb
@@ -2545,14 +2108,7 @@
 
 
 <li class="h4">
-  <a href="/physics/schrodinger-equation.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.7]
-      
-      Schrödinger equation
-    </span>
-  </a>
+  <a href="/physics/schrodinger-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Schrödinger equation</span></span></a>
   
     <time class="faded fine" datetime="2023-02-10T00:00:00+09:00">
       10 Feb
@@ -2572,14 +2128,7 @@
 
 
 <li class="h4">
-  <a href="/physics/uncertainty-principle.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.8]
-      
-      Uncertainty Principle
-    </span>
-  </a>
+  <a href="/physics/uncertainty-principle.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Uncertainty Principle</span></span></a>
   
     <time class="faded fine" datetime="2023-02-10T00:00:00+09:00">
       10 Feb
@@ -2599,14 +2148,7 @@
 
 
 <li class="h4">
-  <a href="/physics/ehrenfest-theorem.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.9]
-      
-      Ehrenfest's Theorem
-    </span>
-  </a>
+  <a href="/physics/ehrenfest-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Ehrenfest's Theorem</span></span></a>
   
     <time class="faded fine" datetime="2023-02-11T00:00:00+09:00">
       11 Feb
@@ -2626,14 +2168,7 @@
 
 
 <li class="h4">
-  <a href="/physics/canonical-commutation-relation.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.10]
-      
-      Canonical Commutation Relation
-    </span>
-  </a>
+  <a href="/physics/canonical-commutation-relation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Canonical Commutation Relation</span></span></a>
   
     <time class="faded fine" datetime="2023-02-12T00:00:00+09:00">
       12 Feb
@@ -2653,14 +2188,7 @@
 
 
 <li class="h4">
-  <a href="/physics/wavefunctions-in-momentum-space.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.11]
-      
-      Wavefunctions in Momentum Space
-    </span>
-  </a>
+  <a href="/physics/wavefunctions-in-momentum-space.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.11</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Wavefunctions in Momentum Space</span></span></a>
   
     <time class="faded fine" datetime="2023-02-12T00:00:00+09:00">
       12 Feb
@@ -2680,14 +2208,7 @@
 
 
 <li class="h4">
-  <a href="/physics/dyson-series.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.12]
-      
-      Dyson Series
-    </span>
-  </a>
+  <a href="/physics/dyson-series.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.12</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Dyson Series</span></span></a>
   
     <time class="faded fine" datetime="2023-02-13T00:00:00+09:00">
       13 Feb
@@ -2707,14 +2228,7 @@
 
 
 <li class="h4">
-  <a href="/physics/interpretations-of-the-wavefunction.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 1.13]
-      
-      Interpretations of the Wavefunction
-    </span>
-  </a>
+  <a href="/physics/interpretations-of-the-wavefunction.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 1.13</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Interpretations of the Wavefunction</span></span></a>
   
     <time class="faded fine" datetime="2023-02-13T00:00:00+09:00">
       13 Feb
@@ -2734,14 +2248,7 @@
 
 
 <li class="h4">
-  <a href="/physics/free-particle-qm.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 2.1]
-      
-      A Free Particle
-    </span>
-  </a>
+  <a href="/physics/free-particle-qm.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>A Free Particle</span></span></a>
   
     <time class="faded fine" datetime="2023-02-14T00:00:00+09:00">
       14 Feb
@@ -2761,14 +2268,7 @@
 
 
 <li class="h4">
-  <a href="/physics/particle-in-a-box.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 2.2]
-      
-      A Particle in a Box
-    </span>
-  </a>
+  <a href="/physics/particle-in-a-box.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>A Particle in a Box</span></span></a>
   
     <time class="faded fine" datetime="2023-02-14T00:00:00+09:00">
       14 Feb
@@ -2788,14 +2288,7 @@
 
 
 <li class="h4">
-  <a href="/physics/quantum-harmonic-oscillator.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics 2.3]
-      
-      Quantum Harmonic Oscillator
-    </span>
-  </a>
+  <a href="/physics/quantum-harmonic-oscillator.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Quantum Harmonic Oscillator</span></span></a>
   
     <time class="faded fine" datetime="2023-02-14T00:00:00+09:00">
       14 Feb
@@ -2815,14 +2308,7 @@
 
 
 <li class="h4">
-  <a href="/physics/hydrogen-atom-schrodinger.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Hydrogen Atom
-    </span>
-  </a>
+  <a href="/physics/hydrogen-atom-schrodinger.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Hydrogen Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-15T00:00:00+09:00">
       15 Feb
@@ -2842,14 +2328,7 @@
 
 
 <li class="h4">
-  <a href="/physics/kramers-relation-and-expectation-value.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Kramers' Relation and Expectation Values of Hydrogen Atom
-    </span>
-  </a>
+  <a href="/physics/kramers-relation-and-expectation-value.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Kramers' Relation and Expectation Values of Hydrogen Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-16T00:00:00+09:00">
       16 Feb
@@ -2869,14 +2348,7 @@
 
 
 <li class="h4">
-  <a href="/physics/fine-structure-of-hydrogen-atom.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Fine Structure of Hydrogen Atom
-    </span>
-  </a>
+  <a href="/physics/fine-structure-of-hydrogen-atom.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Fine Structure of Hydrogen Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-17T00:00:00+09:00">
       17 Feb
@@ -2896,14 +2368,7 @@
 
 
 <li class="h4">
-  <a href="/physics/variational-method.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Variational Method
-    </span>
-  </a>
+  <a href="/physics/variational-method.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Variational Method</span></span></a>
   
     <time class="faded fine" datetime="2023-02-18T00:00:00+09:00">
       18 Feb
@@ -2923,14 +2388,7 @@
 
 
 <li class="h4">
-  <a href="/physics/helium-atom.html" class="flip-title">
-    <span>
-      
-        [Quantum Mechanics Unclassified]
-      
-      Helium Atom
-    </span>
-  </a>
+  <a href="/physics/helium-atom.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Quantum Mechanics Unclassified</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Helium Atom</span></span></a>
   
     <time class="faded fine" datetime="2023-02-19T00:00:00+09:00">
       19 Feb
@@ -2950,14 +2408,7 @@
 
 
 <li class="h4">
-  <a href="/physics/introduction-to-fluid-mechanics.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.1]
-      
-      Introduction to Fluid Mechanics
-    </span>
-  </a>
+  <a href="/physics/introduction-to-fluid-mechanics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Introduction to Fluid Mechanics</span></span></a>
   
     <time class="faded fine" datetime="2023-04-04T00:00:00+09:00">
       04 Apr
@@ -2977,14 +2428,7 @@
 
 
 <li class="h4">
-  <a href="/physics/ideal-fluids-and-the-equation-of-continuity.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.2]
-      
-      Ideal Fluids and the Equation of Continuity
-    </span>
-  </a>
+  <a href="/physics/ideal-fluids-and-the-equation-of-continuity.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Ideal Fluids and the Equation of Continuity</span></span></a>
   
     <time class="faded fine" datetime="2023-04-05T00:00:00+09:00">
       05 Apr
@@ -3009,14 +2453,7 @@
 
 
 <li class="h4">
-  <a href="/physics/mechanics-of-a-system-of-particles.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.1]
-      
-      Mechanics of a System of Particles
-    </span>
-  </a>
+  <a href="/physics/mechanics-of-a-system-of-particles.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Mechanics of a System of Particles</span></span></a>
   
     <time class="faded fine" datetime="2025-08-12T00:00:00+09:00">
       12 Aug
@@ -3036,14 +2473,7 @@
 
 
 <li class="h4">
-  <a href="/physics/constraints-of-coordinates.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.2]
-      
-      Constraints of Coordinates
-    </span>
-  </a>
+  <a href="/physics/constraints-of-coordinates.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Constraints of Coordinates</span></span></a>
   
     <time class="faded fine" datetime="2025-08-13T00:00:00+09:00">
       13 Aug
@@ -3063,14 +2493,7 @@
 
 
 <li class="h4">
-  <a href="/physics/dalemberts-principle-and-lagranges-equations.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.3]
-      
-      D'Alembert's Principle and Lagrange's Equations
-    </span>
-  </a>
+  <a href="/physics/dalemberts-principle-and-lagranges-equations.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>D'Alembert's Principle and Lagrange's Equations</span></span></a>
   
     <time class="faded fine" datetime="2025-08-13T00:00:00+09:00">
       13 Aug
@@ -3090,14 +2513,7 @@
 
 
 <li class="h4">
-  <a href="/physics/work-and-energy-and-conservations.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 5]
-      
-      Work and Energy &amp; Conservations
-    </span>
-  </a>
+  <a href="/physics/work-and-energy-and-conservations.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Work and Energy &amp; Conservations</span></span></a>
   
     <time class="faded fine" datetime="2025-08-14T00:00:00+09:00">
       14 Aug
@@ -3117,14 +2533,7 @@
 
 
 <li class="h4">
-  <a href="/physics/calculus-of-variations-and-hamiltons-principle.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.4]
-      
-      Calculus of Variations and Hamilton's Principle
-    </span>
-  </a>
+  <a href="/physics/calculus-of-variations-and-hamiltons-principle.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Calculus of Variations and Hamilton's Principle</span></span></a>
   
     <time class="faded fine" datetime="2025-08-15T00:00:00+09:00">
       15 Aug
@@ -3144,14 +2553,7 @@
 
 
 <li class="h4">
-  <a href="/physics/conservation-theorems-and-symmetry-properties.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.5]
-      
-      Conservation Theorems and Symmetry Properties
-    </span>
-  </a>
+  <a href="/physics/conservation-theorems-and-symmetry-properties.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Conservation Theorems and Symmetry Properties</span></span></a>
   
     <time class="faded fine" datetime="2025-08-15T00:00:00+09:00">
       15 Aug
@@ -3171,14 +2573,7 @@
 
 
 <li class="h4">
-  <a href="/physics/energy-function-and-the-conservation-of-energy.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 1.6]
-      
-      Energy Function and the Conservation of Energy
-    </span>
-  </a>
+  <a href="/physics/energy-function-and-the-conservation-of-energy.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 1.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Energy Function and the Conservation of Energy</span></span></a>
   
     <time class="faded fine" datetime="2025-08-17T00:00:00+09:00">
       17 Aug
@@ -3198,14 +2593,7 @@
 
 
 <li class="h4">
-  <a href="/physics/introduction-to-the-central-force-problem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.1]
-      
-      Introduction to the Central Force Problem
-    </span>
-  </a>
+  <a href="/physics/introduction-to-the-central-force-problem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Introduction to the Central Force Problem</span></span></a>
   
     <time class="faded fine" datetime="2025-08-20T00:00:00+09:00">
       20 Aug
@@ -3225,14 +2613,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-virial-theorem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.2]
-      
-      The Virial Theorem
-    </span>
-  </a>
+  <a href="/physics/the-virial-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Virial Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-08-28T00:00:00+09:00">
       28 Aug
@@ -3252,14 +2633,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-differential-equation-for-the-orbit-and-bertrands-theorem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.3]
-      
-      The Differential Equation for the Orbit and Bertrand's Theorem
-    </span>
-  </a>
+  <a href="/physics/the-differential-equation-for-the-orbit-and-bertrands-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Differential Equation for the Orbit and Bertrand's Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-09-01T00:00:00+09:00">
       01 Sep
@@ -3279,14 +2653,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-kepler-problem.html" class="flip-title">
-    <span>
-      
-        [Classical Mechanics 2.4]
-      
-      The Kepler Problem
-    </span>
-  </a>
+  <a href="/physics/the-kepler-problem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Classical Mechanics 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Kepler Problem</span></span></a>
   
     <time class="faded fine" datetime="2025-09-03T00:00:00+09:00">
       03 Sep
@@ -3306,14 +2673,7 @@
 
 
 <li class="h4">
-  <a href="/physics/impulse-and-collision.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 6]
-      
-      Impulse and Collision
-    </span>
-  </a>
+  <a href="/physics/impulse-and-collision.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Impulse and Collision</span></span></a>
   
     <time class="faded fine" datetime="2025-09-12T00:00:00+09:00">
       12 Sep
@@ -3333,14 +2693,7 @@
 
 
 <li class="h4">
-  <a href="/physics/rotational-motions-and-angular-quantities.html" class="flip-title">
-    <span>
-      
-        [Elementary Physics 7]
-      
-      Rotational Motions and Angular Quantities
-    </span>
-  </a>
+  <a href="/physics/rotational-motions-and-angular-quantities.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Elementary Physics 7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Rotational Motions and Angular Quantities</span></span></a>
   
     <time class="faded fine" datetime="2025-09-12T00:00:00+09:00">
       12 Sep
@@ -3360,14 +2713,7 @@
 
 
 <li class="h4">
-  <a href="/physics/eulers-equation-and-hydrostatics.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.3]
-      
-      Euler's Equation and Hydrostatics
-    </span>
-  </a>
+  <a href="/physics/eulers-equation-and-hydrostatics.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Euler's Equation and Hydrostatics</span></span></a>
   
     <time class="faded fine" datetime="2025-09-14T00:00:00+09:00">
       14 Sep
@@ -3387,14 +2733,7 @@
 
 
 <li class="h4">
-  <a href="/physics/streamlines-pathlines-and-streaklines.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.4]
-      
-      Streamlines, Pathlines, and Streaklines
-    </span>
-  </a>
+  <a href="/physics/streamlines-pathlines-and-streaklines.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Streamlines, Pathlines, and Streaklines</span></span></a>
   
     <time class="faded fine" datetime="2025-09-14T00:00:00+09:00">
       14 Sep
@@ -3414,14 +2753,7 @@
 
 
 <li class="h4">
-  <a href="/physics/bernoullis-equation.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.5]
-      
-      Bernoulli's Equation
-    </span>
-  </a>
+  <a href="/physics/bernoullis-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Bernoulli's Equation</span></span></a>
   
     <time class="faded fine" datetime="2025-09-15T00:00:00+09:00">
       15 Sep
@@ -3441,14 +2773,7 @@
 
 
 <li class="h4">
-  <a href="/physics/kelvins-circulation-theorem.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.6]
-      
-      Kelvin's Circulation Theorem
-    </span>
-  </a>
+  <a href="/physics/kelvins-circulation-theorem.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Kelvin's Circulation Theorem</span></span></a>
   
     <time class="faded fine" datetime="2025-09-15T00:00:00+09:00">
       15 Sep
@@ -3468,14 +2793,7 @@
 
 
 <li class="h4">
-  <a href="/physics/irrotational-and-incompressible-flow.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.7]
-      
-      Irrotational and Incompressible Flow
-    </span>
-  </a>
+  <a href="/physics/irrotational-and-incompressible-flow.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Irrotational and Incompressible Flow</span></span></a>
   
     <time class="faded fine" datetime="2025-09-16T00:00:00+09:00">
       16 Sep
@@ -3495,14 +2813,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-drag-force-in-potential-flow-past-a-body.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.8]
-      
-      The Drag Force in Potential Flow Past a Body
-    </span>
-  </a>
+  <a href="/physics/the-drag-force-in-potential-flow-past-a-body.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Drag Force in Potential Flow Past a Body</span></span></a>
   
     <time class="faded fine" datetime="2025-09-16T00:00:00+09:00">
       16 Sep
@@ -3522,14 +2833,7 @@
 
 
 <li class="h4">
-  <a href="/physics/gravity-waves.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.9]
-      
-      Gravity Waves
-    </span>
-  </a>
+  <a href="/physics/gravity-waves.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Gravity Waves</span></span></a>
   
     <time class="faded fine" datetime="2025-09-17T00:00:00+09:00">
       17 Sep
@@ -3549,14 +2853,7 @@
 
 
 <li class="h4">
-  <a href="/physics/internal-waves-in-an-incompressible-fluid.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 1.10]
-      
-      Internal Waves in an Incompressible Fluid
-    </span>
-  </a>
+  <a href="/physics/internal-waves-in-an-incompressible-fluid.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 1.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Internal Waves in an Incompressible Fluid</span></span></a>
   
     <time class="faded fine" datetime="2025-10-26T00:00:00+09:00">
       26 Oct
@@ -3576,14 +2873,7 @@
 
 
 <li class="h4">
-  <a href="/physics/viscous-fluids-and-the-navier-stokes-equation.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.1]
-      
-      Viscous Fluids and the Navier–Stokes Equation
-    </span>
-  </a>
+  <a href="/physics/viscous-fluids-and-the-navier-stokes-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Viscous Fluids and the Navier–Stokes Equation</span></span></a>
   
     <time class="faded fine" datetime="2025-12-15T00:00:00+09:00">
       15 Dec
@@ -3608,14 +2898,7 @@
 
 
 <li class="h4">
-  <a href="/physics/energy-dissipation-in-an-incompressible-fluid.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.2]
-      
-      Energy Dissipation in an Incompressible Fluid
-    </span>
-  </a>
+  <a href="/physics/energy-dissipation-in-an-incompressible-fluid.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Energy Dissipation in an Incompressible Fluid</span></span></a>
   
     <time class="faded fine" datetime="2026-01-19T00:00:00+09:00">
       19 Jan
@@ -3635,14 +2918,7 @@
 
 
 <li class="h4">
-  <a href="/physics/couette-flow-and-poiseuille-flow.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.3]
-      
-      Couette Flow and Poiseuille Flow
-    </span>
-  </a>
+  <a href="/physics/couette-flow-and-poiseuille-flow.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Couette Flow and Poiseuille Flow</span></span></a>
   
     <time class="faded fine" datetime="2026-01-20T00:00:00+09:00">
       20 Jan
@@ -3662,14 +2938,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-law-of-similarity-and-reynolds-number.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.4]
-      
-      The Law of Similarity and Reynolds Number
-    </span>
-  </a>
+  <a href="/physics/the-law-of-similarity-and-reynolds-number.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Law of Similarity and Reynolds Number</span></span></a>
   
     <time class="faded fine" datetime="2026-04-01T00:00:00+09:00">
       01 Apr
@@ -3689,14 +2958,7 @@
 
 
 <li class="h4">
-  <a href="/physics/flow-with-small-reynolds-numbers.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.5]
-      
-      Flow with Small Reynolds Numbers
-    </span>
-  </a>
+  <a href="/physics/flow-with-small-reynolds-numbers.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.5</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Flow with Small Reynolds Numbers</span></span></a>
   
     <time class="faded fine" datetime="2026-04-02T00:00:00+09:00">
       02 Apr
@@ -3716,14 +2978,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-laminar-wake.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.6]
-      
-      The Laminar Wake
-    </span>
-  </a>
+  <a href="/physics/the-laminar-wake.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.6</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Laminar Wake</span></span></a>
   
     <time class="faded fine" datetime="2026-04-03T00:00:00+09:00">
       03 Apr
@@ -3743,14 +2998,7 @@
 
 
 <li class="h4">
-  <a href="/physics/the-viscosity-of-suspensions.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.7]
-      
-      The Viscosity of Suspensions
-    </span>
-  </a>
+  <a href="/physics/the-viscosity-of-suspensions.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.7</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>The Viscosity of Suspensions</span></span></a>
   
     <time class="faded fine" datetime="2026-04-04T00:00:00+09:00">
       04 Apr
@@ -3770,14 +3018,7 @@
 
 
 <li class="h4">
-  <a href="/physics/exact-solutions-of-the-navier-stokes-equation.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.8]
-      
-      Exact Solutions of the Navier–Stokes Equation
-    </span>
-  </a>
+  <a href="/physics/exact-solutions-of-the-navier-stokes-equation.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.8</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Exact Solutions of the Navier–Stokes Equation</span></span></a>
   
     <time class="faded fine" datetime="2026-04-06T00:00:00+09:00">
       06 Apr
@@ -3797,14 +3038,7 @@
 
 
 <li class="h4">
-  <a href="/physics/oscillatory-motion-in-a-viscous-fluid.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.9]
-      
-      Oscillatory Motion in a Viscous Fluid
-    </span>
-  </a>
+  <a href="/physics/oscillatory-motion-in-a-viscous-fluid.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.9</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Oscillatory Motion in a Viscous Fluid</span></span></a>
   
     <time class="faded fine" datetime="2026-04-07T00:00:00+09:00">
       07 Apr
@@ -3824,14 +3058,7 @@
 
 
 <li class="h4">
-  <a href="/physics/damping-of-gravity-waves.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 2.10]
-      
-      Damping of Gravity Waves
-    </span>
-  </a>
+  <a href="/physics/damping-of-gravity-waves.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 2.10</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Damping of Gravity Waves</span></span></a>
   
     <time class="faded fine" datetime="2026-04-08T00:00:00+09:00">
       08 Apr
@@ -3851,14 +3078,7 @@
 
 
 <li class="h4">
-  <a href="/physics/stability-of-flows.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.1]
-      
-      Stability of Flows
-    </span>
-  </a>
+  <a href="/physics/stability-of-flows.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.1</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Stability of Flows</span></span></a>
   
     <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">
       13 Apr
@@ -3878,14 +3098,7 @@
 
 
 <li class="h4">
-  <a href="/physics/quasi-periodic-flow-and-frequency-locking.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.2]
-      
-      Quasi-periodic Flow and Frequency Locking
-    </span>
-  </a>
+  <a href="/physics/quasi-periodic-flow-and-frequency-locking.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.2</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Quasi-periodic Flow and Frequency Locking</span></span></a>
   
     <time class="faded fine" datetime="2026-04-14T00:00:00+09:00">
       14 Apr
@@ -3905,14 +3118,7 @@
 
 
 <li class="h4">
-  <a href="/physics/strange-attractors.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.3]
-      
-      Strange Attractors
-    </span>
-  </a>
+  <a href="/physics/strange-attractors.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.3</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Strange Attractors</span></span></a>
   
     <time class="faded fine" datetime="2026-04-15T00:00:00+09:00">
       15 Apr
@@ -3932,14 +3138,7 @@
 
 
 <li class="h4">
-  <a href="/physics/transition-to-turbulence-by-period-doubling.html" class="flip-title">
-    <span>
-      
-        [Fluid Mechanics 3.4]
-      
-      Transition to Turbulence by Period Doubling
-    </span>
-  </a>
+  <a href="/physics/transition-to-turbulence-by-period-doubling.html" data-classified-post><span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>Fluid Mechanics 3.4</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>Transition to Turbulence by Period Doubling</span></span></a>
   
     <time class="faded fine" datetime="2026-04-17T00:00:00+09:00">
       17 Apr
@@ -3952,25 +3151,6 @@
 
 </div>
 
-<script>
-(function() {
-  var controls = document.querySelector('.post-sort-controls');
-  if (!controls) return;
-  var buttons = controls.querySelectorAll('.post-sort-button');
-  var lists = document.querySelectorAll('.post-sort-list');
-  controls.addEventListener('click', function (event) {
-    var btn = event.target.closest('.post-sort-button');
-    if (!btn) return;
-    var sort = btn.getAttribute('data-sort');
-    buttons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button === btn));
-    });
-    lists.forEach(function (list) {
-      list.classList.toggle('is-active', list.getAttribute('data-sort-list') === sort);
-    });
-  });
-})();
-</script>
 
 
 </article>
@@ -4012,6 +3192,24 @@
   <script>(() => {
   const navigation = document.getElementById("_pushState");
   if (!navigation) return;
+  const initialized = new WeakSet();
+
+  function setupSortControls(controls, panels, tagView) {
+    if (initialized.has(controls)) return;
+    initialized.add(controls);
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button[data-sort]");
+      if (!button) return;
+      for (const item of controls.querySelectorAll("button[data-sort]")) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      for (const panel of panels) {
+        const selected = panel.dataset.sortList === button.dataset.sort;
+        if (tagView) panel.hidden = !selected;
+        else panel.classList.toggle("is-active", selected);
+      }
+    });
+  }
 
   function setupTagViews(main) {
     const views = main.querySelector("[data-tag-post-views]");
@@ -4062,6 +3260,12 @@
           const sectionNumber = document.createElement("span");
           sectionNumber.className = "tag-toc__number";
           sectionNumber.textContent = number;
+          const title = item.querySelector("a");
+          const classification = item.dataset.classification.trim();
+          if (classification === number || classification === `${book.dataset.tagTitle} ${number}`) {
+            title.dataset.classifiedPost = "toc";
+            title.classList.remove("flip-title");
+          }
           item.prepend(sectionNumber);
         }
         list.append(item);
@@ -4125,26 +3329,26 @@
     }
     index.replaceWith(contents);
 
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button[data-sort]");
-      if (!button) return;
-      for (const item of controls.querySelectorAll("button[data-sort]")) {
-        item.setAttribute("aria-pressed", String(item === button));
-      }
-      for (const panel of views.querySelectorAll("[data-sort-list]")) {
-        panel.hidden = panel.dataset.sortList !== button.dataset.sort;
-      }
-    });
+    setupSortControls(controls, views.querySelectorAll("[data-sort-list]"), true);
     controls.hidden = false;
   }
 
-  setupTagViews(navigation);
+  function setupPostViews(main) {
+    if (main.querySelector("[data-tag-post-views]")) {
+      setupTagViews(main);
+      return;
+    }
+    const controls = main.querySelector(".post-sort-controls");
+    if (controls) setupSortControls(controls, main.querySelectorAll(".post-sort-list"), false);
+  }
+
+  setupPostViews(navigation);
 
   /* Prepare the new archive before Hydejack paints the replacement. */
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.id === "_main") setupTagViews(node);
+        if (node.id === "_main") setupPostViews(node);
       }
     }
   }).observe(navigation, { childList: true });
@@ -4629,9 +3833,13 @@
   }, { once: true });
 
   document.addEventListener('hydejack-dark-mode-toggle', function () {
-    root.classList.add('theme-fading');
     window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
+    if (root.dataset.siteMotion === 'off') {
+      root.classList.remove('theme-fading');
+      return;
+    }
+    root.classList.add('theme-fading');
 
     /* Wait for the shared fade to start before scheduling cleanup. */
     frame = window.requestAnimationFrame(function () {
@@ -4646,23 +3854,25 @@
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798148061" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798148061" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
-<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
-<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
-<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
-<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
+<script src="/assets/js/site-motion.js?v=1798148061" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798148061" defer></script>
+<script src="/assets/js/clap-button.js?v=1798148061" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798148061" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798148061" defer></script>
+<script src="/assets/js/related-posts.js?v=1798148061" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798148061" defer></script>
+<script src="/assets/js/category-tags.js?v=1798148061" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
+  <script src="/assets/js/post-search.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798148061" defer></script>
 
 
 <script type="module">

@@ -3,7 +3,7 @@
   const wheelScale = 0.25;
   const maxWheelStep = 40;
   const smoothingTime = 30;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motionOff = () => document.documentElement.dataset.siteMotion === "off";
   let hovered;
   let motion;
   let frame;
@@ -24,7 +24,7 @@
 
     const elapsed = Math.max(0, now - time);
     const next = target + (position - target) * Math.exp(-elapsed / smoothingTime);
-    const finished = reducedMotion.matches || Math.abs(target - next) < 0.5;
+    const finished = motionOff() || Math.abs(target - next) < 0.5;
     scroller.scrollTo({ left: finished ? target : next, behavior: "instant" });
 
     if (finished) {
@@ -43,7 +43,7 @@
     const target = (adding ? motion.target : left) + step;
     const clamped = rtl ? Math.max(-end, Math.min(0, target)) : Math.max(0, Math.min(end, target));
 
-    if (reducedMotion.matches) {
+    if (motionOff()) {
       stopMotion();
       scroller.scrollTo({ left: clamped, behavior: "instant" });
     } else if (adding) {

@@ -34,14 +34,15 @@ layout: page
   {% assign category_tag_slugs = category_tags_from_posts | concat:featured_tag_slugs | uniq | sort %}
   {% assign category_post_count = posts | size %}
 
-  <div class="category-meta">
-    <span class="category-meta__count">{{ category_post_count }} post{% unless category_post_count == 1 %}s{% endunless %}</span>
-  </div>
+  {% capture category_count_label %}{{ category_post_count }} post{% unless category_post_count == 1 %}s{% endunless %}{% endcapture %}
 
   {% if category_tag_slugs.size > 0 %}
-    <div class="category-tag-cloud">
-      <div class="category-tag-cloud__title">Subtags</div>
-      <div class="category-tag-cloud__list">
+    <nav class="category-tags" aria-labelledby="category-tags-title" data-category-tags>
+      <div class="category-tags__header">
+        <h2 class="category-tags__title" id="category-tags-title">Subtags</h2>
+        <span class="category-tags__total">{{ category_count_label }}</span>
+      </div>
+      <ul class="category-tags__list" data-tag-count="{{ category_tag_slugs.size }}">
         {% for tag_slug in category_tag_slugs %}
           {% assign tag_meta = site.featured_tags | where:"slug", tag_slug | first %}
           {% assign tag_slugified = tag_slug | strip | slugify %}
@@ -65,16 +66,27 @@ layout: page
           {% if tag_posts %}
             {% assign tag_post_count = tag_posts | size %}
           {% endif %}
-          {% assign tag_item_classes = 'category-tag-cloud__item' %}
-          {% if tag_post_count == 0 %}
-            {% assign tag_item_classes = tag_item_classes | append:' category-tag-cloud__item--empty' %}
-          {% endif %}
-          <a class="{{ tag_item_classes }}" href="{{ tag_url | relative_url }}">
-            <span class="category-tag-cloud__name">{{ tag_title }}</span>
-            <span class="category-tag-cloud__badge">{{ tag_post_count }}</span>
-          </a>
+          {% assign growth_denominator = tag_post_count | plus: 12 %}
+          {% assign tag_growth = tag_post_count | times: 1.0 | divided_by: growth_denominator %}
+          {% assign long_word = false %}
+          {% assign tag_words = tag_title | split: ' ' %}
+          {% for word in tag_words %}
+            {% if word.size > 14 %}{% assign long_word = true %}{% break %}{% endif %}
+          {% endfor %}
+          <li class="category-tags__item" style="--tag-growth: {{ tag_growth }}">
+            <a class="category-tags__link no-hover" href="{{ tag_url | relative_url }}"
+               {% if tag_meta %}data-tag-destination="{{ tag_slugified | escape }}"{% endif %}
+               {% if long_word %}data-long-word{% endif %}{% if tag_post_count == 0 %} data-empty{% endif %}>
+              <span class="category-tags__name">{{ tag_title | escape }}</span>
+              <span class="category-tags__count">{{ tag_post_count }} post{% unless tag_post_count == 1 %}s{% endunless %}</span>
+            </a>
+          </li>
         {% endfor %}
-      </div>
+      </ul>
+    </nav>
+  {% else %}
+    <div class="category-meta">
+      <span class="category-meta__count">{{ category_count_label }}</span>
     </div>
   {% endif %}
 {% endif %}
@@ -113,25 +125,6 @@ layout: page
   {% include_cached components/post-list-grouped.html posts=posts_oldest list_group_by=list_group_by list_entry=list_entry heading_class="hr-bottom" no_groups=page.no_groups %}
 </div>
 
-<script>
-(function() {
-  var controls = document.querySelector('.post-sort-controls');
-  if (!controls) return;
-  var buttons = controls.querySelectorAll('.post-sort-button');
-  var lists = document.querySelectorAll('.post-sort-list');
-  controls.addEventListener('click', function (event) {
-    var btn = event.target.closest('.post-sort-button');
-    if (!btn) return;
-    var sort = btn.getAttribute('data-sort');
-    buttons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button === btn));
-    });
-    lists.forEach(function (list) {
-      list.classList.toggle('is-active', list.getAttribute('data-sort-list') === sort);
-    });
-  });
-})();
-</script>
 {% else %}
   <p class="faded">No posts yet.</p>
 {% endif %}

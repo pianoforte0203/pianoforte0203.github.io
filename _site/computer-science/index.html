@@ -31,11 +31,11 @@
 <meta property="og:url" content="http://localhost:4000/computer-science/">
 <meta property="og:site_name" content="Jiho’s Blog">
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2026-12-24T06:18:09+09:00">
+<meta property="article:published_time" content="2026-12-25T06:34:21+09:00">
 <meta name="twitter:card" content="summary">
 <meta property="twitter:title" content="Computer Science">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-24T06:18:09+09:00","datePublished":"2026-12-24T06:18:09+09:00","description":"The study of algorithms and computer programming","headline":"Computer Science","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Jiho Jun"},"dateModified":"2026-12-25T06:34:21+09:00","datePublished":"2026-12-25T06:34:21+09:00","description":"The study of algorithms and computer programming","headline":"Computer Science","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/assets/img/notebook-logo.png"},"name":"Jiho Jun"},"url":"http://localhost:4000/computer-science/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
 
-  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798060689">
+  <link rel="stylesheet" href="/assets/css/lightbox.css?v=1798148061">
 
 
 
@@ -128,6 +128,17 @@
   w._advertise = false;
 }(window);</script>
 
+<script>
+  (function (root) {
+    var level;
+    try { level = localStorage.getItem('jiho-animation-level'); } catch (error) {}
+    if (level !== 'off' && level !== 'moderate' && level !== 'full') {
+      level = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full';
+    }
+    root.setAttribute('data-site-motion', level);
+  })(document.documentElement);
+</script>
+
 <!-- font awesome -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css">
 
@@ -139,7 +150,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/mathtex-script-type.min.js"></script>
 
-<script defer src="/assets/js/katex.js?v=1798060689"></script>
+<script defer src="/assets/js/katex.js?v=1798148061"></script>
 
 
 
@@ -150,7 +161,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798060689" id="_stylePreload">
+<link rel="stylesheet" href="/assets/css/hydejack-9.1.6.css?v=1798148061" id="_stylePreload">
 <link rel="stylesheet" href="/assets/icomoon/style.css" id="_iconsPreload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,500,700%7CNoto+Sans+KR%7CJetBrains+Mono%7CNanum+Gothic+Coding&amp;display=swap" id="_fontsPreload">
 
@@ -198,7 +209,7 @@
           <span class="icon-search" aria-hidden="true"></span>
         </button>
         
-<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798060689">
+<div class="post-search" id="post-search" hidden data-index-url="/assets/sitedata.json?v=1798148061">
   <form class="post-search__form" role="search" aria-label="Search posts">
     <div class="post-search__fields">
       <label class="post-search__query" for="post-search-query">
@@ -381,6 +392,17 @@
 
       
       <div class="nav-span"></div>
+      <div class="motion-picker" id="site-motion-picker" hidden>
+        <button type="button" id="site-motion-toggle" class="nav-btn no-hover" title="Animations" aria-label="Animations" aria-controls="site-motion-options" aria-expanded="false">
+          <span class="fa-solid fa-sliders" aria-hidden="true"></span>
+        </button>
+        <fieldset id="site-motion-options" class="motion-picker__options" hidden>
+          <legend class="sr-only">Animation level</legend>
+          <label><input type="radio" name="site-motion" value="off"> Off</label>
+          <label><input type="radio" name="site-motion" value="moderate"> Moderate</label>
+          <label><input type="radio" name="site-motion" value="full"> Full</label>
+        </fieldset>
+      </div>
     </div>
   </div>
 </div>
@@ -433,65 +455,91 @@
   
   
 
-  <div class="category-meta">
-    <span class="category-meta__count">40 posts</span>
-  </div>
+  
 
   
-    <div class="category-tag-cloud">
-      <div class="category-tag-cloud__title">Subtags</div>
-      <div class="category-tag-cloud__list">
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item" href="/tag-algorithms/">
-            <span class="category-tag-cloud__name">Algorithms</span>
-            <span class="category-tag-cloud__badge">31</span>
-          </a>
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item category-tag-cloud__item--empty" href="/tag-artificial-intelligence/">
-            <span class="category-tag-cloud__name">Artificial Intelligence</span>
-            <span class="category-tag-cloud__badge">0</span>
-          </a>
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <a class="category-tag-cloud__item" href="/tag-problem-solving/">
-            <span class="category-tag-cloud__name">Problem Solving</span>
-            <span class="category-tag-cloud__badge">9</span>
-          </a>
-        
+    <nav class="category-tags" aria-labelledby="category-tags-title" data-category-tags>
+      <div class="category-tags__header">
+        <h2 class="category-tags__title" id="category-tags-title">Subtags</h2>
+        <span class="category-tags__total">40 posts</span>
       </div>
-    </div>
+      <ul class="category-tags__list" data-tag-count="3">
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.7209302325581395">
+            <a class="category-tags__link no-hover" href="/tag-algorithms/" data-tag-destination="algorithms">
+              <span class="category-tags__name">Algorithms</span>
+              <span class="category-tags__count">31 posts</span>
+            </a>
+          </li>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.0">
+            <a class="category-tags__link no-hover" href="/tag-artificial-intelligence/" data-tag-destination="artificial-intelligence" data-empty>
+              <span class="category-tags__name">Artificial Intelligence</span>
+              <span class="category-tags__count">0 posts</span>
+            </a>
+          </li>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+            
+          
+            
+          
+          <li class="category-tags__item" style="--tag-growth: 0.42857142857142855">
+            <a class="category-tags__link no-hover" href="/tag-problem-solving/" data-tag-destination="problem-solving">
+              <span class="category-tags__name">Problem Solving</span>
+              <span class="category-tags__count">9 posts</span>
+            </a>
+          </li>
+        
+      </ul>
+    </nav>
   
 
 
@@ -541,12 +589,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/ps-fwht.html" class="flip-title">
-    <span>
-      
-      PS: Fast Walsh–Hadamard Transform
-    </span>
-  </a>
+  <a href="/computer-science/ps-fwht.html" class="flip-title"><span>PS: Fast Walsh–Hadamard Transform</span></a>
   
     <time class="faded fine" datetime="2026-11-29T00:00:00+09:00">
       29 Nov
@@ -566,12 +609,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/sos-dp.html" class="flip-title">
-    <span>
-      
-      Sum over Subsets(SOS) DP
-    </span>
-  </a>
+  <a href="/computer-science/sos-dp.html" class="flip-title"><span>Sum over Subsets(SOS) DP</span></a>
   
     <time class="faded fine" datetime="2026-11-28T00:00:00+09:00">
       28 Nov
@@ -591,12 +629,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/convex-hull-trick.html" class="flip-title">
-    <span>
-      
-      Convex Hull Trick
-    </span>
-  </a>
+  <a href="/computer-science/convex-hull-trick.html" class="flip-title"><span>Convex Hull Trick</span></a>
   
     <time class="faded fine" datetime="2026-11-27T00:00:00+09:00">
       27 Nov
@@ -616,12 +649,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/PS-segbeats.html" class="flip-title">
-    <span>
-      
-      PS: Segment Tree Beats
-    </span>
-  </a>
+  <a href="/computer-science/PS-segbeats.html" class="flip-title"><span>PS: Segment Tree Beats</span></a>
   
     <time class="faded fine" datetime="2026-11-26T00:00:00+09:00">
       26 Nov
@@ -641,12 +669,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/segment-tree-beats.html" class="flip-title">
-    <span>
-      
-      Segment Tree Beats
-    </span>
-  </a>
+  <a href="/computer-science/segment-tree-beats.html" class="flip-title"><span>Segment Tree Beats</span></a>
   
     <time class="faded fine" datetime="2026-11-25T00:00:00+09:00">
       25 Nov
@@ -666,12 +689,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title">
-    <span>
-      
-      Multidimensional Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title"><span>Multidimensional Segment Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">
       13 Apr
@@ -691,12 +709,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/fenwick-tree.html" class="flip-title">
-    <span>
-      
-      Fenwick Tree
-    </span>
-  </a>
+  <a href="/computer-science/fenwick-tree.html" class="flip-title"><span>Fenwick Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-11T00:00:00+09:00">
       11 Apr
@@ -716,12 +729,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/persistent-segment-tree.html" class="flip-title">
-    <span>
-      
-      Persistent Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/persistent-segment-tree.html" class="flip-title"><span>Persistent Segment Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-02T00:00:00+09:00">
       02 Apr
@@ -741,12 +749,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/dynamic-segment-tree.html" class="flip-title">
-    <span>
-      
-      Dynamic Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/dynamic-segment-tree.html" class="flip-title"><span>Dynamic Segment Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-01T00:00:00+09:00">
       01 Apr
@@ -766,12 +769,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/trie.html" class="flip-title">
-    <span>
-      
-      Trie
-    </span>
-  </a>
+  <a href="/computer-science/trie.html" class="flip-title"><span>Trie</span></a>
   
     <time class="faded fine" datetime="2026-03-25T00:00:00+09:00">
       25 Mar
@@ -791,12 +789,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/rotating-calipers.html" class="flip-title">
-    <span>
-      
-      Rotating Calipers
-    </span>
-  </a>
+  <a href="/computer-science/rotating-calipers.html" class="flip-title"><span>Rotating Calipers</span></a>
   
     <time class="faded fine" datetime="2026-03-17T00:00:00+09:00">
       17 Mar
@@ -816,12 +809,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/ternary-search.html" class="flip-title">
-    <span>
-      
-      Ternary Search
-    </span>
-  </a>
+  <a href="/computer-science/ternary-search.html" class="flip-title"><span>Ternary Search</span></a>
   
     <time class="faded fine" datetime="2026-02-25T00:00:00+09:00">
       25 Feb
@@ -841,12 +829,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/binary-search.html" class="flip-title">
-    <span>
-      
-      Binary Search
-    </span>
-  </a>
+  <a href="/computer-science/binary-search.html" class="flip-title"><span>Binary Search</span></a>
   
     <time class="faded fine" datetime="2026-02-17T00:00:00+09:00">
       17 Feb
@@ -866,12 +849,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title">
-    <span>
-      
-      Heavy-Light Decomposition
-    </span>
-  </a>
+  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title"><span>Heavy-Light Decomposition</span></a>
   
     <time class="faded fine" datetime="2026-02-12T00:00:00+09:00">
       12 Feb
@@ -896,12 +874,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/fast-fourier-transform.html" class="flip-title">
-    <span>
-      
-      Fast Fourier Transform
-    </span>
-  </a>
+  <a href="/computer-science/fast-fourier-transform.html" class="flip-title"><span>Fast Fourier Transform</span></a>
   
     <time class="faded fine" datetime="2025-12-17T00:00:00+09:00">
       17 Dec
@@ -921,12 +894,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj23205.html" class="flip-title">
-    <span>
-      
-      [BOJ 23205] What’s Our Vector, Victor?
-    </span>
-  </a>
+  <a href="/computer-science/boj23205.html" class="flip-title"><span>[BOJ 23205] What’s Our Vector, Victor?</span></a>
   
     <time class="faded fine" datetime="2025-12-09T00:00:00+09:00">
       09 Dec
@@ -946,12 +914,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj26194.html" class="flip-title">
-    <span>
-      
-      [BOJ 26194] Money Laundering
-    </span>
-  </a>
+  <a href="/computer-science/boj26194.html" class="flip-title"><span>[BOJ 26194] Money Laundering</span></a>
   
     <time class="faded fine" datetime="2025-12-06T00:00:00+09:00">
       06 Dec
@@ -971,12 +934,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj7139.html" class="flip-title">
-    <span>
-      
-      [BOJ 7139] Toll
-    </span>
-  </a>
+  <a href="/computer-science/boj7139.html" class="flip-title"><span>[BOJ 7139] Toll</span></a>
   
     <time class="faded fine" datetime="2025-12-04T00:00:00+09:00">
       04 Dec
@@ -996,12 +954,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/lowest-common-ancestor.html" class="flip-title">
-    <span>
-      
-      Lowest Common Ancestor
-    </span>
-  </a>
+  <a href="/computer-science/lowest-common-ancestor.html" class="flip-title"><span>Lowest Common Ancestor</span></a>
   
     <time class="faded fine" datetime="2025-11-30T00:00:00+09:00">
       30 Nov
@@ -1021,12 +974,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/sparse-table.html" class="flip-title">
-    <span>
-      
-      Sparse Table
-    </span>
-  </a>
+  <a href="/computer-science/sparse-table.html" class="flip-title"><span>Sparse Table</span></a>
   
     <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">
       29 Nov
@@ -1046,12 +994,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/strongly-connected-components.html" class="flip-title">
-    <span>
-      
-      Strongly Connected Components
-    </span>
-  </a>
+  <a href="/computer-science/strongly-connected-components.html" class="flip-title"><span>Strongly Connected Components</span></a>
   
     <time class="faded fine" datetime="2025-11-28T00:00:00+09:00">
       28 Nov
@@ -1071,12 +1014,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/topological-sorting.html" class="flip-title">
-    <span>
-      
-      Topological Sorting
-    </span>
-  </a>
+  <a href="/computer-science/topological-sorting.html" class="flip-title"><span>Topological Sorting</span></a>
   
     <time class="faded fine" datetime="2025-11-27T00:00:00+09:00">
       27 Nov
@@ -1096,12 +1034,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/euler-tour-technique.html" class="flip-title">
-    <span>
-      
-      Euler Tour Technique
-    </span>
-  </a>
+  <a href="/computer-science/euler-tour-technique.html" class="flip-title"><span>Euler Tour Technique</span></a>
   
     <time class="faded fine" datetime="2025-11-26T00:00:00+09:00">
       26 Nov
@@ -1121,12 +1054,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/mos-algorithm.html" class="flip-title">
-    <span>
-      
-      Mo's Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/mos-algorithm.html" class="flip-title"><span>Mo's Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">
       12 Nov
@@ -1146,12 +1074,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/merge-sort-tree.html" class="flip-title">
-    <span>
-      
-      Merge Sort Tree
-    </span>
-  </a>
+  <a href="/computer-science/merge-sort-tree.html" class="flip-title"><span>Merge Sort Tree</span></a>
   
     <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">
       12 Nov
@@ -1171,12 +1094,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/sqrt-decomposition.html" class="flip-title">
-    <span>
-      
-      Sqrt Decomposition
-    </span>
-  </a>
+  <a href="/computer-science/sqrt-decomposition.html" class="flip-title"><span>Sqrt Decomposition</span></a>
   
     <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">
       11 Nov
@@ -1196,12 +1114,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/PS-mertens-trick.html" class="flip-title">
-    <span>
-      
-      PS: Mertens Trick
-    </span>
-  </a>
+  <a href="/computer-science/PS-mertens-trick.html" class="flip-title"><span>PS: Mertens Trick</span></a>
   
     <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">
       11 Nov
@@ -1221,12 +1134,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/mertens-trick.html" class="flip-title">
-    <span>
-      
-      Mertens Trick
-    </span>
-  </a>
+  <a href="/computer-science/mertens-trick.html" class="flip-title"><span>Mertens Trick</span></a>
   
     <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">
       11 Nov
@@ -1246,12 +1154,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj1792.html" class="flip-title">
-    <span>
-      
-      [BOJ 1792] 공약수
-    </span>
-  </a>
+  <a href="/computer-science/boj1792.html" class="flip-title"><span>[BOJ 1792] 공약수</span></a>
   
     <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">
       03 Nov
@@ -1271,12 +1174,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj13714.html" class="flip-title">
-    <span>
-      
-      [BOJ 13714] 약수의 개수
-    </span>
-  </a>
+  <a href="/computer-science/boj13714.html" class="flip-title"><span>[BOJ 13714] 약수의 개수</span></a>
   
     <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">
       03 Nov
@@ -1296,12 +1194,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj20657.html" class="flip-title">
-    <span>
-      
-      [BOJ 20657] Friends
-    </span>
-  </a>
+  <a href="/computer-science/boj20657.html" class="flip-title"><span>[BOJ 20657] Friends</span></a>
   
     <time class="faded fine" datetime="2025-10-08T00:00:00+09:00">
       08 Oct
@@ -1321,12 +1214,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/convex-hull-algorithm.html" class="flip-title">
-    <span>
-      
-      Convex Hull Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/convex-hull-algorithm.html" class="flip-title"><span>Convex Hull Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-26T00:00:00+09:00">
       26 Jul
@@ -1346,12 +1234,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/floyd-warshall-algorithm.html" class="flip-title">
-    <span>
-      
-      Floyd-Warshall Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/floyd-warshall-algorithm.html" class="flip-title"><span>Floyd-Warshall Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">
       24 Jul
@@ -1371,12 +1254,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/bellman-ford-algorithm.html" class="flip-title">
-    <span>
-      
-      Bellman-Ford Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/bellman-ford-algorithm.html" class="flip-title"><span>Bellman-Ford Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">
       24 Jul
@@ -1396,12 +1274,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/minimum-spanning-tree.html" class="flip-title">
-    <span>
-      
-      Minimum Spanning Tree
-    </span>
-  </a>
+  <a href="/computer-science/minimum-spanning-tree.html" class="flip-title"><span>Minimum Spanning Tree</span></a>
   
     <time class="faded fine" datetime="2025-07-21T00:00:00+09:00">
       21 Jul
@@ -1421,12 +1294,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/disjoint-set-forest.html" class="flip-title">
-    <span>
-      
-      Disjoint-Set Forest
-    </span>
-  </a>
+  <a href="/computer-science/disjoint-set-forest.html" class="flip-title"><span>Disjoint-Set Forest</span></a>
   
     <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">
       20 Jul
@@ -1446,12 +1314,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/dijkstras-algorithm.html" class="flip-title">
-    <span>
-      
-      Dijkstra's Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/dijkstras-algorithm.html" class="flip-title"><span>Dijkstra's Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-17T00:00:00+09:00">
       17 Jul
@@ -1476,12 +1339,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/lazy-propagation.html" class="flip-title">
-    <span>
-      
-      Lazy Propagation
-    </span>
-  </a>
+  <a href="/computer-science/lazy-propagation.html" class="flip-title"><span>Lazy Propagation</span></a>
   
     <time class="faded fine" datetime="2024-08-02T00:00:00+09:00">
       02 Aug
@@ -1501,12 +1359,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/segment-tree.html" class="flip-title">
-    <span>
-      
-      Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/segment-tree.html" class="flip-title"><span>Segment Tree</span></a>
   
     <time class="faded fine" datetime="2024-07-29T00:00:00+09:00">
       29 Jul
@@ -1531,12 +1384,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/dfs-and-bfs.html" class="flip-title">
-    <span>
-      
-      DFS &amp; BFS
-    </span>
-  </a>
+  <a href="/computer-science/dfs-and-bfs.html" class="flip-title"><span>DFS &amp; BFS</span></a>
   
     <time class="faded fine" datetime="2023-02-04T00:00:00+09:00">
       04 Feb
@@ -1574,12 +1422,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/dfs-and-bfs.html" class="flip-title">
-    <span>
-      
-      DFS &amp; BFS
-    </span>
-  </a>
+  <a href="/computer-science/dfs-and-bfs.html" class="flip-title"><span>DFS &amp; BFS</span></a>
   
     <time class="faded fine" datetime="2023-02-04T00:00:00+09:00">
       04 Feb
@@ -1604,12 +1447,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/segment-tree.html" class="flip-title">
-    <span>
-      
-      Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/segment-tree.html" class="flip-title"><span>Segment Tree</span></a>
   
     <time class="faded fine" datetime="2024-07-29T00:00:00+09:00">
       29 Jul
@@ -1629,12 +1467,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/lazy-propagation.html" class="flip-title">
-    <span>
-      
-      Lazy Propagation
-    </span>
-  </a>
+  <a href="/computer-science/lazy-propagation.html" class="flip-title"><span>Lazy Propagation</span></a>
   
     <time class="faded fine" datetime="2024-08-02T00:00:00+09:00">
       02 Aug
@@ -1659,12 +1492,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/dijkstras-algorithm.html" class="flip-title">
-    <span>
-      
-      Dijkstra's Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/dijkstras-algorithm.html" class="flip-title"><span>Dijkstra's Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-17T00:00:00+09:00">
       17 Jul
@@ -1684,12 +1512,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/disjoint-set-forest.html" class="flip-title">
-    <span>
-      
-      Disjoint-Set Forest
-    </span>
-  </a>
+  <a href="/computer-science/disjoint-set-forest.html" class="flip-title"><span>Disjoint-Set Forest</span></a>
   
     <time class="faded fine" datetime="2025-07-20T00:00:00+09:00">
       20 Jul
@@ -1709,12 +1532,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/minimum-spanning-tree.html" class="flip-title">
-    <span>
-      
-      Minimum Spanning Tree
-    </span>
-  </a>
+  <a href="/computer-science/minimum-spanning-tree.html" class="flip-title"><span>Minimum Spanning Tree</span></a>
   
     <time class="faded fine" datetime="2025-07-21T00:00:00+09:00">
       21 Jul
@@ -1734,12 +1552,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/bellman-ford-algorithm.html" class="flip-title">
-    <span>
-      
-      Bellman-Ford Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/bellman-ford-algorithm.html" class="flip-title"><span>Bellman-Ford Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">
       24 Jul
@@ -1759,12 +1572,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/floyd-warshall-algorithm.html" class="flip-title">
-    <span>
-      
-      Floyd-Warshall Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/floyd-warshall-algorithm.html" class="flip-title"><span>Floyd-Warshall Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-24T00:00:00+09:00">
       24 Jul
@@ -1784,12 +1592,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/convex-hull-algorithm.html" class="flip-title">
-    <span>
-      
-      Convex Hull Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/convex-hull-algorithm.html" class="flip-title"><span>Convex Hull Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-07-26T00:00:00+09:00">
       26 Jul
@@ -1809,12 +1612,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj20657.html" class="flip-title">
-    <span>
-      
-      [BOJ 20657] Friends
-    </span>
-  </a>
+  <a href="/computer-science/boj20657.html" class="flip-title"><span>[BOJ 20657] Friends</span></a>
   
     <time class="faded fine" datetime="2025-10-08T00:00:00+09:00">
       08 Oct
@@ -1834,12 +1632,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj13714.html" class="flip-title">
-    <span>
-      
-      [BOJ 13714] 약수의 개수
-    </span>
-  </a>
+  <a href="/computer-science/boj13714.html" class="flip-title"><span>[BOJ 13714] 약수의 개수</span></a>
   
     <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">
       03 Nov
@@ -1859,12 +1652,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj1792.html" class="flip-title">
-    <span>
-      
-      [BOJ 1792] 공약수
-    </span>
-  </a>
+  <a href="/computer-science/boj1792.html" class="flip-title"><span>[BOJ 1792] 공약수</span></a>
   
     <time class="faded fine" datetime="2025-11-03T00:00:00+09:00">
       03 Nov
@@ -1884,12 +1672,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/mertens-trick.html" class="flip-title">
-    <span>
-      
-      Mertens Trick
-    </span>
-  </a>
+  <a href="/computer-science/mertens-trick.html" class="flip-title"><span>Mertens Trick</span></a>
   
     <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">
       11 Nov
@@ -1909,12 +1692,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/PS-mertens-trick.html" class="flip-title">
-    <span>
-      
-      PS: Mertens Trick
-    </span>
-  </a>
+  <a href="/computer-science/PS-mertens-trick.html" class="flip-title"><span>PS: Mertens Trick</span></a>
   
     <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">
       11 Nov
@@ -1934,12 +1712,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/sqrt-decomposition.html" class="flip-title">
-    <span>
-      
-      Sqrt Decomposition
-    </span>
-  </a>
+  <a href="/computer-science/sqrt-decomposition.html" class="flip-title"><span>Sqrt Decomposition</span></a>
   
     <time class="faded fine" datetime="2025-11-11T00:00:00+09:00">
       11 Nov
@@ -1959,12 +1732,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/merge-sort-tree.html" class="flip-title">
-    <span>
-      
-      Merge Sort Tree
-    </span>
-  </a>
+  <a href="/computer-science/merge-sort-tree.html" class="flip-title"><span>Merge Sort Tree</span></a>
   
     <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">
       12 Nov
@@ -1984,12 +1752,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/mos-algorithm.html" class="flip-title">
-    <span>
-      
-      Mo's Algorithm
-    </span>
-  </a>
+  <a href="/computer-science/mos-algorithm.html" class="flip-title"><span>Mo's Algorithm</span></a>
   
     <time class="faded fine" datetime="2025-11-12T00:00:00+09:00">
       12 Nov
@@ -2009,12 +1772,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/euler-tour-technique.html" class="flip-title">
-    <span>
-      
-      Euler Tour Technique
-    </span>
-  </a>
+  <a href="/computer-science/euler-tour-technique.html" class="flip-title"><span>Euler Tour Technique</span></a>
   
     <time class="faded fine" datetime="2025-11-26T00:00:00+09:00">
       26 Nov
@@ -2034,12 +1792,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/topological-sorting.html" class="flip-title">
-    <span>
-      
-      Topological Sorting
-    </span>
-  </a>
+  <a href="/computer-science/topological-sorting.html" class="flip-title"><span>Topological Sorting</span></a>
   
     <time class="faded fine" datetime="2025-11-27T00:00:00+09:00">
       27 Nov
@@ -2059,12 +1812,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/strongly-connected-components.html" class="flip-title">
-    <span>
-      
-      Strongly Connected Components
-    </span>
-  </a>
+  <a href="/computer-science/strongly-connected-components.html" class="flip-title"><span>Strongly Connected Components</span></a>
   
     <time class="faded fine" datetime="2025-11-28T00:00:00+09:00">
       28 Nov
@@ -2084,12 +1832,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/sparse-table.html" class="flip-title">
-    <span>
-      
-      Sparse Table
-    </span>
-  </a>
+  <a href="/computer-science/sparse-table.html" class="flip-title"><span>Sparse Table</span></a>
   
     <time class="faded fine" datetime="2025-11-29T00:00:00+09:00">
       29 Nov
@@ -2109,12 +1852,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/lowest-common-ancestor.html" class="flip-title">
-    <span>
-      
-      Lowest Common Ancestor
-    </span>
-  </a>
+  <a href="/computer-science/lowest-common-ancestor.html" class="flip-title"><span>Lowest Common Ancestor</span></a>
   
     <time class="faded fine" datetime="2025-11-30T00:00:00+09:00">
       30 Nov
@@ -2134,12 +1872,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj7139.html" class="flip-title">
-    <span>
-      
-      [BOJ 7139] Toll
-    </span>
-  </a>
+  <a href="/computer-science/boj7139.html" class="flip-title"><span>[BOJ 7139] Toll</span></a>
   
     <time class="faded fine" datetime="2025-12-04T00:00:00+09:00">
       04 Dec
@@ -2159,12 +1892,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj26194.html" class="flip-title">
-    <span>
-      
-      [BOJ 26194] Money Laundering
-    </span>
-  </a>
+  <a href="/computer-science/boj26194.html" class="flip-title"><span>[BOJ 26194] Money Laundering</span></a>
   
     <time class="faded fine" datetime="2025-12-06T00:00:00+09:00">
       06 Dec
@@ -2184,12 +1912,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/boj23205.html" class="flip-title">
-    <span>
-      
-      [BOJ 23205] What’s Our Vector, Victor?
-    </span>
-  </a>
+  <a href="/computer-science/boj23205.html" class="flip-title"><span>[BOJ 23205] What’s Our Vector, Victor?</span></a>
   
     <time class="faded fine" datetime="2025-12-09T00:00:00+09:00">
       09 Dec
@@ -2209,12 +1932,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/fast-fourier-transform.html" class="flip-title">
-    <span>
-      
-      Fast Fourier Transform
-    </span>
-  </a>
+  <a href="/computer-science/fast-fourier-transform.html" class="flip-title"><span>Fast Fourier Transform</span></a>
   
     <time class="faded fine" datetime="2025-12-17T00:00:00+09:00">
       17 Dec
@@ -2239,12 +1957,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title">
-    <span>
-      
-      Heavy-Light Decomposition
-    </span>
-  </a>
+  <a href="/computer-science/heavy-light-decomposition.html" class="flip-title"><span>Heavy-Light Decomposition</span></a>
   
     <time class="faded fine" datetime="2026-02-12T00:00:00+09:00">
       12 Feb
@@ -2264,12 +1977,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/binary-search.html" class="flip-title">
-    <span>
-      
-      Binary Search
-    </span>
-  </a>
+  <a href="/computer-science/binary-search.html" class="flip-title"><span>Binary Search</span></a>
   
     <time class="faded fine" datetime="2026-02-17T00:00:00+09:00">
       17 Feb
@@ -2289,12 +1997,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/ternary-search.html" class="flip-title">
-    <span>
-      
-      Ternary Search
-    </span>
-  </a>
+  <a href="/computer-science/ternary-search.html" class="flip-title"><span>Ternary Search</span></a>
   
     <time class="faded fine" datetime="2026-02-25T00:00:00+09:00">
       25 Feb
@@ -2314,12 +2017,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/rotating-calipers.html" class="flip-title">
-    <span>
-      
-      Rotating Calipers
-    </span>
-  </a>
+  <a href="/computer-science/rotating-calipers.html" class="flip-title"><span>Rotating Calipers</span></a>
   
     <time class="faded fine" datetime="2026-03-17T00:00:00+09:00">
       17 Mar
@@ -2339,12 +2037,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/trie.html" class="flip-title">
-    <span>
-      
-      Trie
-    </span>
-  </a>
+  <a href="/computer-science/trie.html" class="flip-title"><span>Trie</span></a>
   
     <time class="faded fine" datetime="2026-03-25T00:00:00+09:00">
       25 Mar
@@ -2364,12 +2057,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/dynamic-segment-tree.html" class="flip-title">
-    <span>
-      
-      Dynamic Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/dynamic-segment-tree.html" class="flip-title"><span>Dynamic Segment Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-01T00:00:00+09:00">
       01 Apr
@@ -2389,12 +2077,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/persistent-segment-tree.html" class="flip-title">
-    <span>
-      
-      Persistent Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/persistent-segment-tree.html" class="flip-title"><span>Persistent Segment Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-02T00:00:00+09:00">
       02 Apr
@@ -2414,12 +2097,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/fenwick-tree.html" class="flip-title">
-    <span>
-      
-      Fenwick Tree
-    </span>
-  </a>
+  <a href="/computer-science/fenwick-tree.html" class="flip-title"><span>Fenwick Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-11T00:00:00+09:00">
       11 Apr
@@ -2439,12 +2117,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title">
-    <span>
-      
-      Multidimensional Segment Tree
-    </span>
-  </a>
+  <a href="/computer-science/multidimensional-segment-tree.html" class="flip-title"><span>Multidimensional Segment Tree</span></a>
   
     <time class="faded fine" datetime="2026-04-13T00:00:00+09:00">
       13 Apr
@@ -2464,12 +2137,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/segment-tree-beats.html" class="flip-title">
-    <span>
-      
-      Segment Tree Beats
-    </span>
-  </a>
+  <a href="/computer-science/segment-tree-beats.html" class="flip-title"><span>Segment Tree Beats</span></a>
   
     <time class="faded fine" datetime="2026-11-25T00:00:00+09:00">
       25 Nov
@@ -2489,12 +2157,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/PS-segbeats.html" class="flip-title">
-    <span>
-      
-      PS: Segment Tree Beats
-    </span>
-  </a>
+  <a href="/computer-science/PS-segbeats.html" class="flip-title"><span>PS: Segment Tree Beats</span></a>
   
     <time class="faded fine" datetime="2026-11-26T00:00:00+09:00">
       26 Nov
@@ -2514,12 +2177,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/convex-hull-trick.html" class="flip-title">
-    <span>
-      
-      Convex Hull Trick
-    </span>
-  </a>
+  <a href="/computer-science/convex-hull-trick.html" class="flip-title"><span>Convex Hull Trick</span></a>
   
     <time class="faded fine" datetime="2026-11-27T00:00:00+09:00">
       27 Nov
@@ -2539,12 +2197,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/sos-dp.html" class="flip-title">
-    <span>
-      
-      Sum over Subsets(SOS) DP
-    </span>
-  </a>
+  <a href="/computer-science/sos-dp.html" class="flip-title"><span>Sum over Subsets(SOS) DP</span></a>
   
     <time class="faded fine" datetime="2026-11-28T00:00:00+09:00">
       28 Nov
@@ -2564,12 +2217,7 @@
 
 
 <li class="h4">
-  <a href="/computer-science/ps-fwht.html" class="flip-title">
-    <span>
-      
-      PS: Fast Walsh–Hadamard Transform
-    </span>
-  </a>
+  <a href="/computer-science/ps-fwht.html" class="flip-title"><span>PS: Fast Walsh–Hadamard Transform</span></a>
   
     <time class="faded fine" datetime="2026-11-29T00:00:00+09:00">
       29 Nov
@@ -2582,25 +2230,6 @@
 
 </div>
 
-<script>
-(function() {
-  var controls = document.querySelector('.post-sort-controls');
-  if (!controls) return;
-  var buttons = controls.querySelectorAll('.post-sort-button');
-  var lists = document.querySelectorAll('.post-sort-list');
-  controls.addEventListener('click', function (event) {
-    var btn = event.target.closest('.post-sort-button');
-    if (!btn) return;
-    var sort = btn.getAttribute('data-sort');
-    buttons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button === btn));
-    });
-    lists.forEach(function (list) {
-      list.classList.toggle('is-active', list.getAttribute('data-sort-list') === sort);
-    });
-  });
-})();
-</script>
 
 
 </article>
@@ -2642,6 +2271,24 @@
   <script>(() => {
   const navigation = document.getElementById("_pushState");
   if (!navigation) return;
+  const initialized = new WeakSet();
+
+  function setupSortControls(controls, panels, tagView) {
+    if (initialized.has(controls)) return;
+    initialized.add(controls);
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button[data-sort]");
+      if (!button) return;
+      for (const item of controls.querySelectorAll("button[data-sort]")) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      for (const panel of panels) {
+        const selected = panel.dataset.sortList === button.dataset.sort;
+        if (tagView) panel.hidden = !selected;
+        else panel.classList.toggle("is-active", selected);
+      }
+    });
+  }
 
   function setupTagViews(main) {
     const views = main.querySelector("[data-tag-post-views]");
@@ -2692,6 +2339,12 @@
           const sectionNumber = document.createElement("span");
           sectionNumber.className = "tag-toc__number";
           sectionNumber.textContent = number;
+          const title = item.querySelector("a");
+          const classification = item.dataset.classification.trim();
+          if (classification === number || classification === `${book.dataset.tagTitle} ${number}`) {
+            title.dataset.classifiedPost = "toc";
+            title.classList.remove("flip-title");
+          }
           item.prepend(sectionNumber);
         }
         list.append(item);
@@ -2755,26 +2408,26 @@
     }
     index.replaceWith(contents);
 
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button[data-sort]");
-      if (!button) return;
-      for (const item of controls.querySelectorAll("button[data-sort]")) {
-        item.setAttribute("aria-pressed", String(item === button));
-      }
-      for (const panel of views.querySelectorAll("[data-sort-list]")) {
-        panel.hidden = panel.dataset.sortList !== button.dataset.sort;
-      }
-    });
+    setupSortControls(controls, views.querySelectorAll("[data-sort-list]"), true);
     controls.hidden = false;
   }
 
-  setupTagViews(navigation);
+  function setupPostViews(main) {
+    if (main.querySelector("[data-tag-post-views]")) {
+      setupTagViews(main);
+      return;
+    }
+    const controls = main.querySelector(".post-sort-controls");
+    if (controls) setupSortControls(controls, main.querySelectorAll(".post-sort-list"), false);
+  }
+
+  setupPostViews(navigation);
 
   /* Prepare the new archive before Hydejack paints the replacement. */
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.id === "_main") setupTagViews(node);
+        if (node.id === "_main") setupPostViews(node);
       }
     }
   }).observe(navigation, { childList: true });
@@ -3259,9 +2912,13 @@
   }, { once: true });
 
   document.addEventListener('hydejack-dark-mode-toggle', function () {
-    root.classList.add('theme-fading');
     window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
+    if (root.dataset.siteMotion === 'off') {
+      root.classList.remove('theme-fading');
+      return;
+    }
+    root.classList.add('theme-fading');
 
     /* Wait for the shared fade to start before scheduling cleanup. */
     frame = window.requestAnimationFrame(function () {
@@ -3276,23 +2933,25 @@
   <!--[if gt IE 10]><!---->
 <script nomodule>!function(){var t,n=document.createElement("script");!("noModule"in n)&&"onbeforeload"in n&&(t=!1,document.addEventListener("beforeload",function(e){if(e.target===n)t=!0;else if(!e.target.hasAttribute("nomodule")||!t)return;e.preventDefault()},!0),n.type="module",n.src=".",document.head.appendChild(n),n.remove())}();
 </script>
-<script src="/assets/js/hydejack-9.1.6.js?v=1798060689" type="module"></script>
-<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798060689" nomodule defer></script>
+<script src="/assets/js/hydejack-9.1.6.js?v=1798148061" type="module"></script>
+<script src="/assets/js/LEGACY-hydejack-9.1.6.js?v=1798148061" nomodule defer></script>
 <script src="/assets/js/sidebar-folder.js"></script>
-<script src="/assets/js/sidebar-background.js?v=1798060689" defer></script>
-<script src="/assets/js/clap-button.js?v=1798060689" defer></script>
-<script src="/assets/js/horizontal-wheel.js?v=1798060689" defer></script>
-<script src="/assets/js/algorithm-visualizers.js?v=1798060689" defer></script>
-<script src="/assets/js/related-posts.js?v=1798060689" defer></script>
-<script src="/assets/js/tag-formulas.js?v=1798060689" defer></script>
+<script src="/assets/js/site-motion.js?v=1798148061" defer></script>
+<script src="/assets/js/sidebar-background.js?v=1798148061" defer></script>
+<script src="/assets/js/clap-button.js?v=1798148061" defer></script>
+<script src="/assets/js/horizontal-wheel.js?v=1798148061" defer></script>
+<script src="/assets/js/algorithm-visualizers.js?v=1798148061" defer></script>
+<script src="/assets/js/related-posts.js?v=1798148061" defer></script>
+<script src="/assets/js/tag-formulas.js?v=1798148061" defer></script>
+<script src="/assets/js/category-tags.js?v=1798148061" defer></script>
 
-  <script src="/assets/js/giscus-theme.js?v=1798060689" defer></script>
+  <script src="/assets/js/giscus-theme.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/post-search.js?v=1798060689" defer></script>
+  <script src="/assets/js/post-search.js?v=1798148061" defer></script>
 
 
-  <script src="/assets/js/lightbox.js?v=1798060689" defer></script>
+  <script src="/assets/js/lightbox.js?v=1798148061" defer></script>
 
 
 <script type="module">

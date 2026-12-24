@@ -1,6 +1,24 @@
 (() => {
   const navigation = document.getElementById("_pushState");
   if (!navigation) return;
+  const initialized = new WeakSet();
+
+  function setupSortControls(controls, panels, tagView) {
+    if (initialized.has(controls)) return;
+    initialized.add(controls);
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button[data-sort]");
+      if (!button) return;
+      for (const item of controls.querySelectorAll("button[data-sort]")) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      for (const panel of panels) {
+        const selected = panel.dataset.sortList === button.dataset.sort;
+        if (tagView) panel.hidden = !selected;
+        else panel.classList.toggle("is-active", selected);
+      }
+    });
+  }
 
   function setupTagViews(main) {
     const views = main.querySelector("[data-tag-post-views]");
@@ -51,6 +69,12 @@
           const sectionNumber = document.createElement("span");
           sectionNumber.className = "tag-toc__number";
           sectionNumber.textContent = number;
+          const title = item.querySelector("a");
+          const classification = item.dataset.classification.trim();
+          if (classification === number || classification === `${book.dataset.tagTitle} ${number}`) {
+            title.dataset.classifiedPost = "toc";
+            title.classList.remove("flip-title");
+          }
           item.prepend(sectionNumber);
         }
         list.append(item);
@@ -114,26 +138,26 @@
     }
     index.replaceWith(contents);
 
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button[data-sort]");
-      if (!button) return;
-      for (const item of controls.querySelectorAll("button[data-sort]")) {
-        item.setAttribute("aria-pressed", String(item === button));
-      }
-      for (const panel of views.querySelectorAll("[data-sort-list]")) {
-        panel.hidden = panel.dataset.sortList !== button.dataset.sort;
-      }
-    });
+    setupSortControls(controls, views.querySelectorAll("[data-sort-list]"), true);
     controls.hidden = false;
   }
 
-  setupTagViews(navigation);
+  function setupPostViews(main) {
+    if (main.querySelector("[data-tag-post-views]")) {
+      setupTagViews(main);
+      return;
+    }
+    const controls = main.querySelector(".post-sort-controls");
+    if (controls) setupSortControls(controls, main.querySelectorAll(".post-sort-list"), false);
+  }
+
+  setupPostViews(navigation);
 
   /* Prepare the new archive before Hydejack paints the replacement. */
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.id === "_main") setupTagViews(node);
+        if (node.id === "_main") setupPostViews(node);
       }
     }
   }).observe(navigation, { childList: true });

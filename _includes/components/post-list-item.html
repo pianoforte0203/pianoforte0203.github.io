@@ -4,13 +4,12 @@
 {% capture classification_label %}{% include_cached components/classification-label.html post=post %}{% endcapture %}
 
 <li class="h4{% if include.current %} related-post--current{% endif %}">
-  <a href="{{ post.url | relative_url }}" class="flip-title"{% if include.current %} aria-current="page"{% endif %}>
-    <span>
-      {% if classification_label != '' %}
-        [{{ classification_label | escape }}]
-      {% endif %}
-      {{ post.title }}
-    </span>
+  <a href="{{ post.url | relative_url }}"{% if classification_label != '' %} data-classified-post{% else %} class="flip-title"{% endif %}{% if include.current %} aria-current="page"{% endif %}>
+    {%- if classification_label != '' -%}
+      <span><span data-post-transition-bracket aria-hidden="true">[</span><span data-post-transition-classification>{{ classification_label | escape }}</span><span data-post-transition-bracket aria-hidden="true">]</span> <span data-post-transition-title>{{ post.title }}</span></span>
+    {%- else -%}
+      <span>{{ post.title }}</span>
+    {%- endif -%}
   </a>
   {% unless site.hydejack.hide_dates %}
     <time class="faded fine" datetime="{{ post.date | date_to_xmlschema }}">

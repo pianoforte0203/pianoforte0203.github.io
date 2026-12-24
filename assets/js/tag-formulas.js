@@ -1,8 +1,9 @@
 (() => {
   const navigation = document.getElementById("_pushState");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motionOff = () => document.documentElement.dataset.siteMotion === "off";
   const rotationDuration = 10000;
   let current;
+  let touchedEquation;
 
   function mount(element) {
     const slides = [...element.querySelectorAll("[data-formula-slide]")];
@@ -13,7 +14,8 @@
     const status = element.querySelector("[data-formula-status]");
     const events = new AbortController();
     const { signal } = events;
-    let paused = reducedMotion.matches;
+    let paused = false;
+    let selected = 0;
     let hovered = false;
     let focused = false;
     let progress;
@@ -45,6 +47,7 @@
     }
 
     function select(index, announce = false) {
+      selected = index;
       slides.forEach((slide, position) => {
         const active = position === index;
         slide.toggleAttribute("data-active", active);
@@ -56,6 +59,8 @@
       if (announce) status.textContent = dot.getAttribute("aria-label");
 
       progress?.cancel();
+      progress = null;
+      if (motionOff()) return;
       const animation = dot.querySelector("[data-formula-progress]").animate(
         [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
         { duration: rotationDuration, fill: "forwards" },
@@ -132,24 +137,41 @@
       setPaused(!paused);
     }, { signal });
     document.addEventListener("visibilitychange", updatePlayback, { signal });
-    reducedMotion.addEventListener("change", event => setPaused(event.matches), { signal });
+    document.addEventListener("site-motion-change", () => {
+      if (toggle.hidden === motionOff()) return;
+      hideTooltip();
+      toggle.hidden = motionOff();
+      select(selected);
+    }, { signal });
     controls.hidden = false;
+    toggle.hidden = motionOff();
     setPaused(paused);
     select(0);
 
     return { element, dispose() {
-      progress.cancel();
+      progress?.cancel();
       progress = null;
       events.abort();
     } };
   }
 
   function setup() {
+    touchedEquation = undefined;
     const element = document.querySelector("#_main [data-tag-formulas]");
     if (current?.element === element) return;
     current?.dispose();
     current = element?.querySelector("[data-formula-controls]") ? mount(element) : undefined;
   }
+
+  // The drawer listens for both parts of a swipe on the document.
+  navigation?.addEventListener("touchstart", event => {
+    const equation = event.target.closest("[data-formula-slide] .katex-display > .katex");
+    touchedEquation = equation && equation.scrollWidth > equation.clientWidth ? equation : undefined;
+    if (touchedEquation) event.stopPropagation();
+  }, { passive: true });
+  navigation?.addEventListener("touchmove", event => {
+    if (touchedEquation?.contains(event.target)) event.stopPropagation();
+  }, { passive: true });
 
   navigation?.addEventListener("hy-push-state-after", setup);
   setup();
